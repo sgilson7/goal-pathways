@@ -30,7 +30,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["fmt", "clippy", "core", "build", "wasm", "art", "notebook", "context", "journal", "browser"]
+ORDER = ["fmt", "clippy", "core", "build", "wasm", "art", "clips", "notebook", "context", "journal", "browser"]
 
 
 def py():
@@ -48,6 +48,9 @@ COMMANDS = {
     "build": lambda: ["./scripts/build.sh"],
     "wasm": lambda: [py(), "scripts/wasm_imports.py", "dist"],
     "art": lambda: [py(), "tests/art_check.py"] if (ROOT / "tests/art_check.py").exists() else ["true"],
+    # the Manim clips (P12): the kit's checks of scenes and renders, then the
+    # scene files against data/clips.json; neither needs Manim
+    "clips": lambda: ["sh", "-c", "python3 -m unittest discover -s tests/manim && python3 tools/manim/clips.py --check"],
     "notebook": lambda: [py(), "scripts/notebook_check.py"],
     "context": lambda: [py(), "scripts/context_check.py"],
     "journal": lambda: [py(), "scripts/journal_check.py"],

@@ -1,0 +1,20 @@
+{
+ "id": "card-edu-fafsa",
+ "title": "The card arrives: Apply for aid with the FAFSA.",
+ "summary": "The card arrives: Apply for aid with the FAFSA.",
+ "source": "data/clips.json clip card-edu-fafsa, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Apply for aid with the FAFSA",
+  "deck": "Education"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Apply for aid with the FAFSA.",
+   "move_ms": 1400,
+   "hold_ms": 2410
+  }
+ ]
+}

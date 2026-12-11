@@ -1,0 +1,33 @@
+{
+ "id": "explain-budget",
+ "title": "A budget sends what comes in to needs, wants and savings.",
+ "summary": "A budget sends what comes in to needs, wants and savings.",
+ "source": "data/clips.json clip explain-budget, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/explain_budget.py",
+ "params": {
+  "values": [
+   [
+    50000,
+    30000,
+    20000
+   ]
+  ],
+  "texts": {
+   "in": "$1,000 comes in",
+   "note": "One rule of thumb, from the source this step cites.",
+   "part_0": "Needs 50%: $500",
+   "part_1": "Wants 30%: $300",
+   "part_2": "Savings 20%: $200"
+  },
+  "cite": "mon-budget"
+ },
+ "steps": [
+  {
+   "t": "A budget sends what comes in to needs, wants and savings.",
+   "move_ms": 3600,
+   "hold_ms": 2710
+  }
+ ]
+}

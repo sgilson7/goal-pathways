@@ -1,0 +1,19 @@
+{
+ "id": "skipped",
+ "title": "The card slides left, out of the deck.",
+ "summary": "The card slides left, out of the deck.",
+ "source": "data/clips.json clip skipped, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/swipe.py",
+ "params": {
+  "way": "left"
+ },
+ "steps": [
+  {
+   "t": "The card slides left, out of the deck.",
+   "move_ms": 1000,
+   "hold_ms": 2140
+  }
+ ]
+}

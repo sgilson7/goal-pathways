@@ -105,6 +105,7 @@ function item(it) {
   if (it.helper) li.append(make("p", it.helper, "helper"));
   if (it.cite) li.append(make("p", it.cite, "cite"));
   if (it.note) li.append(make("p", it.note, "note"));
+  if (it.clip) li.append(clipBox(it.clip, true));
   if (it.actions && it.actions.length) {
     const row = make("div", null, "row");
     it.actions.forEach((a) => row.append(button(a, "small")));
@@ -113,34 +114,67 @@ function item(it) {
   return li;
 }
 
-function clipBox(c) {
+// Each clip is rendered in the page's light and dark schemes; the page picks
+// the one its colours are in.
+const darkScheme = window.matchMedia("(prefers-color-scheme: dark)");
+function clipBox(c, inline) {
   const fig = make("figure", null, "clip");
   if (c.file) {
+    const dark = darkScheme.matches && c.file_dark;
     const video = make("video");
     video.muted = true;
     video.playsInline = true;
     video.setAttribute("aria-hidden", "true");
-    video.dataset.src = c.file;
-    if (c.still) video.poster = c.still;
+    video.dataset.src = dark ? c.file_dark : c.file;
+    const still = media.get(dark ? c.still_dark : c.still);
+    if (still) video.poster = still;
     fig.append(video);
+    // A clip beside a step or a section plays when pressed: a tap, a click,
+    // or Enter or Space once it has focus. The caption names it.
+    if (inline) {
+      fig.classList.add("inline");
+      fig.tabIndex = 0;
+      fig.setAttribute("role", "button");
+      fig.addEventListener("click", () => play(video));
+      fig.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          play(video);
+        }
+      });
+    }
   }
   fig.append(make("figcaption", c.words));
   return fig;
 }
 
-// Clips are fetched whole into a blob (Cyber Academy's lesson, R2.3). The
-// path is passed as a variable, so build.sh leaves it alone (R1.32).
+// Clips are fetched whole into blobs (Cyber Academy's lesson, R2.3), every
+// one of them, at start-up, before the page says it is ready. Fetching a clip
+// only when it plays would tell the server which card or topic someone is on;
+// fetched all at once, every visitor's requests are the same (R3.16). The
+// paths are variables, so build.sh leaves them alone (R1.32).
+const media = new Map();
+async function preload(clipsText) {
+  const dark = darkScheme.matches;
+  const paths = [];
+  JSON.parse(clipsText).clips.forEach((c) => {
+    const file = dark && c.file_dark ? c.file_dark : c.file;
+    const still = dark && c.still_dark ? c.still_dark : c.still;
+    if (file) paths.push(file, still);
+  });
+  const blobs = await Promise.all(paths.map((p) => fetch(p).then((r) => r.blob()).catch(() => null)));
+  paths.forEach((p, k) => {
+    if (blobs[k]) media.set(p, URL.createObjectURL(blobs[k]));
+  });
+}
+
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 function play(video) {
   if (reduced.matches) return;
-  const path = video.dataset.src;
-  fetch(path)
-    .then((r) => r.blob())
-    .then((b) => {
-      video.src = URL.createObjectURL(b);
-      video.play().catch(() => {});
-    })
-    .catch(() => {});
+  const url = media.get(video.dataset.src);
+  if (!url) return;
+  video.src = url;
+  video.play().catch(() => {});
 }
 
 function swipeable(card, swipe) {
@@ -184,7 +218,7 @@ function panel(p) {
   if (p.heading) box.append(make("h2", p.heading));
   if (p.text) box.append(make("p", p.text, "lead"));
   (p.lines || []).forEach((l) => box.append(make("p", l, "line")));
-  if (p.clip) box.append(clipBox(p.clip));
+  if (p.clip) box.append(clipBox(p.clip, true));
   if (p.fields) p.fields.forEach((f) => box.append(field(f)));
   if (p.viewer) {
     const pre = make("div", null, "viewer-text");
@@ -259,7 +293,6 @@ function draw(result) {
   document.body.dataset.screen = ui.screen;
   const card = el("card");
   if (card && ui.swipe) swipeable(card, ui.swipe);
-  document.querySelectorAll("#panels video").forEach(play);
   showClip(ui.clip);
   if (ui.download) store.saveFile(ui.download.name, ui.download.text, ui.download.kind);
   if (ui.store) store.write(ui.store);
@@ -328,11 +361,11 @@ async function main() {
   const bundle = {};
   names.forEach((n, k) => (bundle[n] = texts[k]));
   const glossary = await (await fetch("data/glossary.md")).text();
+  await preload(bundle.clips);
   app = new App(JSON.stringify(bundle), glossary);
   draw(JSON.parse(app.ui()));
   const kept = store.read();
   if (kept) send("save.load", kept);
-  el("clip").addEventListener("click", () => (el("clip").hidden = true));
   document.body.dataset.ready = "true";
 }
 

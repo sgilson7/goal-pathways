@@ -260,6 +260,9 @@ pub struct Item {
     pub done: bool,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub actions: Vec<Action>,
+    /// An explainer clip drawn beside the step, once it is rendered.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip: Option<Clip>,
 }
 
 /// A source's saved copy cut around the passage to highlight.
@@ -1257,6 +1260,7 @@ impl Session {
             } else {
                 vec![action("source.open", &s.cite, &d.s("path.view", &[]))]
             },
+            clip: if on_card { None } else { d.clip(&s.clip) },
             ..Item::default()
         }
     }
@@ -1662,6 +1666,7 @@ impl Session {
                     .iter()
                     .map(|t| fill(&fill(t, &values), &rule_values()))
                     .collect(),
+                clip: d.clip(&sec.clip),
                 ..Panel::default()
             })
             .collect();

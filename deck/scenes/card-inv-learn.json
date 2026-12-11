@@ -1,0 +1,20 @@
+{
+ "id": "card-inv-learn",
+ "title": "The card arrives: Learn the big ideas first.",
+ "summary": "The card arrives: Learn the big ideas first.",
+ "source": "data/clips.json clip card-inv-learn, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Learn the big ideas first",
+  "deck": "Investing"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Learn the big ideas first.",
+   "move_ms": 1400,
+   "hold_ms": 2320
+  }
+ ]
+}

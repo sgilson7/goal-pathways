@@ -1,0 +1,25 @@
+{
+ "id": "explain-index",
+ "title": "An index fund holds every investment in its index, a slice of each.",
+ "summary": "An index fund holds every investment in its index, a slice of each.",
+ "source": "data/clips.json clip explain-index, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/explain_index.py",
+ "params": {
+  "values": [],
+  "texts": {
+   "each": "A slice of each",
+   "fund": "An index fund",
+   "index": "A market index"
+  },
+  "cite": ""
+ },
+ "steps": [
+  {
+   "t": "An index fund holds every investment in its index, a slice of each.",
+   "move_ms": 3200,
+   "hold_ms": 3010
+  }
+ ]
+}

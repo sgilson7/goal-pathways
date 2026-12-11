@@ -1,0 +1,20 @@
+{
+ "id": "topic-work-rules",
+ "title": "The path rebuilds around Jobs at your age.",
+ "summary": "The path rebuilds around Jobs at your age.",
+ "source": "data/clips.json clip topic-work-rules, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Jobs at your age",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Jobs at your age.",
+   "move_ms": 2000,
+   "hold_ms": 2260
+  }
+ ]
+}

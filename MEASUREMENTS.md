@@ -39,3 +39,11 @@ The rows above stand as measured; these replace them from here on (R3.14, R3.15)
 | Blind set, topic first (of 88) | word match 66, embeddings 60, both 68 | `cargo test --test app probe -- --nocapture` |
 | Blind set, topic in top three | 79, 79, 83 | same |
 | Blind set, passage from the topic's sources first | 48, 39, 46 | same |
+
+## The Manim clips (P12), 2026-12-11
+
+- 54 clips from 11 templates in `animations/`, one step each, light and dark. Rendering all 54 in both schemes takes about four minutes on this laptop (`tools/manim/build.py`).
+- At the kit's sizes (1280 by 720, 50 frames a second) one scheme was 7,167,479 bytes. At 640 by 360 and 25 frames a second it is 2,790,454 bytes for light (2,067,470 of clips and 722,984 of final frames) and 2,737,858 for dark (R3.17). The largest clip is `explain-compound`, 136,445 bytes, and the smallest is `skipped` (dark), 16,798.
+- The page now loads one scheme's 108 files at start-up (R3.16), on top of the data it already loaded (`embed.json` alone is 3,698,916 bytes).
+- The explainers' numbers from `explain.rs`: the SEC's fee example ends at 20,841,303, 19,821,128 and 17,921,351 cents, which round to the source's $208,000, $198,000 and $179,000. $1,000 at 4% for 20 years is $2,191.11 compounded and $1,800 simple.
+- Tests: 104 cargo tests and 25 Manim tests pass. 36 of 36 breaks are caught. `./scripts/check.sh` passes, with the browser check in Chromium, Firefox and WebKit (log `notes/runs/20261211-130046-check.sh-.log`).

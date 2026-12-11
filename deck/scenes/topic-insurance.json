@@ -1,0 +1,20 @@
+{
+ "id": "topic-insurance",
+ "title": "The path rebuilds around Is my money insured.",
+ "summary": "The path rebuilds around Is my money insured.",
+ "source": "data/clips.json clip topic-insurance, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Is my money insured",
+  "deck": "Managing money"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Is my money insured.",
+   "move_ms": 2000,
+   "hold_ms": 2350
+  }
+ ]
+}

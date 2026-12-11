@@ -8,7 +8,7 @@
 # When unsure, give a file the wider rule: a quick check is only as safe as
 # its rules. ./scripts/check.sh stays the check before a handoff or a deploy.
 #
-# Steps: fmt, clippy, core, build, wasm, art, notebook, context, journal, browser, all.
+# Steps: fmt, clippy, core, build, wasm, art, clips, notebook, context, journal, browser, all.
 # After Peter's quick check in Ape Race, Honey Hole and Crabble.
 
 ignore = [".gitignore", "notes/**", ".claude/**", "LICENSE*", "README.md", "LICENSES.md", "MEASUREMENTS.md", "DECISIONS.md"]
@@ -24,7 +24,15 @@ name = "the page and its data"
 # sources/ and the tools that write data/ (the library's copies, the
 # embeddings) and the saves kit's sample saves are read by the core's tests
 files = ["web/**", "data/**", "sources/**", "tools/library/**", "tools/embed/**", "tests/saves/**", "scripts/library_check.py"]
-steps = ["core", "build", "wasm", "browser"]
+# clips.py --check reads clips.json, pathways.json, topics.json and intake.json
+steps = ["core", "clips", "build", "wasm", "browser"]
+
+[[rule]]
+name = "the Manim clips"
+# the core's tests read deck/scenes and deck/media (every clip rendered, the
+# explainers' numbers); build.sh copies deck/media into the page
+files = ["tools/manim/**", "animations/**", "deck/**", "data/manim/**", "tests/manim/**", "requirements-manim.txt", "SCENE-BRIEF.md"]
+steps = ["clips", "core", "build", "browser"]
 
 [[rule]]
 name = "the words"

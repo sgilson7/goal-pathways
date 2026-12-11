@@ -1,0 +1,145 @@
+{
+  "_about": "One palette for the Manim clips (P12). The colours are the page's own, from web/style.css :root and its dark scheme, so a clip sits on the page like part of it; the extra keys (card, amber, helper, keep, teal) are the page's names. The fonts are the kit's. Text sizes are pixels in the scene's own units. Change a colour here and render again: every manifest goes stale until you do. From the Manim kit (builder/kits/manim/data/manim/theme.json).",
+  "fonts": {
+    "body": {
+      "family": "Public Sans",
+      "file": "deck/fonts/PublicSans-wght.ttf",
+      "licence": "deck/fonts/PublicSans-OFL.txt"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "file": "deck/fonts/JetBrainsMono-wght.ttf",
+      "licence": "deck/fonts/JetBrainsMono-OFL.txt"
+    }
+  },
+  "render": {
+    "scale": 1,
+    "fps": 25
+  },
+  "text": {
+    "node": {
+      "font": "body",
+      "px": 12.5,
+      "weight": "normal",
+      "colour": "fg"
+    },
+    "zone": {
+      "font": "body",
+      "px": 12,
+      "weight": "semibold",
+      "colour": "muted",
+      "upper": true
+    },
+    "lab": {
+      "font": "body",
+      "px": 13,
+      "weight": "bold",
+      "colour": "fg"
+    },
+    "small": {
+      "font": "body",
+      "px": 11,
+      "weight": "normal",
+      "colour": "muted"
+    },
+    "mono": {
+      "font": "mono",
+      "px": 11,
+      "weight": "normal",
+      "colour": "muted"
+    },
+    "note": {
+      "font": "body",
+      "px": 13,
+      "weight": "normal",
+      "colour": "fg"
+    }
+  },
+  "stroke": {
+    "zone": 1,
+    "edge": 1.5,
+    "box": 1.2,
+    "store": 2,
+    "lit": 2.4,
+    "live": 3,
+    "mark": 1.5
+  },
+  "opacity": {
+    "later": 22,
+    "live": 55
+  },
+  "light": {
+    "bg": "#f6e7c4",
+    "panel": "#fff6e0",
+    "fg": "#3b2340",
+    "muted": "#6e5d6c",
+    "line": "#c9bca8",
+    "accent": "#2f6f6b",
+    "ok": "#6fa77a",
+    "bad": "#b8452f",
+    "lit": "#efc46a",
+    "lit_line": "#ffb000",
+    "req": "#2f6f6b",
+    "res": "#6fa77a",
+    "stream": "#b8452f",
+    "msg": "#3b2340",
+    "zone_a": [
+      "#2f6f6b",
+      8
+    ],
+    "zone_b": [
+      "#6fa77a",
+      8
+    ],
+    "zone_c": [
+      "#efc46a",
+      14
+    ],
+    "zone_d": [
+      "#b8452f",
+      8
+    ],
+    "card": "#ffffff",
+    "amber": "#efc46a",
+    "helper": "#ffb000",
+    "keep": "#6fa77a",
+    "teal": "#2f6f6b"
+  },
+  "dark": {
+    "bg": "#1a0f1d",
+    "panel": "#241528",
+    "fg": "#fff6e0",
+    "muted": "#cdbfcb",
+    "line": "#5a4660",
+    "accent": "#8fd3cf",
+    "ok": "#3e7b4c",
+    "bad": "#ec8b74",
+    "lit": "#8a6a2a",
+    "lit_line": "#b07a00",
+    "req": "#8fd3cf",
+    "res": "#3e7b4c",
+    "stream": "#ec8b74",
+    "msg": "#fff6e0",
+    "zone_a": [
+      "#8fd3cf",
+      10
+    ],
+    "zone_b": [
+      "#3e7b4c",
+      14
+    ],
+    "zone_c": [
+      "#8a6a2a",
+      20
+    ],
+    "zone_d": [
+      "#ec8b74",
+      10
+    ],
+    "card": "#301d35",
+    "amber": "#8a6a2a",
+    "helper": "#b07a00",
+    "keep": "#3e7b4c",
+    "teal": "#8fd3cf"
+  }
+}

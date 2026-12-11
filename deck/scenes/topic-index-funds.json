@@ -1,0 +1,20 @@
+{
+ "id": "topic-index-funds",
+ "title": "The path rebuilds around Index funds.",
+ "summary": "The path rebuilds around Index funds.",
+ "source": "data/clips.json clip topic-index-funds, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Index funds",
+  "deck": "Investing"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Index funds.",
+   "move_ms": 2000,
+   "hold_ms": 2110
+  }
+ ]
+}

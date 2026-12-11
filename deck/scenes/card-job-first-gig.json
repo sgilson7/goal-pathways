@@ -1,0 +1,20 @@
+{
+ "id": "card-job-first-gig",
+ "title": "The card arrives: Earn with small gigs.",
+ "summary": "The card arrives: Earn with small gigs.",
+ "source": "data/clips.json clip card-job-first-gig, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Earn with small gigs",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Earn with small gigs.",
+   "move_ms": 1400,
+   "hold_ms": 2170
+  }
+ ]
+}

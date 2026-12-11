@@ -1,0 +1,20 @@
+{
+ "id": "card-edu-learn",
+ "title": "The card arrives: Learn money skills when they count.",
+ "summary": "The card arrives: Learn money skills when they count.",
+ "source": "data/clips.json clip card-edu-learn, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Learn money skills when they count",
+  "deck": "Education"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Learn money skills when they count.",
+   "move_ms": 1400,
+   "hold_ms": 2590
+  }
+ ]
+}

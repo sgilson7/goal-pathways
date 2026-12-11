@@ -1,0 +1,74 @@
+{
+ "id": "explain-compound",
+ "title": "Compound interest: each year's interest is added on, and the next year's interest counts it too.",
+ "summary": "Compound interest: each year's interest is added on, and the next year's interest counts it too.",
+ "source": "data/clips.json clip explain-compound, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/explain_compound.py",
+ "params": {
+  "values": [
+   [
+    100000,
+    104000,
+    108160,
+    112486,
+    116985,
+    121664,
+    126531,
+    131592,
+    136856,
+    142330,
+    148023,
+    153944,
+    160102,
+    166506,
+    173166,
+    180093,
+    187297,
+    194789,
+    202581,
+    210684,
+    219111
+   ],
+   [
+    100000,
+    104000,
+    108000,
+    112000,
+    116000,
+    120000,
+    124000,
+    128000,
+    132000,
+    136000,
+    140000,
+    144000,
+    148000,
+    152000,
+    156000,
+    160000,
+    164000,
+    168000,
+    172000,
+    176000,
+    180000
+   ]
+  ],
+  "texts": {
+   "end_both": "Interest on interest too: $2,191",
+   "end_plain": "Interest on the start alone: $1,800",
+   "extra": "The difference: $391",
+   "note": "The SEC's example rate. Real growth goes up and down.",
+   "start": "$1,000 grows 4% a year for 20 years"
+  },
+  "cite": "inv-fees"
+ },
+ "steps": [
+  {
+   "t": "Compound interest: each year's interest is added on, and the next year's interest counts it too.",
+   "move_ms": 5000,
+   "hold_ms": 3880
+  }
+ ]
+}

@@ -7,6 +7,7 @@
 # - refuses to build when a vendored file under web/ does not match the
 #   SHA256SUMS beside it;
 # - copies GLOSSARY.md to dist/data/glossary.md for the page's hover hints;
+# - copies the rendered clips in deck/media/ to dist/media/;
 # - stamps a content hash on every internal URL (cache busting: GitHub Pages
 #   serves files with a ten-minute cache, so a returning reader would keep the
 #   old module after a deploy), and fails if one is left unstamped;
@@ -40,6 +41,12 @@ wasm-bindgen --target web --no-typescript --out-dir dist/pkg \
   target/wasm32-unknown-unknown/release/tool_shim.wasm
 cp -R web/. dist/
 cp -R data/. dist/data/
+# The Manim clips (P12): only the rendered files and their manifests, never
+# deck/scenes, which name where each was made from.
+if [ -d deck/media ]; then
+  mkdir -p dist/media
+  cp -R deck/media/. dist/media/
+fi
 cp GLOSSARY.md dist/data/glossary.md
 
 # Cache busting. The hash covers every file, so any change gives new URLs.

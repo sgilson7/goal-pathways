@@ -1,0 +1,20 @@
+{
+ "id": "topic-work-permit",
+ "title": "The path rebuilds around Work permits in North Carolina.",
+ "summary": "The path rebuilds around Work permits in North Carolina.",
+ "source": "data/clips.json clip topic-work-permit, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Work permits in North Carolina",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Work permits in North Carolina.",
+   "move_ms": 2000,
+   "hold_ms": 2680
+  }
+ ]
+}

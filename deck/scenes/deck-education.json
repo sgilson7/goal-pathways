@@ -1,0 +1,25 @@
+{
+ "id": "deck-education",
+ "title": "A new deck: Education.",
+ "summary": "A new deck: Education.",
+ "source": "data/clips.json clip deck-education, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/deck.py",
+ "params": {
+  "tabs": [
+   "Investing",
+   "Education",
+   "Managing money",
+   "Job opportunities"
+  ],
+  "at": 1
+ },
+ "steps": [
+  {
+   "t": "A new deck: Education.",
+   "move_ms": 1400,
+   "hold_ms": 1660
+  }
+ ]
+}

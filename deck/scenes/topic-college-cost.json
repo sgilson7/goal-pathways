@@ -1,0 +1,20 @@
+{
+ "id": "topic-college-cost",
+ "title": "The path rebuilds around Paying for college.",
+ "summary": "The path rebuilds around Paying for college.",
+ "source": "data/clips.json clip topic-college-cost, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Paying for college",
+  "deck": "Education"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Paying for college.",
+   "move_ms": 2000,
+   "hold_ms": 2320
+  }
+ ]
+}

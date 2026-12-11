@@ -1,0 +1,20 @@
+{
+ "id": "topic-budget",
+ "title": "The path rebuilds around Budgets.",
+ "summary": "The path rebuilds around Budgets.",
+ "source": "data/clips.json clip topic-budget, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Budgets",
+  "deck": "Managing money"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Budgets.",
+   "move_ms": 2000,
+   "hold_ms": 1990
+  }
+ ]
+}

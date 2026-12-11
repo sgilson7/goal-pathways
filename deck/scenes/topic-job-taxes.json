@@ -1,0 +1,20 @@
+{
+ "id": "topic-job-taxes",
+ "title": "The path rebuilds around Taxes on what you earn.",
+ "summary": "The path rebuilds around Taxes on what you earn.",
+ "source": "data/clips.json clip topic-job-taxes, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Taxes on what you earn",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Taxes on what you earn.",
+   "move_ms": 2000,
+   "hold_ms": 2440
+  }
+ ]
+}

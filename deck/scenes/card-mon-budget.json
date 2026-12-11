@@ -1,0 +1,20 @@
+{
+ "id": "card-mon-budget",
+ "title": "The card arrives: Make a budget.",
+ "summary": "The card arrives: Make a budget.",
+ "source": "data/clips.json clip card-mon-budget, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Make a budget",
+  "deck": "Managing money"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Make a budget.",
+   "move_ms": 1400,
+   "hold_ms": 1960
+  }
+ ]
+}

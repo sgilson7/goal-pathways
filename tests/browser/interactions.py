@@ -46,7 +46,10 @@ def fresh(page):
 
 def run(page, check, engine):
     requests = []
-    page.on("request", lambda r: requests.append(r.url))
+    # A blob: URL is a clip the page already holds in memory (fetched at
+    # start-up, R3.16): reading it sends nothing over the network, as
+    # check.py's same_origin already counts it. Every other request counts.
+    page.on("request", lambda r: None if r.url.startswith("blob:") else requests.append(r.url))
 
     check(page.inner_text("#title") == STRINGS["app.title"], "the title from data/strings.json is drawn")
     check(page.get_attribute("body", "data-screen") == "intake", "the intake screen is shown first")
@@ -101,6 +104,12 @@ def run(page, check, engine):
     page.wait_for_selector("body[data-screen='path']")
     check(page.locator("#path .item.step").count() > 0, "your path lists steps")
     check(page.get_by_text(STRINGS["path.lose"]).count() >= 1, "the path says any investment can lose value")
+    # An explainer's clip waits beside its step until pressed, then plays.
+    fig = page.locator("#path figure.clip.inline").first
+    idle = fig.locator("video").evaluate("v => v.paused && !v.getAttribute('src')")
+    check(idle, "an explainer clip waits until it is pressed")
+    fig.click()
+    check(fig.locator("video").evaluate("v => !!v.getAttribute('src')"), "pressing an explainer plays it")
 
     # Keep in this browser: one key, ids only.
     page.click("button[data-action='plan.keep']")
@@ -108,9 +117,16 @@ def run(page, check, engine):
     check(len(stored) == 1 and stored[0].startswith("save:"), f"only the saves key is stored {stored}")
     text = page.evaluate("(k) => localStorage.getItem(k)", stored[0])
     check("27601" not in text and "500" not in text, "the save holds no zip code or money")
+    requests.clear()
     page.reload()
     page.wait_for_selector("body[data-ready='true']", state="attached")
     check(page.get_attribute("body", "data-screen") == "path", "a kept path comes back on reload")
+    # Every clip in the page's scheme loads before ready, whoever is looking,
+    # so the clips fetched say nothing about the answers (R3.16).
+    clips = json.loads((ROOT / "data" / "clips.json").read_text())["clips"]
+    every = {f for c in clips for f in (c["file"], c["still"]) if f}
+    fetched = {u.split("/", 3)[3].split("?")[0] for u in requests if "/media/" in u}
+    check(fetched == every, f"every clip loads at start, the same for anyone ({len(fetched)} of {len(every)} files)")
     requests.clear()
     page.click("button[data-action='plan.forget']")
     check(page.evaluate("() => Object.keys(localStorage).length") == 0, "Forget leaves nothing stored")

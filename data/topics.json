@@ -12,7 +12,8 @@
           "text": "An index fund holds the investments in a market index, so it goes up and down with that index instead of trying to beat it. It usually trades less and charges less than a fund that picks.",
           "cite": "inv-index",
           "when": "first",
-          "explainer": true
+          "explainer": true,
+          "clip": "explain-index"
         },
         {
           "id": "inv-lose",
@@ -25,7 +26,8 @@
           "id": "inv-fees-check",
           "text": "Look up a fund's expense ratio before you buy. A fee that looks small comes out every year, and so does what that money would have earned.",
           "cite": "inv-fees",
-          "when": "soon"
+          "when": "soon",
+          "clip": "explain-fees"
         }
       ],
       "clip": "topic-index-funds"
@@ -54,7 +56,8 @@
           "id": "inv-fees-check",
           "text": "Look up a fund's expense ratio before you buy. A fee that looks small comes out every year, and so does what that money would have earned.",
           "cite": "inv-fees",
-          "when": "soon"
+          "when": "soon",
+          "clip": "explain-fees"
         }
       ],
       "clip": "topic-etfs"
@@ -70,7 +73,8 @@
           "text": "Compound interest is interest paid on your earlier interest as well as on what you put in. Money left invested longer gives that more time to add up, and it can still lose value.",
           "cite": "inv-compound",
           "when": "first",
-          "explainer": true
+          "explainer": true,
+          "clip": "explain-compound"
         },
         {
           "id": "inv-lose",
@@ -92,7 +96,8 @@
           "id": "inv-fees-check",
           "text": "Look up a fund's expense ratio before you buy. A fee that looks small comes out every year, and so does what that money would have earned.",
           "cite": "inv-fees",
-          "when": "soon"
+          "when": "soon",
+          "clip": "explain-fees"
         }
       ],
       "clip": "topic-fees"
@@ -302,7 +307,8 @@
           "text": "A budget is a plan for how to spend and save the money you have coming in.",
           "cite": "mon-budget",
           "when": "first",
-          "explainer": true
+          "explainer": true,
+          "clip": "explain-budget"
         },
         {
           "id": "mon-50-30-20",

@@ -1,0 +1,20 @@
+{
+ "id": "topic-brokerage",
+ "title": "The path rebuilds around Opening an investing account.",
+ "summary": "The path rebuilds around Opening an investing account.",
+ "source": "data/clips.json clip topic-brokerage, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Opening an investing account",
+  "deck": "Investing"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Opening an investing account.",
+   "move_ms": 2000,
+   "hold_ms": 2620
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "explain-search",
+ "title": "The SI scores each passage two ways, by shared words and by embeddings, and puts the two rankings together.",
+ "summary": "The SI scores each passage two ways, by shared words and by embeddings, and puts the two rankings together.",
+ "source": "data/clips.json clip explain-search, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/explain_search.py",
+ "params": {
+  "values": [],
+  "texts": {
+   "both": "Both rankings together",
+   "meaning": "Word meanings",
+   "question": "Your question",
+   "quote": "The quote",
+   "words": "Shared words"
+  },
+  "cite": ""
+ },
+ "steps": [
+  {
+   "t": "The SI scores each passage two ways, by shared words and by embeddings, and puts the two rankings together.",
+   "move_ms": 4400,
+   "hold_ms": 4210
+  }
+ ]
+}

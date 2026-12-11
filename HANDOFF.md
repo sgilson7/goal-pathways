@@ -44,6 +44,9 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R3.3: check `data/zip3.json`'s state ranges against a USPS list; I wrote them from memory.
 - R3.6: confirm the embedding model's MIT licence (minishlab/potion-base-2M) in `LICENSES.md`.
 - R3.11: the Criteria tab's rows the team writes: relevance, the narrative, the media.
+- R3.16: every clip now loads at start-up (about 2.8 MB more on a first visit) so the clips fetched don't show the server which card or topic someone is on; the browser check now skips in-memory `blob:` reads. Confirm both.
+- R3.18: the explainer clips' two $1,000 example starts and the labels drawn inside them (listed under the notebook's strings).
+- R3.22: a proposal for Builder: `break_tests.py` running a non-cargo check through `run`.
 
 ## Mistakes so far
 

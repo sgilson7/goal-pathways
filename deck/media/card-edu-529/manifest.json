@@ -1,0 +1,41 @@
+{
+ "scene": "card-edu-529",
+ "scene_sha256": "9b42bf32e8697188dfec9b431757fd46741f262d9817768724f03092595494b0",
+ "theme_sha256": "24bffd4a2bc50e91f21383c182cd2bc532732705f3caa90e1578a50c359296ca",
+ "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
+ "fonts": {
+  "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+  "deck/fonts/JetBrainsMono-wght.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+ },
+ "manim": "0.22.1",
+ "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "width": 640,
+ "height": 360,
+ "fps": 25,
+ "clips": {
+  "light": [
+   {
+    "clip": "light/step-01.mp4",
+    "sha256": "c90dc0e3a3952f73b5de9182a6580ae69f2df6ee2741931da4d4f8168d359775",
+    "bytes": 36208,
+    "frames": 35,
+    "ms": 1400,
+    "png": "light/step-01.png",
+    "png_sha256": "8268084d444c19291b13cab1c6b2cc6aa96fbd4b4adb49fcc0e889af0555932f",
+    "png_bytes": 14048
+   }
+  ],
+  "dark": [
+   {
+    "clip": "dark/step-01.mp4",
+    "sha256": "dade0739811ccd0f89df74afff152ef09a6540f4b8cad54a1fd0070f5b7f4460",
+    "bytes": 34412,
+    "frames": 35,
+    "ms": 1400,
+    "png": "dark/step-01.png",
+    "png_sha256": "b4048c57284d2c4314548554c6f9115dd01e71202a684d725d8d98c850a0fdb7",
+    "png_bytes": 14153
+   }
+  ]
+ }
+}

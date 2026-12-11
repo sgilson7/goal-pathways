@@ -125,6 +125,9 @@ pub struct Step {
     /// Shown only to someone whose zip code is in this state.
     #[serde(default)]
     pub state: String,
+    /// An explainer clip from clips.json drawn beside the step, or empty.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub clip: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
@@ -248,6 +251,9 @@ pub struct Blind {
 pub struct AboutSection {
     pub heading: String,
     pub text: Vec<String>,
+    /// An explainer clip drawn under the section, or empty.
+    #[serde(default)]
+    pub clip: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -270,6 +276,39 @@ pub struct Clip {
     pub file: String,
     /// The still shown under reduced motion.
     pub still: String,
+    /// The rendered file and still in the dark scheme.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub file_dark: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub still_dark: String,
+    /// The worked example an explainer draws, its numbers from `explain.rs`.
+    #[serde(default, skip_serializing)]
+    pub figure: Option<Figure>,
+    /// The words drawn inside the picture, with {name} for the numbers
+    /// `explain.rs` fills in.
+    #[serde(default, skip_serializing)]
+    pub labels: BTreeMap<String, String>,
+}
+
+/// A worked example from a library source: whole cents, basis points
+/// (hundredths of a percent) and whole years.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Figure {
+    /// fees, compound or split.
+    pub kind: String,
+    /// The library id the example's numbers come from.
+    pub cite: String,
+    #[serde(default)]
+    pub start_cents: u64,
+    #[serde(default)]
+    pub growth_bp: u64,
+    #[serde(default)]
+    pub fees_bp: Vec<u64>,
+    #[serde(default)]
+    pub years: u32,
+    #[serde(default)]
+    pub parts_pct: Vec<u64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]

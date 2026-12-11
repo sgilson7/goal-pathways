@@ -156,6 +156,7 @@ mod tests {
             helper: String::new(),
             explainer: false,
             state: String::new(),
+            clip: String::new(),
         }
     }
 

@@ -1,0 +1,20 @@
+{
+ "id": "topic-apprenticeship",
+ "title": "The path rebuilds around Apprenticeships.",
+ "summary": "The path rebuilds around Apprenticeships.",
+ "source": "data/clips.json clip topic-apprenticeship, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Apprenticeships",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Apprenticeships.",
+   "move_ms": 2000,
+   "hold_ms": 2230
+  }
+ ]
+}

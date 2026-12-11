@@ -1,329 +1,498 @@
 {
-  "_about": "The Manim clips (P12, GP-Q24 A): each one's words, shown beside it and alone under reduced motion, its rendered file under media/ and its still. `file` stays empty until the clip is rendered; the page then shows the words alone.",
+  "_about": "The Manim clips (P12, GP-Q24 A): each one's words, shown beside it and alone under reduced motion, its rendered file under media/ and its still. `file` stays empty until the clip is rendered; the page then shows the words alone. An explainer may carry a `figure`, a worked example from the library source it cites, in whole cents, basis points and years, and `labels`, the words drawn inside the picture; crates/core/src/explain.rs works out the numbers. `file_dark` and `still_dark` are the dark scheme's render.",
   "clips": [
     {
       "id": "kept",
       "words": "The card slides right into your path.",
-      "file": "",
-      "still": ""
+      "file": "media/kept/light/step-01.mp4",
+      "still": "media/kept/light/step-01.png",
+      "file_dark": "media/kept/dark/step-01.mp4",
+      "still_dark": "media/kept/dark/step-01.png"
     },
     {
       "id": "skipped",
       "words": "The card slides left, out of the deck.",
-      "file": "",
-      "still": ""
+      "file": "media/skipped/light/step-01.mp4",
+      "still": "media/skipped/light/step-01.png",
+      "file_dark": "media/skipped/dark/step-01.mp4",
+      "still_dark": "media/skipped/dark/step-01.png"
     },
     {
       "id": "deck-investing",
       "words": "A new deck: Investing.",
-      "file": "",
-      "still": ""
+      "file": "media/deck-investing/light/step-01.mp4",
+      "still": "media/deck-investing/light/step-01.png",
+      "file_dark": "media/deck-investing/dark/step-01.mp4",
+      "still_dark": "media/deck-investing/dark/step-01.png"
     },
     {
       "id": "deck-education",
       "words": "A new deck: Education.",
-      "file": "",
-      "still": ""
+      "file": "media/deck-education/light/step-01.mp4",
+      "still": "media/deck-education/light/step-01.png",
+      "file_dark": "media/deck-education/dark/step-01.mp4",
+      "still_dark": "media/deck-education/dark/step-01.png"
     },
     {
       "id": "deck-money",
       "words": "A new deck: Managing money.",
-      "file": "",
-      "still": ""
+      "file": "media/deck-money/light/step-01.mp4",
+      "still": "media/deck-money/light/step-01.png",
+      "file_dark": "media/deck-money/dark/step-01.mp4",
+      "still_dark": "media/deck-money/dark/step-01.png"
     },
     {
       "id": "deck-jobs",
       "words": "A new deck: Job opportunities.",
-      "file": "",
-      "still": ""
+      "file": "media/deck-jobs/light/step-01.mp4",
+      "still": "media/deck-jobs/light/step-01.png",
+      "file_dark": "media/deck-jobs/dark/step-01.mp4",
+      "still_dark": "media/deck-jobs/dark/step-01.png"
     },
     {
       "id": "path-built",
       "words": "The cards you kept fold into one path, each step once.",
-      "file": "",
-      "still": ""
+      "file": "media/path-built/light/step-01.mp4",
+      "still": "media/path-built/light/step-01.png",
+      "file_dark": "media/path-built/dark/step-01.mp4",
+      "still_dark": "media/path-built/dark/step-01.png"
     },
     {
       "id": "source-open",
       "words": "The source opens at the passage the SI quoted.",
-      "file": "",
-      "still": ""
+      "file": "media/source-open/light/step-01.mp4",
+      "still": "media/source-open/light/step-01.png",
+      "file_dark": "media/source-open/dark/step-01.mp4",
+      "still_dark": "media/source-open/dark/step-01.png"
     },
     {
       "id": "card-inv-learn",
       "words": "The card arrives: Learn the big ideas first.",
-      "file": "",
-      "still": ""
+      "file": "media/card-inv-learn/light/step-01.mp4",
+      "still": "media/card-inv-learn/light/step-01.png",
+      "file_dark": "media/card-inv-learn/dark/step-01.mp4",
+      "still_dark": "media/card-inv-learn/dark/step-01.png"
     },
     {
       "id": "card-inv-start",
       "words": "The card arrives: Open an account and start small.",
-      "file": "",
-      "still": ""
+      "file": "media/card-inv-start/light/step-01.mp4",
+      "still": "media/card-inv-start/light/step-01.png",
+      "file_dark": "media/card-inv-start/dark/step-01.mp4",
+      "still_dark": "media/card-inv-start/dark/step-01.png"
     },
     {
       "id": "card-inv-roth",
       "words": "The card arrives: Put job money in a Roth IRA.",
-      "file": "",
-      "still": ""
+      "file": "media/card-inv-roth/light/step-01.mp4",
+      "still": "media/card-inv-roth/light/step-01.png",
+      "file_dark": "media/card-inv-roth/dark/step-01.mp4",
+      "still_dark": "media/card-inv-roth/dark/step-01.png"
     },
     {
       "id": "card-inv-spread",
       "words": "The card arrives: Spread it out and keep it balanced.",
-      "file": "",
-      "still": ""
+      "file": "media/card-inv-spread/light/step-01.mp4",
+      "still": "media/card-inv-spread/light/step-01.png",
+      "file_dark": "media/card-inv-spread/dark/step-01.mp4",
+      "still_dark": "media/card-inv-spread/dark/step-01.png"
     },
     {
       "id": "card-inv-not-yet",
       "words": "The card arrives: Save first, invest later.",
-      "file": "",
-      "still": ""
+      "file": "media/card-inv-not-yet/light/step-01.mp4",
+      "still": "media/card-inv-not-yet/light/step-01.png",
+      "file_dark": "media/card-inv-not-yet/dark/step-01.mp4",
+      "still_dark": "media/card-inv-not-yet/dark/step-01.png"
     },
     {
       "id": "card-edu-fafsa",
       "words": "The card arrives: Apply for aid with the FAFSA.",
-      "file": "",
-      "still": ""
+      "file": "media/card-edu-fafsa/light/step-01.mp4",
+      "still": "media/card-edu-fafsa/light/step-01.png",
+      "file_dark": "media/card-edu-fafsa/dark/step-01.mp4",
+      "still_dark": "media/card-edu-fafsa/dark/step-01.png"
     },
     {
       "id": "card-edu-scholar",
       "words": "The card arrives: Hunt for scholarships.",
-      "file": "",
-      "still": ""
+      "file": "media/card-edu-scholar/light/step-01.mp4",
+      "still": "media/card-edu-scholar/light/step-01.png",
+      "file_dark": "media/card-edu-scholar/dark/step-01.mp4",
+      "still_dark": "media/card-edu-scholar/dark/step-01.png"
     },
     {
       "id": "card-edu-cost",
       "words": "The card arrives: Know what college will cost.",
-      "file": "",
-      "still": ""
+      "file": "media/card-edu-cost/light/step-01.mp4",
+      "still": "media/card-edu-cost/light/step-01.png",
+      "file_dark": "media/card-edu-cost/dark/step-01.mp4",
+      "still_dark": "media/card-edu-cost/dark/step-01.png"
     },
     {
       "id": "card-edu-529",
       "words": "The card arrives: Save for school in an NC 529.",
-      "file": "",
-      "still": ""
+      "file": "media/card-edu-529/light/step-01.mp4",
+      "still": "media/card-edu-529/light/step-01.png",
+      "file_dark": "media/card-edu-529/dark/step-01.mp4",
+      "still_dark": "media/card-edu-529/dark/step-01.png"
     },
     {
       "id": "card-edu-learn",
       "words": "The card arrives: Learn money skills when they count.",
-      "file": "",
-      "still": ""
+      "file": "media/card-edu-learn/light/step-01.mp4",
+      "still": "media/card-edu-learn/light/step-01.png",
+      "file_dark": "media/card-edu-learn/dark/step-01.mp4",
+      "still_dark": "media/card-edu-learn/dark/step-01.png"
     },
     {
       "id": "card-mon-budget",
       "words": "The card arrives: Make a budget.",
-      "file": "",
-      "still": ""
+      "file": "media/card-mon-budget/light/step-01.mp4",
+      "still": "media/card-mon-budget/light/step-01.png",
+      "file_dark": "media/card-mon-budget/dark/step-01.mp4",
+      "still_dark": "media/card-mon-budget/dark/step-01.png"
     },
     {
       "id": "card-mon-bank",
       "words": "The card arrives: Open a bank account.",
-      "file": "",
-      "still": ""
+      "file": "media/card-mon-bank/light/step-01.mp4",
+      "still": "media/card-mon-bank/light/step-01.png",
+      "file_dark": "media/card-mon-bank/dark/step-01.mp4",
+      "still_dark": "media/card-mon-bank/dark/step-01.png"
     },
     {
       "id": "card-mon-credit",
       "words": "The card arrives: Build credit with care.",
-      "file": "",
-      "still": ""
+      "file": "media/card-mon-credit/light/step-01.mp4",
+      "still": "media/card-mon-credit/light/step-01.png",
+      "file_dark": "media/card-mon-credit/dark/step-01.mp4",
+      "still_dark": "media/card-mon-credit/dark/step-01.png"
     },
     {
       "id": "card-mon-emergency",
       "words": "The card arrives: Build an emergency fund.",
-      "file": "",
-      "still": ""
+      "file": "media/card-mon-emergency/light/step-01.mp4",
+      "still": "media/card-mon-emergency/light/step-01.png",
+      "file_dark": "media/card-mon-emergency/dark/step-01.mp4",
+      "still_dark": "media/card-mon-emergency/dark/step-01.png"
     },
     {
       "id": "card-job-rules",
       "words": "The card arrives: Find a job you're allowed to do.",
-      "file": "",
-      "still": ""
+      "file": "media/card-job-rules/light/step-01.mp4",
+      "still": "media/card-job-rules/light/step-01.png",
+      "file_dark": "media/card-job-rules/dark/step-01.mp4",
+      "still_dark": "media/card-job-rules/dark/step-01.png"
     },
     {
       "id": "card-job-pay",
       "words": "The card arrives: Know your pay and taxes.",
-      "file": "",
-      "still": ""
+      "file": "media/card-job-pay/light/step-01.mp4",
+      "still": "media/card-job-pay/light/step-01.png",
+      "file_dark": "media/card-job-pay/dark/step-01.mp4",
+      "still_dark": "media/card-job-pay/dark/step-01.png"
     },
     {
       "id": "card-job-apprentice",
       "words": "The card arrives: Earn while you learn.",
-      "file": "",
-      "still": ""
+      "file": "media/card-job-apprentice/light/step-01.mp4",
+      "still": "media/card-job-apprentice/light/step-01.png",
+      "file_dark": "media/card-job-apprentice/dark/step-01.mp4",
+      "still_dark": "media/card-job-apprentice/dark/step-01.png"
     },
     {
       "id": "card-job-business",
       "words": "The card arrives: Start a small business.",
-      "file": "",
-      "still": ""
+      "file": "media/card-job-business/light/step-01.mp4",
+      "still": "media/card-job-business/light/step-01.png",
+      "file_dark": "media/card-job-business/dark/step-01.mp4",
+      "still_dark": "media/card-job-business/dark/step-01.png"
     },
     {
       "id": "card-job-first-gig",
       "words": "The card arrives: Earn with small gigs.",
-      "file": "",
-      "still": ""
+      "file": "media/card-job-first-gig/light/step-01.mp4",
+      "still": "media/card-job-first-gig/light/step-01.png",
+      "file_dark": "media/card-job-first-gig/dark/step-01.mp4",
+      "still_dark": "media/card-job-first-gig/dark/step-01.png"
     },
     {
       "id": "topic-index-funds",
       "words": "The path rebuilds around Index funds.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-index-funds/light/step-01.mp4",
+      "still": "media/topic-index-funds/light/step-01.png",
+      "file_dark": "media/topic-index-funds/dark/step-01.mp4",
+      "still_dark": "media/topic-index-funds/dark/step-01.png"
     },
     {
       "id": "topic-etfs",
       "words": "The path rebuilds around ETFs.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-etfs/light/step-01.mp4",
+      "still": "media/topic-etfs/light/step-01.png",
+      "file_dark": "media/topic-etfs/dark/step-01.mp4",
+      "still_dark": "media/topic-etfs/dark/step-01.png"
     },
     {
       "id": "topic-compound-interest",
       "words": "The path rebuilds around Compound interest.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-compound-interest/light/step-01.mp4",
+      "still": "media/topic-compound-interest/light/step-01.png",
+      "file_dark": "media/topic-compound-interest/dark/step-01.mp4",
+      "still_dark": "media/topic-compound-interest/dark/step-01.png"
     },
     {
       "id": "topic-fees",
       "words": "The path rebuilds around Fees.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-fees/light/step-01.mp4",
+      "still": "media/topic-fees/light/step-01.png",
+      "file_dark": "media/topic-fees/dark/step-01.mp4",
+      "still_dark": "media/topic-fees/dark/step-01.png"
     },
     {
       "id": "topic-brokerage",
       "words": "The path rebuilds around Opening an investing account.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-brokerage/light/step-01.mp4",
+      "still": "media/topic-brokerage/light/step-01.png",
+      "file_dark": "media/topic-brokerage/dark/step-01.mp4",
+      "still_dark": "media/topic-brokerage/dark/step-01.png"
     },
     {
       "id": "topic-roth",
       "words": "The path rebuilds around Roth IRAs.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-roth/light/step-01.mp4",
+      "still": "media/topic-roth/light/step-01.png",
+      "file_dark": "media/topic-roth/dark/step-01.mp4",
+      "still_dark": "media/topic-roth/dark/step-01.png"
     },
     {
       "id": "topic-fafsa",
       "words": "The path rebuilds around The FAFSA.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-fafsa/light/step-01.mp4",
+      "still": "media/topic-fafsa/light/step-01.png",
+      "file_dark": "media/topic-fafsa/dark/step-01.mp4",
+      "still_dark": "media/topic-fafsa/dark/step-01.png"
     },
     {
       "id": "topic-scholarships",
       "words": "The path rebuilds around Scholarships and grants.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-scholarships/light/step-01.mp4",
+      "still": "media/topic-scholarships/light/step-01.png",
+      "file_dark": "media/topic-scholarships/dark/step-01.mp4",
+      "still_dark": "media/topic-scholarships/dark/step-01.png"
     },
     {
       "id": "topic-college-cost",
       "words": "The path rebuilds around Paying for college.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-college-cost/light/step-01.mp4",
+      "still": "media/topic-college-cost/light/step-01.png",
+      "file_dark": "media/topic-college-cost/dark/step-01.mp4",
+      "still_dark": "media/topic-college-cost/dark/step-01.png"
     },
     {
       "id": "topic-nc529",
       "words": "The path rebuilds around Saving for school (NC 529).",
-      "file": "",
-      "still": ""
+      "file": "media/topic-nc529/light/step-01.mp4",
+      "still": "media/topic-nc529/light/step-01.png",
+      "file_dark": "media/topic-nc529/dark/step-01.mp4",
+      "still_dark": "media/topic-nc529/dark/step-01.png"
     },
     {
       "id": "topic-education-pays",
       "words": "The path rebuilds around Does more school pay.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-education-pays/light/step-01.mp4",
+      "still": "media/topic-education-pays/light/step-01.png",
+      "file_dark": "media/topic-education-pays/dark/step-01.mp4",
+      "still_dark": "media/topic-education-pays/dark/step-01.png"
     },
     {
       "id": "topic-budget",
       "words": "The path rebuilds around Budgets.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-budget/light/step-01.mp4",
+      "still": "media/topic-budget/light/step-01.png",
+      "file_dark": "media/topic-budget/dark/step-01.mp4",
+      "still_dark": "media/topic-budget/dark/step-01.png"
     },
     {
       "id": "topic-bank",
       "words": "The path rebuilds around Bank accounts.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-bank/light/step-01.mp4",
+      "still": "media/topic-bank/light/step-01.png",
+      "file_dark": "media/topic-bank/dark/step-01.mp4",
+      "still_dark": "media/topic-bank/dark/step-01.png"
     },
     {
       "id": "topic-credit",
       "words": "The path rebuilds around Credit reports and scores.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-credit/light/step-01.mp4",
+      "still": "media/topic-credit/light/step-01.png",
+      "file_dark": "media/topic-credit/dark/step-01.mp4",
+      "still_dark": "media/topic-credit/dark/step-01.png"
     },
     {
       "id": "topic-emergency",
       "words": "The path rebuilds around Emergency funds.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-emergency/light/step-01.mp4",
+      "still": "media/topic-emergency/light/step-01.png",
+      "file_dark": "media/topic-emergency/dark/step-01.mp4",
+      "still_dark": "media/topic-emergency/dark/step-01.png"
     },
     {
       "id": "topic-insurance",
       "words": "The path rebuilds around Is my money insured.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-insurance/light/step-01.mp4",
+      "still": "media/topic-insurance/light/step-01.png",
+      "file_dark": "media/topic-insurance/dark/step-01.mp4",
+      "still_dark": "media/topic-insurance/dark/step-01.png"
     },
     {
       "id": "topic-work-rules",
       "words": "The path rebuilds around Jobs at your age.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-work-rules/light/step-01.mp4",
+      "still": "media/topic-work-rules/light/step-01.png",
+      "file_dark": "media/topic-work-rules/dark/step-01.mp4",
+      "still_dark": "media/topic-work-rules/dark/step-01.png"
     },
     {
       "id": "topic-work-permit",
       "words": "The path rebuilds around Work permits in North Carolina.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-work-permit/light/step-01.mp4",
+      "still": "media/topic-work-permit/light/step-01.png",
+      "file_dark": "media/topic-work-permit/dark/step-01.mp4",
+      "still_dark": "media/topic-work-permit/dark/step-01.png"
     },
     {
       "id": "topic-pay",
       "words": "The path rebuilds around Pay and the minimum wage.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-pay/light/step-01.mp4",
+      "still": "media/topic-pay/light/step-01.png",
+      "file_dark": "media/topic-pay/dark/step-01.mp4",
+      "still_dark": "media/topic-pay/dark/step-01.png"
     },
     {
       "id": "topic-job-taxes",
       "words": "The path rebuilds around Taxes on what you earn.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-job-taxes/light/step-01.mp4",
+      "still": "media/topic-job-taxes/light/step-01.png",
+      "file_dark": "media/topic-job-taxes/dark/step-01.mp4",
+      "still_dark": "media/topic-job-taxes/dark/step-01.png"
     },
     {
       "id": "topic-apprenticeship",
       "words": "The path rebuilds around Apprenticeships.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-apprenticeship/light/step-01.mp4",
+      "still": "media/topic-apprenticeship/light/step-01.png",
+      "file_dark": "media/topic-apprenticeship/dark/step-01.mp4",
+      "still_dark": "media/topic-apprenticeship/dark/step-01.png"
     },
     {
       "id": "topic-business",
       "words": "The path rebuilds around Starting a business.",
-      "file": "",
-      "still": ""
+      "file": "media/topic-business/light/step-01.mp4",
+      "still": "media/topic-business/light/step-01.png",
+      "file_dark": "media/topic-business/dark/step-01.mp4",
+      "still_dark": "media/topic-business/dark/step-01.png"
     },
     {
       "id": "explain-compound",
       "words": "Compound interest: each year's interest is added on, and the next year's interest counts it too.",
-      "file": "",
-      "still": ""
+      "file": "media/explain-compound/light/step-01.mp4",
+      "still": "media/explain-compound/light/step-01.png",
+      "figure": {
+        "kind": "compound",
+        "cite": "inv-fees",
+        "start_cents": 100000,
+        "growth_bp": 400,
+        "years": 20
+      },
+      "labels": {
+        "start": "{amount} grows {rate} a year for {years} years",
+        "end_both": "Interest on interest too: {amount}",
+        "end_plain": "Interest on the start alone: {amount}",
+        "extra": "The difference: {amount}",
+        "note": "The SEC's example rate. Real growth goes up and down."
+      },
+      "file_dark": "media/explain-compound/dark/step-01.mp4",
+      "still_dark": "media/explain-compound/dark/step-01.png"
     },
     {
       "id": "explain-index",
       "words": "An index fund holds every investment in its index, a slice of each.",
-      "file": "",
-      "still": ""
+      "file": "media/explain-index/light/step-01.mp4",
+      "still": "media/explain-index/light/step-01.png",
+      "labels": {
+        "index": "A market index",
+        "fund": "An index fund",
+        "each": "A slice of each"
+      },
+      "file_dark": "media/explain-index/dark/step-01.mp4",
+      "still_dark": "media/explain-index/dark/step-01.png"
     },
     {
       "id": "explain-fees",
       "words": "A yearly fee takes a slice every year, and what that slice would have earned.",
-      "file": "",
-      "still": ""
+      "file": "media/explain-fees/light/step-01.mp4",
+      "still": "media/explain-fees/light/step-01.png",
+      "figure": {
+        "kind": "fees",
+        "cite": "inv-fees",
+        "start_cents": 10000000,
+        "growth_bp": 400,
+        "fees_bp": [
+          25,
+          50,
+          100
+        ],
+        "years": 20
+      },
+      "labels": {
+        "start": "{amount} grows {rate} a year for {years} years",
+        "fee": "{fee} fee each year",
+        "end": "about {amount}",
+        "note": "The SEC's example. Real growth goes up and down."
+      },
+      "file_dark": "media/explain-fees/dark/step-01.mp4",
+      "still_dark": "media/explain-fees/dark/step-01.png"
     },
     {
       "id": "explain-budget",
       "words": "A budget sends what comes in to needs, wants and savings.",
-      "file": "",
-      "still": ""
+      "file": "media/explain-budget/light/step-01.mp4",
+      "still": "media/explain-budget/light/step-01.png",
+      "figure": {
+        "kind": "split",
+        "cite": "mon-budget",
+        "start_cents": 100000,
+        "parts_pct": [
+          50,
+          30,
+          20
+        ]
+      },
+      "labels": {
+        "in": "{amount} comes in",
+        "part_0": "Needs {pct}: {amount}",
+        "part_1": "Wants {pct}: {amount}",
+        "part_2": "Savings {pct}: {amount}",
+        "note": "One rule of thumb, from the source this step cites."
+      },
+      "file_dark": "media/explain-budget/dark/step-01.mp4",
+      "still_dark": "media/explain-budget/dark/step-01.png"
     },
     {
       "id": "explain-search",
       "words": "The SI scores each passage two ways, by shared words and by embeddings, and puts the two rankings together.",
-      "file": "",
-      "still": ""
+      "file": "media/explain-search/light/step-01.mp4",
+      "still": "media/explain-search/light/step-01.png",
+      "labels": {
+        "question": "Your question",
+        "words": "Shared words",
+        "meaning": "Word meanings",
+        "both": "Both rankings together",
+        "quote": "The quote"
+      },
+      "file_dark": "media/explain-search/dark/step-01.mp4",
+      "still_dark": "media/explain-search/dark/step-01.png"
     }
   ]
 }

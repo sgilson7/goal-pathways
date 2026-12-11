@@ -1,0 +1,20 @@
+{
+ "id": "card-job-apprentice",
+ "title": "The card arrives: Earn while you learn.",
+ "summary": "The card arrives: Earn while you learn.",
+ "source": "data/clips.json clip card-job-apprentice, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Earn while you learn",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Earn while you learn.",
+   "move_ms": 1400,
+   "hold_ms": 2170
+  }
+ ]
+}

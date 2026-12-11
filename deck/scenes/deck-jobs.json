@@ -1,0 +1,25 @@
+{
+ "id": "deck-jobs",
+ "title": "A new deck: Job opportunities.",
+ "summary": "A new deck: Job opportunities.",
+ "source": "data/clips.json clip deck-jobs, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/deck.py",
+ "params": {
+  "tabs": [
+   "Investing",
+   "Education",
+   "Managing money",
+   "Job opportunities"
+  ],
+  "at": 3
+ },
+ "steps": [
+  {
+   "t": "A new deck: Job opportunities.",
+   "move_ms": 1400,
+   "hold_ms": 1900
+  }
+ ]
+}

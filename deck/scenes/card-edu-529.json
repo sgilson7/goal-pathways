@@ -1,0 +1,20 @@
+{
+ "id": "card-edu-529",
+ "title": "The card arrives: Save for school in an NC 529.",
+ "summary": "The card arrives: Save for school in an NC 529.",
+ "source": "data/clips.json clip card-edu-529, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Save for school in an NC 529",
+  "deck": "Education"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Save for school in an NC 529.",
+   "move_ms": 1400,
+   "hold_ms": 2410
+  }
+ ]
+}

@@ -11,6 +11,7 @@ pub mod api;
 pub mod chat;
 pub mod data;
 pub mod embed;
+pub mod explain;
 pub mod glossary;
 pub mod intake;
 pub mod library;

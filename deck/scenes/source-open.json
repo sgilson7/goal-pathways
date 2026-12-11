@@ -1,0 +1,17 @@
+{
+ "id": "source-open",
+ "title": "The source opens at the passage the SI quoted.",
+ "summary": "The source opens at the passage the SI quoted.",
+ "source": "data/clips.json clip source-open, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/source.py",
+ "params": {},
+ "steps": [
+  {
+   "t": "The source opens at the passage the SI quoted.",
+   "move_ms": 2000,
+   "hold_ms": 2380
+  }
+ ]
+}

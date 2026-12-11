@@ -1,0 +1,20 @@
+{
+ "id": "card-job-rules",
+ "title": "The card arrives: Find a job you're allowed to do.",
+ "summary": "The card arrives: Find a job you're allowed to do.",
+ "source": "data/clips.json clip card-job-rules, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Find a job you're allowed to do",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Find a job you're allowed to do.",
+   "move_ms": 1400,
+   "hold_ms": 2500
+  }
+ ]
+}

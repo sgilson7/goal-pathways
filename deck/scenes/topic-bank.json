@@ -1,0 +1,20 @@
+{
+ "id": "topic-bank",
+ "title": "The path rebuilds around Bank accounts.",
+ "summary": "The path rebuilds around Bank accounts.",
+ "source": "data/clips.json clip topic-bank, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Bank accounts",
+  "deck": "Managing money"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Bank accounts.",
+   "move_ms": 2000,
+   "hold_ms": 2170
+  }
+ ]
+}

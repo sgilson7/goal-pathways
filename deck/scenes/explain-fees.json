@@ -1,0 +1,100 @@
+{
+ "id": "explain-fees",
+ "title": "A yearly fee takes a slice every year, and what that slice would have earned.",
+ "summary": "A yearly fee takes a slice every year, and what that slice would have earned.",
+ "source": "data/clips.json clip explain-fees, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/explain_fees.py",
+ "params": {
+  "values": [
+   [
+    10000000,
+    10374000,
+    10761988,
+    11164487,
+    11582038,
+    12015207,
+    12464575,
+    12930750,
+    13414360,
+    13916057,
+    14436517,
+    14976443,
+    15536562,
+    16117629,
+    16720428,
+    17345772,
+    17994504,
+    18667498,
+    19365663,
+    20089939,
+    20841303
+   ],
+   [
+    10000000,
+    10348000,
+    10708110,
+    11080752,
+    11466362,
+    11865391,
+    12278307,
+    12705592,
+    13147747,
+    13605289,
+    14078753,
+    14568693,
+    15075684,
+    15600317,
+    16143208,
+    16704991,
+    17286325,
+    17887889,
+    18510388,
+    19154550,
+    19821128
+   ],
+   [
+    10000000,
+    10296000,
+    10600762,
+    10914544,
+    11237615,
+    11570249,
+    11912728,
+    12265345,
+    12628399,
+    13002200,
+    13387065,
+    13783323,
+    14191309,
+    14611371,
+    15043868,
+    15489167,
+    15947647,
+    16419697,
+    16905720,
+    17406130,
+    17921351
+   ]
+  ],
+  "texts": {
+   "end_0": "about $208,000",
+   "end_1": "about $198,000",
+   "end_2": "about $179,000",
+   "fee_0": "0.25% fee each year",
+   "fee_1": "0.5% fee each year",
+   "fee_2": "1% fee each year",
+   "note": "The SEC's example. Real growth goes up and down.",
+   "start": "$100,000 grows 4% a year for 20 years"
+  },
+  "cite": "inv-fees"
+ },
+ "steps": [
+  {
+   "t": "A yearly fee takes a slice every year, and what that slice would have earned.",
+   "move_ms": 5000,
+   "hold_ms": 3310
+  }
+ ]
+}

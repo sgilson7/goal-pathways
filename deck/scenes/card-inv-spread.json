@@ -1,0 +1,20 @@
+{
+ "id": "card-inv-spread",
+ "title": "The card arrives: Spread it out and keep it balanced.",
+ "summary": "The card arrives: Spread it out and keep it balanced.",
+ "source": "data/clips.json clip card-inv-spread, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Spread it out and keep it balanced",
+  "deck": "Investing"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Spread it out and keep it balanced.",
+   "move_ms": 1400,
+   "hold_ms": 2590
+  }
+ ]
+}

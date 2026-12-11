@@ -1,0 +1,20 @@
+{
+ "id": "topic-business",
+ "title": "The path rebuilds around Starting a business.",
+ "summary": "The path rebuilds around Starting a business.",
+ "source": "data/clips.json clip topic-business, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Starting a business",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Starting a business.",
+   "move_ms": 2000,
+   "hold_ms": 2350
+  }
+ ]
+}

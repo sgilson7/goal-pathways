@@ -14,6 +14,9 @@ tests/breaks.json is a list of objects:
      "replace": "if false {",
      "test": "an_empty_title_is_rejected_by_name"}
 
+A row may add "run", a command list run in place of `cargo test <test>`;
+"test" then names what it runs, for the report.
+
 The file is restored after each break, whatever happens. The script exits
 non-zero when a break leaves its test passing, when its text is no longer in
 its file (the break has rotted), or when the list is empty (a proof with
@@ -45,8 +48,10 @@ def main(words):
             continue
         try:
             path.write_text(original.replace(b["find"], b["replace"]))
+            # "run", when a row has it, is the command that must fail in place
+            # of a cargo test: the Manim checks are Python (P12)
             run = subprocess.run(
-                ["cargo", "test", "--workspace", "--quiet", b["test"]],
+                b.get("run") or ["cargo", "test", "--workspace", "--quiet", b["test"]],
                 cwd=ROOT, capture_output=True, text=True,
             )
         finally:

@@ -1,0 +1,19 @@
+{
+ "id": "kept",
+ "title": "The card slides right into your path.",
+ "summary": "The card slides right into your path.",
+ "source": "data/clips.json clip kept, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/swipe.py",
+ "params": {
+  "way": "right"
+ },
+ "steps": [
+  {
+   "t": "The card slides right into your path.",
+   "move_ms": 1000,
+   "hold_ms": 2110
+  }
+ ]
+}

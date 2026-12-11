@@ -1,0 +1,20 @@
+{
+ "id": "card-edu-cost",
+ "title": "The card arrives: Know what college will cost.",
+ "summary": "The card arrives: Know what college will cost.",
+ "source": "data/clips.json clip card-edu-cost, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Know what college will cost",
+  "deck": "Education"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Know what college will cost.",
+   "move_ms": 1400,
+   "hold_ms": 2380
+  }
+ ]
+}

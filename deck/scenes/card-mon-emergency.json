@@ -1,0 +1,20 @@
+{
+ "id": "card-mon-emergency",
+ "title": "The card arrives: Build an emergency fund.",
+ "summary": "The card arrives: Build an emergency fund.",
+ "source": "data/clips.json clip card-mon-emergency, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Build an emergency fund",
+  "deck": "Managing money"
+ },
+ "steps": [
+  {
+   "t": "The card arrives: Build an emergency fund.",
+   "move_ms": 1400,
+   "hold_ms": 2260
+  }
+ ]
+}

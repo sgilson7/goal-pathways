@@ -496,13 +496,141 @@ fn probe_blind_scores() {
 
 #[test]
 fn a_clip_shows_only_once_it_is_rendered() {
-    // data/clips.json holds no rendered file yet, so no screen offers a clip.
+    // With every clip rendered, the first card arrives with its clip, in
+    // both schemes; keeping it plays the kept clip.
     let mut a = app();
     let ui = mockup_user(&mut a);
+    assert_eq!(ui["clip"]["file"], "media/card-inv-learn/light/step-01.mp4");
+    assert_eq!(ui["clip"]["file_dark"], "media/card-inv-learn/dark/step-01.mp4");
+    assert_eq!(ui["clip"]["still"], "media/card-inv-learn/light/step-01.png");
+    let ui = ok(&a.act("deck.keep", ""));
+    assert_eq!(ui["clip"]["file"], "media/kept/light/step-01.mp4");
+    // With the same clips unrendered (file empty), no screen offers one.
+    let mut clips: Value = serde_json::from_str(&read("data/clips.json")).unwrap();
+    for c in clips["clips"].as_array_mut().unwrap() {
+        c["file"] = Value::String(String::new());
+    }
+    let mut b: Value = serde_json::from_str(&bundle()).unwrap();
+    b["clips"] = Value::String(clips.to_string());
+    let mut a = App::start(&b.to_string(), &read("GLOSSARY.md"));
+    let ui = mockup_user(&mut a);
     assert!(ui.get("clip").is_none());
-    assert!(ui["panels"][0].get("clip").is_none());
     let ui = ok(&a.act("deck.keep", ""));
     assert!(ui.get("clip").is_none());
+}
+
+/// Every clip id the core can ask for: each card's, each topic's, each
+/// explainer a step or an About section names, and the fixed ones.
+fn clips_the_core_names() -> Vec<String> {
+    let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
+    let t: Topics = serde_json::from_str(&read("data/topics.json")).unwrap();
+    let about: Value = serde_json::from_str(&read("data/about.json")).unwrap();
+    let intake: Value = serde_json::from_str(&read("data/intake.json")).unwrap();
+    let mut ids: Vec<String> = p.pathways.iter().map(|p| p.clip.clone()).collect();
+    ids.extend(t.topics.iter().map(|t| t.clip.clone()));
+    ids.extend(all_steps().into_iter().map(|s| s.clip).filter(|c| !c.is_empty()));
+    for sec in about["sections"].as_array().unwrap() {
+        if let Some(c) = sec["clip"].as_str().filter(|c| !c.is_empty()) {
+            ids.push(c.into());
+        }
+    }
+    for d in intake["decks"].as_array().unwrap() {
+        ids.push(format!("deck-{}", d["id"].as_str().unwrap()));
+    }
+    ids.extend(["kept", "skipped", "path-built", "source-open"].map(String::from));
+    ids.sort();
+    ids.dedup();
+    ids
+}
+
+#[test]
+fn every_clip_the_core_names_has_been_rendered() {
+    // After Cyber Academy's every-lesson-has-its-clip check: each clip the
+    // core can ask for points at files that exist, in both schemes, made by
+    // a render (its manifest is beside them).
+    let clips: Value = serde_json::from_str(&read("data/clips.json")).unwrap();
+    let ids = clips_the_core_names();
+    // 19 cards, 22 topics, 4 decks, 5 explainers, kept, skipped, the path, the source.
+    assert_eq!(ids.len(), 19 + 22 + 4 + 5 + 4);
+    for id in &ids {
+        let c = clips["clips"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == id.as_str())
+            .unwrap_or_else(|| panic!("clip {id} has no entry in clips.json"));
+        for key in ["file", "still", "file_dark", "still_dark"] {
+            let f = c[key].as_str().unwrap_or("");
+            assert!(!f.is_empty(), "clip {id} has no {key}");
+            // media/ in the built page is deck/media/ in the repository
+            let on_disk = root().join("deck").join(f);
+            assert!(on_disk.is_file(), "clip {id}'s {key} {f} is not under deck/media");
+        }
+        assert!(
+            root().join("deck/media").join(id).join("manifest.json").is_file(),
+            "clip {id} has no manifest: render it with tools/manim/build.py"
+        );
+    }
+}
+
+#[test]
+fn the_explainer_clips_draw_the_cores_numbers() {
+    // The scene files tools/manim/clips.py wrote must hold what explain.rs
+    // gives today: a changed figure or label without a new scene file fails.
+    // (explain.rs's own tests check the numbers by hand, against the SEC's.)
+    let clips: tool_core::data::Clips = serde_json::from_str(&read("data/clips.json")).unwrap();
+    let mut drawn = 0;
+    for c in clips
+        .clips
+        .iter()
+        .filter(|c| c.figure.is_some() || !c.labels.is_empty())
+    {
+        let d = tool_core::explain::draw(c);
+        let scene: Value = serde_json::from_str(&read(&format!("deck/scenes/{}.json", c.id))).unwrap();
+        let p = &scene["params"];
+        assert_eq!(
+            p["values"],
+            serde_json::to_value(&d.values).unwrap(),
+            "{} values",
+            c.id
+        );
+        assert_eq!(
+            p["texts"],
+            serde_json::to_value(&d.texts).unwrap(),
+            "{} labels",
+            c.id
+        );
+        assert_eq!(p["cite"], d.cite.as_str(), "{} cite", c.id);
+        drawn += 1;
+    }
+    assert_eq!(drawn, 5);
+    // The fee scene names the SEC's three ends, worked in explain.rs's test.
+    let fees: Value = serde_json::from_str(&read("deck/scenes/explain-fees.json")).unwrap();
+    assert_eq!(fees["params"]["texts"]["end_2"], "about $179,000");
+}
+
+#[test]
+fn an_explainer_plays_beside_its_step_on_the_path_and_not_on_the_card() {
+    let mut a = app();
+    let ui = mockup_user(&mut a);
+    let card = panel_named(&ui, "card");
+    assert!(card["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|i| i.get("clip").is_none()));
+    ok(&a.act("deck.keep", ""));
+    let ui = ok(&a.act("screen.show", "path"));
+    let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
+    let index = items.iter().find(|i| i["id"] == "inv-what-index").unwrap();
+    assert_eq!(index["clip"]["file"], "media/explain-index/light/step-01.mp4");
+    let etf = items.iter().find(|i| i["id"] == "inv-what-etf").unwrap();
+    assert!(etf.get("clip").is_none());
+    let ui = ok(&a.act("screen.show", "about"));
+    assert_eq!(
+        panel_named(&ui, "about-0")["clip"]["file"],
+        "media/explain-search/light/step-01.mp4"
+    );
 }
 
 #[test]

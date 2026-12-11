@@ -8,7 +8,8 @@
         "Every step cites one of {sources} public sources: {federal} federal pages, {state} North Carolina pages and {research} research reports, each read on the date shown.",
         "The side chat finds the passage closest to your question two ways: a word match that counts shared words, rare ones counting more, and an embedding search that compares lists of whole numbers made for each word ahead of time. It ranks {passages} passages and quotes the best one word for word.",
         "The embeddings come from {model}, cut to {words} words with {dims} numbers each and turned into whole numbers. Nothing is sent anywhere and nothing new is written."
-      ]
+      ],
+      "clip": "explain-search"
     },
     {
       "heading": "What it can't do",

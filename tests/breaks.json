@@ -145,5 +145,165 @@
   "find": "\"chat.try_heading\": \"Try asking\"",
   "replace": "\"chat.try_heading\": \"Try asking zqxwvj\"",
   "test": "every_word_in_the_data_has_a_vector"
+ },
+ {
+  "name": "a clip shows only once it is rendered",
+  "file": "crates/core/src/api.rs",
+  "find": ".find(|c| c.id == id && !c.file.is_empty())",
+  "replace": ".find(|c| c.id == id)",
+  "test": "a_clip_shows_only_once_it_is_rendered"
+ },
+ {
+  "name": "every clip the core names is rendered",
+  "file": "data/clips.json",
+  "find": "\"media/kept/dark/step-01.mp4\"",
+  "replace": "\"media/kept/dark/step-02.mp4\"",
+  "test": "every_clip_the_core_names_has_been_rendered"
+ },
+ {
+  "name": "the explainer scenes hold the core's numbers",
+  "file": "crates/core/src/explain.rs",
+  "find": "v = scale(v, WHOLE_BP.saturating_sub(fee_bp), WHOLE_BP);",
+  "replace": "v = scale(v, WHOLE_BP, WHOLE_BP);",
+  "test": "the_explainer_clips_draw_the_cores_numbers"
+ },
+ {
+  "name": "the SEC's fee example comes out as it says",
+  "file": "crates/core/src/explain.rs",
+  "find": "v = scale(v, WHOLE_BP + growth_bp, WHOLE_BP);",
+  "replace": "v = scale(v, WHOLE_BP + growth_bp - fee_bp, WHOLE_BP);",
+  "test": "the_secs_fee_example_comes_out_as_it_says"
+ },
+ {
+  "name": "simple interest counts each year",
+  "file": "crates/core/src/explain.rs",
+  "find": "growth_bp * u64::from(y)",
+  "replace": "growth_bp",
+  "test": "compound_and_simple_by_hand"
+ },
+ {
+  "name": "a split adds up to its whole",
+  "file": "crates/core/src/explain.rs",
+  "find": "*last = (*last + total_cents).saturating_sub(given);",
+  "replace": "let _ = given;",
+  "test": "a_split_adds_up_to_its_whole"
+ },
+ {
+  "name": "a percent is written as a reader writes it",
+  "file": "crates/core/src/explain.rs",
+  "find": "format!(\"{whole}.{}%\", part / 10)",
+  "replace": "format!(\"{whole}.{part}%\")",
+  "test": "percents_are_written_as_a_reader_writes_them"
+ },
+ {
+  "name": "an explainer plays on the path, not the card",
+  "file": "crates/core/src/api.rs",
+  "find": "clip: if on_card { None } else { d.clip(&s.clip) },",
+  "replace": "clip: d.clip(&s.clip),",
+  "test": "an_explainer_plays_beside_its_step_on_the_path_and_not_on_the_card"
+ },
+ {
+  "name": "a scene file stays in step with clips.json",
+  "file": "data/clips.json",
+  "find": "\"The card slides right into your path.\"",
+  "replace": "\"The card slides right into the path.\"",
+  "test": "tools/manim/clips.py --check",
+  "run": [
+   "python3",
+   "tools/manim/clips.py",
+   "--check"
+  ]
+ },
+ {
+  "name": "a scene edited after its render is stale",
+  "file": "tools/manim/manifest.py",
+  "find": "if m[\"scene_sha256\"] != scenefile.scene_hash(scene):",
+  "replace": "if False:",
+  "test": "test_a_scene_edited_after_its_render_is_stale",
+  "run": [
+   "python3",
+   "-m",
+   "unittest",
+   "discover",
+   "-s",
+   "tests/manim",
+   "-k",
+   "test_a_scene_edited_after_its_render_is_stale"
+  ]
+ },
+ {
+  "name": "a swapped clip fails its hash",
+  "file": "tools/manim/manifest.py",
+  "find": "if scenefile.sha256(data) != row[\"sha256\"] or len(data) != row[\"bytes\"]:",
+  "replace": "if False:",
+  "test": "test_a_swapped_clip_fails_its_hash",
+  "run": [
+   "python3",
+   "-m",
+   "unittest",
+   "discover",
+   "-s",
+   "tests/manim",
+   "-k",
+   "test_a_swapped_clip_fails_its_hash"
+  ]
+ },
+ {
+  "name": "a clip's length must match its scene",
+  "file": "tools/manim/manifest.py",
+  "find": "if info[\"frames\"] != step[\"move_ms\"] // fm or info[\"ms\"] != step[\"move_ms\"]:",
+  "replace": "if False:",
+  "test": "test_a_clip_whose_length_disagrees_with_the_scene_fails",
+  "run": [
+   "python3",
+   "-m",
+   "unittest",
+   "discover",
+   "-s",
+   "tests/manim",
+   "-k",
+   "test_a_clip_whose_length_disagrees_with_the_scene_fails"
+  ]
+ },
+ {
+  "name": "the fonts are in LICENSES.md",
+  "file": "LICENSES.md",
+  "find": "| `deck/fonts/PublicSans-wght.ttf` |",
+  "replace": "| `deck/fonts/PublicSans.ttf` |",
+  "test": "test_every_font_the_renderer_registers_is_in_licenses",
+  "run": [
+   "python3",
+   "-m",
+   "unittest",
+   "discover",
+   "-s",
+   "tests/manim",
+   "-k",
+   "test_every_font_the_renderer_registers_is_in_licenses"
+  ]
+ },
+ {
+  "name": "every clip loads at start, whoever is looking",
+  "file": "web/app.js",
+  "find": "if (file) paths.push(file, still);",
+  "replace": "if (file) paths.push(file);",
+  "test": "browser: every clip loads at start, the same for anyone",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "an explainer waits until pressed",
+  "file": "web/app.js",
+  "find": "  showClip(ui.clip);\n  if (ui.download)",
+  "replace": "  document.querySelectorAll(\"#panels video\").forEach(play);\n  showClip(ui.clip);\n  if (ui.download)",
+  "test": "browser: an explainer clip waits until it is pressed",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && .venv/bin/python tests/browser/check.py"
+  ]
  }
 ]

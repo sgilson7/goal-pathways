@@ -1,0 +1,20 @@
+{
+ "id": "topic-education-pays",
+ "title": "The path rebuilds around Does more school pay.",
+ "summary": "The path rebuilds around Does more school pay.",
+ "source": "data/clips.json clip topic-education-pays, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Does more school pay",
+  "deck": "Education"
+ },
+ "steps": [
+  {
+   "t": "The path rebuilds around Does more school pay.",
+   "move_ms": 2000,
+   "hold_ms": 2380
+  }
+ ]
+}
