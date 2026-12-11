@@ -53,7 +53,7 @@ Each model call re-reads the whole context, so what is read once is paid for on 
 
 ## Rules agreed for this project
 
-Agreed 2026-12-11 (journal entry `2026-12-11-agreed`; rules GP-1 to GP-19 and their reasons are in the journal's opening entry). Each answer is Sam's, chosen on the answer chips. Round 2 (GP-Q18 to GP-Q26) is open.
+Agreed 2026-12-11 (journal entry `2026-12-11-agreed`; rules GP-1 to GP-19 and their reasons are in the journal's opening entry). Each answer is Sam's, chosen on the answer chips. Round 2 (GP-Q18 to GP-Q26) was answered the same day; its rules follow the first list.
 
 - GP-Q1 B: a youth team, Track II. Every claim about the rubric cites a line of `../refs/criteria/TRACK-II.md` (GP-17); the Criteria tab uses it. How much the agent builds waits on GP-Q26. GP-Q2 B: the team is registered.
 - GP-Q3 A: Sam is credited as the tool's builder, outside the team; Builder and Claude are listed as AI tools.
@@ -69,7 +69,15 @@ Agreed 2026-12-11 (journal entry `2026-12-11-agreed`; rules GP-1 to GP-19 and th
 - GP-Q15 A: a source read more than 365 days before the library's `checked` date fails a test (GP-4).
 - GP-Q16 A: phones and Chromebooks, with the mobile kit.
 - GP-Q17 A: the agent drafts library entries and steps from the pages, quoted and dated; each stays marked draft until Sam or the team reads it, and no draft is deployed.
-- Standing from the brief: advice is general and sourced, never a pick of a particular investment and never a promise (GP-7); no one on the team is named anywhere (GP-18); no contact with the team or the challenge, and no push, publish or deploy without a PERMISSIONS line (GP-19).
+- Standing from the brief: advice is general and sourced, never a pick of a particular investment and never a promise (GP-7, rewritten by GP-Q20 B below); no one on the team is named anywhere (GP-18); no contact with the team or the challenge, and no push, publish or deploy without a PERMISSIONS line (GP-19).
+- Round 2, agreed 2026-12-11 (journal entry `2026-12-11-agreed-round2`):
+- GP-Q18 A, GP-Q19 A: research papers join the library only if public domain or openly licensed (CC BY, CC0), published 2016 or later; each licence in `LICENSES.md`, confirmed by Sam (R2.4).
+- GP-Q20 B (T12) rewrites GP-7: advice is general and sourced. A few broad index ETFs may be named as examples of a kind, chosen by Sam (R2.7). They're the same for every user, never chosen from a user's answers, and never ranked, called best or called safe. Each sits beside its source and the line that any investment can lose value. No string promises a money result.
+- GP-Q21 A with Sam's note (T13): an investing deck, shown first when investing is a goal; the library's entries and the chat's topics split evenly across the decks (R2.9).
+- GP-Q22 A: the chat quotes a passage word for word, found in the core by the ported word match and a static embedding model (word vectors distilled from a sentence-embedding model, quantized to whole numbers offline), both scored on the blind set; never generated text.
+- GP-Q23 A: the source viewer shows each source's saved copy as text with the quoted passage highlighted, its URL, date read and licence; "Open the original" leaves the app only on a tap.
+- GP-Q24 A: every animation whose content is fixed in data is a Manim clip (the Manim kit); what comes from a user's answers is drawn live in the clips' style; words stay as text beside every clip; reduced motion shows final frames. Clips live in `media/`.
+- GP-Q25 A: the first slice is all of it at small scale (about 20 federal pages and 5 papers, four decks, cited retrieval, the viewer, Manim from the start). GP-Q26 A: the agent builds; the team designs, chooses and tests, and Sam confirms with the Supervising Adult (R2.8).
 
 ## Stopping
 

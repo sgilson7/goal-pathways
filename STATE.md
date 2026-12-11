@@ -6,26 +6,30 @@ Commit: bdfdec8 (Round-1 answers recorded, round 2 read)
 
 ## Where the build is
 
-Stage 3, 2026-12-11. Sam answered GP-Q1 to GP-Q17 (journal `2026-12-11-agreed`; five changes, T6-T11). Lasting rules are in `CLAUDE.md` "Rules agreed". Sam then asked for round 2 (T1-T5: scholarly works, ETFs, cited retrieval with embeddings, a source viewer, Manim everywhere), read in the journal's intake entry `2026-12-11-intake-round2` with GP-Q18 to GP-Q26. Stopped for those answers. No application code changed and no kit copied; the journal isn't published.
+Stage 3 done, 2026-12-11: every question GP-Q1 to GP-Q26 is answered (journal entries `2026-12-11-agreed` and `2026-12-11-agreed-round2`), rules are in `CLAUDE.md` "Rules agreed", and `PLAN.md` P1-P15 is the plan in force (P1-P14 the first slice, about a week). Sam's opening prompt says build "after I answer", so the build starts at stage 4. No application code is changed and no kit is copied yet. Stopped only for `/compact` (R2.10). The journal isn't published (PERMISSIONS: "Do not publish").
 
 ## Decisions in force
 
-- Track II youth team (GP-Q1 B); how much I build waits on GP-Q26.
-- No generative model; library searched on the device with the word match plus an embedding model (GP-Q5 note, T8, GP-Q22 default A: static embeddings quantized to integers, in the core).
-- Plan kept in the browser by the saves kit, ids only (GP-Q6 B); privacy and mobile kits in use; manim in ask (GP-Q24).
-- North Carolina sources after federal (GP-Q10 B). Team tries it themselves, no data (GP-Q13 B).
-- Person rows: R1.1, R1.4, R1.5, R1.6, R1.9, R1.11, R2.4 (`HANDOFF.md`).
+- Track II youth team (GP-Q1 B); the agent builds, the team designs and tests (GP-Q26 A, R2.8).
+- No generative model. Retrieval = ported `rank.rs` + a static embedding model quantized to integers, in the core; replies quote passages word for word (GP-Q5 note, GP-Q22 A).
+- Library: federal first, then NC (GP-Q10 B), then papers that are public domain or openly licensed, 2016+ (GP-Q18, GP-Q19). Four decks, split evenly (GP-Q21 note, R2.9).
+- GP-7 rewritten: a few broad index ETFs named as examples only under R2.7's safeguards; Sam picks the names (until then, show the kind).
+- Saves kit (ids only), privacy, mobile and Manim kits (GP-Q6 B, GP-Q16 A, GP-Q24 A). Manim for everything fixed in data; live drawing for what comes from the user.
+- Person rows: R1.1, R1.4, R1.5, R1.6, R1.9, R1.11, R2.4, R2.7, R2.8 (`HANDOFF.md`).
 
 ## What is next
 
-When Sam answers round 2: `python3 tools/journal/decisions.py --answers "..."`, an agreed entry, TRIAGE rows for non-defaults, rules into `CLAUDE.md` and `AGENTS.md`, rewrite `PLAN.md`'s table (`PLAN.md:11-23`), redraw the mockups as full frames if GP-Q24 is A, then stage 4 (`MEASUREMENTS.md`) and P1.
+1. Stage 4: `./scripts/check.sh`, record the baseline in `MEASUREMENTS.md` (38 tests passed on 2026-12-11, all nine steps).
+2. P1 (`PLAN.md` row P1): glossary terms and the tone lint, then a journal entry listing them for Sam.
+3. P2: redraw the mockups as full frames (source: `/private/tmp/claude-501/s/048821879535/scratchpad/mockups.py`, `mockups2.py`; may be cleared; the SVGs are in the journal's `img/mockups/`).
+4. P3 onward in `PLAN.md` order.
 
 ## Pointers
 
-- `refs/digests/math-happens.md` "What to copy": `rank.rs:1-204` for P6, `web/app.js:175-184` `save()` for P7.
-- `refs/digests/cyber-academy.md`: `tools/review/crosswalk.py` for P2's quote check and P10. Its Manim lessons are in this project's `SECOND-ORDER.md` R2.3.
-- Mockup source: `/private/tmp/claude-501/s/048821879535/scratchpad/mockups.py` and `mockups2.py` (scratch, may be cleared); the SVGs are in the journal's `img/mockups/`.
+- `PLAN.md:9-27` the table. `refs/digests/math-happens.md` "What to copy": `rank.rs:1-204` for P7, `web/app.js:175-184` `save()` for P10, `data/grownups.json` for P11.
+- `refs/digests/cyber-academy.md`: `tools/review/crosswalk.py` for P3's quote check and P14. Its Manim lessons: `SECOND-ORDER.md` R2.3 here.
+- Manim: not installed; FFmpeg, LaTeX and Python 3.14 are (R2.5).
 
 ## Cards the next session needs
 
-`card:docs.context.how-to-read-builder`, `card:docs.journal.answer-chips`, `card:kits.manim.when-to-use-it-and-when-not`, `card:claude.r26`
+`card:docs.context.how-to-read-builder`, `card:kits.manim.when-to-use-it-and-when-not`, `card:kits.saves.what-it-changes`, `card:kits.privacy.what-it-changes`, `card:kits.mobile.what-it-changes`, `card:claude.r6`

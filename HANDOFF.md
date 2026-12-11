@@ -39,6 +39,8 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R1.9: confirm federal pages may be saved in `sources/` (GP-Q17).
 - R1.11: read the glossary terms and the money-promise phrases before P1 holds them.
 - R2.4: confirm the licence of each scholarly work and of the embedding table before either ships (GP-Q18, GP-Q22).
+- R2.7: choose the broad index ETFs the app names as examples (GP-Q20 B).
+- R2.8: confirm with the team's Supervising Adult that you building the app fits Track II (GP-Q26 A).
 
 ## Mistakes so far
 
