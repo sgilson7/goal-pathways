@@ -305,5 +305,12 @@
    "-c",
    "./scripts/build.sh >/dev/null && .venv/bin/python tests/browser/check.py"
   ]
+ },
+ {
+  "name": "the card's clip plays over the screen, not inside the card",
+  "file": "crates/core/src/api.rs",
+  "find": "            foot: d.s(\"deck.keys\", &[]),\n            ..Panel::default()",
+  "replace": "            foot: d.s(\"deck.keys\", &[]),\n            clip: d.clip(&p.clip),\n            ..Panel::default()",
+  "test": "the_card_holds_only_its_steps_so_keep_and_skip_sit_under_it"
  }
 ]

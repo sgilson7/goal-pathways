@@ -712,6 +712,9 @@ fn the_card_holds_only_its_steps_so_keep_and_skip_sit_under_it() {
         ]
     );
     assert!(card["foot"].as_str().unwrap().contains("arrow"));
+    // its clip plays over the screen as it arrives, not inside the card
+    assert!(ui["clip"].is_object());
+    assert!(card.get("clip").is_none());
 }
 
 #[test]

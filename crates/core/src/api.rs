@@ -1330,8 +1330,10 @@ impl Session {
                 action("deck.skip", "", &d.s("deck.skip", &[])),
                 action("deck.keep", "", &d.s("deck.keep", &[])),
             ],
+            // the card's clip plays once over the screen as it arrives
+            // (`card_clip`); drawn in the card too, it was a picture of the
+            // card inside the card (R3.23)
             foot: d.s("deck.keys", &[]),
-            clip: d.clip(&p.clip),
             ..Panel::default()
         }]
     }
