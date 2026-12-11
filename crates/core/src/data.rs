@@ -23,6 +23,7 @@ pub struct Bundle {
     pub blind: String,
     pub clips: String,
     pub criteria: String,
+    pub look: String,
 }
 
 // ---- intake.json ----

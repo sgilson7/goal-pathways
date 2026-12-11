@@ -1,0 +1,552 @@
+{
+  "_about": "The side chat's topics (P8, E8, E9), split evenly across the decks (R2.9). `text` holds the words people use for the topic; the word match ranks a question against each topic's title, id and text. A matched topic puts its steps first in your path.",
+  "topics": [
+    {
+      "id": "index-funds",
+      "deck": "investing",
+      "title": "Index funds",
+      "text": "index fund funds index market follow s&p stock market whole market passive",
+      "steps": [
+        {
+          "id": "inv-what-index",
+          "text": "An index fund holds the investments in a market index, so it goes up and down with that index instead of trying to beat it. It usually trades less and charges less than a fund that picks.",
+          "cite": "inv-index",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "inv-lose",
+          "text": "Any investment can lose value, index funds and ETFs included. Money you'll need soon usually stays out of riskier investments, and money you won't need for years can ride out the ups and downs.",
+          "cite": "inv-allocation",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "inv-fees-check",
+          "text": "Look up a fund's expense ratio before you buy. A fee that looks small comes out every year, and so does what that money would have earned.",
+          "cite": "inv-fees",
+          "when": "soon"
+        }
+      ],
+      "clip": "topic-index-funds"
+    },
+    {
+      "id": "etfs",
+      "deck": "investing",
+      "title": "ETFs",
+      "text": "etf exchange traded fund funds buy sell exchange shares stock",
+      "steps": [
+        {
+          "id": "inv-what-etf",
+          "text": "An ETF is a fund you buy and sell on an exchange during the day, the way one stock trades. Many ETFs follow an index, and each one lists what it holds.",
+          "cite": "inv-etf",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "inv-lose",
+          "text": "Any investment can lose value, index funds and ETFs included. Money you'll need soon usually stays out of riskier investments, and money you won't need for years can ride out the ups and downs.",
+          "cite": "inv-allocation",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "inv-fees-check",
+          "text": "Look up a fund's expense ratio before you buy. A fee that looks small comes out every year, and so does what that money would have earned.",
+          "cite": "inv-fees",
+          "when": "soon"
+        }
+      ],
+      "clip": "topic-etfs"
+    },
+    {
+      "id": "compound-interest",
+      "deck": "investing",
+      "title": "Compound interest",
+      "text": "compound interest grow growth earn interest on interest time early start",
+      "steps": [
+        {
+          "id": "inv-compound",
+          "text": "Compound interest is interest paid on your earlier interest as well as on what you put in. Money left invested longer gives that more time to add up, and it can still lose value.",
+          "cite": "inv-compound",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "inv-lose",
+          "text": "Any investment can lose value, index funds and ETFs included. Money you'll need soon usually stays out of riskier investments, and money you won't need for years can ride out the ups and downs.",
+          "cite": "inv-allocation",
+          "when": "first",
+          "explainer": true
+        }
+      ],
+      "clip": "topic-compound-interest"
+    },
+    {
+      "id": "fees",
+      "deck": "investing",
+      "title": "Fees",
+      "text": "fee fees expense ratio cost costs charge commission",
+      "steps": [
+        {
+          "id": "inv-fees-check",
+          "text": "Look up a fund's expense ratio before you buy. A fee that looks small comes out every year, and so does what that money would have earned.",
+          "cite": "inv-fees",
+          "when": "soon"
+        }
+      ],
+      "clip": "topic-fees"
+    },
+    {
+      "id": "brokerage",
+      "deck": "investing",
+      "title": "Opening an investing account",
+      "text": "open account brokerage broker custodial account start investing how to invest buy",
+      "steps": [
+        {
+          "id": "inv-debt-first",
+          "text": "Pay off high-interest debt, such as a credit card balance, before you invest. Few investments earn more than a credit card charges.",
+          "cite": "mon-students",
+          "when": "first"
+        },
+        {
+          "id": "inv-account",
+          "text": "Open a brokerage account. Expect to give your name, address, date of birth, Social Security number and what you're investing for.",
+          "cite": "inv-brokerage",
+          "when": "soon",
+          "helper": "Under {intake.adult_age}, an adult opens the account for you, often as a custodial account, and you run it together."
+        },
+        {
+          "id": "inv-cash-account",
+          "text": "Pick a cash account, not a margin account. In a cash account you pay the full price of what you buy, so you never owe the broker.",
+          "cite": "inv-brokerage",
+          "when": "soon"
+        }
+      ],
+      "clip": "topic-brokerage"
+    },
+    {
+      "id": "roth",
+      "deck": "investing",
+      "title": "Roth IRAs",
+      "text": "roth ira retirement account tax free",
+      "steps": [
+        {
+          "id": "inv-roth-what",
+          "text": "A Roth IRA is a retirement account. You don't deduct what you put in, and qualified withdrawals later are tax-free.",
+          "cite": "inv-roth",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "inv-roth-limit",
+          "text": "Read the IRS's yearly limit before you put money in. How much you can add can depend on your income.",
+          "cite": "inv-roth",
+          "when": "soon",
+          "helper": "Under {intake.adult_age}, a parent or guardian opens the IRA with you as a custodial account."
+        }
+      ],
+      "clip": "topic-roth"
+    },
+    {
+      "id": "fafsa",
+      "deck": "education",
+      "title": "The FAFSA",
+      "text": "fafsa federal student aid form application financial aid apply",
+      "steps": [
+        {
+          "id": "edu-fafsa-first",
+          "text": "Fill out the FAFSA. It decides whether you can get federal aid, and many schools use it to award their own scholarships and grants.",
+          "cite": "edu-cfpb-college",
+          "when": "first",
+          "helper": "A parent or guardian usually adds their information to the FAFSA too."
+        },
+        {
+          "id": "edu-aid-types",
+          "text": "Financial aid is money given or lent to help pay for college. It comes from the federal government, states, schools and private groups.",
+          "cite": "edu-cfnc",
+          "when": "first",
+          "explainer": true,
+          "state": "NC"
+        }
+      ],
+      "clip": "topic-fafsa"
+    },
+    {
+      "id": "scholarships",
+      "deck": "education",
+      "title": "Scholarships and grants",
+      "text": "scholarship scholarships grant grants award free college money",
+      "steps": [
+        {
+          "id": "edu-fafsa-first",
+          "text": "Fill out the FAFSA. It decides whether you can get federal aid, and many schools use it to award their own scholarships and grants.",
+          "cite": "edu-cfpb-college",
+          "when": "first",
+          "helper": "A parent or guardian usually adds their information to the FAFSA too."
+        },
+        {
+          "id": "edu-nc-scholar",
+          "text": "Use CFNC's scholarship search for North Carolina awards.",
+          "cite": "edu-cfnc",
+          "when": "soon",
+          "state": "NC"
+        },
+        {
+          "id": "edu-scholar-details",
+          "text": "For each scholarship or grant you get, read the details: what it covers and what you have to keep doing to keep it.",
+          "cite": "edu-cfpb-path",
+          "when": "soon"
+        },
+        {
+          "id": "edu-tax",
+          "text": "Keep your award letters. Scholarships and grants can count as taxable income on a tax return.",
+          "cite": "edu-irs",
+          "when": "later"
+        }
+      ],
+      "clip": "topic-scholarships"
+    },
+    {
+      "id": "college-cost",
+      "deck": "education",
+      "title": "Paying for college",
+      "text": "college cost tuition student loan loans borrow pay for college",
+      "steps": [
+        {
+          "id": "edu-path-tool",
+          "text": "Use the CFPB's Your Financial Path to Graduation tool to estimate what you'd owe in loans and what you'd need to earn to repay them.",
+          "cite": "edu-cfpb-path",
+          "when": "first",
+          "helper": "The tool suggests using it with someone you trust: a parent, guardian or school counselor."
+        },
+        {
+          "id": "edu-loans-compare",
+          "text": "If you'll need loans, compare them before you borrow. Federal loans and private loans have different rules.",
+          "cite": "edu-cfpb-college",
+          "when": "soon"
+        },
+        {
+          "id": "edu-earnings",
+          "text": "For people aged 25 to 34 working full time, those with more education had higher median earnings in 2022.",
+          "cite": "edu-nces-earnings",
+          "when": "first",
+          "explainer": true
+        }
+      ],
+      "clip": "topic-college-cost"
+    },
+    {
+      "id": "nc529",
+      "deck": "education",
+      "title": "Saving for school (NC 529)",
+      "text": "529 plan college savings save for school account nc",
+      "steps": [
+        {
+          "id": "edu-529-what",
+          "text": "A 529 plan is an account for saving toward school. In the NC 529 Plan, earnings grow tax-free while they're used for qualified education costs.",
+          "cite": "edu-nc529",
+          "when": "first",
+          "explainer": true,
+          "state": "NC"
+        },
+        {
+          "id": "edu-529-open",
+          "text": "Open an NC 529 account, or ask family to give to one, and name the student who'll use it.",
+          "cite": "edu-nc529",
+          "when": "soon",
+          "helper": "Under {intake.adult_age}, a parent, guardian or relative opens the account and names you as the beneficiary.",
+          "state": "NC"
+        },
+        {
+          "id": "edu-529-careful",
+          "text": "Money taken out of a 529 for something that isn't an education cost owes tax, and a penalty on the earnings.",
+          "cite": "edu-nc529",
+          "when": "later",
+          "state": "NC"
+        }
+      ],
+      "clip": "topic-nc529"
+    },
+    {
+      "id": "education-pays",
+      "deck": "education",
+      "title": "Does more school pay",
+      "text": "education degree earnings earn more college worth job",
+      "steps": [
+        {
+          "id": "edu-earnings",
+          "text": "For people aged 25 to 34 working full time, those with more education had higher median earnings in 2022.",
+          "cite": "edu-nces-earnings",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "job-education-pays",
+          "text": "Among 25- to 34-year-olds, the more education people had, the more likely they were to have a job.",
+          "cite": "job-nces-employment",
+          "when": "soon",
+          "explainer": true
+        }
+      ],
+      "clip": "topic-education-pays"
+    },
+    {
+      "id": "budget",
+      "deck": "money",
+      "title": "Budgets",
+      "text": "budget budgeting plan spend spending track money needs wants 50 30 20",
+      "steps": [
+        {
+          "id": "mon-budget-what",
+          "text": "A budget is a plan for how to spend and save the money you have coming in.",
+          "cite": "mon-budget",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "mon-50-30-20",
+          "text": "Try the 50-30-20 rule: about half of what you earn for needs, a little under a third for wants, and a fifth for savings goals.",
+          "cite": "mon-budget",
+          "when": "soon"
+        }
+      ],
+      "clip": "topic-budget"
+    },
+    {
+      "id": "bank",
+      "deck": "money",
+      "title": "Bank accounts",
+      "text": "bank account checking savings open account debit overdraft",
+      "steps": [
+        {
+          "id": "mon-fdic",
+          "text": "Money in a checking or savings account at an FDIC-insured bank is insured up to at least $250,000. Stocks, bonds, mutual funds and crypto aren't.",
+          "cite": "mon-fdic",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "mon-bank-checklist",
+          "text": "Open a checking or savings account. The CFPB's checklist says what to bring and what to compare.",
+          "cite": "mon-bank",
+          "when": "first",
+          "helper": "Under {intake.adult_age}, bring a parent or guardian: each bank sets its own rules for young customers."
+        },
+        {
+          "id": "mon-overdraft",
+          "text": "Find out what overdraft coverage is before you say yes to it. Overdraft fees add up fast.",
+          "cite": "mon-bank",
+          "when": "soon"
+        }
+      ],
+      "clip": "topic-bank"
+    },
+    {
+      "id": "credit",
+      "deck": "money",
+      "title": "Credit reports and scores",
+      "text": "credit score report card borrow debt loan",
+      "steps": [
+        {
+          "id": "mon-credit-what",
+          "text": "A credit report lists how you've borrowed and paid back. A credit score is a number made from it, and lenders use both.",
+          "cite": "mon-credit",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "mon-credit-check",
+          "text": "Check your credit reports at least once a year for mistakes. Checking your own report doesn't lower your score.",
+          "cite": "mon-credit",
+          "when": "later"
+        },
+        {
+          "id": "inv-debt-first",
+          "text": "Pay off high-interest debt, such as a credit card balance, before you invest. Few investments earn more than a credit card charges.",
+          "cite": "mon-students",
+          "when": "first"
+        }
+      ],
+      "clip": "topic-credit"
+    },
+    {
+      "id": "emergency",
+      "deck": "money",
+      "title": "Emergency funds",
+      "text": "emergency fund savings save surprise expense rainy day",
+      "steps": [
+        {
+          "id": "mon-emergency-why",
+          "text": "In a Federal Reserve survey, 63 percent of adults said they'd cover a surprise $400 expense with cash or its equivalent. Savings set aside for surprises is what makes that possible.",
+          "cite": "mon-shed",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "mon-emergency-save",
+          "text": "Set money aside for emergencies before you invest money you might need soon.",
+          "cite": "mon-budget",
+          "when": "soon"
+        }
+      ],
+      "clip": "topic-emergency"
+    },
+    {
+      "id": "insurance",
+      "deck": "money",
+      "title": "Is my money insured",
+      "text": "fdic insured insurance deposit bank fail protect",
+      "steps": [
+        {
+          "id": "mon-fdic",
+          "text": "Money in a checking or savings account at an FDIC-insured bank is insured up to at least $250,000. Stocks, bonds, mutual funds and crypto aren't.",
+          "cite": "mon-fdic",
+          "when": "first",
+          "explainer": true
+        }
+      ],
+      "clip": "topic-insurance"
+    },
+    {
+      "id": "work-rules",
+      "deck": "jobs",
+      "title": "Jobs at your age",
+      "text": "work job age hours teen youth under 18 allowed rules child labor",
+      "steps": [
+        {
+          "id": "job-check-first",
+          "text": "Before you take a job, check that it's allowed at your age. The rules depend on your age and the work.",
+          "cite": "job-young",
+          "when": "first",
+          "helper": "Under {intake.adult_age}, a parent or guardian can check the rules with you."
+        },
+        {
+          "id": "job-age-rules",
+          "text": "Federal law limits the jobs and hours for workers under 18. At 14 and 15 you can work outside school hours in many non-hazardous jobs, for limited hours.",
+          "cite": "job-flsa",
+          "when": "first",
+          "explainer": true
+        },
+        {
+          "id": "job-hazard",
+          "text": "No one under 18 may work in a job the Secretary of Labor has declared hazardous.",
+          "cite": "job-flsa",
+          "when": "first",
+          "explainer": true
+        }
+      ],
+      "clip": "topic-work-rules"
+    },
+    {
+      "id": "work-permit",
+      "deck": "jobs",
+      "title": "Work permits in North Carolina",
+      "text": "work permit certificate youth employment certificate nc paperwork",
+      "steps": [
+        {
+          "id": "job-nc-cert",
+          "text": "In North Carolina, workers under 18 need a Youth Employment Certificate. Your employer starts it, then you sign it online.",
+          "cite": "job-nc-youth",
+          "when": "first",
+          "helper": "A parent or guardian signs the certificate too, by email.",
+          "state": "NC"
+        },
+        {
+          "id": "job-check-first",
+          "text": "Before you take a job, check that it's allowed at your age. The rules depend on your age and the work.",
+          "cite": "job-young",
+          "when": "first",
+          "helper": "Under {intake.adult_age}, a parent or guardian can check the rules with you."
+        }
+      ],
+      "clip": "topic-work-permit"
+    },
+    {
+      "id": "pay",
+      "deck": "jobs",
+      "title": "Pay and the minimum wage",
+      "text": "minimum wage pay paid hour hourly wage salary",
+      "steps": [
+        {
+          "id": "job-minwage",
+          "text": "The federal minimum wage is $7.25 an hour. Many states set their own, and where a state's is higher, workers get the higher one.",
+          "cite": "job-minwage",
+          "when": "first",
+          "explainer": true
+        }
+      ],
+      "clip": "topic-pay"
+    },
+    {
+      "id": "job-taxes",
+      "deck": "jobs",
+      "title": "Taxes on what you earn",
+      "text": "tax taxes w4 withholding paycheck tips self employment",
+      "steps": [
+        {
+          "id": "job-w4",
+          "text": "When you start a job you'll fill out a Form W-4, so your employer knows how much federal income tax to take out of each paycheck.",
+          "cite": "job-irs-summer",
+          "when": "first"
+        },
+        {
+          "id": "job-tips",
+          "text": "Tips are taxable income. Keep a daily log of them.",
+          "cite": "job-irs-summer",
+          "when": "soon"
+        },
+        {
+          "id": "job-self",
+          "text": "Babysitting, lawn care and gig work usually count as self-employment, and that money is taxable too.",
+          "cite": "job-irs-summer",
+          "when": "later"
+        }
+      ],
+      "clip": "topic-job-taxes"
+    },
+    {
+      "id": "apprenticeship",
+      "deck": "jobs",
+      "title": "Apprenticeships",
+      "text": "apprenticeship apprentice trade training paid training skilled career",
+      "steps": [
+        {
+          "id": "job-apprentice-what",
+          "text": "An apprenticeship pays you to train on the job while you take classes toward a skilled career.",
+          "cite": "job-apprentice",
+          "when": "first",
+          "explainer": true
+        }
+      ],
+      "clip": "topic-apprenticeship"
+    },
+    {
+      "id": "business",
+      "deck": "jobs",
+      "title": "Starting a business",
+      "text": "business start company plan startup costs customers sell",
+      "steps": [
+        {
+          "id": "job-biz-market",
+          "text": "Start with market research: find out who your customers would be and who else sells to them.",
+          "cite": "job-sba",
+          "when": "first"
+        },
+        {
+          "id": "job-biz-plan",
+          "text": "Write a business plan. The SBA calls it the foundation of a business.",
+          "cite": "job-sba",
+          "when": "soon"
+        },
+        {
+          "id": "job-biz-costs",
+          "text": "Work out your startup costs before you spend anything.",
+          "cite": "job-sba",
+          "when": "soon"
+        }
+      ],
+      "clip": "topic-business"
+    }
+  ]
+}

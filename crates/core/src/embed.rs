@@ -148,6 +148,9 @@ mod tests {
             scale: 1000,
             words: vec![("fund".into(), "3 4".into())],
         };
-        assert_eq!(parse(&data).unwrap_err(), "The embedding for \"fund\" has 2 numbers, not 3.");
+        assert_eq!(
+            parse(&data).unwrap_err(),
+            "The embedding for \"fund\" has 2 numbers, not 3."
+        );
     }
 }

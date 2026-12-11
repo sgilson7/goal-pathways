@@ -34,7 +34,20 @@ pub fn day_number(date: &str) -> Option<i64> {
     let m: i64 = parts[1].parse().ok()?;
     let d: i64 = parts[2].parse().ok()?;
     let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
-    let month_days = [31, if leap { 29 } else { 28 }, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let month_days = [
+        31,
+        if leap { 29 } else { 28 },
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31,
+    ];
     if !(1..=12).contains(&m) || d < 1 || d > month_days[(m - 1) as usize] {
         return None;
     }
@@ -52,7 +65,10 @@ pub fn day_number(date: &str) -> Option<i64> {
 pub fn problems(lib: &Library, texts: &SourceTexts, goals: &[String], decks: &[String]) -> Vec<String> {
     let mut out = Vec::new();
     let Some(checked) = day_number(&lib.checked) else {
-        return vec![format!("The library's checked date \"{}\" isn't a date.", lib.checked)];
+        return vec![format!(
+            "The library's checked date \"{}\" isn't a date.",
+            lib.checked
+        )];
     };
     let mut seen: Vec<&str> = Vec::new();
     for s in &lib.sources {
@@ -88,7 +104,10 @@ pub fn problems(lib: &Library, texts: &SourceTexts, goals: &[String], decks: &[S
             _ => {}
         }
         if s.kind == "research" && s.year < FIRST_PAPER_YEAR {
-            out.push(format!("{id}: a paper from {}, before {FIRST_PAPER_YEAR}.", s.year));
+            out.push(format!(
+                "{id}: a paper from {}, before {FIRST_PAPER_YEAR}.",
+                s.year
+            ));
         }
         if s.goals.is_empty() || s.goals.iter().any(|g| !goals.contains(g)) {
             out.push(format!("{id}: its goals must be among the intake's goals."));
@@ -115,7 +134,9 @@ pub fn problems(lib: &Library, texts: &SourceTexts, goals: &[String], decks: &[S
         .collect();
     if let (Some(lo), Some(hi)) = (counts.iter().min(), counts.iter().max()) {
         if hi - lo > 1 {
-            out.push(format!("The decks hold {counts:?} sources; they must be within one of each other."));
+            out.push(format!(
+                "The decks hold {counts:?} sources; they must be within one of each other."
+            ));
         }
     }
     out
@@ -185,7 +206,10 @@ mod tests {
     fn texts(ids: &[&str]) -> SourceTexts {
         let mut t = BTreeMap::new();
         for id in ids {
-            t.insert(id.to_string(), "Intro line\n\nSave early. It helps you later on.\n\nMenu\n".to_string());
+            t.insert(
+                id.to_string(),
+                "Intro line\n\nSave early. It helps you later on.\n\nMenu\n".to_string(),
+            );
         }
         SourceTexts {
             about: String::new(),
@@ -211,7 +235,10 @@ mod tests {
         // 30 years of 365 days plus 7 leap days, plus Jan and Feb 2000).
         assert_eq!(day_number("1970-01-01"), Some(0));
         assert_eq!(day_number("2000-03-01"), Some(11_017));
-        assert_eq!(day_number("2026-12-11").unwrap() - day_number("2025-12-11").unwrap(), 365);
+        assert_eq!(
+            day_number("2026-12-11").unwrap() - day_number("2025-12-11").unwrap(),
+            365
+        );
         assert_eq!(day_number("2024-02-30"), None);
         assert_eq!(day_number("2024-2-3"), None);
     }
@@ -219,14 +246,20 @@ mod tests {
     #[test]
     fn a_complete_library_has_no_problems() {
         let l = lib(vec![source("a", "money", "2026-12-11")]);
-        assert_eq!(problems(&l, &texts(&["a"]), &goals(), &["money".into()]), Vec::<String>::new());
+        assert_eq!(
+            problems(&l, &texts(&["a"]), &goals(), &["money".into()]),
+            Vec::<String>::new()
+        );
     }
 
     #[test]
     fn a_source_read_more_than_a_year_before_the_check_fails() {
         let l = lib(vec![source("a", "money", "2025-12-10")]);
         let p = problems(&l, &texts(&["a"]), &goals(), &["money".into()]);
-        assert_eq!(p, vec!["a: read 366 days before the library was checked, more than 365.".to_string()]);
+        assert_eq!(
+            p,
+            vec!["a: read 366 days before the library was checked, more than 365.".to_string()]
+        );
         let l = lib(vec![source("a", "money", "2025-12-11")]);
         assert!(problems(&l, &texts(&["a"]), &goals(), &["money".into()]).is_empty());
     }
@@ -254,7 +287,13 @@ mod tests {
         s.licence = " ".into();
         s.kind = "blog".into();
         let p = problems(&lib(vec![s]), &texts(&["a"]), &goals(), &["money".into()]);
-        assert_eq!(p, vec!["a: no licence.".to_string(), "a: unknown kind \"blog\".".to_string()]);
+        assert_eq!(
+            p,
+            vec![
+                "a: no licence.".to_string(),
+                "a: unknown kind \"blog\".".to_string()
+            ]
+        );
     }
 
     #[test]
@@ -265,7 +304,10 @@ mod tests {
         ]);
         let decks = vec!["money".to_string(), "jobs".to_string()];
         let p = problems(&l, &texts(&["a", "b"]), &goals(), &decks);
-        assert_eq!(p, vec!["The decks hold [2, 0] sources; they must be within one of each other.".to_string()]);
+        assert_eq!(
+            p,
+            vec!["The decks hold [2, 0] sources; they must be within one of each other.".to_string()]
+        );
     }
 
     #[test]
@@ -276,7 +318,14 @@ mod tests {
         // "Intro line" and "Menu" are not prose; "Save early. It helps you
         // later on." (34 bytes)
         // starts after "Intro line\n\n", at byte 12.
-        assert_eq!(ps, vec![Passage { source: 0, start: 12, end: 46 }]);
+        assert_eq!(
+            ps,
+            vec![Passage {
+                source: 0,
+                start: 12,
+                end: 46
+            }]
+        );
         assert_eq!(&t.texts["a"][12..46], "Save early. It helps you later on.");
     }
 }

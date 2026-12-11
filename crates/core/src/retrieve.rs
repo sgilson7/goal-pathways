@@ -146,7 +146,11 @@ pub fn passages(
     let q = rank::words(question, words);
     let w: Vec<(i128, usize)> = index.words_rank(&q).into_iter().filter(|(_, i)| ok(i)).collect();
     let qv = text_vector(question, v);
-    let e: Vec<(i64, usize)> = index.vector_rank(&qv).into_iter().filter(|(_, i)| ok(i)).collect();
+    let e: Vec<(i64, usize)> = index
+        .vector_rank(&qv)
+        .into_iter()
+        .filter(|(_, i)| ok(i))
+        .collect();
     let wscore = |i: usize| w.iter().find(|(_, k)| *k == i).map(|(s, _)| *s).unwrap_or(0);
     let escore = |i: usize| e.iter().find(|(_, k)| *k == i).map(|(s, _)| *s).unwrap_or(0);
     let order: Vec<(i64, usize)> = match mode {
@@ -189,13 +193,20 @@ pub fn topic(question: &str, topics: &[Topic], words: &Words, v: &Vectors) -> Op
     let cards = topic_cards(topics);
     let ranked = rank::rank(question, &cards, words);
     let qv = text_vector(question, v);
-    let cos = |k: usize| cosine_micro(&qv, &text_vector(&format!("{} {}", topics[k].title, topics[k].text), v));
+    let cos = |k: usize| {
+        cosine_micro(
+            &qv,
+            &text_vector(&format!("{} {}", topics[k].title, topics[k].text), v),
+        )
+    };
     if let Some(&(s, k)) = ranked.first() {
         if s >= TOPIC_MIN_MICRO {
             return Some((k, s, cos(k)));
         }
     }
-    let best = (0..topics.len()).map(|k| (cos(k), k)).max_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)));
+    let best = (0..topics.len())
+        .map(|k| (cos(k), k))
+        .max_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)));
     match best {
         Some((c, k)) if c >= TOPIC_MIN_COSINE => {
             let s = ranked.iter().find(|(_, i)| *i == k).map(|(s, _)| *s).unwrap_or(0);
@@ -250,7 +261,10 @@ mod tests {
     fn rank_fusion_worked_by_hand() {
         // a = [7, 3], b = [3, 9]. 3: 1e6/62 + 1e6/61 = 16129 + 16393 = 32522.
         // 7: 1e6/61 = 16393. 9: 1e6/62 = 16129.
-        assert_eq!(fuse(&[7, 3], &[3, 9]), vec![(32_522, 3), (16_393, 7), (16_129, 9)]);
+        assert_eq!(
+            fuse(&[7, 3], &[3, 9]),
+            vec![(32_522, 3), (16_393, 7), (16_129, 9)]
+        );
     }
 
     #[test]

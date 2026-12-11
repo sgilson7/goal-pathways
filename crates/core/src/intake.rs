@@ -84,12 +84,14 @@ pub fn cents(text: &str) -> Result<u64, Problem> {
         Some((w, f)) => (w, f),
         None => (t, ""),
     };
-    let whole = if whole.is_empty() && !frac.is_empty() { "0" } else { whole };
+    let whole = if whole.is_empty() && !frac.is_empty() {
+        "0"
+    } else {
+        whole
+    };
     let groups: Vec<&str> = whole.split(',').collect();
     let grouped_ok = groups.len() == 1
-        || (!groups[0].is_empty()
-            && groups[0].len() <= 3
-            && groups[1..].iter().all(|g| g.len() == 3));
+        || (!groups[0].is_empty() && groups[0].len() <= 3 && groups[1..].iter().all(|g| g.len() == 3));
     let joined: String = groups.concat();
     if !grouped_ok || !digits_only(&joined) || (!frac.is_empty() && !digits_only(frac)) {
         return Err(p("intake.money.not_number"));

@@ -1,0 +1,85 @@
+{
+  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path.",
+  "goals": [
+    {
+      "id": "investing",
+      "label": "Investing"
+    },
+    {
+      "id": "job",
+      "label": "Finding a job"
+    },
+    {
+      "id": "money",
+      "label": "Managing money"
+    },
+    {
+      "id": "business",
+      "label": "Starting a business"
+    },
+    {
+      "id": "scholarship",
+      "label": "Getting a scholarship"
+    }
+  ],
+  "time_frames": [
+    {
+      "id": "year",
+      "label": "Within a year"
+    },
+    {
+      "id": "few",
+      "label": "In one to five years"
+    },
+    {
+      "id": "long",
+      "label": "Longer than five years"
+    }
+  ],
+  "experience": [
+    {
+      "id": "new",
+      "label": "New to it"
+    },
+    {
+      "id": "some",
+      "label": "Tried some"
+    },
+    {
+      "id": "lots",
+      "label": "Done a lot"
+    }
+  ],
+  "decks": [
+    {
+      "id": "investing",
+      "label": "Investing"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    },
+    {
+      "id": "money",
+      "label": "Managing money"
+    },
+    {
+      "id": "jobs",
+      "label": "Job opportunities"
+    }
+  ],
+  "when": [
+    {
+      "id": "first",
+      "label": "Start here"
+    },
+    {
+      "id": "soon",
+      "label": "Next"
+    },
+    {
+      "id": "later",
+      "label": "Later on"
+    }
+  ]
+}

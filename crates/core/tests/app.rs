@@ -1,0 +1,490 @@
+//! The whole app over the real data files: what the done-means list in
+//! BRIEF.md asks of the core. Expected values are worked from the data by
+//! hand, never read back from the function under test.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use serde_json::Value;
+use tool_core::api::{self, App, Data, Session, State};
+use tool_core::data::{Pathways, Step, Topics};
+
+fn root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
+}
+
+fn read(name: &str) -> String {
+    fs::read_to_string(root().join(name)).unwrap_or_else(|e| panic!("cannot read {name}: {e}"))
+}
+
+const FILES: &[&str] = &[
+    "strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about",
+    "blind", "clips", "criteria", "look",
+];
+
+fn bundle() -> String {
+    let mut m = serde_json::Map::new();
+    for f in FILES {
+        m.insert(f.to_string(), Value::String(read(&format!("data/{f}.json"))));
+    }
+    Value::Object(m).to_string()
+}
+
+fn ok(text: &str) -> Value {
+    let v: Value = serde_json::from_str(text).unwrap();
+    assert!(v.get("error").is_none(), "error: {}", v["error"]);
+    v["ok"].clone()
+}
+
+/// The mockups' user: 16, $500, Raleigh, investing and a job, in one to five
+/// years, new to it.
+fn mockup_user(app: &mut App) -> Value {
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.goals", "investing"),
+        ("intake.goals", "job"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+    ] {
+        ok(&app.act(n, v));
+    }
+    ok(&app.act("intake.done", ""))
+}
+
+fn app() -> App {
+    App::start(&bundle(), &read("GLOSSARY.md"))
+}
+
+fn session() -> Session {
+    Session {
+        data: Data::load(&bundle(), &read("GLOSSARY.md")).unwrap(),
+        state: State {
+            screen: "intake".into(),
+            ..State::default()
+        },
+    }
+}
+
+fn all_steps() -> Vec<Step> {
+    let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
+    let t: Topics = serde_json::from_str(&read("data/topics.json")).unwrap();
+    p.pathways
+        .into_iter()
+        .flat_map(|p| p.steps)
+        .chain(t.topics.into_iter().flat_map(|t| t.steps))
+        .collect()
+}
+
+#[test]
+fn the_app_starts_on_the_real_data() {
+    let ui = ok(&app().ui());
+    assert_eq!(ui["screen"], "intake");
+    assert_eq!(ui["panels"][0]["fields"].as_array().unwrap().len(), 6);
+}
+
+#[test]
+fn every_step_cites_a_library_entry() {
+    let lib: Value = serde_json::from_str(&read("data/library.json")).unwrap();
+    let ids: Vec<&str> = lib["sources"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|s| s["id"].as_str().unwrap())
+        .collect();
+    for s in all_steps() {
+        assert!(
+            ids.contains(&s.cite.as_str()),
+            "{} cites {}, not in the library",
+            s.id,
+            s.cite
+        );
+    }
+}
+
+#[test]
+fn a_step_shared_by_two_pathways_has_the_same_words_in_both() {
+    let steps = all_steps();
+    for a in &steps {
+        for b in &steps {
+            if a.id == b.id {
+                assert_eq!(a, b, "{} differs between its copies", a.id);
+            }
+        }
+    }
+}
+
+#[test]
+fn every_clip_the_data_names_has_words() {
+    let clips: Value = serde_json::from_str(&read("data/clips.json")).unwrap();
+    let ids: Vec<&str> = clips["clips"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["id"].as_str().unwrap())
+        .collect();
+    let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
+    let t: Topics = serde_json::from_str(&read("data/topics.json")).unwrap();
+    for c in p
+        .pathways
+        .iter()
+        .map(|p| &p.clip)
+        .chain(t.topics.iter().map(|t| &t.clip))
+    {
+        assert!(ids.contains(&c.as_str()), "clip {c} has no entry in clips.json");
+    }
+    for c in [
+        "kept",
+        "skipped",
+        "path-built",
+        "source-open",
+        "deck-investing",
+        "deck-education",
+        "deck-money",
+        "deck-jobs",
+    ] {
+        assert!(ids.contains(&c), "clip {c} has no entry in clips.json");
+    }
+}
+
+#[test]
+fn the_mockups_user_gets_the_decks_worked_by_hand() {
+    // 16, $500, NC, goals investing and job, few years, new.
+    // Investing goes first (a goal). Investing pathways that fit: inv-learn
+    // (all time frames, new), inv-start (few/long, new/some), inv-roth
+    // (investing+job, few/long, some/lots), inv-spread (few/long, some/lots);
+    // inv-not-yet is "year" only. New-first: inv-learn, inv-start, then
+    // inv-roth, inv-spread. Education: only edu-529 serves investing (NC,
+    // few/long); edu-learn serves money/scholarship, not these goals.
+    // Money: mon-emergency (money, investing). Jobs: job-rules (job, 13-17),
+    // job-pay (job, money), job-apprentice needs 16+ (fits, job), job-first-gig
+    // (business, job; 13-17; new/some). Four kept at most, new first:
+    // job-rules, job-pay, job-apprentice, job-first-gig are all "new"-able?
+    // job-rules all, job-pay all, job-apprentice all, job-first-gig new/some.
+    let mut a = app();
+    let ui = mockup_user(&mut a);
+    assert_eq!(ui["screen"], "deck");
+    assert_eq!(ui["panels"][0]["heading"], "Learn the big ideas first");
+    let s = {
+        let mut s = session();
+        for (n, v) in [
+            ("intake.age", "16"),
+            ("intake.money", "500"),
+            ("intake.zip", "27601"),
+            ("intake.goals", "investing"),
+            ("intake.goals", "job"),
+            ("intake.time_frame", "few"),
+            ("intake.experience", "new"),
+            ("intake.done", ""),
+        ] {
+            s.act(n, v).unwrap();
+        }
+        s
+    };
+    let p = &s.data.pathways.pathways;
+    let decks: Vec<(String, Vec<&str>)> = s
+        .state
+        .decks
+        .iter()
+        .map(|d| {
+            (
+                d.id.clone(),
+                d.pathways.iter().map(|&k| p[k].id.as_str()).collect(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        decks,
+        vec![
+            (
+                "investing".to_string(),
+                vec!["inv-learn", "inv-start", "inv-roth", "inv-spread"]
+            ),
+            ("education".to_string(), vec!["edu-529"]),
+            ("money".to_string(), vec!["mon-emergency"]),
+            (
+                "jobs".to_string(),
+                vec!["job-rules", "job-pay", "job-apprentice", "job-first-gig"]
+            ),
+        ]
+    );
+}
+
+#[test]
+fn the_same_answers_give_the_same_bytes() {
+    let (mut a, mut b) = (app(), app());
+    assert_eq!(mockup_user(&mut a), mockup_user(&mut b));
+    for _ in 0..4 {
+        assert_eq!(a.act("deck.keep", ""), b.act("deck.keep", ""));
+    }
+    assert_eq!(
+        a.act("chat.ask", "what is an index fund"),
+        b.act("chat.ask", "what is an index fund")
+    );
+}
+
+#[test]
+fn the_zip_code_is_dropped_once_it_gives_a_state() {
+    let mut a = app();
+    mockup_user(&mut a);
+    let ui = ok(&a.act("screen.show", "intake"));
+    let text = ui.to_string();
+    assert!(!text.contains("27601"), "the zip code came back");
+    assert!(text.contains("North Carolina"));
+}
+
+#[test]
+fn a_key_and_a_button_do_the_same_as_a_swipe() {
+    let mut a = app();
+    let ui = mockup_user(&mut a);
+    let keys = ui["keys"].as_array().unwrap();
+    assert!(keys
+        .iter()
+        .any(|k| k["key"] == "ArrowRight" && k["name"] == "deck.keep"));
+    assert!(keys
+        .iter()
+        .any(|k| k["key"] == "ArrowLeft" && k["name"] == "deck.skip"));
+    assert_eq!(ui["swipe"]["right"], "deck.keep");
+    assert_eq!(ui["swipe"]["left"], "deck.skip");
+    let buttons: Vec<&str> = ui["panels"][0]["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|b| b["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(buttons, vec!["deck.skip", "deck.keep"]);
+}
+
+#[test]
+fn helper_notes_show_under_eighteen_only() {
+    let mut a = app();
+    let ui = mockup_user(&mut a);
+    let helpers = |ui: &Value| ui.to_string().matches("Who helps").count();
+    // The first card's steps name no helper; keep it and the second card,
+    // inv-start, shows inv-account's helper to a 16-year-old.
+    assert_eq!(helpers(&ui), 0);
+    let ui = ok(&a.act("deck.keep", ""));
+    assert_eq!(helpers(&ui), 1);
+    let mut b = app();
+    for (n, v) in [
+        ("intake.age", "18"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.goals", "investing"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+        ("intake.done", ""),
+    ] {
+        ok(&b.act(n, v));
+    }
+    let ui = ok(&b.act("deck.keep", ""));
+    assert_eq!(ui["panels"][0]["heading"], "Open an account and start small");
+    assert_eq!(helpers(&ui), 0);
+}
+
+#[test]
+fn the_emails_own_request_finds_investing() {
+    let mut s = session();
+    s.act(
+        "chat.ask",
+        "help walk me through this pathway but build it around investing and explaining how to invest",
+    )
+    .unwrap();
+    let t = s.state.topic.expect("a topic");
+    assert_eq!(s.data.topics.topics[t].deck, "investing");
+}
+
+#[test]
+fn a_quote_is_a_passage_of_its_source_byte_for_byte() {
+    let mut a = app();
+    let ui = ok(&a.act("chat.ask", "what is an index fund"));
+    let chat = ui["panels"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["id"] == "chat");
+    // The chat shows on the intake screen? No: only beside a deck, a path or
+    // a source. Open the path's neighbour, a source, to see it.
+    assert!(chat.is_none());
+    let ui = ok(&a.act("source.open", "inv-index"));
+    let chat = ui["panels"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["id"] == "chat")
+        .unwrap();
+    let reply = &chat["items"][1];
+    let quote = reply["quote"].as_str().unwrap();
+    let sources: Value = serde_json::from_str(&read("data/sources.json")).unwrap();
+    let found = sources["texts"]
+        .as_object()
+        .unwrap()
+        .values()
+        .any(|t| t.as_str().unwrap().contains(quote));
+    assert!(found, "the quote isn't in any saved copy: {quote}");
+    assert!(!quote.is_empty());
+}
+
+#[test]
+fn no_match_lists_the_topics() {
+    let mut s = session();
+    s.act("chat.ask", "zzzz qqqq").unwrap();
+    let last = s.state.chat.last().unwrap();
+    assert!(last.hit.is_none());
+    assert!(
+        last.text.contains("Index funds") && last.text.contains("Starting a business"),
+        "{}",
+        last.text
+    );
+}
+
+#[test]
+fn the_plan_file_holds_no_zip_age_or_money() {
+    let mut a = app();
+    mockup_user(&mut a);
+    for _ in 0..10 {
+        a.act("deck.keep", "");
+    }
+    let ui = ok(&a.act("plan.file", ""));
+    let text = ui["download"]["text"].as_str().unwrap();
+    assert!(text.contains("Source:"));
+    for gone in ["27601", "$500", "500", "16 "] {
+        assert!(!text.contains(gone), "the file holds {gone:?}");
+    }
+    let ui = ok(&a.act("plan.keep", ""));
+    let stored = ui["store"].as_str().unwrap();
+    let keys: Vec<String> = serde_json::from_str::<Value>(stored)
+        .unwrap()
+        .as_object()
+        .unwrap()
+        .keys()
+        .cloned()
+        .collect();
+    assert_eq!(keys, vec!["done", "sources", "steps", "topic", "version"]);
+    for gone in ["27601", "500", "North Carolina"] {
+        assert!(!stored.contains(gone), "the save holds {gone:?}");
+    }
+}
+
+#[test]
+fn a_kept_save_comes_back_as_the_same_path() {
+    let mut a = app();
+    mockup_user(&mut a);
+    a.act("deck.keep", "");
+    let stored = ok(&a.act("plan.keep", ""))["store"].as_str().unwrap().to_string();
+    let mut b = app();
+    let ui = ok(&b.act("save.load", &stored));
+    assert_eq!(ui["screen"], "path");
+    let ids = |ui: &Value| -> Vec<String> {
+        ui["panels"][0]["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|i| i["kind"] == "step")
+            .map(|i| i["id"].as_str().unwrap().to_string())
+            .collect()
+    };
+    let before = ok(&a.act("screen.show", "path"));
+    assert_eq!(ids(&ui), ids(&before));
+}
+
+#[test]
+fn the_named_examples_are_the_same_for_any_answers() {
+    // GP-7: examples never come from a user's answers.
+    let mut a = app();
+    mockup_user(&mut a);
+    a.act("deck.keep", "");
+    let ex_a = ok(&a.act("screen.show", "path"))["panels"][1].clone();
+    let mut b = app();
+    for (n, v) in [
+        ("intake.age", "40"),
+        ("intake.money", "90,000"),
+        ("intake.zip", "10001"),
+        ("intake.goals", "investing"),
+        ("intake.time_frame", "long"),
+        ("intake.experience", "lots"),
+        ("intake.done", ""),
+    ] {
+        ok(&b.act(n, v));
+    }
+    b.act("deck.keep", "");
+    let ex_b = ok(&b.act("screen.show", "path"))["panels"][1].clone();
+    assert_eq!(ex_a["id"], "examples");
+    assert_eq!(ex_a, ex_b);
+}
+
+#[test]
+fn no_placeholder_is_left_on_any_screen() {
+    let mut a = app();
+    let mut screens = vec![ok(&a.ui())];
+    screens.push(mockup_user(&mut a));
+    for _ in 0..10 {
+        screens.push(ok(&a.act("deck.keep", "")));
+    }
+    screens.push(ok(&a.act("chat.ask", "how do i make a budget")));
+    screens.push(ok(&a.act("chat.next", "")));
+    for s in ["sources", "about", "criteria", "intake"] {
+        screens.push(ok(&a.act("screen.show", s)));
+    }
+    screens.push(ok(&a.act("source.open", "mon-budget")));
+    for ui in screens {
+        let text = ui.to_string();
+        let mut rest = text.as_str();
+        while let Some(at) = rest.find('{') {
+            let tail = &rest[at + 1..];
+            let word: String = tail
+                .chars()
+                .take_while(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '.')
+                .collect();
+            assert!(
+                !(tail[word.len()..].starts_with('}') && !word.is_empty()),
+                "unfilled {{{word}}} on {}",
+                ui["screen"]
+            );
+            rest = tail;
+        }
+    }
+}
+
+#[test]
+fn the_about_page_lists_every_source_with_its_date_and_licence() {
+    let mut a = app();
+    let ui = ok(&a.act("screen.show", "about"));
+    let text = ui.to_string();
+    let lib: Value = serde_json::from_str(&read("data/library.json")).unwrap();
+    for s in lib["sources"].as_array().unwrap() {
+        assert!(text.contains(s["title"].as_str().unwrap()), "{}", s["id"]);
+        assert!(text.contains(&format!("Read {}.", s["read"].as_str().unwrap())));
+    }
+    // The scores shown are the core's: the row text holds its numbers.
+    let s = session();
+    let scores = api::blind_scores(&s.data);
+    assert_eq!(scores.count, 88);
+    let row = &scores.rows[2];
+    assert!(text.contains(&format!("first {} of 88 times", row.1)), "{row:?}");
+}
+
+#[test]
+fn an_unknown_screen_and_action_are_refused_by_name() {
+    let mut a = app();
+    let v: Value = serde_json::from_str(&a.act("screen.show", "nowhere")).unwrap();
+    assert_eq!(v["error"], "There is no screen \"nowhere\".");
+    let v: Value = serde_json::from_str(&a.act("screen.jump", "")).unwrap();
+    assert_eq!(v["error"], "Unknown action \"screen.jump\".");
+}
+
+/// A probe, not a pass mark (MEASUREMENTS.md): prints the blind set's scores
+/// for each retrieval. Run with `cargo test --test app probe -- --nocapture`.
+#[test]
+fn probe_blind_scores() {
+    let s = session();
+    let scores = api::blind_scores(&s.data);
+    for (mode, t1, t3, p1) in &scores.rows {
+        eprintln!(
+            "{mode}: topic top-1 {t1}/{n}, top-3 {t3}/{n}, passage from the topic's sources {p1}/{n}",
+            n = scores.count
+        );
+    }
+    assert_eq!(scores.rows.len(), 3);
+}

@@ -1,17 +1,26 @@
-//! The door into the core. Every function takes strings and returns a JSON
-//! string: `{"ok": ...}` on success or `{"error": "..."}` with a message the
-//! page can show as it is. The shim forwards these calls and nothing else.
+//! The door into the core. The page creates one `App` with the texts of the
+//! data files, then calls `act(name, value)` for every button, key, swipe and
+//! keystroke, and draws the JSON that comes back: `{"ok": Ui}` or
+//! `{"error": "..."}`. Settings, screens and flags all go through `act`, with
+//! a dotted name such as `screen.show` (after Peter's Mandible).
 //!
-//! The core describes the screen as a view model (`Ui`): the screen's name,
-//! its panels and their actions, and the glossary's definitions. The page
-//! builds the DOM from that description without knowing what a panel means.
-//! Settings, screens and flags all come back through one function, `act`,
-//! with a dotted name such as `screen.show`, so a new option needs a new
-//! `match` arm here and no new shim function. (After Peter's Mandible.)
+//! Unlike the template, the page holds an `App` (through the shim's handle)
+//! instead of a state string: the library's passages and the embedding table
+//! are parsed once at start, and sending them back on every call would cost
+//! more than the rest of the app (SECOND-ORDER.md R3.2). The page still
+//! decides nothing: what it draws, stores, downloads and plays is in `Ui`.
 
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
-use crate::{glossary, page};
+use crate::chat::{self, Found};
+use crate::data::*;
+use crate::embed::{self, Vectors};
+use crate::intake::{self, Answers, Typed, ADULT_AGE, MAX_AGE, MAX_CENTS, MIN_AGE};
+use crate::library::{self, Passage};
+use crate::pathways::{self, Deck, PathStep};
+use crate::retrieve::{self, Hit, Index, Mode};
+use crate::{glossary, rank, save};
 
 fn ok<T: Serialize>(value: &T) -> String {
     serde_json::json!({ "ok": value }).to_string()
@@ -21,13 +30,150 @@ fn error(message: String) -> String {
     serde_json::json!({ "error": message }).to_string()
 }
 
-/// What the page hands back on the next call. The page stores it and does
-/// not read it.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct State {
-    pub screen: String,
-    pub strings: page::Strings,
+// ---------------------------------------------------------------- strings
+
+/// A string in strings.json: one line, or several picked by a count.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(untagged)]
+pub enum Lines {
+    One(String),
+    Many(Vec<String>),
 }
+
+impl Lines {
+    fn all(&self) -> Vec<String> {
+        match self {
+            Lines::One(s) => vec![s.clone()],
+            Lines::Many(v) => v.clone(),
+        }
+    }
+}
+
+/// Every key the core reads from strings.json. `start` refuses a file that
+/// lacks one, so a missing string is found before a reader meets it.
+pub const REQUIRED: &[&str] = &[
+    "app.title",
+    "app.tagline",
+    "app.data_error",
+    "nav.intake",
+    "nav.deck",
+    "nav.path",
+    "nav.sources",
+    "nav.about",
+    "nav.criteria",
+    "intake.heading",
+    "intake.intro",
+    "intake.age.label",
+    "intake.age.hint",
+    "intake.money.label",
+    "intake.money.hint",
+    "intake.zip.label",
+    "intake.zip.hint",
+    "intake.goals.label",
+    "intake.time_frame.label",
+    "intake.experience.label",
+    "intake.done",
+    "intake.fix",
+    "intake.age.missing",
+    "intake.age.not_number",
+    "intake.age.too_young",
+    "intake.age.too_old",
+    "intake.money.missing",
+    "intake.money.not_number",
+    "intake.money.too_precise",
+    "intake.money.negative",
+    "intake.money.too_much",
+    "intake.zip.missing",
+    "intake.zip.not_zip",
+    "intake.zip.unknown",
+    "intake.goals.missing",
+    "intake.time_frame.missing",
+    "intake.experience.missing",
+    "intake.state",
+    "intake.state.nc",
+    "deck.heading",
+    "deck.progress",
+    "deck.keep",
+    "deck.skip",
+    "deck.keys",
+    "deck.empty",
+    "deck.steps",
+    "deck.explainer",
+    "deck.finished",
+    "deck.see_path",
+    "deck.kept_count",
+    "deck.next_deck",
+    "path.heading",
+    "path.intro",
+    "path.empty",
+    "path.topic",
+    "path.topic_clear",
+    "path.helper",
+    "path.cite",
+    "path.draft",
+    "path.print",
+    "path.file",
+    "path.keep",
+    "path.forget",
+    "path.kept",
+    "path.forgotten",
+    "path.restored",
+    "path.examples",
+    "path.no_examples",
+    "path.lose",
+    "path.done",
+    "path.undone",
+    "path.file_head",
+    "path.file_foot",
+    "path.view",
+    "path.start_over",
+    "chat.heading",
+    "chat.intro",
+    "chat.placeholder",
+    "chat.send",
+    "chat.you",
+    "chat.si",
+    "chat.empty",
+    "chat.found_topic",
+    "chat.found_passage",
+    "chat.nothing",
+    "chat.view",
+    "chat.next",
+    "chat.no_more",
+    "chat.scores",
+    "chat.rebuilt",
+    "chat.cite",
+    "sources.heading",
+    "sources.intro",
+    "sources.open",
+    "kind.federal",
+    "kind.state",
+    "kind.research",
+    "source.read",
+    "source.licence",
+    "source.address",
+    "source.original",
+    "source.back",
+    "source.passage",
+    "source.draft",
+    "about.heading",
+    "about.sources",
+    "about.scores_heading",
+    "about.scores_row",
+    "about.mode.words",
+    "about.mode.vectors",
+    "about.mode.both",
+    "criteria.heading",
+    "criteria.intro",
+    "criteria.row",
+    "criteria.gap",
+    "save.unreadable",
+    "save.newer",
+    "save.no_step",
+    "clip.label",
+];
+
+// ---------------------------------------------------------------- view model
 
 /// One button: the action name and value the page sends back through `act`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -36,18 +182,116 @@ pub struct Action {
     pub value: String,
     pub label: String,
     pub enabled: bool,
+    #[serde(skip_serializing_if = "is_false")]
+    pub current: bool,
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
+}
+
+fn action(name: &str, value: &str, label: &str) -> Action {
+    Action {
+        name: name.into(),
+        value: value.into(),
+        label: label.into(),
+        enabled: true,
+        current: false,
+    }
+}
+
+/// One choice in a form field.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Opt {
+    pub value: String,
+    pub label: String,
+    pub on: bool,
+}
+
+/// One form field. `kind` is text, choice (one of) or multi (any of).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Field {
+    pub id: String,
+    pub kind: String,
+    pub label: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub hint: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub value: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub error: String,
+    pub action: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub inputmode: String,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub options: Vec<Opt>,
+}
+
+/// One item in a panel: a step, a chat message, a source, a criterion.
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize)]
+pub struct Item {
+    pub id: String,
+    pub kind: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub badge: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub heading: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub text: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub quote: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub helper: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub cite: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub note: String,
+    #[serde(skip_serializing_if = "is_false")]
+    pub done: bool,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub actions: Vec<Action>,
+}
+
+/// A source's saved copy cut around the passage to highlight.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Viewer {
+    pub before: String,
+    pub mark: String,
+    pub after: String,
+}
+
+/// A text box with a button (the side chat's question).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Input {
+    pub name: String,
+    pub label: String,
+    pub placeholder: String,
+    pub button: String,
 }
 
 /// One block of the screen. Empty fields are left out of the JSON.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize)]
 pub struct Panel {
     pub id: String,
+    pub kind: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub heading: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub text: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub lines: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub fields: Vec<Field>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub items: Vec<Item>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub actions: Vec<Action>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input: Option<Input>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub viewer: Option<Viewer>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip: Option<Clip>,
 }
 
 /// A term and its definition, for the page's hover hints.
@@ -57,133 +301,1446 @@ pub struct Hint {
     pub definition: String,
 }
 
-/// Everything the page draws.
+/// A key the page listens for and the action it sends (E6: every swipe has
+/// a key and a button that do the same).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Key {
+    pub key: String,
+    pub name: String,
+    pub value: String,
+}
+
+/// What a swipe sends, and how far it must travel, from data/look.json.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Swipe {
+    pub left: String,
+    pub right: String,
+    pub px: i32,
+}
+
+/// A file the page offers as a download.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Download {
+    pub name: String,
+    pub text: String,
+    pub kind: String,
+}
+
+/// Everything the page draws and does after a call.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Ui {
     pub screen: String,
     pub title: String,
+    pub tagline: String,
+    pub nav: Vec<Action>,
     pub panels: Vec<Panel>,
     pub hints: Vec<Hint>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub keys: Vec<Key>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub swipe: Option<Swipe>,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub message: String,
+    /// The element the page focuses or scrolls to.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub focus: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub download: Option<Download>,
+    #[serde(skip_serializing_if = "is_false", rename = "print")]
+    pub to_paper: bool,
+    /// Text for the saves kit's store, or "" to leave it alone.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub store: String,
+    #[serde(skip_serializing_if = "is_false")]
+    pub forget: bool,
+    /// A save the core refused, for the store to keep beside the new one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub keep_refused: String,
+    /// A clip to play once, over the screen.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clip: Option<Clip>,
+}
+
+// ---------------------------------------------------------------- the data
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Look {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub swipe_px: i32,
+}
+
+/// Everything parsed and derived once at start.
+pub struct Data {
+    pub strings: BTreeMap<String, Lines>,
+    pub intake: IntakeData,
+    pub zip3: Zip3,
+    pub library: Library,
+    pub texts: SourceTexts,
+    pub pathways: Pathways,
+    pub topics: Topics,
+    pub words: Words,
+    pub vectors: Vectors,
+    pub embed_model: String,
+    pub about: About,
+    pub blind: Blind,
+    pub clips: Clips,
+    pub criteria: Criteria,
+    pub look: Look,
+    pub hints: Vec<Hint>,
+    pub passages: Vec<Passage>,
+    pub index: Index,
+}
+
+fn parse<T: for<'de> Deserialize<'de>>(name: &str, text: &str) -> Result<T, String> {
+    serde_json::from_str(text).map_err(|e| format!("data/{name}.json: {e}"))
+}
+
+/// The numbers a rule decides, by placeholder name, for strings and the
+/// glossary (TONE.md rule 4).
+fn rule_values() -> Vec<(&'static str, String)> {
+    vec![
+        ("intake.adult_age", ADULT_AGE.to_string()),
+        ("intake.min_age", MIN_AGE.to_string()),
+        ("intake.max_age", MAX_AGE.to_string()),
+        ("intake.max_money", intake::dollars(MAX_CENTS)),
+        ("library.max_age_days", library::MAX_AGE_DAYS.to_string()),
+        ("library.first_paper_year", library::FIRST_PAPER_YEAR.to_string()),
+        ("deck.max", pathways::MAX_PER_DECK.to_string()),
+    ]
+}
+
+/// Fills each {name} in a template from the values given. A name with no
+/// value is left as it is, so a test can find it.
+pub fn fill(template: &str, values: &[(&str, String)]) -> String {
+    let mut out = template.to_string();
+    for (k, v) in values {
+        out = out.replace(&format!("{{{k}}}"), v);
+    }
+    out
+}
+
+impl Data {
+    pub fn load(bundle_json: &str, glossary_md: &str) -> Result<Data, String> {
+        let b: Bundle = serde_json::from_str(bundle_json).map_err(|e| format!("The bundle: {e}"))?;
+        let strings: BTreeMap<String, Lines> = parse("strings", &b.strings)?;
+        for k in REQUIRED {
+            if !strings.contains_key(*k) {
+                return Err(format!("data/strings.json has no \"{k}\"."));
+            }
+        }
+        let intake: IntakeData = parse("intake", &b.intake)?;
+        let zip3: Zip3 = parse("zip3", &b.zip3)?;
+        let library: Library = parse("library", &b.library)?;
+        let texts: SourceTexts = parse("sources", &b.sources)?;
+        let pathways: Pathways = parse("pathways", &b.pathways)?;
+        let topics: Topics = parse("topics", &b.topics)?;
+        let words: Words = parse("words", &b.words)?;
+        let embed_data: EmbedData = parse("embed", &b.embed)?;
+        let vectors = embed::parse(&embed_data)?;
+        let about: About = parse("about", &b.about)?;
+        let blind: Blind = parse("blind", &b.blind)?;
+        let clips: Clips = parse("clips", &b.clips)?;
+        let criteria: Criteria = parse("criteria", &b.criteria)?;
+        let look: Look = parse("look", &b.look)?;
+        let goals: Vec<String> = intake.goals.iter().map(|g| g.id.clone()).collect();
+        let decks: Vec<String> = intake.decks.iter().map(|d| d.id.clone()).collect();
+        if let Some(p) = library::problems(&library, &texts, &goals, &decks).first() {
+            return Err(p.clone());
+        }
+        let values = rule_values();
+        let hints = glossary::parse(glossary_md)
+            .map_err(|e| e.message())?
+            .into_iter()
+            .map(|e| Hint {
+                term: e.term,
+                definition: fill(&e.definition, &values),
+            })
+            .collect();
+        let passages = library::passages(&library.sources, &texts);
+        let passage_texts: Vec<&str> = passages
+            .iter()
+            .map(|p| &texts.texts[&library.sources[p.source].id][p.start..p.end])
+            .collect();
+        let index = Index::new(&passage_texts, &words, &vectors);
+        Ok(Data {
+            strings,
+            intake,
+            zip3,
+            library,
+            texts,
+            pathways,
+            topics,
+            words,
+            vectors,
+            embed_model: embed_data.model,
+            about,
+            blind,
+            clips,
+            criteria,
+            look,
+            hints,
+            passages,
+            index,
+        })
+    }
+
+    /// A string, with the rule values and the given values filled in.
+    pub fn s(&self, key: &str, values: &[(&str, String)]) -> String {
+        self.pick(key, 0, values)
+    }
+
+    /// One of a string's lines, picked by a count.
+    pub fn pick(&self, key: &str, count: usize, values: &[(&str, String)]) -> String {
+        let lines = self.strings.get(key).map(|l| l.all()).unwrap_or_default();
+        let line = chat::pick(&lines, count).to_string();
+        fill(&fill(&line, values), &rule_values())
+    }
+
+    pub fn source(&self, id: &str) -> Option<(usize, &Source)> {
+        self.library.sources.iter().enumerate().find(|(_, s)| s.id == id)
+    }
+
+    fn label(&self, choices: &[Choice], id: &str) -> String {
+        choices
+            .iter()
+            .find(|c| c.id == id)
+            .map(|c| c.label.clone())
+            .unwrap_or_default()
+    }
+
+    fn clip(&self, id: &str) -> Option<Clip> {
+        self.clips.clips.iter().find(|c| c.id == id).cloned()
+    }
+
+    /// Every step in the data by id: pathways' and topics'.
+    fn step(&self, id: &str) -> Option<&Step> {
+        self.pathways
+            .pathways
+            .iter()
+            .flat_map(|p| p.steps.iter())
+            .chain(self.topics.topics.iter().flat_map(|t| t.steps.iter()))
+            .find(|s| s.id == id)
+    }
+
+    fn cite_line(&self, id: &str) -> String {
+        match self.source(id) {
+            Some((_, s)) => self.s(
+                "path.cite",
+                &[
+                    ("publisher", s.publisher.clone()),
+                    ("title", s.title.clone()),
+                    ("read", s.read.clone()),
+                ],
+            ),
+            None => String::new(),
+        }
+    }
+}
+
+// ---------------------------------------------------------------- the state
+
+/// One line of the side chat.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Msg {
+    pub from_you: bool,
+    pub text: String,
+    pub hit: Option<Hit>,
+    pub topic: Option<usize>,
+}
+
+/// Where the app is.
+#[derive(Debug, Clone, Default)]
+pub struct State {
+    pub screen: String,
+    pub typed: Typed,
+    pub problems: Vec<intake::Problem>,
+    pub answers: Option<Answers>,
+    pub decks: Vec<Deck>,
+    pub deck_at: usize,
+    pub card_at: usize,
+    pub kept: Vec<usize>,
+    pub swiped: usize,
+    pub topic: Option<usize>,
+    pub chat: Vec<Msg>,
+    pub hits: Vec<Hit>,
+    pub hit_at: usize,
+    pub replies: usize,
+    pub viewing: Option<(usize, Option<usize>)>,
+    pub restored: Option<save::Save>,
+    pub done: Vec<String>,
+    pub stored: bool,
+    pub message: String,
+    pub scores: Option<Scores>,
+}
+
+/// The blind set's scores (GP-12, GP-Q14): top-1 and top-3 for the topic,
+/// and top-1 for a passage from the topic's sources, for each retrieval.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Scores {
+    pub count: usize,
+    pub rows: Vec<(String, usize, usize, usize)>,
+}
+
+/// What `act` hands back besides the screen: one-shot things.
+#[derive(Default)]
+struct Once {
+    focus: String,
+    download: Option<Download>,
+    to_paper: bool,
+    store: String,
+    forget: bool,
+    keep_refused: String,
+    clip: Option<Clip>,
+}
+
+pub struct Session {
+    pub data: Data,
     pub state: State,
 }
 
-fn ui(state: State, hints: Vec<Hint>) -> Ui {
-    let panels = vec![Panel {
-        id: "intro".into(),
-        heading: String::new(),
-        text: state.strings.intro.clone(),
-        actions: Vec::new(),
-    }];
-    Ui {
-        screen: state.screen.clone(),
-        title: state.strings.title.clone(),
-        panels,
-        hints,
-        state,
-    }
+/// The app the page holds.
+pub struct App {
+    session: Result<Session, String>,
 }
 
-fn hints_from(glossary_md: &str) -> Result<Vec<Hint>, String> {
-    let entries = glossary::parse(glossary_md).map_err(|e| e.message())?;
-    Ok(entries
-        .into_iter()
-        .map(|e| Hint {
-            term: e.term,
-            definition: e.definition,
-        })
-        .collect())
-}
-
-/// Checks the strings file and the glossary and returns the first screen.
-pub fn start(strings_json: &str, glossary_md: &str) -> String {
-    let run = || -> Result<Ui, String> {
-        let strings = page::parse_strings(strings_json).map_err(|e| e.message())?;
-        let hints = hints_from(glossary_md)?;
-        let state = State {
-            screen: "start".into(),
-            strings,
-        };
-        Ok(ui(state, hints))
-    };
-    match run() {
-        Ok(u) => ok(&u),
-        Err(e) => error(e),
-    }
-}
-
-/// Applies one named action to the state the page holds. The template knows
-/// one action, `screen.show`, as the pattern for a project's own.
-pub fn act(state_json: &str, glossary_md: &str, name: &str, value: &str) -> String {
-    let run = || -> Result<Ui, String> {
-        let mut state: State =
-            serde_json::from_str(state_json).map_err(|e| format!("The state could not be read: {e}"))?;
-        let hints = hints_from(glossary_md)?;
-        match name {
-            "screen.show" => match value {
-                "start" => state.screen = value.to_string(),
-                other => return Err(format!("There is no screen \"{other}\".")),
+impl App {
+    /// Parses and checks every data file. A problem is kept and reported by
+    /// every call, so the page shows it instead of a broken screen.
+    pub fn start(bundle_json: &str, glossary_md: &str) -> App {
+        let session = Data::load(bundle_json, glossary_md).map(|data| Session {
+            data,
+            state: State {
+                screen: "intake".into(),
+                ..State::default()
             },
+        });
+        App { session }
+    }
+
+    pub fn ui(&mut self) -> String {
+        self.act("screen.same", "")
+    }
+
+    pub fn act(&mut self, name: &str, value: &str) -> String {
+        match &mut self.session {
+            Err(e) => error(e.clone()),
+            Ok(s) => match s.act(name, value) {
+                Ok(ui) => ok(&ui),
+                Err(e) => error(e),
+            },
+        }
+    }
+}
+
+// ---------------------------------------------------------------- actions
+
+impl Session {
+    pub fn act(&mut self, name: &str, value: &str) -> Result<Ui, String> {
+        let mut once = Once::default();
+        self.state.message.clear();
+        match name {
+            "screen.same" => {}
+            "screen.show" => self.show(value)?,
+            "intake.age" => self.state.typed.age = value.to_string(),
+            "intake.money" => self.state.typed.money = value.to_string(),
+            "intake.zip" => self.state.typed.zip = value.to_string(),
+            "intake.goals" => {
+                self.known(&self.data.intake.goals, value)?;
+                let g = &mut self.state.typed.goals;
+                match g.iter().position(|x| x == value) {
+                    Some(k) => {
+                        g.remove(k);
+                    }
+                    None => g.push(value.to_string()),
+                }
+            }
+            "intake.time_frame" => {
+                self.known(&self.data.intake.time_frames, value)?;
+                self.state.typed.time_frame = value.to_string();
+            }
+            "intake.experience" => {
+                self.known(&self.data.intake.experience, value)?;
+                self.state.typed.experience = value.to_string();
+            }
+            "intake.done" => self.intake_done(&mut once),
+            "deck.keep" | "deck.skip" => self.swipe(name == "deck.keep", &mut once),
+            "deck.next" => {
+                self.next_deck(&mut once);
+            }
+            "chat.ask" => self.ask(value, &mut once),
+            "chat.next" => self.next_passage(&mut once),
+            "topic.clear" => self.state.topic = None,
+            "source.open" => self.open_source(value, &mut once)?,
+            "plan.print" => once.to_paper = true,
+            "plan.file" => once.download = Some(self.plan_file()),
+            "plan.keep" => {
+                once.store = save::store(&self.save());
+                self.state.stored = true;
+                self.state.message = self.data.s("path.kept", &[]);
+            }
+            "plan.forget" => {
+                once.forget = true;
+                self.state.stored = false;
+                self.state.message = self.data.s("path.forgotten", &[]);
+            }
+            "plan.done" => {
+                let d = &mut self.state.done;
+                match d.iter().position(|x| x == value) {
+                    Some(k) => {
+                        d.remove(k);
+                    }
+                    None => d.push(value.to_string()),
+                }
+                if self.state.stored {
+                    once.store = save::store(&self.save());
+                }
+            }
+            "plan.start_over" => {
+                self.state = State {
+                    screen: "intake".into(),
+                    ..State::default()
+                };
+                once.forget = true;
+            }
+            "save.load" => self.load_save(value, &mut once),
             other => return Err(format!("Unknown action \"{other}\".")),
         }
-        Ok(ui(state, hints))
-    };
-    match run() {
-        Ok(u) => ok(&u),
-        Err(e) => error(e),
+        Ok(self.ui(once))
+    }
+
+    fn known(&self, choices: &[Choice], value: &str) -> Result<(), String> {
+        if choices.iter().any(|c| c.id == value) {
+            Ok(())
+        } else {
+            Err(format!("There is no choice \"{value}\"."))
+        }
+    }
+
+    fn show(&mut self, screen: &str) -> Result<(), String> {
+        let can = match screen {
+            "intake" | "sources" | "about" | "criteria" => true,
+            "deck" => !self.state.decks.is_empty(),
+            "path" => self.state.answers.is_some() || self.state.restored.is_some(),
+            _ => return Err(format!("There is no screen \"{screen}\".")),
+        };
+        if can {
+            self.state.screen = screen.to_string();
+        }
+        if screen == "about" && self.state.scores.is_none() {
+            self.state.scores = Some(blind_scores(&self.data));
+        }
+        Ok(())
+    }
+
+    fn intake_done(&mut self, once: &mut Once) {
+        match intake::read(&self.state.typed, &self.data.intake, &self.data.zip3) {
+            Ok(a) => {
+                let ids: Vec<String> = self.data.intake.decks.iter().map(|d| d.id.clone()).collect();
+                self.state.decks = pathways::decks(&self.data.pathways.pathways, &ids, &a);
+                self.state.answers = Some(a);
+                self.state.problems.clear();
+                // GP-Q7: the zip code is dropped once it has given a state.
+                self.state.typed.zip.clear();
+                self.state.deck_at = 0;
+                self.state.card_at = 0;
+                self.state.kept.clear();
+                self.state.swiped = 0;
+                self.state.screen = "deck".into();
+                once.clip = self.card_clip();
+                once.focus = "card".into();
+            }
+            Err(p) => {
+                once.focus = format!("field-{}", p[0].field);
+                self.state.problems = p;
+                self.state.message = self.data.s("intake.fix", &[]);
+            }
+        }
+    }
+
+    fn card_clip(&self) -> Option<Clip> {
+        let deck = self.state.decks.get(self.state.deck_at)?;
+        let p = *deck.pathways.get(self.state.card_at)?;
+        self.data.clip(&self.data.pathways.pathways[p].clip)
+    }
+
+    fn swipe(&mut self, keep: bool, once: &mut Once) {
+        let Some(deck) = self.state.decks.get(self.state.deck_at) else {
+            return;
+        };
+        let Some(&p) = deck.pathways.get(self.state.card_at) else {
+            return;
+        };
+        if keep && !self.state.kept.contains(&p) {
+            self.state.kept.push(p);
+        }
+        self.state.swiped += 1;
+        self.state.card_at += 1;
+        once.clip = self.data.clip(if keep { "kept" } else { "skipped" });
+        if self.state.card_at >= deck.pathways.len() {
+            self.next_deck(once);
+        }
+        once.focus = "card".into();
+    }
+
+    fn next_deck(&mut self, once: &mut Once) {
+        if self.state.deck_at + 1 < self.state.decks.len() {
+            self.state.deck_at += 1;
+            self.state.card_at = 0;
+            once.clip = self
+                .data
+                .clip(&format!("deck-{}", self.state.decks[self.state.deck_at].id));
+        } else {
+            self.state.deck_at = self.state.decks.len();
+            self.state.screen = "path".into();
+            once.clip = self.data.clip("path-built");
+        }
+    }
+
+    fn ask(&mut self, question: &str, once: &mut Once) {
+        let d = &self.data;
+        let found = chat::ask(
+            question,
+            &d.topics.topics,
+            &d.library.sources,
+            &d.passages,
+            &d.index,
+            &d.words,
+            &d.vectors,
+        );
+        if found == Found::Empty {
+            self.state.message = d.s("chat.empty", &[]);
+            return;
+        }
+        self.state.chat.push(Msg {
+            from_you: true,
+            text: question.trim().to_string(),
+            hit: None,
+            topic: None,
+        });
+        let count = self.state.replies;
+        self.state.replies += 1;
+        let (hits, topic) = match found {
+            Found::Topic { topic, hits, .. } => (hits, Some(topic)),
+            Found::Passages { hits } => (hits, None),
+            _ => (Vec::new(), None),
+        };
+        if let Some(t) = topic {
+            self.state.topic = Some(t);
+            once.clip = d.clip(&d.topics.topics[t].clip);
+        }
+        self.state.hits = hits;
+        self.state.hit_at = 0;
+        let msg = match self.state.hits.first() {
+            None => {
+                let names: Vec<String> = d.topics.topics.iter().map(|t| t.title.clone()).collect();
+                Msg {
+                    from_you: false,
+                    text: d.pick("chat.nothing", count, &[("topics", names.join(", "))]),
+                    hit: None,
+                    topic: None,
+                }
+            }
+            Some(h) => self.reply(h.clone(), topic, count),
+        };
+        self.state.chat.push(msg);
+        once.focus = "chat-last".into();
+    }
+
+    fn reply(&self, h: Hit, topic: Option<usize>, count: usize) -> Msg {
+        let d = &self.data;
+        let src = &d.library.sources[d.passages[h.passage].source];
+        let text = match topic {
+            Some(t) => d.pick(
+                "chat.found_topic",
+                count,
+                &[
+                    ("topic", d.topics.topics[t].title.clone()),
+                    ("publisher", src.publisher.clone()),
+                ],
+            ),
+            None => d.pick(
+                "chat.found_passage",
+                count,
+                &[("publisher", src.publisher.clone())],
+            ),
+        };
+        Msg {
+            from_you: false,
+            text,
+            hit: Some(h),
+            topic,
+        }
+    }
+
+    fn next_passage(&mut self, once: &mut Once) {
+        if self.state.hit_at + 1 < self.state.hits.len() {
+            self.state.hit_at += 1;
+            let h = self.state.hits[self.state.hit_at].clone();
+            let count = self.state.replies;
+            self.state.replies += 1;
+            let m = self.reply(h, None, count);
+            self.state.chat.push(m);
+        } else {
+            let text = self.data.s("chat.no_more", &[]);
+            self.state.chat.push(Msg {
+                from_you: false,
+                text,
+                hit: None,
+                topic: None,
+            });
+        }
+        once.focus = "chat-last".into();
+    }
+
+    /// "ID" opens a source at its top; "ID#N" opens it at passage N.
+    fn open_source(&mut self, value: &str, once: &mut Once) -> Result<(), String> {
+        if value.is_empty() {
+            self.state.viewing = None;
+            self.state.screen = "sources".into();
+            return Ok(());
+        }
+        let (id, passage) = match value.split_once('#') {
+            Some((id, n)) => (
+                id,
+                Some(n.parse::<usize>().map_err(|_| format!("No passage \"{n}\"."))?),
+            ),
+            None => (value, None),
+        };
+        let (k, _) = self
+            .data
+            .source(id)
+            .ok_or(format!("There is no source \"{id}\"."))?;
+        if let Some(n) = passage {
+            if self.data.passages.get(n).map(|p| p.source) != Some(k) {
+                return Err(format!("Passage {n} isn't in \"{id}\"."));
+            }
+        }
+        self.state.viewing = Some((k, passage));
+        self.state.screen = "source".into();
+        once.focus = if passage.is_some() {
+            "mark".into()
+        } else {
+            "viewer".into()
+        };
+        once.clip = self.data.clip("source-open");
+        Ok(())
+    }
+
+    /// Your path: from the kept pathways, or the save it was restored from.
+    pub fn path(&self) -> Vec<PathStep> {
+        let d = &self.data;
+        let topic_steps: Vec<Step> = self
+            .state
+            .topic
+            .map(|t| d.topics.topics[t].steps.clone())
+            .unwrap_or_default();
+        match &self.state.answers {
+            Some(a) => {
+                let when: Vec<String> = d.intake.when.iter().map(|w| w.id.clone()).collect();
+                let topic_steps: Vec<Step> = topic_steps
+                    .into_iter()
+                    .filter(|s| s.state.is_empty() || s.state == a.state)
+                    .collect();
+                pathways::combine(
+                    &d.pathways.pathways,
+                    &self.state.decks,
+                    &self.state.kept,
+                    &when,
+                    &topic_steps,
+                    a,
+                )
+            }
+            None => self
+                .state
+                .restored
+                .as_ref()
+                .map(|s| {
+                    s.steps
+                        .iter()
+                        .filter_map(|id| d.step(id))
+                        .map(|step| PathStep {
+                            step: step.clone(),
+                            from: None,
+                        })
+                        .collect()
+                })
+                .unwrap_or_default(),
+        }
+    }
+
+    fn save(&self) -> save::Save {
+        let path = self.path();
+        let mut sources: Vec<String> = Vec::new();
+        for p in &path {
+            if !sources.contains(&p.step.cite) {
+                sources.push(p.step.cite.clone());
+            }
+        }
+        save::Save {
+            version: save::VERSION,
+            steps: path.iter().map(|p| p.step.id.clone()).collect(),
+            sources,
+            topic: self
+                .state
+                .topic
+                .map(|t| self.data.topics.topics[t].id.clone())
+                .unwrap_or_default(),
+            done: self.state.done.clone(),
+        }
+    }
+
+    fn load_save(&mut self, text: &str, once: &mut Once) {
+        match save::load(text) {
+            save::Loaded::Fresh => {}
+            save::Loaded::Ready(s) => {
+                self.state.topic = self.data.topics.topics.iter().position(|t| t.id == s.topic);
+                self.state.done = s.done.clone();
+                self.state.restored = Some(s);
+                self.state.stored = true;
+                self.state.screen = "path".into();
+                self.state.message = self.data.s("path.restored", &[]);
+            }
+            save::Loaded::Refused { why, kept } => {
+                once.keep_refused = kept;
+                self.state.message = self.data.s(why, &[]);
+            }
+        }
+    }
+
+    /// The plan as a text file: steps, who helps, sources with addresses.
+    /// No zip code, age or money (GP-Q6 B, GP-Q7).
+    pub fn plan_file(&self) -> Download {
+        let d = &self.data;
+        let mut text = d.s("path.file_head", &[]);
+        text.push_str("\n\n");
+        let path = self.path();
+        let under = self
+            .state
+            .answers
+            .as_ref()
+            .map(|a| a.age < ADULT_AGE)
+            .unwrap_or(false);
+        for (k, p) in path.iter().enumerate() {
+            let when = d.label(&d.intake.when, &p.step.when);
+            text.push_str(&format!("{}. [{when}] {}\n", k + 1, p.step.text));
+            if under && !p.step.helper.is_empty() {
+                text.push_str(&format!(
+                    "   {}\n",
+                    d.s("path.helper", &[("helper", fill(&p.step.helper, &rule_values()))])
+                ));
+            }
+            if let Some((_, s)) = d.source(&p.step.cite) {
+                text.push_str(&format!("   {}\n   {}\n", d.cite_line(&s.id), s.url));
+            }
+            text.push('\n');
+        }
+        text.push_str(&d.s("path.file_foot", &[]));
+        text.push('\n');
+        Download {
+            name: "your-path.txt".into(),
+            text,
+            kind: "text/plain".into(),
+        }
+    }
+
+    // ------------------------------------------------------------ screens
+
+    fn ui(&self, once: Once) -> Ui {
+        let d = &self.data;
+        let st = &self.state;
+        let tab = |id: &str, enabled: bool| Action {
+            name: "screen.show".into(),
+            value: id.into(),
+            label: d.s(&format!("nav.{id}"), &[]),
+            enabled,
+            current: st.screen == id || (id == "sources" && st.screen == "source"),
+        };
+        let has_path = st.answers.is_some() || st.restored.is_some();
+        let nav = vec![
+            tab("intake", true),
+            tab("deck", !st.decks.is_empty()),
+            tab("path", has_path),
+            tab("sources", true),
+            tab("about", true),
+            tab("criteria", true),
+        ];
+        let mut keys = Vec::new();
+        let mut swipe = None;
+        let mut panels = match st.screen.as_str() {
+            "deck" => {
+                if st.deck_at < st.decks.len() {
+                    keys = vec![
+                        Key {
+                            key: "ArrowRight".into(),
+                            name: "deck.keep".into(),
+                            value: String::new(),
+                        },
+                        Key {
+                            key: "ArrowLeft".into(),
+                            name: "deck.skip".into(),
+                            value: String::new(),
+                        },
+                    ];
+                    swipe = Some(Swipe {
+                        left: "deck.skip".into(),
+                        right: "deck.keep".into(),
+                        px: d.look.swipe_px,
+                    });
+                }
+                self.deck_panels()
+            }
+            "path" => self.path_panels(),
+            "sources" => self.sources_panels(),
+            "source" => self.source_panels(),
+            "about" => self.about_panels(),
+            "criteria" => self.criteria_panels(),
+            _ => self.intake_panels(),
+        };
+        if matches!(st.screen.as_str(), "deck" | "path" | "source") {
+            panels.push(self.chat_panel());
+        }
+        Ui {
+            screen: st.screen.clone(),
+            title: d.s("app.title", &[]),
+            tagline: d.s("app.tagline", &[]),
+            nav,
+            panels,
+            hints: d.hints.clone(),
+            keys,
+            swipe,
+            message: st.message.clone(),
+            focus: once.focus,
+            download: once.download,
+            to_paper: once.to_paper,
+            store: once.store,
+            forget: once.forget,
+            keep_refused: once.keep_refused,
+            clip: once.clip,
+        }
+    }
+
+    fn intake_panels(&self) -> Vec<Panel> {
+        let d = &self.data;
+        let t = &self.state.typed;
+        let err = |field: &str| -> String {
+            self.state
+                .problems
+                .iter()
+                .find(|p| p.field == field)
+                .map(|p| d.s(p.key, &[]))
+                .unwrap_or_default()
+        };
+        let text = |id: &str, value: &str, mode: &str| Field {
+            id: id.into(),
+            kind: "text".into(),
+            label: d.s(&format!("intake.{id}.label"), &[]),
+            hint: d.s(&format!("intake.{id}.hint"), &[]),
+            value: value.into(),
+            error: err(id),
+            action: format!("intake.{id}"),
+            inputmode: mode.into(),
+            options: vec![],
+        };
+        let choice = |id: &str, kind: &str, choices: &[Choice], on: &dyn Fn(&str) -> bool| Field {
+            id: id.into(),
+            kind: kind.into(),
+            label: d.s(&format!("intake.{id}.label"), &[]),
+            hint: String::new(),
+            value: String::new(),
+            error: err(id),
+            action: format!("intake.{id}"),
+            inputmode: String::new(),
+            options: choices
+                .iter()
+                .map(|c| Opt {
+                    value: c.id.clone(),
+                    label: c.label.clone(),
+                    on: on(&c.id),
+                })
+                .collect(),
+        };
+        let fields = vec![
+            text("age", &t.age, "numeric"),
+            text("money", &t.money, "decimal"),
+            text("zip", &t.zip, "numeric"),
+            choice("goals", "multi", &d.intake.goals, &|id| {
+                t.goals.iter().any(|g| g == id)
+            }),
+            choice("time_frame", "choice", &d.intake.time_frames, &|id| {
+                t.time_frame == id
+            }),
+            choice("experience", "choice", &d.intake.experience, &|id| {
+                t.experience == id
+            }),
+        ];
+        let mut lines = Vec::new();
+        if let Some(a) = &self.state.answers {
+            let name = d.zip3.names.get(&a.state).cloned().unwrap_or_default();
+            lines.push(d.s("intake.state", &[("state", name)]));
+            if a.state == "NC" {
+                lines.push(d.s("intake.state.nc", &[]));
+            }
+        }
+        vec![Panel {
+            id: "intake".into(),
+            kind: "form".into(),
+            heading: d.s("intake.heading", &[]),
+            text: d.s("intake.intro", &[]),
+            lines,
+            fields,
+            actions: vec![action("intake.done", "", &d.s("intake.done", &[]))],
+            ..Panel::default()
+        }]
+    }
+
+    fn step_item(&self, s: &Step, done: bool) -> Item {
+        let d = &self.data;
+        let helper = match &self.state.answers {
+            Some(a) if pathways::shows_helper(s, a) => {
+                d.s("path.helper", &[("helper", fill(&s.helper, &rule_values()))])
+            }
+            _ => String::new(),
+        };
+        let draft = d.source(&s.cite).map(|(_, x)| x.draft).unwrap_or(false);
+        Item {
+            id: s.id.clone(),
+            kind: "step".into(),
+            badge: if s.explainer {
+                d.s("deck.explainer", &[])
+            } else {
+                String::new()
+            },
+            text: s.text.clone(),
+            helper,
+            cite: d.cite_line(&s.cite),
+            note: if draft {
+                d.s("path.draft", &[])
+            } else {
+                String::new()
+            },
+            done,
+            actions: vec![action("source.open", &s.cite, &d.s("path.view", &[]))],
+            ..Item::default()
+        }
+    }
+
+    fn deck_panels(&self) -> Vec<Panel> {
+        let d = &self.data;
+        let st = &self.state;
+        let Some(a) = &st.answers else {
+            return Vec::new();
+        };
+        let Some(deck) = st.decks.get(st.deck_at) else {
+            return vec![Panel {
+                id: "card".into(),
+                kind: "text".into(),
+                heading: d.s("deck.finished", &[]),
+                text: d.s("deck.kept_count", &[("kept", st.kept.len().to_string())]),
+                actions: vec![action("screen.show", "path", &d.s("deck.see_path", &[]))],
+                ..Panel::default()
+            }];
+        };
+        let deck_name = d.label(&d.intake.decks, &deck.id);
+        let p = &d.pathways.pathways[deck.pathways[st.card_at]];
+        let items = pathways::steps_for(p, a)
+            .into_iter()
+            .map(|s| self.step_item(s, false))
+            .collect();
+        let progress = d.s(
+            "deck.progress",
+            &[
+                ("at", (st.card_at + 1).to_string()),
+                ("count", deck.pathways.len().to_string()),
+                ("deck", deck_name.clone()),
+                ("decks_at", (st.deck_at + 1).to_string()),
+                ("decks", st.decks.len().to_string()),
+            ],
+        );
+        vec![Panel {
+            id: "card".into(),
+            kind: "card".into(),
+            heading: p.title.clone(),
+            text: p.blurb.clone(),
+            lines: vec![
+                d.s("deck.heading", &[("deck", deck_name)]),
+                progress,
+                d.s("deck.keys", &[]),
+            ],
+            items,
+            actions: vec![
+                action("deck.skip", "", &d.s("deck.skip", &[])),
+                action("deck.keep", "", &d.s("deck.keep", &[])),
+            ],
+            clip: d.clip(&p.clip),
+            ..Panel::default()
+        }]
+    }
+
+    fn path_panels(&self) -> Vec<Panel> {
+        let d = &self.data;
+        let st = &self.state;
+        let path = self.path();
+        let mut panels = Vec::new();
+        let mut lines = Vec::new();
+        if st.restored.is_some() && st.answers.is_none() {
+            lines.push(d.s("path.restored", &[]));
+        } else {
+            lines.push(d.s("path.intro", &[("kept", st.kept.len().to_string())]));
+        }
+        let mut actions = Vec::new();
+        if let Some(t) = st.topic {
+            lines.push(d.s("path.topic", &[("topic", d.topics.topics[t].title.clone())]));
+            actions.push(action("topic.clear", "", &d.s("path.topic_clear", &[])));
+        }
+        if path.is_empty() {
+            lines.push(d.s("path.empty", &[]));
+        }
+        // Steps grouped by when they come.
+        let mut items = Vec::new();
+        for w in &d.intake.when {
+            let group: Vec<&PathStep> = path.iter().filter(|p| p.step.when == w.id).collect();
+            if group.is_empty() {
+                continue;
+            }
+            items.push(Item {
+                id: format!("when-{}", w.id),
+                kind: "group".into(),
+                heading: w.label.clone(),
+                ..Item::default()
+            });
+            for p in group {
+                let mut it = self.step_item(&p.step, st.done.contains(&p.step.id));
+                let label = if it.done { "path.undone" } else { "path.done" };
+                it.actions.push(action("plan.done", &p.step.id, &d.s(label, &[])));
+                items.push(it);
+            }
+        }
+        actions.extend([
+            action("plan.print", "", &d.s("path.print", &[])),
+            action("plan.file", "", &d.s("path.file", &[])),
+            if st.stored {
+                action("plan.forget", "", &d.s("path.forget", &[]))
+            } else {
+                action("plan.keep", "", &d.s("path.keep", &[]))
+            },
+            action("plan.start_over", "", &d.s("path.start_over", &[])),
+        ]);
+        panels.push(Panel {
+            id: "path".into(),
+            kind: "path".into(),
+            heading: d.s("path.heading", &[]),
+            lines,
+            items,
+            actions,
+            ..Panel::default()
+        });
+        // Named examples: the same for every user, beside their source and
+        // the line that any investment can lose value (GP-7).
+        let investing = path.iter().any(|p| p.step.id.starts_with("inv-"));
+        if investing {
+            let items: Vec<Item> = d
+                .pathways
+                .examples
+                .iter()
+                .map(|e| Item {
+                    id: format!("example-{}", e.name),
+                    kind: "example".into(),
+                    heading: e.name.clone(),
+                    text: e.what.clone(),
+                    cite: d.cite_line(&e.cite),
+                    ..Item::default()
+                })
+                .collect();
+            let mut lines = vec![d.s("path.lose", &[])];
+            if items.is_empty() {
+                lines.insert(0, d.s("path.no_examples", &[]));
+            }
+            panels.push(Panel {
+                id: "examples".into(),
+                kind: "list".into(),
+                heading: d.s("path.examples", &[]),
+                lines,
+                items,
+                ..Panel::default()
+            });
+        }
+        panels
+    }
+
+    fn chat_panel(&self) -> Panel {
+        let d = &self.data;
+        let n = self.state.chat.len();
+        let items = self
+            .state
+            .chat
+            .iter()
+            .enumerate()
+            .map(|(k, m)| {
+                let id = if k + 1 == n {
+                    "chat-last".to_string()
+                } else {
+                    format!("chat-{k}")
+                };
+                if m.from_you {
+                    return Item {
+                        id,
+                        kind: "you".into(),
+                        heading: d.s("chat.you", &[]),
+                        text: m.text.clone(),
+                        ..Item::default()
+                    };
+                }
+                let mut it = Item {
+                    id,
+                    kind: "si".into(),
+                    heading: d.s("chat.si", &[]),
+                    text: m.text.clone(),
+                    ..Item::default()
+                };
+                if let Some(h) = &m.hit {
+                    let p = &d.passages[h.passage];
+                    let s = &d.library.sources[p.source];
+                    it.quote = chat::quote(p, &d.library.sources, &d.texts).to_string();
+                    it.cite = d.s(
+                        "chat.cite",
+                        &[
+                            ("publisher", s.publisher.clone()),
+                            ("title", s.title.clone()),
+                            ("read", s.read.clone()),
+                        ],
+                    );
+                    let mut note = d.s(
+                        "chat.scores",
+                        &[
+                            ("words", (h.words / 1000).to_string()),
+                            ("cosine", (h.cosine / 10_000).to_string()),
+                        ],
+                    );
+                    if let Some(t) = m.topic {
+                        note = format!(
+                            "{} {}",
+                            d.s("chat.rebuilt", &[("topic", d.topics.topics[t].title.clone())]),
+                            note
+                        );
+                    }
+                    it.note = note;
+                    it.actions = vec![
+                        action(
+                            "source.open",
+                            &format!("{}#{}", s.id, h.passage),
+                            &d.s("chat.view", &[]),
+                        ),
+                        action("chat.next", "", &d.s("chat.next", &[])),
+                    ];
+                }
+                it
+            })
+            .collect();
+        Panel {
+            id: "chat".into(),
+            kind: "chat".into(),
+            heading: d.s("chat.heading", &[]),
+            text: d.s("chat.intro", &[]),
+            items,
+            input: Some(Input {
+                name: "chat.ask".into(),
+                label: d.s("chat.heading", &[]),
+                placeholder: d.s("chat.placeholder", &[]),
+                button: d.s("chat.send", &[]),
+            }),
+            ..Panel::default()
+        }
+    }
+
+    fn source_item(&self, s: &Source) -> Item {
+        let d = &self.data;
+        Item {
+            id: format!("source-{}", s.id),
+            kind: "source".into(),
+            badge: d.s(&format!("kind.{}", s.kind), &[]),
+            heading: s.title.clone(),
+            text: s.publisher.clone(),
+            cite: format!(
+                "{} {}",
+                d.s("source.read", &[("read", s.read.clone())]),
+                d.s("source.licence", &[("licence", s.licence.clone())])
+            ),
+            note: if s.draft {
+                d.s("source.draft", &[])
+            } else {
+                String::new()
+            },
+            actions: vec![action("source.open", &s.id, &d.s("sources.open", &[]))],
+            ..Item::default()
+        }
+    }
+
+    fn sources_panels(&self) -> Vec<Panel> {
+        let d = &self.data;
+        let mut panels = Vec::new();
+        for deck in &d.intake.decks {
+            let items: Vec<Item> = d
+                .library
+                .sources
+                .iter()
+                .filter(|s| s.deck == deck.id)
+                .map(|s| self.source_item(s))
+                .collect();
+            panels.push(Panel {
+                id: format!("sources-{}", deck.id),
+                kind: "list".into(),
+                heading: deck.label.clone(),
+                items,
+                ..Panel::default()
+            });
+        }
+        panels.insert(
+            0,
+            Panel {
+                id: "sources".into(),
+                kind: "text".into(),
+                heading: d.s("sources.heading", &[]),
+                text: d.s(
+                    "sources.intro",
+                    &[
+                        ("count", d.library.sources.len().to_string()),
+                        ("checked", d.library.checked.clone()),
+                    ],
+                ),
+                ..Panel::default()
+            },
+        );
+        panels
+    }
+
+    fn source_panels(&self) -> Vec<Panel> {
+        let d = &self.data;
+        let Some((k, passage)) = self.state.viewing else {
+            return self.sources_panels();
+        };
+        let s = &d.library.sources[k];
+        let text = d.texts.texts.get(&s.id).cloned().unwrap_or_default();
+        let viewer = match passage.map(|n| &d.passages[n]) {
+            Some(p) => Viewer {
+                before: text[..p.start].to_string(),
+                mark: text[p.start..p.end].to_string(),
+                after: text[p.end..].to_string(),
+            },
+            None => Viewer {
+                before: String::new(),
+                mark: String::new(),
+                after: text,
+            },
+        };
+        let mut lines = vec![
+            s.publisher.clone(),
+            d.s("source.read", &[("read", s.read.clone())]),
+            d.s("source.licence", &[("licence", s.licence.clone())]),
+            d.s("source.address", &[("url", s.url.clone())]),
+        ];
+        if passage.is_some() {
+            lines.push(d.s("source.passage", &[]));
+        }
+        if s.draft {
+            lines.push(d.s("source.draft", &[]));
+        }
+        vec![Panel {
+            id: "viewer".into(),
+            kind: "viewer".into(),
+            heading: s.title.clone(),
+            lines,
+            viewer: Some(viewer),
+            actions: vec![
+                action("source.open", "", &d.s("source.back", &[])),
+                Action {
+                    name: "link".into(),
+                    value: s.url.clone(),
+                    label: d.s("source.original", &[]),
+                    enabled: true,
+                    current: false,
+                },
+            ],
+            ..Panel::default()
+        }]
+    }
+
+    fn about_panels(&self) -> Vec<Panel> {
+        let d = &self.data;
+        let lib = &d.library.sources;
+        let count = |k: &str| lib.iter().filter(|s| s.kind == k).count().to_string();
+        let scores = self.state.scores.clone().unwrap_or_default();
+        let values = vec![
+            ("sources", lib.len().to_string()),
+            ("federal", count("federal")),
+            ("state", count("state")),
+            ("research", count("research")),
+            ("checked", d.library.checked.clone()),
+            ("passages", d.passages.len().to_string()),
+            ("topics", d.topics.topics.len().to_string()),
+            ("words", d.vectors.by_word.len().to_string()),
+            ("dims", d.vectors.dims.to_string()),
+            ("model", d.embed_model.clone()),
+            ("blind", scores.count.to_string()),
+        ];
+        let mut panels: Vec<Panel> = d
+            .about
+            .sections
+            .iter()
+            .enumerate()
+            .map(|(k, sec)| Panel {
+                id: format!("about-{k}"),
+                kind: "text".into(),
+                heading: fill(&sec.heading, &values),
+                lines: sec
+                    .text
+                    .iter()
+                    .map(|t| fill(&fill(t, &values), &rule_values()))
+                    .collect(),
+                ..Panel::default()
+            })
+            .collect();
+        panels.insert(
+            0,
+            Panel {
+                id: "about".into(),
+                kind: "text".into(),
+                heading: d.s("about.heading", &[]),
+                ..Panel::default()
+            },
+        );
+        panels.push(Panel {
+            id: "about-scores".into(),
+            kind: "text".into(),
+            heading: d.s("about.scores_heading", &values),
+            lines: scores
+                .rows
+                .iter()
+                .map(|(mode, t1, t3, p1)| {
+                    d.s(
+                        "about.scores_row",
+                        &[
+                            ("mode", mode.clone()),
+                            ("top1", t1.to_string()),
+                            ("top3", t3.to_string()),
+                            ("passage", p1.to_string()),
+                            ("count", scores.count.to_string()),
+                        ],
+                    )
+                })
+                .collect(),
+            ..Panel::default()
+        });
+        panels.push(Panel {
+            id: "about-sources".into(),
+            kind: "list".into(),
+            heading: d.s("about.sources", &values),
+            items: lib.iter().map(|s| self.source_item(s)).collect(),
+            ..Panel::default()
+        });
+        panels
+    }
+
+    fn criteria_panels(&self) -> Vec<Panel> {
+        let d = &self.data;
+        let c = &d.criteria;
+        let items = c
+            .criteria
+            .iter()
+            .map(|x| Item {
+                id: format!("criterion-{}", x.id),
+                kind: "criterion".into(),
+                badge: d.s("criteria.row", &[("points", x.points.to_string())]),
+                heading: x.name.clone(),
+                text: x.rubric.clone(),
+                quote: x.evidence.join("\n"),
+                note: if x.gap.is_empty() {
+                    String::new()
+                } else {
+                    d.s("criteria.gap", &[("gap", x.gap.clone())])
+                },
+                ..Item::default()
+            })
+            .collect();
+        vec![Panel {
+            id: "criteria".into(),
+            kind: "list".into(),
+            heading: d.s("criteria.heading", &[]),
+            text: d.s("criteria.intro", &[("track", c.track.clone())]),
+            items,
+            ..Panel::default()
+        }]
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const STRINGS: &str = r#"{"title": "T", "intro": "I"}"#;
-    const GLOSSARY: &str = "### Spout\n\nWhere slush comes out.\n";
-
-    fn json(text: &str) -> serde_json::Value {
-        serde_json::from_str(text).unwrap()
+/// Scores the blind set for each retrieval (P7, GP-12): the topic it meant
+/// at top-1 and top-3, and whether the best passage comes from one of that
+/// topic's sources.
+pub fn blind_scores(d: &Data) -> Scores {
+    let topics = &d.topics.topics;
+    let cards = retrieve::topic_cards(topics);
+    let topic_vectors: Vec<Vec<i64>> = topics
+        .iter()
+        .map(|t| embed::text_vector(&format!("{} {}", t.title, t.text), &d.vectors))
+        .collect();
+    let mut rows = Vec::new();
+    for (mode, label) in [
+        (Mode::Words, "words"),
+        (Mode::Vectors, "vectors"),
+        (Mode::Both, "both"),
+    ] {
+        let (mut t1, mut t3, mut p1) = (0, 0, 0);
+        for r in &d.blind.requests {
+            let order: Vec<usize> = match mode {
+                Mode::Words => rank::rank(&r.q, &cards, &d.words)
+                    .into_iter()
+                    .map(|(_, i)| i)
+                    .collect(),
+                Mode::Vectors | Mode::Both => {
+                    let qv = embed::text_vector(&r.q, &d.vectors);
+                    let mut v: Vec<(i64, usize)> = topic_vectors
+                        .iter()
+                        .enumerate()
+                        .map(|(i, t)| (embed::cosine_micro(&qv, t), i))
+                        .collect();
+                    v.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+                    let vec_order: Vec<usize> = v.into_iter().map(|(_, i)| i).collect();
+                    if mode == Mode::Vectors {
+                        vec_order
+                    } else {
+                        let w: Vec<usize> = rank::rank(&r.q, &cards, &d.words)
+                            .into_iter()
+                            .map(|(_, i)| i)
+                            .collect();
+                        retrieve::fuse(&w, &vec_order)
+                            .into_iter()
+                            .map(|(_, i)| i)
+                            .collect()
+                    }
+                }
+            };
+            let ids: Vec<&str> = order.iter().take(3).map(|&i| topics[i].id.as_str()).collect();
+            if ids.first() == Some(&r.best.as_str()) {
+                t1 += 1;
+            }
+            if ids.contains(&r.best.as_str()) {
+                t3 += 1;
+            }
+            if let Some(t) = topics.iter().find(|t| t.id == r.best) {
+                let own = chat::topic_sources(t, &d.library.sources);
+                let hits = retrieve::passages(&r.q, &d.index, &d.words, &d.vectors, mode, &[]);
+                if let Some(h) = hits.first() {
+                    if own.contains(&d.passages[h.passage].source) {
+                        p1 += 1;
+                    }
+                }
+            }
+        }
+        rows.push((d.s(&format!("about.mode.{label}"), &[]), t1, t3, p1));
     }
-
-    #[test]
-    fn start_returns_the_start_screen_with_its_panel_and_hints() {
-        let v = json(&start(STRINGS, GLOSSARY));
-        assert_eq!(v["ok"]["screen"], "start");
-        assert_eq!(v["ok"]["title"], "T");
-        assert_eq!(v["ok"]["panels"][0]["id"], "intro");
-        assert_eq!(v["ok"]["panels"][0]["text"], "I");
-        assert_eq!(v["ok"]["hints"][0]["term"], "Spout");
-        assert_eq!(v["ok"]["hints"][0]["definition"], "Where slush comes out.");
-    }
-
-    #[test]
-    fn start_wraps_a_bad_strings_file_in_error() {
-        assert_eq!(
-            start(r#"{"title": "", "intro": "I"}"#, ""),
-            r#"{"error":"The strings file has an empty \"title\"."}"#
-        );
-    }
-
-    #[test]
-    fn start_wraps_a_bad_glossary_in_error() {
-        let v = json(&start(STRINGS, "### Spout\n"));
-        assert_eq!(v["error"], "The glossary entry \"Spout\" has no definition.");
-    }
-
-    #[test]
-    fn act_goes_through_the_one_door() {
-        let first = json(&start(STRINGS, ""));
-        let state = first["ok"]["state"].to_string();
-        let v = json(&act(&state, "", "screen.show", "start"));
-        assert_eq!(v["ok"]["screen"], "start");
-    }
-
-    #[test]
-    fn act_refuses_an_unknown_action_and_screen_by_name() {
-        let first = json(&start(STRINGS, ""));
-        let state = first["ok"]["state"].to_string();
-        let v = json(&act(&state, "", "screen.jump", "start"));
-        assert_eq!(v["error"], "Unknown action \"screen.jump\".");
-        let v = json(&act(&state, "", "screen.show", "nowhere"));
-        assert_eq!(v["error"], "There is no screen \"nowhere\".");
+    Scores {
+        count: d.blind.requests.len(),
+        rows,
     }
 }

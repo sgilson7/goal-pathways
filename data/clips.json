@@ -1,0 +1,329 @@
+{
+  "_about": "The Manim clips (P12, GP-Q24 A): each one's words, shown beside it and alone under reduced motion, its rendered file under media/ and its still. `file` stays empty until the clip is rendered; the page then shows the words alone.",
+  "clips": [
+    {
+      "id": "kept",
+      "words": "The card slides right into your path.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "skipped",
+      "words": "The card slides left, out of the deck.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "deck-investing",
+      "words": "A new deck: Investing.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "deck-education",
+      "words": "A new deck: Education.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "deck-money",
+      "words": "A new deck: Managing money.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "deck-jobs",
+      "words": "A new deck: Job opportunities.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "path-built",
+      "words": "The cards you kept fold into one path, each step once.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "source-open",
+      "words": "The source opens at the passage the SI quoted.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-inv-learn",
+      "words": "The card arrives: Learn the big ideas first.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-inv-start",
+      "words": "The card arrives: Open an account and start small.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-inv-roth",
+      "words": "The card arrives: Put job money in a Roth IRA.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-inv-spread",
+      "words": "The card arrives: Spread it out and keep it balanced.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-inv-not-yet",
+      "words": "The card arrives: Save first, invest later.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-edu-fafsa",
+      "words": "The card arrives: Apply for aid with the FAFSA.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-edu-scholar",
+      "words": "The card arrives: Hunt for scholarships.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-edu-cost",
+      "words": "The card arrives: Know what college will cost.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-edu-529",
+      "words": "The card arrives: Save for school in an NC 529.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-edu-learn",
+      "words": "The card arrives: Learn money skills when they count.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-mon-budget",
+      "words": "The card arrives: Make a budget.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-mon-bank",
+      "words": "The card arrives: Open a bank account.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-mon-credit",
+      "words": "The card arrives: Build credit with care.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-mon-emergency",
+      "words": "The card arrives: Build an emergency fund.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-job-rules",
+      "words": "The card arrives: Find a job you're allowed to do.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-job-pay",
+      "words": "The card arrives: Know your pay and taxes.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-job-apprentice",
+      "words": "The card arrives: Earn while you learn.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-job-business",
+      "words": "The card arrives: Start a small business.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "card-job-first-gig",
+      "words": "The card arrives: Earn with small gigs.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-index-funds",
+      "words": "The path rebuilds around Index funds.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-etfs",
+      "words": "The path rebuilds around ETFs.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-compound-interest",
+      "words": "The path rebuilds around Compound interest.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-fees",
+      "words": "The path rebuilds around Fees.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-brokerage",
+      "words": "The path rebuilds around Opening an investing account.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-roth",
+      "words": "The path rebuilds around Roth IRAs.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-fafsa",
+      "words": "The path rebuilds around The FAFSA.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-scholarships",
+      "words": "The path rebuilds around Scholarships and grants.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-college-cost",
+      "words": "The path rebuilds around Paying for college.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-nc529",
+      "words": "The path rebuilds around Saving for school (NC 529).",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-education-pays",
+      "words": "The path rebuilds around Does more school pay.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-budget",
+      "words": "The path rebuilds around Budgets.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-bank",
+      "words": "The path rebuilds around Bank accounts.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-credit",
+      "words": "The path rebuilds around Credit reports and scores.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-emergency",
+      "words": "The path rebuilds around Emergency funds.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-insurance",
+      "words": "The path rebuilds around Is my money insured.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-work-rules",
+      "words": "The path rebuilds around Jobs at your age.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-work-permit",
+      "words": "The path rebuilds around Work permits in North Carolina.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-pay",
+      "words": "The path rebuilds around Pay and the minimum wage.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-job-taxes",
+      "words": "The path rebuilds around Taxes on what you earn.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-apprenticeship",
+      "words": "The path rebuilds around Apprenticeships.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "topic-business",
+      "words": "The path rebuilds around Starting a business.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "explain-compound",
+      "words": "Compound interest: each year's interest is added on, and the next year's interest counts it too.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "explain-index",
+      "words": "An index fund holds every investment in its index, a slice of each.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "explain-fees",
+      "words": "A yearly fee takes a slice every year, and what that slice would have earned.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "explain-budget",
+      "words": "A budget sends what comes in to needs, wants and savings.",
+      "file": "",
+      "still": ""
+    },
+    {
+      "id": "explain-search",
+      "words": "The SI scores each passage two ways, by shared words and by embeddings, and puts the two rankings together.",
+      "file": "",
+      "still": ""
+    }
+  ]
+}

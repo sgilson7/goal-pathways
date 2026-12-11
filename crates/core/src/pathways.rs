@@ -54,8 +54,14 @@ pub fn decks(all: &[Pathway], deck_ids: &[String], a: &Answers) -> Vec<Deck> {
         let fitting: Vec<usize> = (0..all.len())
             .filter(|&k| all[k].deck == id && fits(&all[k], a))
             .collect();
-        let matched = fitting.iter().copied().filter(|&k| all[k].experience.contains(&a.experience));
-        let others = fitting.iter().copied().filter(|&k| !all[k].experience.contains(&a.experience));
+        let matched = fitting
+            .iter()
+            .copied()
+            .filter(|&k| all[k].experience.contains(&a.experience));
+        let others = fitting
+            .iter()
+            .copied()
+            .filter(|&k| !all[k].experience.contains(&a.experience));
         let chosen: Vec<usize> = matched.chain(others).take(MAX_PER_DECK).collect();
         if !chosen.is_empty() {
             out.push(Deck { id, pathways: chosen });
@@ -188,9 +194,15 @@ mod tests {
 
     #[test]
     fn investing_goes_first_only_when_it_is_a_goal() {
-        let ids: Vec<String> = ["investing", "education", "money", "jobs"].iter().map(|s| s.to_string()).collect();
+        let ids: Vec<String> = ["investing", "education", "money", "jobs"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
         assert_eq!(deck_order(&ids, &answers(&["investing"]))[0], "investing");
-        assert_eq!(deck_order(&ids, &answers(&["money"])), vec!["education", "money", "jobs", "investing"]);
+        assert_eq!(
+            deck_order(&ids, &answers(&["money"])),
+            vec!["education", "money", "jobs", "investing"]
+        );
     }
 
     #[test]
@@ -203,7 +215,13 @@ mod tests {
             })
             .collect();
         let d = decks(&all, &["money".into()], &answers(&["money"]));
-        assert_eq!(d, vec![Deck { id: "money".into(), pathways: vec![3, 5, 0, 1] }]);
+        assert_eq!(
+            d,
+            vec![Deck {
+                id: "money".into(),
+                pathways: vec![3, 5, 0, 1]
+            }]
+        );
     }
 
     #[test]
@@ -238,8 +256,18 @@ mod tests {
         // (2,0,0,1), b1 (1,1,0,0), shared from B (0,1,0,1), b2 (0,1,0,2).
         // Sorted: a1, shared(B), b2, b1, shared(A) -> shared once.
         let all = vec![
-            pathway("A", "investing", &["new"], vec![step("a1", "first"), step("shared", "later")]),
-            pathway("B", "money", &["new"], vec![step("b1", "soon"), step("shared", "first"), step("b2", "first")]),
+            pathway(
+                "A",
+                "investing",
+                &["new"],
+                vec![step("a1", "first"), step("shared", "later")],
+            ),
+            pathway(
+                "B",
+                "money",
+                &["new"],
+                vec![step("b1", "soon"), step("shared", "first"), step("b2", "first")],
+            ),
             pathway("C", "money", &["new"], vec![step("c1", "first")]),
         ];
         let a = answers(&["investing"]);
@@ -260,7 +288,12 @@ mod tests {
 
     #[test]
     fn a_topics_steps_go_first_and_are_not_repeated() {
-        let all = vec![pathway("A", "money", &["new"], vec![step("a1", "first"), step("t1", "later")])];
+        let all = vec![pathway(
+            "A",
+            "money",
+            &["new"],
+            vec![step("a1", "first"), step("t1", "later")],
+        )];
         let a = answers(&["money"]);
         let d = decks(&all, &["money".into()], &a);
         let topic = vec![step("t1", "first"), step("t2", "first")];

@@ -50,8 +50,10 @@ const NOT_OUR_WORDS: &[(&str, &str)] = &[
     ),
 ];
 
-/// Keys whose strings are a source's own words, quoted, wherever they are.
-const QUOTED_KEYS: &[&str] = &["quote"];
+/// Keys whose strings are someone else's words, quoted, wherever they are:
+/// a source's (`quote`) and the challenge's scoring guide (`rubric`, checked
+/// against it by tools/review/crosswalk.py).
+const QUOTED_KEYS: &[&str] = &["quote", "rubric"];
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
