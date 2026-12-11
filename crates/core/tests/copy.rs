@@ -18,7 +18,40 @@ use std::path::{Path, PathBuf};
 use tool_core::glossary;
 
 /// (file name, word, reason): a ruled-out word that is right in one file.
-const ALLOWED: &[(&str, &str, &str)] = &[];
+const ALLOWED: &[(&str, &str, &str)] = &[
+    (
+        "data/about.json",
+        "financial advisor",
+        "the page about the SI says plainly that it isn't one (GP-16)",
+    ),
+    (
+        "data/about.json",
+        "internet",
+        "the page about the SI says it doesn't search the internet (GP-16)",
+    ),
+];
+
+/// (file name, reason): data files whose strings are not this app's words.
+/// They are still checked elsewhere: the sources and quotes by
+/// `scripts/library_check.py` against the saved copies, the blind set by
+/// the rule that it is never edited (GP-12).
+const NOT_OUR_WORDS: &[(&str, &str)] = &[
+    (
+        "data/sources.json",
+        "each source's saved text, in its publisher's own words (GP-5)",
+    ),
+    (
+        "data/embed.json",
+        "the embedding's word list, which holds every word of the library",
+    ),
+    (
+        "data/blind.json",
+        "the blind request set, in its writer's words, never shown and never edited (GP-12)",
+    ),
+];
+
+/// Keys whose strings are a source's own words, quoted, wherever they are.
+const QUOTED_KEYS: &[&str] = &["quote"];
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
@@ -63,7 +96,7 @@ fn strings_in(value: &serde_json::Value, at: &str, out: &mut Vec<(String, String
         }
         serde_json::Value::Object(map) => {
             for (k, v) in map {
-                if !k.starts_with('_') {
+                if !k.starts_with('_') && !QUOTED_KEYS.contains(&k.as_str()) {
                     strings_in(v, &format!("{at}.{k}"), out);
                 }
             }
@@ -80,6 +113,9 @@ fn reader_strings() -> Vec<(String, String)> {
         let value: serde_json::Value =
             serde_json::from_str(&text).unwrap_or_else(|e| panic!("{} is not JSON: {e}", path.display()));
         let name = path.strip_prefix(root()).unwrap_or(&path).display().to_string();
+        if NOT_OUR_WORDS.iter().any(|(file, _)| name == *file) {
+            continue;
+        }
         strings_in(&value, &name, &mut out);
     }
     out

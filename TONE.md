@@ -13,6 +13,10 @@ The rules every reader-visible string follows: the text in `data/`, the definiti
 7. **Colour is never the only cue.** No string names a thing by its colour alone.
 8. **No hype and no stock phrasing.** The lists below are the ones a test can check. Lists of three written for rhythm, slogans and closing flourishes are for the reviewer.
 
+## Playful and plain (E5)
+
+The email asks for an app that's playful, so the user trusts it, and clear and modern, so the user isn't confused. Playful here means short, friendly lines in the second person, contractions, and small jokes about the app itself, never about the user or about money. It never means an exclamation mark, a promise or hype. A line about investing always sits beside its source and the line that any investment can lose value (GP-7).
+
 ## Word lists for the lint
 
 Phrases on these lists fail `no_text_uses_a_phrase_the_tone_file_rules_out`. Add a project's own phrases at the end. A phrase that is right in one file goes in `ALLOWED` in `copy.rs` with its reason.
@@ -57,4 +61,34 @@ Filler:
 Exclamation:
 
 - !
+Money promises (GP-7, E10). A string never promises a money result:
+
+- guaranteed
+- guarantee
+- risk-free
+- risk free
+- no risk
+- get rich
+- can't lose
+- cannot lose
+- sure thing
+- double your money
+- beat the market
+- easy money
+
+Picks (GP-7 as GP-Q20 B rewrote it). A string never tells the reader to buy a particular investment, never ranks one, and never calls one safe:
+
+- you should buy
+- you should invest in
+- buy this
+- best stock
+- best fund
+- best ETF
+- top pick
+- safe investment
+- safe ETF
+- safe ETFs
+- safe fund
+- safe stock
+- safe bet
 <!-- lint:end -->

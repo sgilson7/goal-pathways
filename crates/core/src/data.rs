@@ -1,0 +1,302 @@
+//! The data files the core reads, as types. The page fetches each file and
+//! hands the texts to the core in one bundle (`Bundle`); the core parses and
+//! checks them before the first screen. Nothing here decides anything.
+
+use std::collections::BTreeMap;
+
+use serde::{Deserialize, Serialize};
+
+/// The texts of every data file, keyed by name, as the page fetched them.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Bundle {
+    pub strings: String,
+    pub intake: String,
+    pub zip3: String,
+    pub library: String,
+    pub sources: String,
+    pub pathways: String,
+    pub topics: String,
+    pub words: String,
+    pub embed: String,
+    pub about: String,
+    pub blind: String,
+    pub clips: String,
+    pub criteria: String,
+}
+
+// ---- intake.json ----
+
+/// One choice in a question: the value the core keeps and the label shown.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Choice {
+    pub id: String,
+    pub label: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct IntakeData {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub goals: Vec<Choice>,
+    pub time_frames: Vec<Choice>,
+    pub experience: Vec<Choice>,
+    pub decks: Vec<Choice>,
+    pub when: Vec<Choice>,
+}
+
+// ---- zip3.json ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Zip3 {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    /// [first, last, state]: zip codes whose first three digits fall in
+    /// first..=last belong to the state.
+    pub ranges: Vec<(u32, u32, String)>,
+    /// State code to the state's name.
+    pub names: BTreeMap<String, String>,
+}
+
+// ---- library.json and sources.json ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Source {
+    pub id: String,
+    pub kind: String,
+    pub url: String,
+    pub publisher: String,
+    pub title: String,
+    pub year: u32,
+    pub read: String,
+    pub licence: String,
+    pub quote: String,
+    pub goals: Vec<String>,
+    pub deck: String,
+    pub ages: (u32, u32),
+    pub experience: Vec<String>,
+    pub state: String,
+    pub draft: bool,
+    #[serde(default)]
+    pub cut: Vec<(String, Option<String>)>,
+    #[serde(default)]
+    pub drop: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Library {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub checked: String,
+    pub sources: Vec<Source>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SourceTexts {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub texts: BTreeMap<String, String>,
+}
+
+// ---- pathways.json ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Step {
+    pub id: String,
+    pub text: String,
+    /// The library id the step cites (GP-4).
+    pub cite: String,
+    /// When in the path the step comes: an id from intake.json's `when`.
+    pub when: String,
+    /// Who has to help someone under the adult age, or empty (GP-6).
+    #[serde(default)]
+    pub helper: String,
+    /// A step that teaches an idea rather than asks for an act.
+    #[serde(default)]
+    pub explainer: bool,
+    /// Shown only to someone whose zip code is in this state.
+    #[serde(default)]
+    pub state: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Pathway {
+    pub id: String,
+    pub deck: String,
+    pub title: String,
+    pub blurb: String,
+    pub goals: Vec<String>,
+    pub ages: (u32, u32),
+    pub time_frames: Vec<String>,
+    pub experience: Vec<String>,
+    #[serde(default)]
+    pub state: String,
+    /// The pathway fits only someone with at least this much money, in cents.
+    #[serde(default)]
+    pub min_cents: u64,
+    /// ...and at most this much, in cents (0: no ceiling).
+    #[serde(default)]
+    pub max_cents: u64,
+    pub steps: Vec<Step>,
+    /// A clip id from clips.json shown as the card arrives, or empty.
+    #[serde(default)]
+    pub clip: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Pathways {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    /// Named ETF examples (GP-7 as GP-Q20 B rewrote it): the same for every
+    /// user. Empty until Sam chooses them (R2.7, GP-Q27).
+    pub examples: Vec<Example>,
+    pub pathways: Vec<Pathway>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Example {
+    pub name: String,
+    pub what: String,
+    pub cite: String,
+}
+
+// ---- topics.json ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Topic {
+    pub id: String,
+    pub deck: String,
+    pub title: String,
+    /// The words people use for the topic, ranked with the title.
+    pub text: String,
+    /// The explainer steps that go first when the path is rebuilt.
+    pub steps: Vec<Step>,
+    #[serde(default)]
+    pub clip: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Topics {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub topics: Vec<Topic>,
+}
+
+// ---- words.json (M.A.T.H. Happens' kidwords.json, cut to what ranks) ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Words {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub stop: Vec<String>,
+    pub same: BTreeMap<String, String>,
+}
+
+// ---- embed.json ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EmbedData {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub model: String,
+    pub licence: String,
+    pub dims: usize,
+    pub scale: i64,
+    /// Each word, then its vector as whole numbers separated by spaces.
+    pub words: Vec<(String, String)>,
+}
+
+// ---- blind.json ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BlindRequest {
+    pub q: String,
+    /// The topic id the writer meant.
+    pub best: String,
+    /// The deck the writer meant.
+    pub deck: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Blind {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub requests: Vec<BlindRequest>,
+}
+
+// ---- about.json ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AboutSection {
+    pub heading: String,
+    pub text: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct About {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub sections: Vec<AboutSection>,
+}
+
+// ---- clips.json ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Clip {
+    pub id: String,
+    /// The words shown beside the clip, and alone under reduced motion.
+    pub words: String,
+    /// The rendered file under media/, or empty until it is rendered.
+    pub file: String,
+    /// The still shown under reduced motion.
+    pub still: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Clips {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub clips: Vec<Clip>,
+}
+
+// ---- criteria.json ----
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Criterion {
+    pub id: String,
+    pub name: String,
+    pub points: u32,
+    pub rubric: String,
+    pub evidence: Vec<String>,
+    pub gap: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Criteria {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub track: String,
+    pub criteria: Vec<Criterion>,
+}

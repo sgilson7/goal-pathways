@@ -9,5 +9,12 @@
 //! describes. Keep `api.rs` as the one door the shim calls through.
 
 pub mod api;
+pub mod data;
+pub mod embed;
 pub mod glossary;
+pub mod intake;
+pub mod library;
 pub mod page;
+pub mod pathways;
+pub mod rank;
+pub mod retrieve;
