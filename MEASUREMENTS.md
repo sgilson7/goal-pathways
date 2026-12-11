@@ -15,3 +15,15 @@ The state measured rather than recalled, so later changes can be compared with i
 ## Not measured
 
 Devices, browsers and conditions no measurement here covers.
+
+## First slice, core and page (2026-12-11)
+
+| Measure | Value | How |
+| --- | --- | --- |
+| Core tests | all pass, 15 of 15 planted breaks caught | `cargo test`, `scripts/break_tests.py` |
+| check.sh | passed in Chromium, Firefox and WebKit | `notes/runs/20261211-105748-check.sh-.log` |
+| WebAssembly | 697 KB (170 KB at the baseline: serde over the bundle, retrieval and embeddings) | `scripts/build.sh` |
+| `data/embed.json` | 3,576 KB, 9,917 words by 64 | `tools/embed/build.py` |
+| Blind set, topic first (of 88) | word match 66, embeddings 60, both 68 | `cargo test --test app probe -- --nocapture` |
+| Blind set, topic in top three | 79, 78, 82 | same |
+| Blind set, passage from the topic's sources first | 48, 39, 45 | same |

@@ -19,14 +19,20 @@ export function keepRefused(text) {
   try { localStorage.setItem(key + ":refused", text); } catch (e) { /* the file offer below still works */ }
 }
 
+// Goal Pathways: "Forget the kept copy" takes the save away (GP-Q6 B).
+export function forget() {
+  try { localStorage.removeItem(key); } catch (e) { /* nothing was kept */ }
+}
+
 export function refused() {
   try { return localStorage.getItem(key + ":refused") || ""; } catch (e) { return ""; }
 }
 
 // The long-term copy: a file the player keeps, and can load on any device.
-export function saveFile(name, text) {
+// Goal Pathways: the file's type comes from the core (the plan is text).
+export function saveFile(name, text, kind) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  a.href = URL.createObjectURL(new Blob([text], { type: kind || "application/json" }));
   a.download = name;
   a.click();
   URL.revokeObjectURL(a.href);

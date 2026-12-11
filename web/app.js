@@ -1,25 +1,27 @@
 // The page draws what the core returns and decides nothing.
 //
-// The core describes the screen (its name, panels, actions and the
-// glossary's definitions), and this file builds the DOM from that
-// description without knowing what any panel means. Every button sends its
-// action name and value back through `act`, the core's one door for
-// settings, screens and flags. (After Peter's Mandible.)
-import init, { start, act } from "./pkg/tool_shim.js";
+// The core describes the screen (its tabs, panels, fields, cards, chat and
+// the glossary's definitions), and this file builds the DOM from that
+// description. Every button, key, swipe and keystroke goes back through
+// `app.act(name, value)`, the core's one door. What to store, download,
+// print, play or focus also comes from the core. (After Peter's Mandible.)
+import init, { App } from "./pkg/tool_shim.js";
+import * as store from "./save/store.js";
 
 const el = (id) => document.getElementById(id);
-const make = (tag, text) => {
+const make = (tag, text, cls) => {
   const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
+  if (text !== undefined && text !== null) node.textContent = text;
+  if (cls) node.className = cls;
   return node;
 };
 
-let state = null;
-let glossary = "";
+let app = null;
+let ui = null;
 let hints = [];
 
-function call(fn, ...args) {
-  return JSON.parse(fn(...args));
+function send(name, value) {
+  draw(JSON.parse(app.act(name, value === undefined ? "" : value)));
 }
 
 // A label whose text is a glossary term shows the definition on hover.
@@ -31,17 +33,187 @@ function mark(node) {
   }
 }
 
+function button(a, cls) {
+  if (a.name === "link") {
+    // Leaves the app only on a tap, with no referrer (GP-Q23 A).
+    const link = make("a", a.label, cls || "button");
+    link.href = a.value;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.referrerPolicy = "no-referrer";
+    return link;
+  }
+  const b = make("button", a.label, cls);
+  b.type = "button";
+  b.disabled = !a.enabled;
+  b.dataset.action = a.name;
+  if (a.current) b.setAttribute("aria-current", "page");
+  b.addEventListener("click", () => send(a.name, a.value));
+  return b;
+}
+
+function field(f) {
+  const box = make("div", null, "field");
+  box.id = "field-" + f.id;
+  const label = make(f.kind === "text" ? "label" : "p", f.label, "label");
+  box.append(label);
+  if (f.kind === "text") {
+    const input = make("input");
+    input.id = "input-" + f.id;
+    label.htmlFor = input.id;
+    input.value = f.value || "";
+    input.autocomplete = "off";
+    if (f.inputmode) input.inputMode = f.inputmode;
+    input.addEventListener("input", () => send(f.action, input.value));
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") send("intake.done", "");
+    });
+    box.append(input);
+  } else {
+    const group = make("div", null, "options");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", f.label);
+    f.options.forEach((o) => {
+      const b = make("button", o.label, "option");
+      b.type = "button";
+      b.id = "option-" + f.id + "-" + o.value;
+      b.setAttribute("aria-pressed", o.on ? "true" : "false");
+      b.addEventListener("click", () => send(f.action, o.value));
+      group.append(b);
+    });
+    box.append(group);
+  }
+  if (f.hint) box.append(make("p", f.hint, "hint"));
+  if (f.error) {
+    const err = make("p", f.error, "error");
+    err.setAttribute("role", "alert");
+    box.append(err);
+  }
+  return box;
+}
+
+function item(it) {
+  const li = make("li", null, "item " + it.kind);
+  li.id = it.id;
+  if (it.done) li.classList.add("done");
+  if (it.badge) li.append(make("span", it.badge, "badge"));
+  if (it.heading) li.append(make(it.kind === "group" ? "h3" : "strong", it.heading, "item-heading"));
+  if (it.text) li.append(make("p", it.text, "item-text"));
+  if (it.quote) li.append(make("blockquote", it.quote));
+  if (it.helper) li.append(make("p", it.helper, "helper"));
+  if (it.cite) li.append(make("p", it.cite, "cite"));
+  if (it.note) li.append(make("p", it.note, "note"));
+  if (it.actions && it.actions.length) {
+    const row = make("div", null, "row");
+    it.actions.forEach((a) => row.append(button(a, "small")));
+    li.append(row);
+  }
+  return li;
+}
+
+function clipBox(c) {
+  const fig = make("figure", null, "clip");
+  if (c.file) {
+    const video = make("video");
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute("aria-hidden", "true");
+    video.dataset.src = c.file;
+    if (c.still) video.poster = c.still;
+    fig.append(video);
+  }
+  fig.append(make("figcaption", c.words));
+  return fig;
+}
+
+// Clips are fetched whole into a blob (Cyber Academy's lesson, R2.3). The
+// path is passed as a variable, so build.sh leaves it alone (R1.32).
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+function play(video) {
+  if (reduced.matches) return;
+  const path = video.dataset.src;
+  fetch(path)
+    .then((r) => r.blob())
+    .then((b) => {
+      video.src = URL.createObjectURL(b);
+      video.play().catch(() => {});
+    })
+    .catch(() => {});
+}
+
+function swipeable(card, swipe) {
+  let startX = null;
+  let dx = 0;
+  card.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, a")) return;
+    startX = e.clientX;
+    dx = 0;
+    card.setPointerCapture(e.pointerId);
+  });
+  card.addEventListener("pointermove", (e) => {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    card.style.transform = "translateX(" + dx + "px) rotate(" + dx / swipe.px + "deg)";
+  });
+  const end = () => {
+    if (startX === null) return;
+    startX = null;
+    card.style.transform = "";
+    if (dx > swipe.px) send(swipe.right, "");
+    else if (dx < -swipe.px) send(swipe.left, "");
+  };
+  card.addEventListener("pointerup", end);
+  card.addEventListener("pointercancel", end);
+}
+
 function panel(p) {
-  const box = make("section");
+  const box = make("section", null, "panel " + p.kind);
   box.id = p.id;
   if (p.heading) box.append(make("h2", p.heading));
-  if (p.text) box.append(make("p", p.text));
-  (p.actions || []).forEach((a) => {
-    const button = make("button", a.label);
-    button.disabled = !a.enabled;
-    button.addEventListener("click", () => draw(call(act, JSON.stringify(state), glossary, a.name, a.value)));
-    box.append(button);
-  });
+  if (p.text) box.append(make("p", p.text, "lead"));
+  (p.lines || []).forEach((l) => box.append(make("p", l, "line")));
+  if (p.clip) box.append(clipBox(p.clip));
+  if (p.fields) p.fields.forEach((f) => box.append(field(f)));
+  if (p.viewer) {
+    const pre = make("div", null, "viewer-text");
+    pre.id = "viewer-text";
+    pre.tabIndex = 0;
+    pre.append(document.createTextNode(p.viewer.before));
+    if (p.viewer.mark) {
+      const m = make("mark", p.viewer.mark);
+      m.id = "mark";
+      m.tabIndex = -1;
+      pre.append(m);
+    }
+    pre.append(document.createTextNode(p.viewer.after));
+    box.append(pre);
+  }
+  if (p.items && p.items.length) {
+    const list = make(p.kind === "chat" ? "ol" : "ul", null, "items");
+    if (p.kind === "chat") list.setAttribute("aria-live", "polite");
+    p.items.forEach((it) => list.append(item(it)));
+    box.append(list);
+  }
+  if (p.input) {
+    const row = make("div", null, "ask");
+    const input = make("input");
+    input.id = "ask";
+    input.placeholder = p.input.placeholder;
+    input.setAttribute("aria-label", p.input.label);
+    const go = make("button", p.input.button);
+    go.type = "button";
+    go.addEventListener("click", () => send(p.input.name, input.value));
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") send(p.input.name, input.value);
+    });
+    row.append(input, go);
+    box.append(row);
+  }
+  if (p.actions && p.actions.length) {
+    const row = make("div", null, "row actions");
+    p.actions.forEach((a) => row.append(button(a, a.name === "deck.keep" ? "keep" : a.name === "deck.skip" ? "skip" : "")));
+    box.append(row);
+  }
   return box;
 }
 
@@ -50,22 +222,98 @@ function draw(result) {
     el("message").textContent = result.error;
     return;
   }
-  const ui = result.ok;
-  state = ui.state;
+  const focusId = document.activeElement && document.activeElement.id;
+  const caret = document.activeElement && document.activeElement.selectionStart;
+  ui = result.ok;
   hints = ui.hints;
   document.title = ui.title;
   el("title").textContent = ui.title;
-  el("panels").replaceChildren(...ui.panels.map(panel));
-  document.querySelectorAll("#panels h2, #panels button").forEach(mark);
-  el("message").textContent = "";
+  el("tagline").textContent = ui.tagline;
+  el("nav").replaceChildren(...ui.nav.map((a) => button(a, "tab")));
+  const main = ui.panels.filter((p) => p.kind !== "chat").map(panel);
+  const side = ui.panels.filter((p) => p.kind === "chat").map(panel);
+  el("panels").replaceChildren(...main);
+  el("side").replaceChildren(...side);
+  el("side").hidden = side.length === 0;
+  document.querySelectorAll("#panels h2, #panels button, #panels .badge").forEach(mark);
+  el("message").textContent = ui.message || "";
   document.body.dataset.screen = ui.screen;
+  const card = el("card");
+  if (card && ui.swipe) swipeable(card, ui.swipe);
+  document.querySelectorAll("#panels video").forEach(play);
+  showClip(ui.clip);
+  if (ui.download) store.saveFile(ui.download.name, ui.download.text, ui.download.kind);
+  if (ui.store) store.write(ui.store);
+  if (ui.forget) store.forget();
+  if (ui.keep_refused) store.keepRefused(ui.keep_refused);
+  if (ui.print) window.print();
+  // Keep typing where it was: the form is drawn again on every keystroke.
+  const again = focusId && el(focusId);
+  if (again && !ui.focus) {
+    again.focus();
+    if (caret !== null && caret !== undefined && again.setSelectionRange) again.setSelectionRange(caret, caret);
+  } else if (ui.focus) {
+    const target = el(ui.focus);
+    if (target) {
+      if (!target.hasAttribute("tabindex") && !/^(INPUT|BUTTON|A)$/.test(target.tagName)) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "nearest", behavior: reduced.matches ? "auto" : "smooth" });
+    }
+  }
 }
+
+// A clip the core asks for plays once over the screen; its words show in a
+// status line, and alone under reduced motion (GP-Q24 A).
+function showClip(c) {
+  const box = el("clip");
+  box.hidden = !c;
+  if (!c) return;
+  box.replaceChildren(clipBox(c));
+  box.hidden = false;
+  const video = box.querySelector("video");
+  if (video) {
+    video.addEventListener("ended", () => (box.hidden = true));
+    play(video);
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!ui || !ui.keys) return;
+  if (e.target.closest && e.target.closest("input, textarea")) return;
+  const k = ui.keys.find((x) => x.key === e.key);
+  if (k) {
+    e.preventDefault();
+    send(k.name, k.value);
+  }
+});
 
 async function main() {
   await init();
-  const strings = await (await fetch("data/strings.json")).text();
-  glossary = await (await fetch("data/glossary.md")).text();
-  draw(call(start, strings, glossary));
+  const names = ["strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about", "blind", "clips", "criteria", "look"];
+  const texts = await Promise.all([
+    fetch("data/strings.json"),
+    fetch("data/intake.json"),
+    fetch("data/zip3.json"),
+    fetch("data/library.json"),
+    fetch("data/sources.json"),
+    fetch("data/pathways.json"),
+    fetch("data/topics.json"),
+    fetch("data/words.json"),
+    fetch("data/embed.json"),
+    fetch("data/about.json"),
+    fetch("data/blind.json"),
+    fetch("data/clips.json"),
+    fetch("data/criteria.json"),
+    fetch("data/look.json"),
+  ].map((p) => p.then((r) => r.text())));
+  const bundle = {};
+  names.forEach((n, k) => (bundle[n] = texts[k]));
+  const glossary = await (await fetch("data/glossary.md")).text();
+  app = new App(JSON.stringify(bundle), glossary);
+  draw(JSON.parse(app.ui()));
+  const kept = store.read();
+  if (kept) send("save.load", kept);
+  el("clip").addEventListener("click", () => (el("clip").hidden = true));
   document.body.dataset.ready = "true";
 }
 

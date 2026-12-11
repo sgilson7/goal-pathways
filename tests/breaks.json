@@ -1,16 +1,107 @@
 [
-  {
-    "name": "an empty title is refused",
-    "file": "crates/core/src/page.rs",
-    "find": "if strings.title.trim().is_empty() {",
-    "replace": "if false {",
-    "test": "an_empty_title_is_rejected_by_name"
-  },
-  {
-    "name": "an unknown action is refused",
-    "file": "crates/core/src/api.rs",
-    "find": "other => return Err(format!(\"Unknown action \\\"{other}\\\".\")),",
-    "replace": "_ => {}",
-    "test": "act_refuses_an_unknown_action"
-  }
+ {
+  "name": "an unknown action is refused",
+  "file": "crates/core/src/api.rs",
+  "find": "other => return Err(format!(\"Unknown action \\\"{other}\\\".\")),",
+  "replace": "_ => {}",
+  "test": "an_unknown_screen_and_action_are_refused_by_name"
+ },
+ {
+  "name": "a source read over a year before the check fails",
+  "file": "crates/core/src/library.rs",
+  "find": "Some(r) if checked - r > MAX_AGE_DAYS => out.push(format!(",
+  "replace": "Some(r) if checked - r > MAX_AGE_DAYS * 9 => out.push(format!(",
+  "test": "a_source_read_more_than_a_year_before_the_check_fails"
+ },
+ {
+  "name": "a quote missing from its saved copy fails",
+  "file": "crates/core/src/library.rs",
+  "find": "Some(t) if !t.contains(&s.quote) =>",
+  "replace": "Some(t) if t.is_empty() =>",
+  "test": "a_quote_missing_from_its_saved_copy_fails"
+ },
+ {
+  "name": "investing goes first only as a goal",
+  "file": "crates/core/src/pathways.rs",
+  "find": "if a.goals.iter().any(|g| g == INVESTING) {",
+  "replace": "if true {",
+  "test": "investing_goes_first_only_when_it_is_a_goal"
+ },
+ {
+  "name": "helpers show under 18 only (unit)",
+  "file": "crates/core/src/pathways.rs",
+  "find": "a.age < ADULT_AGE && !s.helper.is_empty()",
+  "replace": "!s.helper.is_empty()",
+  "test": "a_states_steps_show_only_in_that_state_and_helpers_only_under_eighteen"
+ },
+ {
+  "name": "helpers show under 18 only (app)",
+  "file": "crates/core/src/api.rs",
+  "find": "Some(a) if pathways::shows_helper(s, a) => {",
+  "replace": "Some(_) => {",
+  "test": "helper_notes_show_under_eighteen_only"
+ },
+ {
+  "name": "a state's steps show only in that state",
+  "file": "crates/core/src/pathways.rs",
+  "find": ".filter(|s| s.state.is_empty() || s.state == a.state)",
+  "replace": ".filter(|_| true)",
+  "test": "a_states_steps_show_only_in_that_state_and_helpers_only_under_eighteen"
+ },
+ {
+  "name": "a shared step is listed once",
+  "file": "crates/core/src/pathways.rs",
+  "find": "        if !out.iter().any(|o| o.step.id == ps.step.id) {\n            out.push(ps);",
+  "replace": "        if true {\n            out.push(ps);",
+  "test": "combining_worked_by_hand"
+ },
+ {
+  "name": "the zip code is dropped after it gives a state",
+  "file": "crates/core/src/api.rs",
+  "find": "self.state.typed.zip.clear();",
+  "replace": "{}",
+  "test": "the_zip_code_is_dropped_once_it_gives_a_state"
+ },
+ {
+  "name": "cents take two digits at most",
+  "file": "crates/core/src/intake.rs",
+  "find": "if frac.len() > 2 {",
+  "replace": "if frac.len() > 3 {",
+  "test": "money_is_read_to_whole_cents"
+ },
+ {
+  "name": "rank fusion uses k = 60",
+  "file": "crates/core/src/retrieve.rs",
+  "find": "1_000_000 / (FUSE_K + r as i64 + 1)",
+  "replace": "1_000_000 / (FUSE_K + r as i64 + 2)",
+  "test": "rank_fusion_worked_by_hand"
+ },
+ {
+  "name": "the path says any investment can lose value",
+  "file": "crates/core/src/api.rs",
+  "find": "let mut lines = vec![d.s(\"path.lose\", &[])];",
+  "replace": "let mut lines: Vec<String> = vec![];",
+  "test": "the_named_examples_are_the_same_for_any_answers"
+ },
+ {
+  "name": "a clip shows only once rendered",
+  "file": "crates/core/src/api.rs",
+  "find": "c.id == id && !c.file.is_empty()",
+  "replace": "c.id == id",
+  "test": "a_clip_shows_only_once_it_is_rendered"
+ },
+ {
+  "name": "a promise word in a string is caught",
+  "file": "data/strings.json",
+  "find": "\"path.lose\": \"Any investment can lose value.",
+  "replace": "\"path.lose\": \"Guaranteed: any investment can lose value.",
+  "test": "no_text_uses_a_phrase_the_tone_file_rules_out"
+ },
+ {
+  "name": "the plan file names helpers under 18 only",
+  "file": "crates/core/src/api.rs",
+  "find": "is_some_and(|a| pathways::shows_helper(&p.step, a))",
+  "replace": "is_some()",
+  "test": "the_plan_file_names_helpers_under_eighteen_only"
+ }
 ]

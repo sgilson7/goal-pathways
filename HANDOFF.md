@@ -41,6 +41,9 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R2.4: confirm the licence of each scholarly work and of the embedding table before either ships (GP-Q18, GP-Q22).
 - R2.7: choose the broad index ETFs the app names as examples (GP-Q20 B).
 - R2.8: confirm with the team's Supervising Adult that you building the app fits Track II (GP-Q26 A).
+- R3.3: check `data/zip3.json`'s state ranges against a USPS list; I wrote them from memory.
+- R3.6: confirm the embedding model's MIT licence (minishlab/potion-base-2M) in `LICENSES.md`.
+- R3.11: the Criteria tab's rows the team writes: relevance, the narrative, the media.
 
 ## Mistakes so far
 

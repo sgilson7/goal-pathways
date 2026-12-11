@@ -1,24 +1,95 @@
+/* Goal Pathways. Presentation only: what to show and in what order is the
+   core's. Playful and plain (E5): rounded cards, one bright colour per action,
+   generous touch targets (44px, the mobile kit's floor). */
 :root {
-  --ink: #1d232a;
-  --paper: #ffffff;
-  --muted: #5a646e;
-  --accent: #9b1c1c;
+  --ink: #1b2330;
+  --paper: #fbfaf6;
+  --card: #ffffff;
+  --muted: #5b6574;
+  --line: #e3e0d6;
+  --keep: #1f7a4d;
+  --skip: #8a3b2e;
+  --accent: #2d5bd7;
+  --mark: #ffe58a;
+  --touch: 44px;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #e8eaed; --paper: #15181c; --muted: #a9b1ba; --accent: #f08c8c; }
+  :root { --ink: #eceff3; --paper: #14171c; --card: #1d2128; --muted: #a8b0bc; --line: #2e333c;
+          --keep: #5fd39a; --skip: #f09a87; --accent: #8fb0ff; --mark: #6b5a12; }
 }
 * { box-sizing: border-box; }
-/* A display rule elsewhere must not show what the page hid. */
 [hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font: 1rem/1.5 system-ui, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-main { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem; }
-h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
-#message:not(:empty) { color: var(--accent); }
-section { margin: 0 0 1rem; }
-button { font: inherit; padding: 0.3rem 0.8rem; margin: 0 0.5rem 0.5rem 0; }
+header { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1rem 0.5rem; }
+h1 { font-size: 1.7rem; margin: 0; letter-spacing: -0.01em; }
+#tagline { margin: 0.2rem 0 0.8rem; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.layout { max-width: 72rem; margin: 0 auto; padding: 0.5rem 1rem 3rem; display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr) 22rem; } }
+.layout:has(#side[hidden]) { grid-template-columns: minmax(0, 1fr); }
+button, .button {
+  font: inherit; min-height: var(--touch); padding: 0.45rem 1rem; border-radius: 999px;
+  border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tab[aria-current="page"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1.2rem; margin: 0 0 1rem; }
+.panel h2 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+.lead { margin: 0 0 0.8rem; color: var(--muted); }
+.line { margin: 0 0 0.6rem; }
+.field { margin: 0 0 1rem; }
+.label { display: block; font-weight: 600; margin: 0 0 0.3rem; }
+.field input, .ask input {
+  font: inherit; min-height: var(--touch); width: 100%; max-width: 20rem; padding: 0.4rem 0.7rem;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink);
+}
+.hint { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.error { margin: 0.3rem 0 0; color: var(--skip); font-weight: 600; }
+.options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.option[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.actions { margin-top: 0.8rem; }
+.keep { background: var(--keep); color: var(--paper); border-color: var(--keep); font-weight: 700; }
+.skip { color: var(--skip); border-color: var(--skip); font-weight: 700; }
+.small { min-height: var(--touch); padding: 0.3rem 0.8rem; font-size: 0.92rem; }
+#card { touch-action: pan-y; user-select: none; transition: transform 0.18s ease; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08); }
+.items { list-style: none; padding: 0; margin: 0; }
+.item { padding: 0.65rem 0; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; }
+.item p { margin: 0.2rem 0; }
+.item.done .item-text { text-decoration: line-through; color: var(--muted); }
+.badge { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); margin: 0 0.4rem 0.2rem 0; }
+.helper { color: var(--accent); font-weight: 600; }
+.cite, .note { color: var(--muted); font-size: 0.88rem; }
+blockquote { margin: 0.4rem 0; padding: 0.5rem 0.8rem; border-left: 4px solid var(--accent); background: var(--paper); border-radius: 0 10px 10px 0; }
+.item.you { text-align: right; }
+.ask { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+.ask input { max-width: none; flex: 1; }
+.viewer-text { white-space: pre-wrap; max-height: 60vh; overflow: auto; padding: 0.8rem; background: var(--paper); border-radius: 12px; font-size: 0.95rem; }
+mark { background: var(--mark); color: inherit; padding: 0 0.1rem; }
+.clip { margin: 0 0 0.8rem; }
+.clip video { width: 100%; border-radius: 12px; }
+.clip figcaption { color: var(--muted); font-size: 0.9rem; }
+#clip { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); max-width: 26rem; width: calc(100% - 2rem);
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0.6rem 0.8rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+#clip .clip { margin: 0; }
+#message:not(:empty) { max-width: 72rem; margin: 0 auto; padding: 0 1rem 1rem; color: var(--skip); }
 [data-term] { text-decoration: underline dotted; cursor: help; }
+@media (prefers-reduced-motion: reduce) {
+  #card { transition: none; }
+}
+/* The printed plan: the path and its sources, nothing to press. */
+@media print {
+  header nav, #side, #clip, button, .button, .ask { display: none !important; }
+  body { background: #ffffff; color: #000000; }
+  .panel { border: 0; padding: 0; }
+  .layout { display: block; }
+}

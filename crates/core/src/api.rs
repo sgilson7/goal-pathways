@@ -510,8 +510,15 @@ impl Data {
             .unwrap_or_default()
     }
 
+    /// A clip to show, only once it is rendered: its words caption a picture,
+    /// and with no picture there is nothing to caption (the step's own text
+    /// already says it).
     fn clip(&self, id: &str) -> Option<Clip> {
-        self.clips.clips.iter().find(|c| c.id == id).cloned()
+        self.clips
+            .clips
+            .iter()
+            .find(|c| c.id == id && !c.file.is_empty())
+            .cloned()
     }
 
     /// Every step in the data by id: pathways' and topics'.
@@ -1016,16 +1023,15 @@ impl Session {
         let mut text = d.s("path.file_head", &[]);
         text.push_str("\n\n");
         let path = self.path();
-        let under = self
-            .state
-            .answers
-            .as_ref()
-            .map(|a| a.age < ADULT_AGE)
-            .unwrap_or(false);
         for (k, p) in path.iter().enumerate() {
             let when = d.label(&d.intake.when, &p.step.when);
             text.push_str(&format!("{}. [{when}] {}\n", k + 1, p.step.text));
-            if under && !p.step.helper.is_empty() {
+            if self
+                .state
+                .answers
+                .as_ref()
+                .is_some_and(|a| pathways::shows_helper(&p.step, a))
+            {
                 text.push_str(&format!(
                     "   {}\n",
                     d.s("path.helper", &[("helper", fill(&p.step.helper, &rule_values()))])

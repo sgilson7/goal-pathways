@@ -412,6 +412,11 @@ fn the_named_examples_are_the_same_for_any_answers() {
     let ex_b = ok(&b.act("screen.show", "path"))["panels"][1].clone();
     assert_eq!(ex_a["id"], "examples");
     assert_eq!(ex_a, ex_b);
+    let lose: Value = serde_json::from_str(&read("data/strings.json")).unwrap();
+    assert!(
+        ex_a.to_string().contains(lose["path.lose"].as_str().unwrap()),
+        "the examples lack the line that any investment can lose value"
+    );
 }
 
 #[test]
@@ -487,4 +492,43 @@ fn probe_blind_scores() {
         );
     }
     assert_eq!(scores.rows.len(), 3);
+}
+
+#[test]
+fn a_clip_shows_only_once_it_is_rendered() {
+    // data/clips.json holds no rendered file yet, so no screen offers a clip.
+    let mut a = app();
+    let ui = mockup_user(&mut a);
+    assert!(ui.get("clip").is_none());
+    assert!(ui["panels"][0].get("clip").is_none());
+    let ui = ok(&a.act("deck.keep", ""));
+    assert!(ui.get("clip").is_none());
+}
+
+#[test]
+fn the_plan_file_names_helpers_under_eighteen_only() {
+    // inv-start's account step names a helper (data/pathways.json): the file
+    // says who helps for a 16-year-old, and not for an 18-year-old.
+    let file = |age: &str| {
+        let mut a = app();
+        for (n, v) in [
+            ("intake.age", age),
+            ("intake.money", "500"),
+            ("intake.zip", "27601"),
+            ("intake.goals", "investing"),
+            ("intake.time_frame", "few"),
+            ("intake.experience", "new"),
+            ("intake.done", ""),
+        ] {
+            ok(&a.act(n, v));
+        }
+        a.act("deck.keep", "");
+        a.act("deck.keep", "");
+        ok(&a.act("plan.file", ""))["download"]["text"]
+            .as_str()
+            .unwrap()
+            .to_string()
+    };
+    assert!(file("16").contains("Who helps"));
+    assert!(!file("18").contains("Who helps"));
 }

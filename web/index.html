@@ -2,21 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Reference default. connect-src 'self' keeps fetches on this origin;
-       'wasm-unsafe-eval' lets the page compile its own WebAssembly module;
-       form-action 'none' blocks form posts. A meta policy cannot stop data
-       leaving by navigation, so the browser check still watches requests. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Builder tool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- The privacy kit's policy (GP-13), with media-src for the Manim clips
+       (fetched whole into a blob, GP-Q24 A) and manifest-src 'self' for the
+       mobile kit (GP-Q16 A). connect-src 'self' keeps fetches on this origin;
+       'wasm-unsafe-eval' lets the page compile its own WebAssembly module. A
+       meta policy cannot stop navigation, so the boundary scan and the
+       browser check watch for it. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Goal Pathways</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-ready="false">
-  <main>
+  <header>
     <h1 id="title"></h1>
-    <div id="panels"></div>
-    <p id="message" role="status"></p>
-  </main>
+    <p id="tagline"></p>
+    <nav id="nav"></nav>
+  </header>
+  <div class="layout">
+    <main id="panels"></main>
+    <aside id="side" hidden></aside>
+  </div>
+  <div id="clip" role="status" hidden></div>
+  <p id="message" role="status"></p>
   <noscript><p>This page needs JavaScript and WebAssembly.</p></noscript>
   <script type="module" src="app.js"></script>
 </body>

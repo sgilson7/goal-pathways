@@ -125,7 +125,7 @@ pub fn combine(
             }
         }
     }
-    keyed.sort_by(|x, y| x.0.cmp(&y.0));
+    keyed.sort_by_key(|x| x.0);
     let mut out: Vec<PathStep> = Vec::new();
     for t in topic_steps {
         if !out.iter().any(|o| o.step.id == t.id) {

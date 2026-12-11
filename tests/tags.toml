@@ -21,7 +21,9 @@ steps = ["fmt", "clippy", "core", "build", "wasm", "browser"]
 [[rule]]
 name = "the page and its data"
 # the boundary and copy tests read web/ and data/, so the core suite runs too
-files = ["web/**", "data/**"]
+# sources/ and the tools that write data/ (the library's copies, the
+# embeddings) and the saves kit's sample saves are read by the core's tests
+files = ["web/**", "data/**", "sources/**", "tools/library/**", "tools/embed/**", "tests/saves/**", "scripts/library_check.py"]
 steps = ["core", "build", "wasm", "browser"]
 
 [[rule]]

@@ -28,8 +28,11 @@ cargo fmt --all -- --check
 step "2/9 lint (cargo clippy, warnings are errors)"
 cargo clippy --workspace --all-targets --quiet -- -D warnings
 
-step "3/9 core and boundary tests (cargo test)"
+step "3/9 core and boundary tests (cargo test), and the library (scripts/library_check.py)"
 cargo test --workspace --quiet
+# The saved copies match the cuts, each quote is in its copy, and no source
+# is older than the library allows (GP-4, GP-Q15 A).
+python3 scripts/library_check.py
 
 step "4/9 release WebAssembly build (scripts/build.sh)"
 ./scripts/build.sh >/dev/null

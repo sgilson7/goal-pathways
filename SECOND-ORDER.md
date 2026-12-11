@@ -31,9 +31,143 @@ One row per assumption, surprise or open item. **Kind** is *divergence* (what wa
 | R2.9 | finding | Investing gets about half the library and topics (GP-Q21 A's text). | Sam's note: investing should be "equally balanced with the rest". | Four decks; the library's entries and the chat's topics split evenly across them, within one entry of each other. A core test counts them. | `PLAN.md` P2, P6 | open |
 | R2.10 | finding | The build could start right after round 2's answers. | `python3 tools/tokens.py --print` showed this session's context peaked at 274k, past the 200k mark where rule 21 says to rewrite `STATE.md`, commit and ask for `/compact`. | Recorded round 2, rewrote `PLAN.md` and `STATE.md`, committed, and asked Sam to type `/compact` before P1. | `CLAUDE.md` rule 21 | done |
 
+| R3.1 | finding | Federal pages can be read the same way. | investor.gov refuses a headless browser but serves plain curl; DOL refuses curl but serves a headless browser; studentaid.gov fails over HTTP/2 and times out. BLS, FTC and congress.gov (CRS) refuse automated readers outright, as do apprenticeship.gov (403) and CareerOneStop (a challenge page). | `tools/library/fetch.py` has `--curl`, `--pdf` and `--disable-http2`. Sites that refuse automated readers were left out, not worked around: no BLS, FTC, CRS, studentaid.gov, apprenticeship.gov or CareerOneStop page is in the library. The SBA's "10 steps" page is gone; "Plan your business" stands in. | `data/library.json` | done |
+| R3.2 | divergence | The page passes the state through every call, as the template does. | Parsing 29 sources, their passages and a 3.5 MB embedding table on every keystroke is too slow. | The shim holds an `App` handle (`new`, `ui`, `act`); the core parses the data once. The shim still decides nothing. | `crates/shim/src/lib.rs` | done |
+| R3.3 | worklist | The zip-to-state table is right. | `data/zip3.json`'s ranges are written from memory, not from a USPS file; NC (270-289) is checked by a test, the rest are not. | Its `_about` says so. Sam or the team checks it against a USPS list before deploy. | `data/zip3.json` | person |
+| R3.4 | finding | The saves kit's sample save came from a run of the app. | No app existed yet to write one. | `tests/saves/v1.json` is written by hand in `save.rs`'s `store()` form; `old_saves.rs` reads it. | `tests/saves/` | done |
+| R3.5 | divergence | Sources live as files the page reads one by one. | One fetch per source is 29 requests at start. | Each source is kept twice: the raw read (`sources/raw/`) and the cut copy (`sources/ID.txt`); `tools/library/cut.py` writes the cut copies and `data/sources.json`, the one file the page reads. `library_check.py --check` fails when they're out of step. | `scripts/library_check.py` (check.sh step 3) | done |
+| R3.6 | worklist | The embedding model can live in the repository. | The model download is 8 MB of float weights; only the integer table built from it ships. | `data/embed.json` is built by `tools/embed/build.py` from minishlab/potion-base-2M (MIT), kept outside the repository; its source and licence are in `LICENSES.md`. Sam confirms the licence (T16). | `LICENSES.md` | person |
+| R3.7 | finding | The kit's `store.js` fits as copied. | It has no way to forget a save and always writes JSON files, while the plan file is text. | `web/save/store.js` adds `forget()` and takes the file's type from the core; both marked in the file. | `web/save/store.js` | done |
+| R3.8 | finding | Every clip's words show beside it from the start. | No clip is rendered yet (P12), and the words alone read as stray text ("The card arrives: ..."). | The core offers a clip only once its file exists; a test holds it. | `crates/core/tests/app.rs` | done |
+| R3.9 | finding | The plan file and the screen share the helper rule. | The plan file checked `age < 18` itself, a second home for the rule; the planted break missed it. | Both call `pathways::shows_helper`; a test and a break row hold the file's copy. | `tests/breaks.json` | done |
+| R3.10 | finding | The blind set's scores, first run (88 requests, written by a subagent with no tools). | Topic first: word match 66, embeddings 60, both 68 of 88; in the top three, 79, 78 and 82. A passage from the topic's own sources first: 48, 39 and 45. | Shown on About from the core. Not tuned to the set (GP-12). | `MEASUREMENTS.md` | open |
+| R3.11 | worklist | The Criteria tab's evidence is enough. | Relevance, the narrative and media are the team's to write; the tab says so in each row's gap. | The rubric lines quote `TRACK-II.md:103-150`; P14 ports the crosswalk check. | `data/criteria.json` | person |
+
 ## Strings written by the agent
 
 Each reader-visible string the agent wrote, with its key, for the person to read.
 
 | Key | String |
 | --- | --- |
+| `app.title` | Goal Pathways |
+| `app.tagline` | Swipe through pathways toward your goals. Every step cites a public source. |
+| `app.data_error` | The app's data can't be read: {problem} |
+| `nav.intake` | Your answers |
+| `nav.deck` | Swipe |
+| `nav.path` | Your path |
+| `nav.sources` | Sources |
+| `nav.about` | About the SI |
+| `nav.criteria` | Criteria |
+| `intake.heading` | Six quick questions |
+| `intake.intro` | Answer these and the SI deals you pathways for each category. What you type stays on this device. |
+| `intake.age.label` | How old are you? |
+| `intake.age.hint` | In whole years. |
+| `intake.money.label` | How much money do you have to work with? |
+| `intake.money.hint` | A rough guess is fine, in dollars, like 250 or 1,200.50. |
+| `intake.zip.label` | What's your zip code? |
+| `intake.zip.hint` | Used once to find your state, then dropped. |
+| `intake.goals.label` | What are your goals? Pick any. |
+| `intake.time_frame.label` | When do you want to get there? |
+| `intake.experience.label` | How much have you done toward these goals? |
+| `intake.done` | Deal my pathways |
+| `intake.fix` | A few answers need a fix. Each one says what to change. |
+| `intake.age.missing` | Type your age in years. |
+| `intake.age.not_number` | Type your age as a whole number, like 16. |
+| `intake.age.too_young` | This app is for people {intake.min_age} and older. |
+| `intake.age.too_old` | Type an age of {intake.max_age} or under. |
+| `intake.money.missing` | Type an amount. Zero counts. |
+| `intake.money.not_number` | Type dollars, and cents if you want, like 250 or 1,200.50. |
+| `intake.money.too_precise` | Cents take two digits after the point at most. |
+| `intake.money.negative` | Type what you have now, zero or more. |
+| `intake.money.too_much` | Type {intake.max_money} or less. |
+| `intake.zip.missing` | Type your five-digit zip code. |
+| `intake.zip.not_zip` | A zip code has five digits, like 27601. |
+| `intake.zip.unknown` | That zip code isn't one the app knows. Check the first three digits. |
+| `intake.goals.missing` | Pick at least one goal. |
+| `intake.time_frame.missing` | Pick a time frame. |
+| `intake.experience.missing` | Pick how much you've done. |
+| `intake.state` | Your zip code says {state}. The app kept the state and dropped the zip code. |
+| `intake.state.nc` | You'll also see North Carolina sources. |
+| `deck.heading` | {deck} deck |
+| `deck.progress` | Card {at} of {count} in this deck, deck {decks_at} of {decks} |
+| `deck.keep` | Keep |
+| `deck.skip` | Skip |
+| `deck.keys` | Swipe right or press the right arrow to keep. Swipe left or press the left arrow to skip. |
+| `deck.empty` | No pathway in this deck fits your answers. |
+| `deck.steps` | Steps |
+| `deck.explainer` | Explainer |
+| `deck.finished` | That's every deck. |
+| `deck.kept_count` | You kept {kept}. Your path is ready. |
+| `deck.see_path` | See your path |
+| `deck.next_deck` | Next deck |
+| `path.heading` | Your path |
+| `path.intro` | Made from the {kept} pathways you kept, each step once, in the order to take them. |
+| `path.empty` | No steps yet. Keep a pathway, or ask the side chat about a topic. |
+| `path.topic` | Rebuilt around {topic}: its explainer steps come first. |
+| `path.topic_clear` | Take the topic off |
+| `path.helper` | Who helps: {helper} |
+| `path.cite` | Source: {publisher}, “{title}”, read {read} |
+| `path.draft` | Draft: a person hasn't read this step yet. |
+| `path.print` | Print |
+| `path.file` | Save as a file |
+| `path.keep` | Keep in this browser |
+| `path.forget` | Forget the kept copy |
+| `path.kept` | Kept in this browser: the step and source ids only, never your answers. |
+| `path.forgotten` | The kept copy is gone from this browser. |
+| `path.restored` | Your path from last time, kept in this browser. |
+| `path.examples` | Example funds |
+| `path.no_examples` | No fund is named yet. When the team names examples, each appears here beside its source. |
+| `path.lose` | Any investment can lose value. The SI shares general information from public sources, not advice about what you should do with your money. |
+| `path.done` | Done |
+| `path.undone` | Not done yet |
+| `path.file_head` | Your path  General information from public sources, picked by matching your answers. Not financial advice. |
+| `path.file_foot` | Any investment can lose value. Check each source for its latest version before you act on it. |
+| `path.view` | View the source |
+| `path.start_over` | Start over |
+| `chat.heading` | Side chat |
+| `chat.intro` | Ask about any part of your path. The SI answers with a passage from a source, word for word, and puts that topic's steps first. |
+| `chat.placeholder` | Help walk me through investing |
+| `chat.send` | Ask |
+| `chat.you` | You |
+| `chat.si` | SI |
+| `chat.empty` | Type a question first. |
+| `chat.found_topic` | That sounds like {topic}. Here's what {publisher} says: / On {topic}, {publisher} puts it this way: / Here's {publisher} on {topic}: |
+| `chat.found_passage` | The closest passage I found is from {publisher}: / Here's the nearest match, from {publisher}: |
+| `chat.nothing` | I don't know that one yet. I know about {topics}. / Nothing in the library matched. Try one of these: {topics}. |
+| `chat.view` | View the source |
+| `chat.next` | Next passage |
+| `chat.no_more` | That's every passage that matched. |
+| `chat.scores` | Word match score {words}, embedding closeness {cosine} out of a hundred. |
+| `chat.rebuilt` | Your path now starts with {topic}. |
+| `chat.cite` | {publisher}, “{title}”, read {read} |
+| `sources.heading` | Sources |
+| `sources.intro` | Every source the SI can quote: {count} of them, last checked {checked}. |
+| `sources.open` | Read it here |
+| `kind.federal` | Federal |
+| `kind.state` | North Carolina |
+| `kind.research` | Research |
+| `source.read` | Read {read}. |
+| `source.licence` | Licence: {licence}. |
+| `source.address` | Address: {url} |
+| `source.original` | Open the original |
+| `source.back` | Back to the sources |
+| `source.passage` | The highlighted passage is the one the SI quoted. |
+| `source.draft` | Draft: a person hasn't read this entry yet. |
+| `about.heading` | About the SI |
+| `about.sources` | Every source, with the date it was read and its licence |
+| `about.scores_heading` | How well it matches: {blind} questions written blind |
+| `about.scores_row` | {mode}: the right topic first {top1} of {count} times, in the top three {top3} times, and a passage from that topic's sources first {passage} times. |
+| `about.mode.words` | Word match alone |
+| `about.mode.vectors` | Embeddings alone |
+| `about.mode.both` | Both together |
+| `criteria.heading` | Criteria |
+| `criteria.intro` | How the app answers the {track} scoring, each claim with its evidence. |
+| `criteria.row` | {points} points |
+| `criteria.gap` | Still to do: {gap} |
+| `save.unreadable` | The kept copy can't be read, so it's set aside and you start fresh. |
+| `save.newer` | The kept copy is from a newer version of the app, so it's set aside. |
+| `save.no_step` | The kept copy is from a version this one can't convert, so it's set aside. |
+| `clip.label` | Animation |
+| `data/about.json` | the About page's five sections, written by the agent |
+| `data/clips.json` | each clip's words, written by the agent |
+| `data/pathways.json`, `data/topics.json` | every card, step, helper and topic, drafts written by the agent (GP-Q17) |
