@@ -2,7 +2,7 @@
 
 The project's long-term memory, at most two pages. Rewrite it at each milestone (a stage boundary, a finished feature, a deploy) and before a handoff. After a compaction or in a new session, read this file and ask `tools/ask.py` for cards; do not re-read files it already summarises. `scripts/context_check.py` checks its size, its commit and the cards it cites.
 
-Commit: d2df3b0 (P13 done; deploy allowed by Sam, waiting on Sam's push and publish)
+Commit: COMMIT (live at https://sgilson7.github.io/goal-pathways/ from e705690; P14 next)
 
 ## Where the build is
 
@@ -18,7 +18,7 @@ Stage 5-6, the first slice (`PLAN.md` P1-P14), built from Sam's "ok build it" (2
 
 ## What is next
 
-0. Deploy (T17, R3.30): Sam runs `gh repo create sgilson7/goal-pathways --public --source=. --remote=origin`, `git push -u origin main`, `./scripts/publish.sh` (all blocked for the agent). Then: `BUILDER_ORIGIN=https://sgilson7.github.io/goal-pathways .venv/bin/python tests/browser/check.py`, a journal *live* entry with the deployed commit (`data-commit`), STATE.md rewritten.
+0. Live from e705690 (T17, R3.30, journal `2026-12-11-live`); `main` on GitHub is at e705690 and later commits are local. The agent can't push or publish (deny list); a redeploy is Sam's `git push` and `./scripts/publish.sh`, then `BUILDER_ORIGIN=https://sgilson7.github.io/goal-pathways .venv/bin/python tests/browser/check.py`, a new *live* entry and the Live now page rewritten.
 1. P14: port Cyber Academy's `tools/review/crosswalk.py` (`../refs/digests/cyber-academy.md:37`) to check `data/criteria.json`.
 2. R3.25: load `data/embed.json` after the first draw (core: `Data` builds `Index` from the vectors at `crates/core/src/api.rs` around `let index = Index::new`; the chat waits until it arrives), or a compacter table (score the blind set again).
 3. R3.12: a floor for passage-only replies, checked against the blind set.

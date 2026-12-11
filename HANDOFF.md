@@ -48,7 +48,6 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R3.18: the explainer clips' two $1,000 example starts and the labels drawn inside them (listed under the notebook's strings).
 - R3.22: a proposal for Builder: `break_tests.py` running a non-cargo check through `run`.
 - R3.28: the home-screen icon I drew (`web/icons/icon-512.png`): three steps rising to a flag on a card. Say if it should change.
-- R3.30: the deploy you asked for (T17). Create the repository, push, and run `scripts/publish.sh` yourself (they're blocked for me); then I check the live address.
 - R3.29: a proposal for Builder: the boundary scan's `web_files` reads every file under `web/` as text and stops on an image; this project skips `.png` and checks each is a real PNG.
 
 ## Mistakes so far

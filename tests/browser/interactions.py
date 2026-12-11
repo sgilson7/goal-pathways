@@ -221,7 +221,10 @@ def run(page, check, engine):
     # so the clips fetched say nothing about the answers (R3.16).
     clips = json.loads((ROOT / "data" / "clips.json").read_text())["clips"]
     every = {f for c in clips for f in (c["file"], c["still"]) if f}
-    fetched = {u.split("/", 3)[3].split("?")[0] for u in requests if "/media/" in u}
+    # Paths relative to the page, so a site under a folder (GitHub Pages'
+    # /goal-pathways/) compares the same as one at the root.
+    here = page.url.split("index.html")[0]
+    fetched = {u.split("?")[0][len(here):] for u in requests if "/media/" in u and u.startswith(here)}
     check(fetched == every, f"every clip loads at start, the same for anyone ({len(fetched)} of {len(every)} files)")
     requests.clear()
     page.click("button[data-action='plan.forget']")
