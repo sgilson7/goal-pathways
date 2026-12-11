@@ -532,3 +532,182 @@ fn the_plan_file_names_helpers_under_eighteen_only() {
     assert!(file("16").contains("Who helps"));
     assert!(!file("18").contains("Who helps"));
 }
+
+fn panel_named<'a>(ui: &'a Value, id: &str) -> &'a Value {
+    ui["panels"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["id"] == id)
+        .unwrap_or_else(|| panic!("no panel {id}"))
+}
+
+/// The mockup's card: numbered steps with nothing to press, then Skip and
+/// Keep right under them, and the four decks as tabs.
+#[test]
+fn the_card_holds_only_its_steps_so_keep_and_skip_sit_under_it() {
+    let mut a = app();
+    let ui = mockup_user(&mut a);
+    let card = panel_named(&ui, "card");
+    let names: Vec<&str> = card["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|x| x["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["deck.skip", "deck.keep"]);
+    let items = card["items"].as_array().unwrap();
+    for it in items {
+        assert!(
+            it.get("actions").is_none(),
+            "{} has buttons on the card",
+            it["id"]
+        );
+        assert!(it.get("note").is_none(), "{} has its own draft line", it["id"]);
+    }
+    // inv-learn has five steps, none limited by age or state.
+    let numbers: Vec<&str> = items.iter().map(|i| i["number"].as_str().unwrap()).collect();
+    assert_eq!(numbers, ["1", "2", "3", "4", "5"]);
+    let tabs: Vec<(&str, bool)> = card["tabs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|t| (t["label"].as_str().unwrap(), t["current"] == true))
+        .collect();
+    assert_eq!(
+        tabs,
+        [
+            ("Investing", true),
+            ("Education", false),
+            ("Managing money", false),
+            ("Job opportunities", false)
+        ]
+    );
+    assert!(card["foot"].as_str().unwrap().contains("arrow"));
+}
+
+#[test]
+fn the_paths_steps_are_numbered_once_across_their_groups() {
+    let mut a = app();
+    mockup_user(&mut a);
+    for _ in 0..3 {
+        ok(&a.act("deck.keep", ""));
+    }
+    let ui = ok(&a.act("screen.show", "path"));
+    let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
+    let numbers: Vec<String> = items
+        .iter()
+        .filter(|i| i["kind"] == "step")
+        .map(|i| i["number"].as_str().unwrap().to_string())
+        .collect();
+    assert!(
+        numbers.len() > 4,
+        "the three kept pathways give more than four steps"
+    );
+    let want: Vec<String> = (1..=numbers.len()).map(|n| n.to_string()).collect();
+    assert_eq!(numbers, want);
+    assert!(items
+        .iter()
+        .filter(|i| i["kind"] == "group")
+        .all(|g| g.get("number").is_none()));
+}
+
+/// GP-7: a quote from an investing source sits beside the line that any
+/// investment can lose value; a quote about pay doesn't need it.
+#[test]
+fn an_investing_quote_carries_the_lose_line_and_a_pay_quote_does_not() {
+    let lose = "Any investment can lose value, index funds and ETFs included.";
+    let mut a = app();
+    mockup_user(&mut a);
+    let ui = ok(&a.act("chat.ask", "what is an index fund"));
+    let reply = &panel_named(&ui, "chat")["items"][1];
+    assert!(reply["cite"].as_str().unwrap().contains("Index Fund"));
+    assert_eq!(reply["caution"], lose);
+    let ui = ok(&a.act("chat.ask", "how do taxes on a paycheck work"));
+    let reply = &panel_named(&ui, "chat")["items"][3];
+    assert!(reply["cite"].as_str().unwrap().contains("Tax tips for students"));
+    assert!(reply.get("caution").is_none());
+    assert!(reply
+        .get("note")
+        .unwrap()
+        .as_str()
+        .unwrap()
+        .contains("shared words"));
+}
+
+/// Each suggestion under "Try asking" finds the topic it was written for.
+#[test]
+fn each_suggested_question_finds_its_topic() {
+    let mut a = app();
+    let ui = mockup_user(&mut a);
+    let asks: Vec<String> = panel_named(&ui, "chat")["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|x| {
+            assert_eq!(x["name"], "chat.ask");
+            x["value"].as_str().unwrap().to_string()
+        })
+        .collect();
+    assert_eq!(asks.len(), 3);
+    let want = ["index-funds", "fees", "work-rules"];
+    for (q, w) in asks.iter().zip(want) {
+        let mut s = session();
+        s.act("chat.ask", q).unwrap();
+        let t = s.state.topic.unwrap_or_else(|| panic!("{q} found no topic"));
+        assert_eq!(s.data.topics.topics[t].id, w, "{q}");
+    }
+}
+
+#[test]
+fn the_viewer_names_the_passage_it_highlights() {
+    let mut a = app();
+    mockup_user(&mut a);
+    ok(&a.act("chat.ask", "what is an index fund"));
+    let ui = ok(&a.act("source.open", "inv-index#1"));
+    let v = &panel_named(&ui, "viewer")["viewer"];
+    assert_eq!(v["label"], "The passage the chat quoted");
+    assert!(v["mark"]
+        .as_str()
+        .unwrap()
+        .starts_with("An index fund is a mutual fund"));
+    let ui = ok(&a.act("source.open", "inv-index"));
+    assert!(panel_named(&ui, "viewer")["viewer"].get("label").is_none());
+}
+
+/// data/embed.json is built from the data's own words (tools/embed/build.py);
+/// a word the data gained after the last build has no vector, so the table
+/// is out of step (R3.15). The same files build.py reads.
+#[test]
+fn every_word_in_the_data_has_a_vector() {
+    let s = session();
+    let mut texts: Vec<String> = [
+        "data/pathways.json",
+        "data/topics.json",
+        "data/strings.json",
+        "data/intake.json",
+        "data/about.json",
+    ]
+    .iter()
+    .map(|f| read(f))
+    .collect();
+    for e in fs::read_dir(root().join("sources")).unwrap() {
+        let p = e.unwrap().path();
+        if p.extension().is_some_and(|x| x == "txt") {
+            texts.push(fs::read_to_string(p).unwrap());
+        }
+    }
+    let mut missing: Vec<String> = texts
+        .iter()
+        .flat_map(|t| tool_core::embed::tokens(t))
+        .filter(|w| !s.data.vectors.by_word.contains_key(w))
+        .collect();
+    missing.sort();
+    missing.dedup();
+    assert!(
+        missing.is_empty(),
+        "rerun tools/embed/build.py: {} words have no vector, such as {:?}",
+        missing.len(),
+        &missing[..missing.len().min(8)]
+    );
+}

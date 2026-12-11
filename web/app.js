@@ -96,10 +96,12 @@ function item(it) {
   const li = make("li", null, "item " + it.kind);
   li.id = it.id;
   if (it.done) li.classList.add("done");
+  if (it.number) li.append(make("span", it.number, "num"));
   if (it.badge) li.append(make("span", it.badge, "badge"));
   if (it.heading) li.append(make(it.kind === "group" ? "h3" : "strong", it.heading, "item-heading"));
   if (it.text) li.append(make("p", it.text, "item-text"));
   if (it.quote) li.append(make("blockquote", it.quote));
+  if (it.caution) li.append(make("p", it.caution, "caution"));
   if (it.helper) li.append(make("p", it.helper, "helper"));
   if (it.cite) li.append(make("p", it.cite, "cite"));
   if (it.note) li.append(make("p", it.note, "note"));
@@ -169,6 +171,16 @@ function swipeable(card, swipe) {
 function panel(p) {
   const box = make("section", null, "panel " + p.kind);
   box.id = p.id;
+  if (p.tabs && p.tabs.length) {
+    // Where the user is among the decks: shown, not pressed.
+    const tabs = make("div", null, "tabs");
+    p.tabs.forEach((t) => {
+      const tab = make("span", t.label, "deck-tab");
+      if (t.current) tab.setAttribute("aria-current", "step");
+      tabs.append(tab);
+    });
+    box.append(tabs);
+  }
   if (p.heading) box.append(make("h2", p.heading));
   if (p.text) box.append(make("p", p.text, "lead"));
   (p.lines || []).forEach((l) => box.append(make("p", l, "line")));
@@ -179,6 +191,7 @@ function panel(p) {
     pre.id = "viewer-text";
     pre.tabIndex = 0;
     pre.append(document.createTextNode(p.viewer.before));
+    if (p.viewer.label) pre.append(make("span", p.viewer.label, "mark-label"));
     if (p.viewer.mark) {
       const m = make("mark", p.viewer.mark);
       m.id = "mark";
@@ -194,6 +207,15 @@ function panel(p) {
     p.items.forEach((it) => list.append(item(it)));
     box.append(list);
   }
+  const actionRow = () => {
+    if (!(p.actions && p.actions.length)) return;
+    if (p.actions_label) box.append(make("p", p.actions_label, "actions-label"));
+    const row = make("div", null, "row actions");
+    p.actions.forEach((a) => row.append(button(a, a.name === "deck.keep" ? "keep" : a.name === "deck.skip" ? "skip" : "")));
+    box.append(row);
+  };
+  // The chat's suggestions sit above its box, as in the mockup.
+  if (p.kind === "chat") actionRow();
   if (p.input) {
     const row = make("div", null, "ask");
     const input = make("input");
@@ -209,11 +231,8 @@ function panel(p) {
     row.append(input, go);
     box.append(row);
   }
-  if (p.actions && p.actions.length) {
-    const row = make("div", null, "row actions");
-    p.actions.forEach((a) => row.append(button(a, a.name === "deck.keep" ? "keep" : a.name === "deck.skip" ? "skip" : "")));
-    box.append(row);
-  }
+  if (p.kind !== "chat") actionRow();
+  if (p.foot) box.append(make("p", p.foot, "foot"));
   return box;
 }
 

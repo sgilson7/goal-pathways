@@ -43,6 +43,8 @@ One row per assumption, surprise or open item. **Kind** is *divergence* (what wa
 | R3.11 | worklist | The Criteria tab's evidence is enough. | Relevance, the narrative and media are the team's to write; the tab says so in each row's gap. | The rubric lines quote `TRACK-II.md:103-150`; P14 ports the crosswalk check. | `data/criteria.json` | person |
 | R3.12 | finding | Every reply the side chat gives answers the question. | A question with no topic still gets the closest of 696 passages, however weak: "what pizza should I order" quotes a child-labor fact sheet that shares only "order" (word match 4153, closeness 32). The passage is a list item, so the quote starts mid-sentence. | Shown in the journal's retrieval animation. Not fixed: a floor for passage-only replies, and keeping list items with their lead-in, both need checking against the blind set first. | `crates/core/src/chat.rs`, `tools/library/cut.py` | open |
 | R3.13 | finding | `notebook_check.py` and `journal_check.py` read every notebook row. | A blank line between R2.10 and R3.1 split the table, and both checks read only the first part: 22 rows, not 34, with no warning. Found when the journal cited R3 rows. | The blank line is gone and both checks now read 34 rows. A proposal for Builder, for Sam: fail on a line that starts like a row but sits outside the table. | `SECOND-ORDER.md` | open |
+| R3.14 | divergence | P2: the mockups are redrawn as full frames before the page is built. | The page was built first, to a look of its own (grey and white, long cards, raw scores); set beside the agreed mockups it differed in palette, the card, the chat and the viewer. | The page now follows the mockups: their palette, numbered steps, Keep and Skip under the card (pinned on a phone), deck tabs, "Try asking", the lose line beside investing quotes, the highlighted passage labelled. The mockups' teal is darkened for text (2.8:1 to 5.4:1). The full frames become the clips' stills in P12. The journal's against entry sets each pair side by side. | `web/style.css`, `crates/core/src/api.rs` | done |
+| R3.15 | finding | `data/embed.json` is in step with the data. | It was built before the last strings, about and pathway words were written: 102 of the data's words had no vector, and nothing checked. Rebuilt (10,017 words). The blind set moved a little in the top three: embeddings 78 to 79, both 82 to 83; a passage from the topic's own sources first, both 45 to 46. Topic first is unchanged (66, 60, 68). | A core test now fails when a word in the data has no vector, with a break row. `MEASUREMENTS.md` has the new scores. | `crates/core/tests/app.rs` | done |
 
 ## Strings written by the agent
 
@@ -89,7 +91,6 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | `intake.experience.missing` | Pick how much you've done. |
 | `intake.state` | Your zip code says {state}. The app kept the state and dropped the zip code. |
 | `intake.state.nc` | You'll also see North Carolina sources. |
-| `deck.heading` | {deck} deck |
 | `deck.progress` | Card {at} of {count} in this deck, deck {decks_at} of {decks} |
 | `deck.keep` | Keep |
 | `deck.skip` | Skip |
@@ -109,6 +110,8 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | `path.helper` | Who helps: {helper} |
 | `path.cite` | Source: {publisher}, “{title}”, read {read} |
 | `path.draft` | Draft: a person hasn't read this step yet. |
+| `deck.draft` | Draft: a person hasn't read these steps yet. |
+| `viewer.mark` | The passage the chat quoted |
 | `path.print` | Print |
 | `path.file` | Save as a file |
 | `path.keep` | Keep in this browser |
@@ -127,7 +130,7 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | `path.start_over` | Start over |
 | `chat.heading` | Side chat |
 | `chat.intro` | Ask about any part of your path. The SI answers with a passage from a source, word for word, and puts that topic's steps first. |
-| `chat.placeholder` | Help walk me through investing |
+| `chat.placeholder` | Ask about any step |
 | `chat.send` | Ask |
 | `chat.you` | You |
 | `chat.si` | SI |
@@ -138,7 +141,10 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | `chat.view` | View the source |
 | `chat.next` | Next passage |
 | `chat.no_more` | That's every passage that matched. |
-| `chat.scores` | Word match score {words}, embedding closeness {cosine} out of a hundred. |
+| `chat.matched` | Matched by shared words and word meanings, on this device. |
+| `chat.lose` | Any investment can lose value, index funds and ETFs included. |
+| `chat.try_heading` | Try asking |
+| `chat.try` | What's an index fund? / What do fees cost me? / Can I get a job at 15? |
 | `chat.rebuilt` | Your path now starts with {topic}. |
 | `chat.cite` | {publisher}, “{title}”, read {read} |
 | `sources.heading` | Sources |

@@ -91,7 +91,6 @@ pub const REQUIRED: &[&str] = &[
     "intake.experience.missing",
     "intake.state",
     "intake.state.nc",
-    "deck.heading",
     "deck.progress",
     "deck.keep",
     "deck.skip",
@@ -140,7 +139,12 @@ pub const REQUIRED: &[&str] = &[
     "chat.view",
     "chat.next",
     "chat.no_more",
-    "chat.scores",
+    "chat.matched",
+    "chat.lose",
+    "chat.try_heading",
+    "chat.try",
+    "deck.draft",
+    "viewer.mark",
     "chat.rebuilt",
     "chat.cite",
     "sources.heading",
@@ -232,6 +236,9 @@ pub struct Field {
 pub struct Item {
     pub id: String,
     pub kind: String,
+    /// A step's place in its list, counted by the core.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub number: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub badge: String,
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -246,6 +253,9 @@ pub struct Item {
     pub cite: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub note: String,
+    /// The line that any investment can lose value, beside a quote about investing (GP-7).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub caution: String,
     #[serde(skip_serializing_if = "is_false")]
     pub done: bool,
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -258,6 +268,9 @@ pub struct Viewer {
     pub before: String,
     pub mark: String,
     pub after: String,
+    /// What the highlighted passage is, when there is one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub label: String,
 }
 
 /// A text box with a button (the side chat's question).
@@ -286,6 +299,15 @@ pub struct Panel {
     pub items: Vec<Item>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub actions: Vec<Action>,
+    /// A heading over the actions (the chat's suggestions).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub actions_label: String,
+    /// Tabs shown above the panel, the current one marked; nothing to press.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub tabs: Vec<Action>,
+    /// A line under the actions.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub foot: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub input: Option<Input>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1201,7 +1223,9 @@ impl Session {
         }]
     }
 
-    fn step_item(&self, s: &Step, done: bool) -> Item {
+    /// A step as an item. On a card it carries no buttons and no draft line
+    /// (the card says it once), so Keep and Skip sit right under it.
+    fn step_item(&self, s: &Step, done: bool, number: usize, on_card: bool) -> Item {
         let d = &self.data;
         let helper = match &self.state.answers {
             Some(a) if pathways::shows_helper(s, a) => {
@@ -1213,6 +1237,7 @@ impl Session {
         Item {
             id: s.id.clone(),
             kind: "step".into(),
+            number: number.to_string(),
             badge: if s.explainer {
                 d.s("deck.explainer", &[])
             } else {
@@ -1221,13 +1246,17 @@ impl Session {
             text: s.text.clone(),
             helper,
             cite: d.cite_line(&s.cite),
-            note: if draft {
+            note: if draft && !on_card {
                 d.s("path.draft", &[])
             } else {
                 String::new()
             },
             done,
-            actions: vec![action("source.open", &s.cite, &d.s("path.view", &[]))],
+            actions: if on_card {
+                Vec::new()
+            } else {
+                vec![action("source.open", &s.cite, &d.s("path.view", &[]))]
+            },
             ..Item::default()
         }
     }
@@ -1250,9 +1279,26 @@ impl Session {
         };
         let deck_name = d.label(&d.intake.decks, &deck.id);
         let p = &d.pathways.pathways[deck.pathways[st.card_at]];
-        let items = pathways::steps_for(p, a)
+        let steps = pathways::steps_for(p, a);
+        let any_draft = steps
+            .iter()
+            .any(|s| d.source(&s.cite).map(|(_, x)| x.draft).unwrap_or(false));
+        let items = steps
             .into_iter()
-            .map(|s| self.step_item(s, false))
+            .enumerate()
+            .map(|(k, s)| self.step_item(s, false, k + 1, true))
+            .collect();
+        let tabs = st
+            .decks
+            .iter()
+            .enumerate()
+            .map(|(k, dk)| Action {
+                name: "deck.tab".into(),
+                value: dk.id.clone(),
+                label: d.label(&d.intake.decks, &dk.id),
+                enabled: false,
+                current: k == st.deck_at,
+            })
             .collect();
         let progress = d.s(
             "deck.progress",
@@ -1269,16 +1315,18 @@ impl Session {
             kind: "card".into(),
             heading: p.title.clone(),
             text: p.blurb.clone(),
-            lines: vec![
-                d.s("deck.heading", &[("deck", deck_name)]),
-                progress,
-                d.s("deck.keys", &[]),
-            ],
+            lines: if any_draft {
+                vec![progress, d.s("deck.draft", &[])]
+            } else {
+                vec![progress]
+            },
             items,
+            tabs,
             actions: vec![
                 action("deck.skip", "", &d.s("deck.skip", &[])),
                 action("deck.keep", "", &d.s("deck.keep", &[])),
             ],
+            foot: d.s("deck.keys", &[]),
             clip: d.clip(&p.clip),
             ..Panel::default()
         }]
@@ -1305,6 +1353,7 @@ impl Session {
         }
         // Steps grouped by when they come.
         let mut items = Vec::new();
+        let mut number = 0;
         for w in &d.intake.when {
             let group: Vec<&PathStep> = path.iter().filter(|p| p.step.when == w.id).collect();
             if group.is_empty() {
@@ -1317,7 +1366,8 @@ impl Session {
                 ..Item::default()
             });
             for p in group {
-                let mut it = self.step_item(&p.step, st.done.contains(&p.step.id));
+                number += 1;
+                let mut it = self.step_item(&p.step, st.done.contains(&p.step.id), number, false);
                 let label = if it.done { "path.undone" } else { "path.done" };
                 it.actions.push(action("plan.done", &p.step.id, &d.s(label, &[])));
                 items.push(it);
@@ -1417,13 +1467,10 @@ impl Session {
                             ("read", s.read.clone()),
                         ],
                     );
-                    let mut note = d.s(
-                        "chat.scores",
-                        &[
-                            ("words", (h.words / 1000).to_string()),
-                            ("cosine", (h.cosine / 10_000).to_string()),
-                        ],
-                    );
+                    let mut note = d.s("chat.matched", &[]);
+                    if s.deck == "investing" {
+                        it.caution = d.s("chat.lose", &[]);
+                    }
                     if let Some(t) = m.topic {
                         note = format!(
                             "{} {}",
@@ -1450,6 +1497,15 @@ impl Session {
             heading: d.s("chat.heading", &[]),
             text: d.s("chat.intro", &[]),
             items,
+            actions_label: d.s("chat.try_heading", &[]),
+            actions: d
+                .strings
+                .get("chat.try")
+                .map(|l| l.all())
+                .unwrap_or_default()
+                .iter()
+                .map(|q| action("chat.ask", q, q))
+                .collect(),
             input: Some(Input {
                 name: "chat.ask".into(),
                 label: d.s("chat.heading", &[]),
@@ -1533,11 +1589,13 @@ impl Session {
                 before: text[..p.start].to_string(),
                 mark: text[p.start..p.end].to_string(),
                 after: text[p.end..].to_string(),
+                label: d.s("viewer.mark", &[]),
             },
             None => Viewer {
                 before: String::new(),
                 mark: String::new(),
                 after: text,
+                label: String::new(),
             },
         };
         let mut lines = vec![

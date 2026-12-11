@@ -103,5 +103,47 @@
   "find": "is_some_and(|a| pathways::shows_helper(&p.step, a))",
   "replace": "is_some()",
   "test": "the_plan_file_names_helpers_under_eighteen_only"
+ },
+ {
+  "name": "the card's steps carry no buttons",
+  "file": "crates/core/src/api.rs",
+  "find": "            actions: if on_card {\n                Vec::new()\n            } else {",
+  "replace": "            actions: if false {\n                Vec::new()\n            } else {",
+  "test": "the_card_holds_only_its_steps_so_keep_and_skip_sit_under_it"
+ },
+ {
+  "name": "the path's numbers run on across groups",
+  "file": "crates/core/src/api.rs",
+  "find": "        for w in &d.intake.when {\n            let group",
+  "replace": "        for w in &d.intake.when {\n            number = 0;\n            let group",
+  "test": "the_paths_steps_are_numbered_once_across_their_groups"
+ },
+ {
+  "name": "an investing quote carries the lose line",
+  "file": "crates/core/src/api.rs",
+  "find": "if s.deck == \"investing\" {",
+  "replace": "if s.deck == \"jobs\" {",
+  "test": "an_investing_quote_carries_the_lose_line_and_a_pay_quote_does_not"
+ },
+ {
+  "name": "the suggestions find their topics",
+  "file": "data/strings.json",
+  "find": "\"What do fees cost me?\"",
+  "replace": "\"What should I order?\"",
+  "test": "each_suggested_question_finds_its_topic"
+ },
+ {
+  "name": "the viewer names its highlight only when there is one",
+  "file": "crates/core/src/api.rs",
+  "find": "                after: text,\n                label: String::new(),",
+  "replace": "                after: text,\n                label: d.s(\"viewer.mark\", &[]),",
+  "test": "the_viewer_names_the_passage_it_highlights"
+ },
+ {
+  "name": "a word the data gains needs a vector",
+  "file": "data/strings.json",
+  "find": "\"chat.try_heading\": \"Try asking\"",
+  "replace": "\"chat.try_heading\": \"Try asking zqxwvj\"",
+  "test": "every_word_in_the_data_has_a_vector"
  }
 ]

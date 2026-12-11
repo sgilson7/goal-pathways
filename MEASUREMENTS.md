@@ -27,3 +27,15 @@ Devices, browsers and conditions no measurement here covers.
 | Blind set, topic first (of 88) | word match 66, embeddings 60, both 68 | `cargo test --test app probe -- --nocapture` |
 | Blind set, topic in top three | 79, 78, 82 | same |
 | Blind set, passage from the topic's sources first | 48, 39, 45 | same |
+
+## The page against its mockups, and the embedding table rebuilt (2026-12-11)
+
+The rows above stand as measured; these replace them from here on (R3.14, R3.15).
+
+| Measure | Value | How |
+| --- | --- | --- |
+| Planted breaks | 21 of 21 caught | `scripts/break_tests.py` |
+| `data/embed.json` | 10,017 words by 64; every word in the data has a vector (a test) | `tools/embed/build.py` |
+| Blind set, topic first (of 88) | word match 66, embeddings 60, both 68 | `cargo test --test app probe -- --nocapture` |
+| Blind set, topic in top three | 79, 79, 83 | same |
+| Blind set, passage from the topic's sources first | 48, 39, 46 | same |
