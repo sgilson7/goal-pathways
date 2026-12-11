@@ -85,7 +85,7 @@ Terms from the email and the challenge, defined in `GLOSSARY.md` before any stri
 
 The plan isn't approved in advance: the agent writes the opening entry and `PLAN.md`, then stops until Sam answers. The agent may not publish, deploy, push, register, submit, or contact the team or the challenge. It names no one on the team. It adds no server, account, analytics, hosted model, browser storage or off-origin request unless a PERMISSIONS line from Sam says so. It doesn't edit `../refs/` (except `../refs/digests/`), `../builder/`, `~/Documents/Builder` or the reference projects; changes to Builder are proposals for Sam.
 
-- Deploys: `never` (Sam's PERMISSIONS line says "Do not publish"; a new line from Sam changes this)
+- Deploys: `allowed`, to GitHub Pages under sgilson7, repository `goal-pathways` (GP-Q12 A). Sam's PERMISSIONS line said "Do not publish"; Sam's new lines on 2026-12-11, "publish now please" and "deploy now override that", change it (T17, R3.30). They override GP-Q17 A's "no draft is deployed" (each step still shows it's a draft) and GP-Q11 A (the working name may appear on the page). The journal stays unpublished. Pushing, creating the repository and `scripts/publish.sh` stay blocked for the agent in `.claude/settings.json`, so Sam runs them; the agent then runs the browser check against the live address.
 - Subagents: `none`
 - Kits: `ask`
 - Plan: `read first`

@@ -78,6 +78,7 @@ Agreed 2026-12-11 (journal entry `2026-12-11-agreed`; rules GP-1 to GP-19 and th
 - GP-Q23 A: the source viewer shows each source's saved copy as text with the quoted passage highlighted, its URL, date read and licence; "Open the original" leaves the app only on a tap.
 - GP-Q24 A: every animation whose content is fixed in data is a Manim clip (the Manim kit); what comes from a user's answers is drawn live in the clips' style; words stay as text beside every clip; reduced motion shows final frames. Clips live in `media/`.
 - GP-Q25 A: the first slice is all of it at small scale (about 20 federal pages and 5 papers, four decks, cited retrieval, the viewer, Manim from the start). GP-Q26 A: the agent builds; the team designs, chooses and tests, and Sam confirms with the Supervising Adult (R2.8).
+- Deploy, 2026-12-11 (T17, R3.30): Sam said "publish now please", then "deploy now override that". The app may be deployed to GitHub Pages under sgilson7 (GP-Q12 A), overriding GP-Q17 A's "no draft is deployed" (each step still says it's a draft) and GP-Q11 A (the working name "Goal Pathways" may appear on the page). The journal stays unpublished. Pushing, creating the repository and the publish script stay on the agent's deny list, so Sam runs them; after each deploy the agent runs the browser check against the live address (`BUILDER_ORIGIN`).
 
 ## Stopping
 
