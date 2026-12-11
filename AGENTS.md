@@ -53,7 +53,23 @@ Each model call re-reads the whole context, so what is read once is paid for on 
 
 ## Rules agreed for this project
 
-None yet. When the person answers the opening entry's questions, add each rule that applies to every later session here, with its journal ID.
+Agreed 2026-12-11 (journal entry `2026-12-11-agreed`; rules GP-1 to GP-19 and their reasons are in the journal's opening entry). Each answer is Sam's, chosen on the answer chips. Round 2 (GP-Q18 to GP-Q26) is open.
+
+- GP-Q1 B: a youth team, Track II. Every claim about the rubric cites a line of `../refs/criteria/TRACK-II.md` (GP-17); the Criteria tab uses it. How much the agent builds waits on GP-Q26. GP-Q2 B: the team is registered.
+- GP-Q3 A: Sam is credited as the tool's builder, outside the team; Builder and Claude are listed as AI tools.
+- GP-Q4 A: users are high school students, 14-18. A step someone under 18 can't take alone says who has to help (GP-6).
+- GP-Q5 A, with Sam's note: a library of public sources chosen ahead of time, searched on the device; no generative model, and every reply comes from data. The search uses an embedding model on the device as well as the word match (T8; which kind is GP-Q22). No hosted model, no server.
+- GP-Q6 B: the plan may be kept in this browser through the saves kit's one store, holding step and source ids only, never the zip code, age or money. Nothing else is stored and nothing a user types leaves the device; the privacy kit holds the rest (GP-13).
+- GP-Q7 A: the core turns the zip code into a state on the device; the zip is never shown again, kept or written into the plan.
+- GP-Q8 A, GP-Q9 A: the email's five goals in three decks (education, managing money, job opportunities); GP-Q21 may add an investing deck.
+- GP-Q10 B: North Carolina sources come after the federal ones.
+- GP-Q11 A: "Goal Pathways" is a working name and stays off any public page until Sam says. GP-Q12 A: GitHub Pages under sgilson7.github.io, repository `goal-pathways`; deploying still waits for a PERMISSIONS line.
+- GP-Q13 B: the team tries it themselves and writes down what they notice; no data is collected from anyone else. Any study waits for IRB approval.
+- GP-Q14 A: the blind request set is written by one fresh subagent given only the topic names and who the users are, opening no file. Never edit a request to raise the score (GP-12).
+- GP-Q15 A: a source read more than 365 days before the library's `checked` date fails a test (GP-4).
+- GP-Q16 A: phones and Chromebooks, with the mobile kit.
+- GP-Q17 A: the agent drafts library entries and steps from the pages, quoted and dated; each stays marked draft until Sam or the team reads it, and no draft is deployed.
+- Standing from the brief: advice is general and sourced, never a pick of a particular investment and never a promise (GP-7); no one on the team is named anywhere (GP-18); no contact with the team or the challenge, and no push, publish or deploy without a PERMISSIONS line (GP-19).
 
 ## Stopping
 
