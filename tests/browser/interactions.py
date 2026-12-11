@@ -11,6 +11,11 @@ Expected values are worked out by hand from the data files and the brief
 - A swipe, a button and an arrow key each move to that second card.
 - After ready, the page makes no request at all (the privacy kit), and the
   only thing left in storage is the saves kit's one key, holding ids.
+- The mobile kit (P13, GP-Q16 A): in webkit-iphone and webkit-ipad the card
+  is swiped by a finger (a PointerEvent with pointerType "touch"), menus are
+  tapped, and every target is at least data/look.json's touch_px. On a phone
+  (narrower than 900 CSS pixels) the side chat is a closed sheet that leaves
+  Keep and Skip uncovered until its button opens it.
 """
 
 import json
@@ -18,6 +23,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STRINGS = json.loads((ROOT / "data" / "strings.json").read_text())
+LOOK = json.loads((ROOT / "data" / "look.json").read_text())
 FIRST = "Learn the big ideas first"
 SECOND = "Open an account and start small"
 
@@ -32,6 +38,43 @@ def answer(page):
     page.click("#option-experience-new")
     page.click("button[data-action='intake.done']")
     page.wait_for_selector("body[data-screen='deck']")
+
+
+def touch_swipe(page, dx, finish="pointerup"):
+    """A finger on the card, moved dx CSS pixels, then lifted or cancelled."""
+    page.evaluate(
+        """([dx, finish]) => {
+          const card = document.getElementById('card');
+          const r = card.getBoundingClientRect();
+          const x = r.left + r.width / 2, y = r.top + r.height / 2;
+          const at = (type, px) => card.dispatchEvent(new PointerEvent(type, {
+            pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true,
+            clientX: px, clientY: y }));
+          at('pointerdown', x);
+          at('pointermove', x + dx / 3);
+          at('pointermove', x + dx);
+          at(finish, x + dx);
+        }""",
+        [dx, finish],
+    )
+
+
+def open_chat(page):
+    """On a phone the side chat is a sheet: open it, as a reader would."""
+    if page.is_visible("#sheet-toggle") and page.get_attribute("#side", "data-open") == "false":
+        page.tap("#sheet-toggle")
+
+
+def small_targets(page):
+    """Visible buttons, links drawn as buttons and inputs under touch_px."""
+    return page.evaluate(
+        """(px) => [...document.querySelectorAll('button, a.button, input')]
+          .filter(e => e.offsetParent !== null)
+          .map(e => [e.textContent.trim() || e.id, e.getBoundingClientRect()])
+          .filter(([, r]) => r.height < px || r.width < px)
+          .map(([name, r]) => name + ' ' + r.width.toFixed() + 'x' + r.height.toFixed())""",
+        LOOK["touch_px"],
+    )
 
 
 def card_heading(page):
@@ -93,7 +136,60 @@ def run(page, check, engine):
     page.keyboard.press("ArrowLeft")
     check(card_heading(page) != SECOND, "the left arrow skips the card")
 
+    # The mobile kit's checks, in every engine; the finger and the sheet only
+    # where the engine is a touch device or a phone's width.
+    touch = engine.endswith(("-iphone", "-ipad"))
+    fresh(page)
+    answer(page)
+    check(page.evaluate("() => getComputedStyle(document.documentElement).touchAction") == "manipulation",
+          "the page has touch-action: manipulation (no double-tap zoom)")
+    check(page.evaluate("() => getComputedStyle(document.getElementById('card')).touchAction") == "pan-y",
+          "the card has touch-action: pan-y (a sideways drag is the swipe)")
+    small = small_targets(page)
+    check(not small, f"every target on the deck is at least {LOOK['touch_px']} CSS pixels {small}")
+    check(page.evaluate("() => document.documentElement.scrollWidth <= innerWidth"),
+          "the deck fits the screen's width")
+    phone = page.evaluate("() => innerWidth < 900")
+    if phone:
+        check(page.get_attribute("#side", "data-open") == "false" and not page.is_visible("#ask"),
+              "on a phone the side chat starts as a closed sheet")
+        # The first card is long: with its top at the top of the screen,
+        # Keep is pinned to the foot of the screen, where the sheet's bar is.
+        covered = page.evaluate(
+            """() => { const card = document.getElementById('card');
+                       scrollTo(0, card.getBoundingClientRect().top + scrollY);
+                       const k = document.querySelector("button[data-action='deck.keep']").getBoundingClientRect();
+                       const bar = document.getElementById('side').getBoundingClientRect();
+                       const hit = document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2);
+                       return k.bottom > bar.top || !(hit && hit.closest("[data-action='deck.keep']")); }""")
+        check(not covered, "the closed sheet leaves Keep uncovered")
+        page.tap("#sheet-toggle")
+        check(page.is_visible("#ask") and page.evaluate("() => document.activeElement.id") == "ask",
+              "the sheet's button opens the chat with the cursor in the box")
+        page.tap("#sheet-toggle")
+        check(page.get_attribute("#side", "data-open") == "false", "the sheet's button closes it again")
+    else:
+        check(not page.is_visible("#sheet-toggle") and page.is_visible("#ask"),
+              "on a wide screen the side chat sits beside the deck, with no sheet button")
+
+    touch_swipe(page, 200, "pointercancel")
+    check(card_heading(page) == FIRST, "a cancelled finger puts the card back and keeps nothing")
+    if touch:
+        touch_swipe(page, 200)
+        check(card_heading(page) == SECOND, "a finger swiped right keeps the card")
+        fresh(page)
+        answer(page)
+        page.tap("button[data-action='deck.keep']")
+        check(card_heading(page) == SECOND, "tapping Keep does the same as the finger")
+    # Back to where the swipes above left it: the first card kept, the
+    # second skipped, so the path below has the explainer steps.
+    fresh(page)
+    answer(page)
+    page.click("button[data-action='deck.keep']")
+    page.keyboard.press("ArrowLeft")
+
     # The side chat quotes a passage and rebuilds the path around its topic.
+    open_chat(page)
     page.fill("#ask", "help walk me through this pathway but build it around investing and explaining how to invest")
     page.keyboard.press("Enter")
     quote = page.locator("#chat blockquote").first.inner_text()
@@ -142,3 +238,19 @@ def run(page, check, engine):
 
     # The privacy kit: after ready, no request at all, same origin included.
     check(not requests, f"no request after ready, between reloads {requests}")
+
+    # The mobile kit's manifest: linked from the page, written from data, and
+    # every icon it names loads from this origin as a PNG. Fetched through
+    # Playwright's request API, which is not the page and so not a request
+    # the privacy check above counts.
+    base = page.url.split("/index.html")[0]
+    found = page.request.get(base + "/" + page.get_attribute("link[rel=manifest]", "href"))
+    man = found.json() if found.ok else {}
+    check(man.get("name") == STRINGS["app.title"] and man.get("display") == "standalone",
+          "the manifest loads, named from data/strings.json")
+    icons = man.get("icons", [])
+    bad = [i["src"] for i in icons
+           if page.request.get(base + "/" + i["src"]).headers.get("content-type") != "image/png"]
+    check(icons and not bad, f"every icon the manifest names loads as a PNG {bad}")
+    touch_icon = page.get_attribute("link[rel=apple-touch-icon]", "href")
+    check(page.request.get(base + "/" + touch_icon).ok, "the home-screen icon iOS uses loads")

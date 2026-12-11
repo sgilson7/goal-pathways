@@ -149,7 +149,8 @@ function clipBox(c, inline) {
 }
 
 // Clips are fetched whole into blobs (Cyber Academy's lesson, R2.3), every
-// one of them, at start-up, before the page says it is ready. Fetching a clip
+// one of them, at start-up, after the first draw and before the page says it
+// is ready. Fetching a clip
 // only when it plays would tell the server which card or topic someone is on;
 // fetched all at once, every visitor's requests are the same (R3.16). The
 // paths are variables, so build.sh leaves them alone (R1.32).
@@ -162,10 +163,16 @@ async function preload(clipsText) {
     const still = dark && c.still_dark ? c.still_dark : c.still;
     if (file) paths.push(file, still);
   });
-  const blobs = await Promise.all(paths.map((p) => fetch(p).then((r) => r.blob()).catch(() => null)));
-  paths.forEach((p, k) => {
-    if (blobs[k]) media.set(p, URL.createObjectURL(blobs[k]));
-  });
+  // Each clip is ready to play as soon as it arrives; the page is already
+  // drawn and in use by then.
+  await Promise.all(
+    paths.map((p) =>
+      fetch(p)
+        .then((r) => r.blob())
+        .then((b) => media.set(p, URL.createObjectURL(b)))
+        .catch(() => null),
+    ),
+  );
 }
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -184,27 +191,45 @@ function swipeable(card, swipe) {
     if (e.target.closest("button, a")) return;
     startX = e.clientX;
     dx = 0;
-    card.setPointerCapture(e.pointerId);
+    // A finger that slides off the card still lifts on it (the mobile kit's
+    // M1). A refused capture throws, and a thrown listener is a console error.
+    try {
+      card.setPointerCapture(e.pointerId);
+    } catch (err) {
+      // The swipe still works while the finger stays on the card.
+    }
   });
   card.addEventListener("pointermove", (e) => {
     if (startX === null) return;
     dx = e.clientX - startX;
     card.style.transform = "translateX(" + dx + "px) rotate(" + dx / swipe.px + "deg)";
   });
-  const end = () => {
+  // A lifted finger swipes; a cancelled one (the browser took it to scroll)
+  // or a lost capture only puts the card back.
+  const end = (counts) => () => {
     if (startX === null) return;
     startX = null;
     card.style.transform = "";
+    if (!counts) return;
     if (dx > swipe.px) send(swipe.right, "");
     else if (dx < -swipe.px) send(swipe.left, "");
   };
-  card.addEventListener("pointerup", end);
-  card.addEventListener("pointercancel", end);
+  card.addEventListener("pointerup", end(true));
+  card.addEventListener("pointercancel", end(false));
+  card.addEventListener("lostpointercapture", end(false));
 }
 
 function panel(p) {
   const box = make("section", null, "panel " + p.kind);
   box.id = p.id;
+  if (p.toggle) {
+    // The side chat's sheet on a phone (GP-Q16 A); a wide screen hides it.
+    const t = button(p.toggle, "sheet-toggle");
+    t.id = "sheet-toggle";
+    t.setAttribute("aria-expanded", p.open ? "true" : "false");
+    t.setAttribute("aria-controls", p.id);
+    box.append(t);
+  }
   if (p.tabs && p.tabs.length) {
     // Where the user is among the decks: shown, not pressed.
     const tabs = make("div", null, "tabs");
@@ -288,6 +313,7 @@ function draw(result) {
   el("panels").replaceChildren(...main);
   el("side").replaceChildren(...side);
   el("side").hidden = side.length === 0;
+  el("side").dataset.open = ui.panels.some((p) => p.kind === "chat" && p.open) ? "true" : "false";
   document.querySelectorAll("#panels h2, #panels button, #panels .badge").forEach(mark);
   el("message").textContent = ui.message || "";
   document.body.dataset.screen = ui.screen;
@@ -361,11 +387,17 @@ async function main() {
   const bundle = {};
   names.forEach((n, k) => (bundle[n] = texts[k]));
   const glossary = await (await fetch("data/glossary.md")).text();
-  await preload(bundle.clips);
   app = new App(JSON.stringify(bundle), glossary);
   draw(JSON.parse(app.ui()));
   const kept = store.read();
   if (kept) send("save.load", kept);
+  // The page is drawn and usable first; the clips load after it (P13: on a
+  // phone's network they are a third of the first visit). Which clips load,
+  // and in what order, is the same for anyone whatever they press meanwhile,
+  // so the fetches still name no card or topic (R3.16). A clip asked for
+  // before it has loaded is skipped, as under reduced motion. Ready waits for
+  // all of them, so the privacy check's "no request after ready" still holds.
+  await preload(bundle.clips);
   document.body.dataset.ready = "true";
 }
 

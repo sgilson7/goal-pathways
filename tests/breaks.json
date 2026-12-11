@@ -312,5 +312,117 @@
   "find": "            foot: d.s(\"deck.keys\", &[]),\n            ..Panel::default()",
   "replace": "            foot: d.s(\"deck.keys\", &[]),\n            clip: d.clip(&p.clip),\n            ..Panel::default()",
   "test": "the_card_holds_only_its_steps_so_keep_and_skip_sit_under_it"
+ },
+ {
+  "name": "the chat sheet's button closes it again",
+  "file": "crates/core/src/api.rs",
+  "find": "self.state.chat_open = !self.state.chat_open;",
+  "replace": "self.state.chat_open = true;",
+  "test": "the_side_chat_is_a_sheet_that_opens_and_closes"
+ },
+ {
+  "name": "another screen puts the chat sheet away",
+  "file": "crates/core/src/api.rs",
+  "find": "                self.state.chat_open = false;\n                self.show(value)?;",
+  "replace": "                self.show(value)?;",
+  "test": "the_side_chat_is_a_sheet_that_opens_and_closes"
+ },
+ {
+  "name": "the touch floor in data is the stylesheet's",
+  "file": "data/look.json",
+  "find": "\"touch_px\":44",
+  "replace": "\"touch_px\":40",
+  "test": "the_touch_floor_in_data_is_the_one_the_stylesheet_draws"
+ },
+ {
+  "name": "an icon the size the manifest says",
+  "file": "data/manifest.json",
+  "find": "{\"src\": \"icons/icon-180.png\", \"px\": 180}",
+  "replace": "{\"src\": \"icons/icon-180.png\", \"px\": 200}",
+  "test": "tools/manifest.py --check: an icon of the wrong size",
+  "run": [
+   "python3",
+   "tools/manifest.py",
+   "--check"
+  ]
+ },
+ {
+  "name": "the page links the manifest",
+  "file": "web/index.html",
+  "find": "  <link rel=\"manifest\" href=\"manifest.webmanifest\">\n",
+  "replace": "",
+  "test": "tools/manifest.py --check: the page links the manifest",
+  "run": [
+   "python3",
+   "tools/manifest.py",
+   "--check"
+  ]
+ },
+ {
+  "name": "no double-tap zoom on the page",
+  "file": "web/style.css",
+  "find": "html { touch-action: manipulation;",
+  "replace": "html {",
+  "test": "browser: the page has touch-action: manipulation",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "every target is at least the touch floor",
+  "file": "web/style.css",
+  "find": ".chat .actions button { min-height: var(--touch);",
+  "replace": ".chat .actions button { min-height: 30px;",
+  "test": "browser: every target on the deck is at least 44 CSS pixels",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "a cancelled finger keeps nothing",
+  "file": "web/app.js",
+  "find": "card.addEventListener(\"pointercancel\", end(false));",
+  "replace": "card.addEventListener(\"pointercancel\", end(true));",
+  "test": "browser: a cancelled finger puts the card back and keeps nothing",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=webkit-iphone .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "the closed sheet leaves Keep uncovered",
+  "file": "web/style.css",
+  "find": "  body:has(#side:not([hidden])) .card .actions { bottom: var(--sheet-bar); }\n",
+  "replace": "",
+  "test": "browser: the closed sheet leaves Keep uncovered",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=webkit-iphone .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "a finger swiped right keeps the card",
+  "file": "web/app.js",
+  "find": "  card.addEventListener(\"pointerup\", end(true));",
+  "replace": "  card.addEventListener(\"pointerup\", end(false));",
+  "test": "browser: a finger swiped right keeps the card",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=webkit-ipad .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "an image under web/ is checked against the PNG signature",
+  "file": "crates/core/tests/boundary.rs",
+  "find": "            bytes.starts_with(b\"\\x89PNG\\r\\n\\x1a\\n\"),",
+  "replace": "            bytes.starts_with(b\"GIF89a\"),",
+  "test": "page_images_are_images"
  }
 ]

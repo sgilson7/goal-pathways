@@ -317,6 +317,13 @@ pub struct Panel {
     pub viewer: Option<Viewer>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub clip: Option<Clip>,
+    /// On a phone the side chat is a sheet at the foot of the screen (GP-Q16
+    /// A): this button opens and closes it, and `open` says which it is. A
+    /// wide screen shows the chat beside the path and hides the button.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub toggle: Option<Action>,
+    #[serde(skip_serializing_if = "is_false")]
+    pub open: bool,
 }
 
 /// A term and its definition, for the page's hover hints.
@@ -394,6 +401,9 @@ pub struct Look {
     #[serde(rename = "_about", default)]
     pub about: String,
     pub swipe_px: i32,
+    /// The smallest touch target, in CSS pixels (the mobile kit, D3). The
+    /// stylesheet's --touch draws it; a test keeps the two the same.
+    pub touch_px: i32,
 }
 
 /// Everything parsed and derived once at start.
@@ -605,6 +615,8 @@ pub struct State {
     pub stored: bool,
     pub message: String,
     pub scores: Option<Scores>,
+    /// Whether the side chat's sheet is open on a phone (GP-Q16 A).
+    pub chat_open: bool,
 }
 
 /// The blind set's scores (GP-12, GP-Q14): top-1 and top-3 for the topic,
@@ -674,7 +686,12 @@ impl Session {
         self.state.message.clear();
         match name {
             "screen.same" => {}
-            "screen.show" => self.show(value)?,
+            "screen.show" => {
+                // Going to another screen or opening a source puts the
+                // phone's chat sheet away, so what was asked for is in view.
+                self.state.chat_open = false;
+                self.show(value)?;
+            }
             "intake.age" => self.state.typed.age = value.to_string(),
             "intake.money" => self.state.typed.money = value.to_string(),
             "intake.zip" => self.state.typed.zip = value.to_string(),
@@ -701,10 +718,22 @@ impl Session {
             "deck.next" => {
                 self.next_deck(&mut once);
             }
-            "chat.ask" => self.ask(value, &mut once),
+            "chat.ask" => {
+                self.state.chat_open = true;
+                self.ask(value, &mut once);
+            }
+            "chat.toggle" => {
+                self.state.chat_open = !self.state.chat_open;
+                if self.state.chat_open {
+                    once.focus = "ask".into();
+                }
+            }
             "chat.next" => self.next_passage(&mut once),
             "topic.clear" => self.state.topic = None,
-            "source.open" => self.open_source(value, &mut once)?,
+            "source.open" => {
+                self.state.chat_open = false;
+                self.open_source(value, &mut once)?;
+            }
             "plan.print" => once.to_paper = true,
             "plan.file" => once.download = Some(self.plan_file()),
             "plan.keep" => {
@@ -1518,6 +1547,19 @@ impl Session {
                 placeholder: d.s("chat.placeholder", &[]),
                 button: d.s("chat.send", &[]),
             }),
+            toggle: Some(action(
+                "chat.toggle",
+                "",
+                &d.s(
+                    if self.state.chat_open {
+                        "chat.close"
+                    } else {
+                        "chat.open"
+                    },
+                    &[],
+                ),
+            )),
+            open: self.state.chat_open,
             ..Panel::default()
         }
     }

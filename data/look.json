@@ -1,1 +1,1 @@
-{"_about":"Presentation numbers the page reads through the core (CLAUDE.md rule 4). swipe_px: how far, in CSS pixels, a card must be dragged to count as a swipe.","swipe_px":80}
+{"_about":"Presentation numbers the page reads through the core (CLAUDE.md rule 4). swipe_px: how far, in CSS pixels, a card must be dragged to count as a swipe. touch_px: the smallest touch target in CSS pixels (the mobile kit, Apple's 44); web/style.css draws it as --touch, and a test in crates/core/tests/app.rs keeps them the same.","swipe_px":80,"touch_px":44}

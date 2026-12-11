@@ -19,8 +19,10 @@ feature the interactions never start is a feature this check never saw.
     python3 tests/browser/check.py
 
 Environment:
-    BUILDER_ENGINES   space-separated engines (default "chromium firefox webkit");
-                      add "webkit-iphone" for WebKit as an iPhone 15 with touch.
+    BUILDER_ENGINES   space-separated engines (default "chromium firefox webkit
+                      webkit-iphone webkit-ipad": the three desktop engines, then
+                      WebKit as an iPhone 15 and as an iPad Pro 11 in landscape,
+                      both with touch; the mobile kit's tablet pass, GP-Q16 A).
                       CI may run "chromium" alone (D7); run all three locally
                       before a push.
     BUILDER_IDLE      seconds to idle after load (default 10)
@@ -39,7 +41,9 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
-ENGINES = os.environ.get("BUILDER_ENGINES", "chromium firefox webkit").split()
+ENGINES = os.environ.get("BUILDER_ENGINES", "chromium firefox webkit webkit-iphone webkit-ipad").split()
+# Playwright device profiles for the engines with a device after the dash.
+DEVICES = {"iphone": "iPhone 15", "ipad": "iPad Pro 11 landscape"}
 IDLE_MS = int(float(os.environ.get("BUILDER_IDLE", "10")) * 1000)
 
 failures = []
@@ -87,11 +91,12 @@ def run_engine(p, engine, base, interactions):
     def same_origin(url):
         return url.startswith(origin + "/") or url.startswith("blob:" + origin) or url.startswith("data:")
 
-    # "webkit-iphone": WebKit with Playwright's iPhone 15 profile (touch, a
-    # phone viewport). Emulation shows layout and touch events; it cannot show
-    # real multitouch, fullscreen or install, which stay a person's check.
+    # "webkit-iphone" and "webkit-ipad": WebKit with Playwright's iPhone 15 and
+    # iPad Pro 11 landscape profiles (touch, a mobile browser, the device's
+    # screen). Emulation shows layout and touch events; it cannot show real
+    # multitouch, fullscreen or install, which stay a person's check.
     launcher, _, device = engine.partition("-")
-    profile = dict(p.devices["iPhone 15"]) if device == "iphone" else {}
+    profile = dict(p.devices[DEVICES[device]]) if device else {}
     browser = getattr(p, launcher).launch()
     context = browser.new_context(accept_downloads=True, **profile)
     context.on("request", lambda r: None if same_origin(r.url) else seen["foreign"].append(r.url))

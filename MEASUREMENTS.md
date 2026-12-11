@@ -47,3 +47,17 @@ The rows above stand as measured; these replace them from here on (R3.14, R3.15)
 - The page now loads one scheme's 108 files at start-up (R3.16), on top of the data it already loaded (`embed.json` alone is 3,698,916 bytes).
 - The explainers' numbers from `explain.rs`: the SEC's fee example ends at 20,841,303, 19,821,128 and 17,921,351 cents, which round to the source's $208,000, $198,000 and $179,000. $1,000 at 4% for 20 years is $2,191.11 compounded and $1,800 simple.
 - Tests: 104 cargo tests and 25 Manim tests pass. 37 of 37 breaks are caught (36 at d09146c, then R3.23). `./scripts/check.sh` passes, with the browser check in Chromium, Firefox and WebKit (log `notes/runs/20261211-130046-check.sh-.log`).
+
+## On a phone (P13), 2026-12-11
+
+- First visit, measured by `tests/browser/measure_load.py` (Chromium with Playwright's iPhone 15 screen, empty cache, Chrome DevTools' Fast 3G and Fast 4G presets, median of three runs). Served plain: 7,650,420 bytes in 129 requests. With text gzipped, as GitHub Pages serves it: 4,734,816 bytes. `data/embed.json` is 3,698,916 bytes, 1,634,351 gzipped; the WebAssembly module is 739,738 bytes.
+
+| | Fast 3G | Fast 4G |
+| --- | --- | --- |
+| before P13, plain: first paint (the clips loaded before the first draw) | 48.0 s; 47.7 s on the copy below | 9.5 s; 9.4 s |
+| before P13, text gzipped: first paint | 31.6 s | 7.0 s |
+| P13, plain: first paint / ready | 30.5 s / 48.1 s | 5.5 s / 9.5 s |
+| P13, text gzipped: first paint / ready | 14.4 s / 32.0 s | 3.0 s / 7.0 s |
+
+- "Before P13" with gzip was measured on a copy of the P13 build with the clips moved back before the first draw (a scratch copy; its second preload made its ready times meaningless, so only first paint is quoted).
+- The home-screen icons: 180, 192 and 512 pixels square, 8,208, 8,858 and 23,836 bytes, opaque RGB (`tools/manifest.py --check`).

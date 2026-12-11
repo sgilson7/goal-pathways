@@ -8,6 +8,7 @@
 #   SHA256SUMS beside it;
 # - copies GLOSSARY.md to dist/data/glossary.md for the page's hover hints;
 # - copies the rendered clips in deck/media/ to dist/media/;
+# - writes dist/manifest.webmanifest from data/ (tools/manifest.py);
 # - stamps a content hash on every internal URL (cache busting: GitHub Pages
 #   serves files with a ten-minute cache, so a returning reader would keep the
 #   old module after a deploy), and fails if one is left unstamped;
@@ -48,6 +49,9 @@ if [ -d deck/media ]; then
   cp -R deck/media/. dist/media/
 fi
 cp GLOSSARY.md dist/data/glossary.md
+# The web app manifest (the mobile kit's M3), from data/; fails on a missing,
+# mis-sized or transparent icon.
+python3 tools/manifest.py dist
 
 # Cache busting. The hash covers every file, so any change gives new URLs.
 BUILD=$(find dist -type f | LC_ALL=C sort | xargs cat | sha256 | cut -c1-12)

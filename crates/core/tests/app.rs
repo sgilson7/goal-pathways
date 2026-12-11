@@ -842,3 +842,66 @@ fn every_word_in_the_data_has_a_vector() {
         &missing[..missing.len().min(8)]
     );
 }
+
+/// GP-Q16 A: on a phone the side chat is a sheet at the foot of the screen.
+/// It starts closed, so the card and its Keep and Skip are in view; its
+/// button opens it and puts the cursor in the box; asking keeps it open (a
+/// suggestion pressed while it is closed opens it); pressing again closes it.
+#[test]
+fn the_side_chat_is_a_sheet_that_opens_and_closes() {
+    let strings: Value = serde_json::from_str(&read("data/strings.json")).unwrap();
+    let mut a = app();
+    let ui = mockup_user(&mut a);
+    let chat = panel_named(&ui, "chat");
+    assert!(chat.get("open").is_none(), "the sheet starts closed");
+    assert_eq!(chat["toggle"]["name"], "chat.toggle");
+    assert_eq!(chat["toggle"]["label"], strings["chat.open"]);
+
+    let ui = ok(&a.act("chat.toggle", ""));
+    let chat = panel_named(&ui, "chat");
+    assert_eq!(chat["open"], true);
+    assert_eq!(chat["toggle"]["label"], strings["chat.close"]);
+    assert_eq!(ui["focus"], "ask");
+
+    let ui = ok(&a.act("chat.toggle", ""));
+    assert!(
+        panel_named(&ui, "chat").get("open").is_none(),
+        "pressing again closes it"
+    );
+
+    let ui = ok(&a.act("chat.ask", "What's an index fund?"));
+    assert_eq!(panel_named(&ui, "chat")["open"], true, "asking opens it");
+
+    // Viewing the quoted source, or going to another screen, puts it away.
+    let view = panel_named(&ui, "chat")["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|it| it["actions"].as_array().cloned().unwrap_or_default())
+        .find(|act| act["name"] == "source.open")
+        .expect("the answer offers its source");
+    let ui = ok(&a.act("source.open", view["value"].as_str().unwrap()));
+    assert!(
+        panel_named(&ui, "chat").get("open").is_none(),
+        "opening the source closes the sheet"
+    );
+    ok(&a.act("chat.toggle", ""));
+    let ui = ok(&a.act("screen.show", "path"));
+    assert!(
+        panel_named(&ui, "chat").get("open").is_none(),
+        "another screen closes the sheet"
+    );
+}
+
+/// The mobile kit's touch floor lives in data (D3) and the stylesheet draws
+/// it; the two must agree, or a target could be drawn smaller than the floor.
+#[test]
+fn the_touch_floor_in_data_is_the_one_the_stylesheet_draws() {
+    let look: Value = serde_json::from_str(&read("data/look.json")).unwrap();
+    assert_eq!(look["touch_px"], 44, "Apple's guidance, as the kit gives it");
+    let css = read("web/style.css");
+    assert!(
+        css.contains(&format!("--touch: {}px;", look["touch_px"])),
+        "web/style.css's --touch is not data/look.json's touch_px"
+    );
+}

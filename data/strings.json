@@ -80,6 +80,8 @@
   "chat.intro": "Ask about any part of your path. The SI answers with a passage from a source, word for word, and puts that topic's steps first.",
   "chat.placeholder": "Ask about any step",
   "chat.send": "Ask",
+  "chat.open": "Open the side chat",
+  "chat.close": "Close the side chat",
   "chat.you": "You",
   "chat.si": "SI",
   "chat.empty": "Type a question first.",

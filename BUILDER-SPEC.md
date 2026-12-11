@@ -76,4 +76,7 @@ These stay with the person and go in `BRIEF.md` or `PLAN.md`:
 
 | Default | Changed to | Reason | Recorded in |
 | --- | --- | --- | --- |
-| | | | |
+| D4, D7 | Stricter CSP (`font-src`, `frame-src`, `worker-src` `'none'`, a `no-referrer` meta element); the browser check fails on any request after ready, same origin included, and on anything stored but the saves kit's one key | the tool handles a student's own answers and promises to keep them on the device (kits/privacy, GP-13) | `web/index.html`, `tests/browser/interactions.py`, `SECOND-ORDER.md` R1.4 |
+| D17 | One store, `web/save/store.js`, holding step and source ids only, through the saves kit's fence test; old saves loaded on every check | the plan may be kept in this browser (kits/saves, GP-Q6 B) | `crates/core/tests/storage_fence.rs`, `crates/core/tests/old_saves.rs`, `CLAUDE.md` GP-Q6 B |
+| D4, D7 | CSP has `manifest-src 'self'` in place of the privacy kit's `'none'`; the browser check's default engines add `webkit-iphone` and a `webkit-ipad` pass (five in all) | phones and Chromebooks, with the mobile kit (kits/mobile, GP-Q16 A) | `web/index.html`, `tests/browser/check.py`, `SECOND-ORDER.md` R3.26, R3.27 |
+| D4 | CSP has `media-src 'self' blob:` and `img-src 'self' data: blob:` | the Manim clips are fetched whole at start-up and played from memory, so the fetches name no card or topic (kits/manim, GP-Q24 A, R3.16); the kit changes no default of its own | `web/index.html`, `SECOND-ORDER.md` R3.16 |

@@ -598,8 +598,39 @@ fn files_under(dir: &Path) -> Vec<PathBuf> {
     out
 }
 
+/// Every text file under web/. The home-screen icons (the mobile kit, P13)
+/// are PNG images, which hold no code to scan; they are left out here, and
+/// `page_images_are_images` checks that each one really is a PNG, so nothing
+/// can hide from the scans under an image's name (SECOND-ORDER.md R3.29).
 fn web_files() -> Vec<PathBuf> {
     files_under(&repo_root().join("web"))
+        .into_iter()
+        .filter(|p| !is_png(p))
+        .collect()
+}
+
+fn is_png(p: &Path) -> bool {
+    p.extension().map(|x| x == "png").unwrap_or(false)
+}
+
+#[test]
+fn page_images_are_images() {
+    let images: Vec<PathBuf> = files_under(&repo_root().join("web"))
+        .into_iter()
+        .filter(|p| is_png(p))
+        .collect();
+    assert!(
+        !images.is_empty(),
+        "the home-screen icons are missing from web/icons"
+    );
+    for p in images {
+        let bytes = fs::read(&p).expect("read image");
+        assert!(
+            bytes.starts_with(b"\x89PNG\r\n\x1a\n"),
+            "{} is named .png but is not a PNG",
+            p.display()
+        );
+    }
 }
 
 /// Scans a shader for numeric literals other than 0 and 1 (and 0.0, 1.0).

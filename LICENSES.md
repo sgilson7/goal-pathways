@@ -11,6 +11,7 @@ Every file in this repository that is not code written for it: its source, its a
 | `deck/fonts/PublicSans-wght.ttf` | Public Sans, variable weight, from google/fonts `ofl/publicsans/PublicSans[wght].ttf`, by way of the Manim kit; see `deck/fonts/SHA256SUMS` | Copyright 2015 The Public Sans Project Authors. SIL Open Font License 1.1, `deck/fonts/PublicSans-OFL.txt` |
 | `deck/fonts/JetBrainsMono-wght.ttf` | JetBrains Mono, variable weight, from google/fonts `ofl/jetbrainsmono/JetBrainsMono[wght].ttf`, by way of the Manim kit; see `deck/fonts/SHA256SUMS` | Copyright 2020 The JetBrains Mono Project Authors. SIL Open Font License 1.1, `deck/fonts/JetBrainsMono-OFL.txt` |
 | `deck/media/` (served as `media/`) | rendered by Manim Community 0.22.1 from `deck/scenes/` and `animations/`; the only fonts in the renders are the two above (Manim bundles no font of its own into a render); no maths, so no Computer Modern | this repository's licence; the lettering is the fonts above, under the OFL |
+| `web/icons/icon-180.png`, `icon-192.png`, `icon-512.png` | drawn by Claude with Pillow from `tools/icon.py` and `data/manifest.json` (P13, R3.28) | this repository's licence |
 | `sources/`, `data/sources.json` | saved copies of the 29 pages and papers in `data/library.json`, each with its URL and the date read | each entry's `licence` field: US federal works are public domain; NC pages are public record or not stated (R1.9); the papers are CC BY 3.0 IGO or public information (R2.4). Sam confirms each |
 
 ## Vendored code
