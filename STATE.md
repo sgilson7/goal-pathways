@@ -15,6 +15,7 @@ Stage 3 done, 2026-12-11: every question GP-Q1 to GP-Q26 is answered (journal en
 - Library: federal first, then NC (GP-Q10 B), then papers that are public domain or openly licensed, 2016+ (GP-Q18, GP-Q19). Four decks, split evenly (GP-Q21 note, R2.9).
 - GP-7 rewritten: a few broad index ETFs named as examples only under R2.7's safeguards; Sam picks the names (until then, show the kind).
 - Saves kit (ids only), privacy, mobile and Manim kits (GP-Q6 B, GP-Q16 A, GP-Q24 A). Manim for everything fixed in data; live drawing for what comes from the user.
+- After round 2 (T14-T16): an MIT-licensed embedding model is accepted (T16); Track II stands, R1.1 open until the team confirms (T15); Sam named Vanguard and Charles Schwab for R2.7 (T14), and GP-Q27 (open, default A: one broad index ETF from each, proposed by me after reading their pages, Sam confirms) asks what that means. P3 and P5 don't wait on it: build the kind first.
 - Person rows: R1.1, R1.4, R1.5, R1.6, R1.9, R1.11, R2.4, R2.7, R2.8 (`HANDOFF.md`).
 
 ## What is next
