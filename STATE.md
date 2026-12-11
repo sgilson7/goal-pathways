@@ -2,7 +2,7 @@
 
 The project's long-term memory, at most two pages. Rewrite it at each milestone (a stage boundary, a finished feature, a deploy) and before a handoff. After a compaction or in a new session, read this file and ask `tools/ask.py` for cards; do not re-read files it already summarises. `scripts/context_check.py` checks its size, its commit and the cards it cites.
 
-Commit: COMMIT (live at https://sgilson7.github.io/goal-pathways/ from e705690; P14 next)
+Commit: 5290c22 (live at https://sgilson7.github.io/goal-pathways/ from e705690; P14 next)
 
 ## Where the build is
 
