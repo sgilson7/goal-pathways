@@ -52,6 +52,19 @@ impl Lines {
 /// Every key the core reads from strings.json. `start` refuses a file that
 /// lacks one, so a missing string is found before a reader meets it.
 pub const REQUIRED: &[&str] = &[
+    "deck.done",
+    "deck.confirm",
+    "deck.confirm_text",
+    "deck.confirm_none",
+    "deck.keep_swiping",
+    "deck.make_plan",
+    "path.more",
+    "path.less",
+    "path.cite_short",
+    "chat.simpler_asks",
+    "chat.more_asks",
+    "chat.simpler",
+    "chat.more_detail",
     "app.title",
     "app.tagline",
     "app.data_error",
@@ -615,6 +628,15 @@ impl Data {
             .find(|s| s.id == id)
     }
 
+    /// The source by its publisher only, under a closed step (GP-Q33 A);
+    /// More shows the whole cite line.
+    fn cite_short(&self, id: &str) -> String {
+        match self.source(id) {
+            Some((_, s)) => self.s("path.cite_short", &[("publisher", s.publisher.clone())]),
+            None => String::new(),
+        }
+    }
+
     fn cite_line(&self, id: &str) -> String {
         match self.source(id) {
             Some((_, s)) => self.s(
@@ -813,7 +835,11 @@ impl Session {
                 self.state.chat_open = false;
                 self.open_source(value, &mut once)?;
             }
-            "plan.print" => once.to_paper = true,
+            "plan.print" => {
+                // Paper holds every step's full text (P18): More opens on all.
+                self.state.more = self.path().iter().map(|p| p.step.id.clone()).collect();
+                once.to_paper = true;
+            }
             "plan.file" => once.download = Some(self.plan_file()),
             "plan.keep" => {
                 once.store = save::store(&self.save());
@@ -1401,14 +1427,20 @@ impl Session {
         }
         let open = self.state.more.contains(&s.id);
         it.text = s.line.clone();
-        it.cite = d.cite_line(&s.cite);
+        it.cite = if self.state.more.contains(&s.id) {
+            d.cite_line(&s.cite)
+        } else {
+            d.cite_short(&s.cite)
+        };
         it.badge = if s.explainer {
             d.s("deck.explainer", &[])
         } else {
             String::new()
         };
         let label = if done { "path.undone" } else { "path.done" };
-        it.actions.push(action("plan.done", &s.id, &d.s(label, &[])));
+        let mut tick = action("plan.done", &s.id, &d.s(label, &[]));
+        tick.icon = d.icon("check");
+        it.actions.push(tick);
         let mut more = action(
             "step.more",
             &s.id,

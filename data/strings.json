@@ -81,6 +81,7 @@
   "path.file_head": "Your path\n\nGeneral information from public sources, picked by matching your answers. Not financial advice.",
   "path.file_foot": "Any investment can lose value. Check each source for its latest version before you act on it.",
   "path.view": "View the source",
+  "path.cite_short": "Source: {publisher}",
   "path.start_over": "Start over",
   "path.more": "More",
   "path.less": "Less",

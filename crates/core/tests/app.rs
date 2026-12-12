@@ -1041,10 +1041,9 @@ fn the_chat_closes_and_opens_every_more_without_moving_a_step() {
             .unwrap()
             .iter()
             .map(|i| {
-                (
-                    i["id"].as_str().unwrap().to_string(),
-                    i["cite"].as_str().unwrap_or("").to_string(),
-                )
+                // the same step in the same place, still naming its source
+                let cited = i["kind"] != "step" || i["cite"].as_str().unwrap_or("").starts_with("Source: ");
+                (i["id"].as_str().unwrap().to_string(), cited.to_string())
             })
             .collect()
     };

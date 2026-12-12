@@ -16,6 +16,21 @@ const make = (tag, text, cls) => {
   return node;
 };
 
+// A line icon from the core: path data on a 24 by 24 grid, one stroke.
+const SVG = "http://www.w3.org/2000/svg";
+function icon(paths, cls) {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", "icon" + (cls ? " " + cls : ""));
+  paths.forEach((d) => {
+    const path = document.createElementNS(SVG, "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+  });
+  return svg;
+}
+
 let app = null;
 let ui = null;
 let hints = [];
@@ -45,6 +60,7 @@ function button(a, cls) {
   }
   const b = make("button", a.label, cls);
   b.type = "button";
+  if (a.icon && a.icon.length) b.prepend(icon(a.icon));
   b.disabled = !a.enabled;
   b.dataset.action = a.name;
   if (a.current) b.setAttribute("aria-current", "page");
@@ -70,12 +86,13 @@ function field(f) {
     });
     box.append(input);
   } else {
-    const group = make("div", null, "options");
+    const group = make("div", null, f.options.some((o) => o.icon && o.icon.length) ? "options tiles" : "options");
     group.setAttribute("role", "group");
     group.setAttribute("aria-label", f.label);
     f.options.forEach((o) => {
-      const b = make("button", o.label, "option");
+      const b = make("button", o.label, o.icon && o.icon.length ? "option tile" : "option");
       b.type = "button";
+      if (o.icon && o.icon.length) b.prepend(icon(o.icon));
       b.id = "option-" + f.id + "-" + o.value;
       b.setAttribute("aria-pressed", o.on ? "true" : "false");
       b.addEventListener("click", () => send(f.action, o.value));
@@ -92,24 +109,50 @@ function field(f) {
   return box;
 }
 
+// What each of a step's buttons looks like; what they do is the core's.
+const stepButton = { "plan.done": "tick", "step.more": "more", "source.open": "small" };
+
 function item(it) {
   const li = make("li", null, "item " + it.kind);
   li.id = it.id;
   if (it.done) li.classList.add("done");
-  if (it.number) li.append(make("span", it.number, "num"));
-  if (it.badge) li.append(make("span", it.badge, "badge"));
-  if (it.heading) li.append(make(it.kind === "group" ? "h3" : "strong", it.heading, "item-heading"));
-  if (it.text) li.append(make("p", it.text, "item-text"));
-  if (it.quote) li.append(make("blockquote", it.quote));
-  if (it.caution) li.append(make("p", it.caution, "caution"));
-  if (it.helper) li.append(make("p", it.helper, "helper"));
-  if (it.cite) li.append(make("p", it.cite, "cite"));
-  if (it.note) li.append(make("p", it.note, "note"));
-  if (it.clip) li.append(clipBox(it.clip, true));
+  if (it.icon && it.icon.length) {
+    // A step's picture (GP-Q34 A), its number in the corner.
+    const pic = make("span", null, "pic");
+    pic.append(icon(it.icon));
+    if (it.number && it.kind === "step") pic.append(make("span", it.number, "num"));
+    li.append(pic);
+  } else if (it.number) li.append(make("span", it.number, "num"));
+  const body = it.icon && it.icon.length ? make("div", null, "body") : li;
+  if (body !== li) li.append(body);
+  if (it.badge) body.append(make("span", it.badge, "badge"));
+  if (it.heading) body.append(make(it.kind === "group" ? "h3" : "strong", it.heading, "item-heading"));
+  if (it.text) body.append(make("p", it.text, "item-text"));
+  if (it.quote) body.append(make("blockquote", it.quote));
+  if (it.caution) body.append(make("p", it.caution, "caution"));
+  if (it.helper) body.append(make("p", it.helper, "helper"));
+  if (it.cite) body.append(make("p", it.cite, "cite"));
+  if (it.note) body.append(make("p", it.note, "note"));
+  if (it.more) body.append(make("p", it.more, "more-text"));
+  if (it.clip) body.append(clipBox(it.clip, true));
   if (it.actions && it.actions.length) {
     const row = make("div", null, "row");
-    it.actions.forEach((a) => row.append(button(a, "small")));
-    li.append(row);
+    it.actions.forEach((a) => {
+      const b = button(a, it.kind === "step" ? stepButton[a.name] || "small" : "small");
+      if (a.name === "plan.done") {
+        // A round tick; its words stay for screen readers and on hover.
+        b.setAttribute("aria-label", a.label);
+        b.title = a.label;
+        b.setAttribute("aria-pressed", it.done ? "true" : "false");
+        b.textContent = "";
+        if (a.icon && a.icon.length) b.append(icon(a.icon));
+        li.append(b);
+        return;
+      }
+      if (a.name === "step.more") b.setAttribute("aria-expanded", a.current ? "true" : "false");
+      row.append(b);
+    });
+    if (row.childElementCount) body.append(row);
   }
   return li;
 }
@@ -235,10 +278,16 @@ function panel(p) {
     const tabs = make("div", null, "tabs");
     p.tabs.forEach((t) => {
       const tab = make("span", t.label, "deck-tab");
+      if (t.icon && t.icon.length) tab.prepend(icon(t.icon));
       if (t.current) tab.setAttribute("aria-current", "step");
       tabs.append(tab);
     });
     box.append(tabs);
+  }
+  if (p.icon && p.icon.length) {
+    const pic = make("div", null, "card-pic");
+    pic.append(icon(p.icon));
+    box.append(pic);
   }
   if (p.heading) box.append(make("h2", p.heading));
   if (p.text) box.append(make("p", p.text, "lead"));
@@ -270,7 +319,8 @@ function panel(p) {
     if (!(p.actions && p.actions.length)) return;
     if (p.actions_label) box.append(make("p", p.actions_label, "actions-label"));
     const row = make("div", null, "row actions");
-    p.actions.forEach((a) => row.append(button(a, a.name === "deck.keep" ? "keep" : a.name === "deck.skip" ? "skip" : "")));
+    const look = { "deck.keep": "keep", "deck.skip": "skip", "deck.done": "done-swiping", "plan.make": "primary", "deck.back": "" };
+    p.actions.forEach((a) => row.append(button(a, look[a.name] || "")));
     box.append(row);
   };
   // The chat's suggestions sit above its box, as in the mockup.
