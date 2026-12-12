@@ -1,46 +1,423 @@
 {
-  "_about": "The written goals the goal box is scored on before it's shown (P21, T18, GP-Q28 A). Written 2026-12-12 by the agent, in one go, before the goals' match phrases or the matcher existed, as a 14 to 18 year old might type them; committed on its own so the history shows that. Not blind the way data/blind.json is: the writer knew the five goals (GP-Q14 A's fresh subagent wasn't used, because this session works as one agent; SECOND-ORDER R4.11). `goals` are the goals each line means; [] means none of the five. Never edited to raise a score. The box shows only if the core's scores meet `bar`, which was set in the same commit: hit = a line with goals ticks at least one it means; wrong = a tick the line doesn't mean, as a share of every tick; none = a line meaning no goal ticks nothing.",
-  "bar": {"hit_pct": 80, "wrong_pct_max": 10, "none_pct": 80},
+  "_about": "The written goals the goal box is scored on before it's shown (P21, T18, GP-Q28 A). Written 2026-12-12 by the agent, in one go, before the goals' match phrases or the matcher existed, as a 14 to 18 year old might type them; committed on its own so the history shows that. Not blind the way data/blind.json is: the writer knew the five goals (GP-Q14 A's fresh subagent wasn't used, because this session works as one agent; SECOND-ORDER R4.11). `goals` are the goals each line means; [] means none of the five. Never edited to raise a score. `held_out` was written later the same day, after the first score failed the bar and the matcher was changed with `lines` in view (R4.11), and before the changed matcher saw it; it was committed with that matcher and scored once. The box shows only if the core's scores on `held_out` meet `bar`, which was set in the same commit: hit = a line with goals ticks at least one it means; wrong = a tick the line doesn't mean, as a share of every tick; none = a line meaning no goal ticks nothing.",
+  "bar": {
+    "hit_pct": 80,
+    "wrong_pct_max": 10,
+    "none_pct": 80
+  },
   "lines": [
-    {"q": "i want to start investing but idk where to begin", "goals": ["investing"]},
-    {"q": "grow my money in the stock market", "goals": ["investing"]},
-    {"q": "learn about stocks and index funds", "goals": ["investing"]},
-    {"q": "put my savings somewhere it can grow for when im older", "goals": ["investing"]},
-    {"q": "my dad says i should open a roth ira", "goals": ["investing"]},
-    {"q": "buy some ETFs with my birthday money", "goals": ["investing"]},
-    {"q": "get my first job this summer", "goals": ["job"]},
-    {"q": "find a part time job after school", "goals": ["job"]},
-    {"q": "work at a restaurant or a store", "goals": ["job"]},
-    {"q": "i need a job so i can pay for gas", "goals": ["job"]},
-    {"q": "get hired somewhere at 15", "goals": ["job"]},
-    {"q": "apply for jobs and write a resume", "goals": ["job"]},
-    {"q": "stop spending all my money on food", "goals": ["money"]},
-    {"q": "make a budget", "goals": ["money"]},
-    {"q": "save up for a car", "goals": ["money"]},
-    {"q": "open a bank account and learn how credit cards work", "goals": ["money"]},
-    {"q": "keep track of what i spend", "goals": ["money"]},
-    {"q": "build an emergency fund", "goals": ["money"]},
-    {"q": "start my own business", "goals": ["business"]},
-    {"q": "sell the shirts i design online", "goals": ["business"]},
-    {"q": "start a lawn mowing business in my neighborhood", "goals": ["business"]},
-    {"q": "be my own boss someday", "goals": ["business"]},
-    {"q": "turn my baking into a small side hustle", "goals": ["business"]},
-    {"q": "get a scholarship for college", "goals": ["scholarship"]},
-    {"q": "find money to pay for college so i dont have loans", "goals": ["scholarship"]},
-    {"q": "fill out the fafsa", "goals": ["scholarship"]},
-    {"q": "win a scholarship for my grades", "goals": ["scholarship"]},
-    {"q": "afford college", "goals": ["scholarship"]},
-    {"q": "get a job and save half of what i make", "goals": ["job", "money"]},
-    {"q": "invest the money from my summer job", "goals": ["investing", "job"]},
-    {"q": "start a business and invest the profits", "goals": ["business", "investing"]},
-    {"q": "save money for college and apply for scholarships", "goals": ["scholarship", "money"]},
-    {"q": "earn money and not waste it", "goals": ["job", "money"]},
-    {"q": "be good with money when i move out", "goals": ["money"]},
-    {"q": "get better at basketball", "goals": []},
-    {"q": "learn to play guitar", "goals": []},
-    {"q": "make new friends at my school", "goals": []},
-    {"q": "read more books this year", "goals": []},
-    {"q": "get my drivers license", "goals": []},
-    {"q": "idk yet", "goals": []}
+    {
+      "q": "i want to start investing but idk where to begin",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "grow my money in the stock market",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "learn about stocks and index funds",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "put my savings somewhere it can grow for when im older",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "my dad says i should open a roth ira",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "buy some ETFs with my birthday money",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "get my first job this summer",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "find a part time job after school",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "work at a restaurant or a store",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "i need a job so i can pay for gas",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "get hired somewhere at 15",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "apply for jobs and write a resume",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "stop spending all my money on food",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "make a budget",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "save up for a car",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "open a bank account and learn how credit cards work",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "keep track of what i spend",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "build an emergency fund",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "start my own business",
+      "goals": [
+        "business"
+      ]
+    },
+    {
+      "q": "sell the shirts i design online",
+      "goals": [
+        "business"
+      ]
+    },
+    {
+      "q": "start a lawn mowing business in my neighborhood",
+      "goals": [
+        "business"
+      ]
+    },
+    {
+      "q": "be my own boss someday",
+      "goals": [
+        "business"
+      ]
+    },
+    {
+      "q": "turn my baking into a small side hustle",
+      "goals": [
+        "business"
+      ]
+    },
+    {
+      "q": "get a scholarship for college",
+      "goals": [
+        "scholarship"
+      ]
+    },
+    {
+      "q": "find money to pay for college so i dont have loans",
+      "goals": [
+        "scholarship"
+      ]
+    },
+    {
+      "q": "fill out the fafsa",
+      "goals": [
+        "scholarship"
+      ]
+    },
+    {
+      "q": "win a scholarship for my grades",
+      "goals": [
+        "scholarship"
+      ]
+    },
+    {
+      "q": "afford college",
+      "goals": [
+        "scholarship"
+      ]
+    },
+    {
+      "q": "get a job and save half of what i make",
+      "goals": [
+        "job",
+        "money"
+      ]
+    },
+    {
+      "q": "invest the money from my summer job",
+      "goals": [
+        "investing",
+        "job"
+      ]
+    },
+    {
+      "q": "start a business and invest the profits",
+      "goals": [
+        "business",
+        "investing"
+      ]
+    },
+    {
+      "q": "save money for college and apply for scholarships",
+      "goals": [
+        "scholarship",
+        "money"
+      ]
+    },
+    {
+      "q": "earn money and not waste it",
+      "goals": [
+        "job",
+        "money"
+      ]
+    },
+    {
+      "q": "be good with money when i move out",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "get better at basketball",
+      "goals": []
+    },
+    {
+      "q": "learn to play guitar",
+      "goals": []
+    },
+    {
+      "q": "make new friends at my school",
+      "goals": []
+    },
+    {
+      "q": "read more books this year",
+      "goals": []
+    },
+    {
+      "q": "get my drivers license",
+      "goals": []
+    },
+    {
+      "q": "idk yet",
+      "goals": []
+    }
+  ],
+  "held_out": [
+    {
+      "q": "how do i make my money grow over time",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "what should i do with the 300 dollars i saved, like invest it?",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "learn how the stock market works before i turn 18",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "my grandma gave me money and i want it to be worth more later",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "start saving for retirement early",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "buy part of a company",
+      "goals": [
+        "investing"
+      ]
+    },
+    {
+      "q": "babysit or tutor to earn some cash",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "get a summer job at the pool",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "find out what jobs i can have at 14",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "earn my own money instead of asking my parents",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "work weekends at a grocery store",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "get my first paycheck",
+      "goals": [
+        "job"
+      ]
+    },
+    {
+      "q": "stop being broke by the end of every month",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "figure out where all my money goes",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "save for a new phone",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "not get into credit card debt",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "open a checking account",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "have money set aside in case something happens",
+      "goals": [
+        "money"
+      ]
+    },
+    {
+      "q": "make money selling stuff i make",
+      "goals": [
+        "business"
+      ]
+    },
+    {
+      "q": "start a youtube channel and make it a business",
+      "goals": [
+        "business"
+      ]
+    },
+    {
+      "q": "run a car wash with my friends for profit",
+      "goals": [
+        "business"
+      ]
+    },
+    {
+      "q": "open a small online shop",
+      "goals": [
+        "business"
+      ]
+    },
+    {
+      "q": "go to college without a lot of debt",
+      "goals": [
+        "scholarship"
+      ]
+    },
+    {
+      "q": "get free money for school",
+      "goals": [
+        "scholarship"
+      ]
+    },
+    {
+      "q": "find scholarships for kids who play sports",
+      "goals": [
+        "scholarship"
+      ]
+    },
+    {
+      "q": "figure out financial aid for university",
+      "goals": [
+        "scholarship"
+      ]
+    },
+    {
+      "q": "get a job and start investing what i earn",
+      "goals": [
+        "job",
+        "investing"
+      ]
+    },
+    {
+      "q": "sell my art and save what i make",
+      "goals": [
+        "business",
+        "money"
+      ]
+    },
+    {
+      "q": "get taller",
+      "goals": []
+    },
+    {
+      "q": "pass my driving test",
+      "goals": []
+    }
   ]
 }

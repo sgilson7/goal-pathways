@@ -24,6 +24,7 @@ pub struct Bundle {
     pub clips: String,
     pub criteria: String,
     pub look: String,
+    pub goal_set: String,
 }
 
 // ---- intake.json ----
@@ -37,6 +38,10 @@ pub struct Choice {
     /// A line icon from look.json drawn on the choice's tile, or empty (GP-Q35 A).
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub icon: String,
+    /// What people type for a goal, matched by the goal box and never shown
+    /// (P21, GP-Q28 A). Empty for every other choice.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub words: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -254,6 +259,38 @@ pub struct Blind {
     #[serde(rename = "_about", default)]
     pub about: String,
     pub requests: Vec<BlindRequest>,
+}
+
+// ---- goal_set.json ----
+
+/// One written goal and the goals it means ([] for none of them).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GoalLine {
+    pub q: String,
+    pub goals: Vec<String>,
+}
+
+/// What the goal box must score on the written goals to be shown, in whole percents.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GoalBar {
+    pub hit_pct: u32,
+    pub wrong_pct_max: u32,
+    pub none_pct: u32,
+}
+
+/// The written goals the goal box is scored on (P21), never edited to raise a score.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GoalSet {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub bar: GoalBar,
+    /// The lines the matcher was built with in view.
+    pub lines: Vec<GoalLine>,
+    /// Lines written after the matcher was changed, which decide whether the box shows.
+    pub held_out: Vec<GoalLine>,
 }
 
 // ---- about.json ----

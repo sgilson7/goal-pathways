@@ -13,6 +13,7 @@ pub mod data;
 pub mod embed;
 pub mod explain;
 pub mod glossary;
+pub mod goals;
 pub mod intake;
 pub mod library;
 pub mod pathways;

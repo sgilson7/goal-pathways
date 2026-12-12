@@ -1,30 +1,35 @@
 {
-  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path.",
+  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path. A goal's `words` are what people type for it, which the goal box matches (P21, GP-Q28 A); they're never shown.",
   "goals": [
     {
       "id": "investing",
       "label": "Investing",
-      "icon": "index"
+      "icon": "index",
+      "words": "invest investing investment investments stocks stock market shares index fund etf roth ira grow compound interest brokerage retirement"
     },
     {
       "id": "job",
       "label": "Finding a job",
-      "icon": "job"
+      "icon": "job",
+      "words": "job jobs work working hired hire part time summer job first job paycheck resume employer work permit wages shift"
     },
     {
       "id": "money",
       "label": "Managing money",
-      "icon": "wallet"
+      "icon": "wallet",
+      "words": "budget budgeting save saving savings spend spending bank account checking credit card credit score debt emergency fund"
     },
     {
       "id": "business",
       "label": "Starting a business",
-      "icon": "shop"
+      "icon": "shop",
+      "words": "business own business side hustle sell selling customers boss entrepreneur small business online profits"
     },
     {
       "id": "scholarship",
       "label": "Getting a scholarship",
-      "icon": "cap"
+      "icon": "cap",
+      "words": "scholarship scholarships college tuition financial aid fafsa grant grants university student loans"
     }
   ],
   "time_frames": [
