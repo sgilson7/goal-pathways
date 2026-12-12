@@ -71,8 +71,27 @@ function button(a, cls) {
 function field(f) {
   const box = make("div", null, "field");
   box.id = "field-" + f.id;
-  const label = make(f.kind === "text" ? "label" : "p", f.label, "label");
+  const label = make(f.kind === "text" || f.kind === "words" ? "label" : "p", f.label, "label");
   box.append(label);
+  if (f.kind === "words") {
+    // The goal box (GP-Q28 A): what's typed goes to the core as it's typed;
+    // the button asks the core to match it.
+    const area = make("textarea");
+    area.id = "input-" + f.id;
+    label.htmlFor = area.id;
+    area.value = f.value || "";
+    area.autocomplete = "off";
+    area.addEventListener("input", () => send(f.action, area.value));
+    box.append(area);
+    if (f.hint) box.append(make("p", f.hint, "hint"));
+    if (f.button) box.append(button(f.button, "find-goals"));
+    if (f.note) {
+      const note = make("p", f.note, "note");
+      note.setAttribute("role", "status");
+      box.append(note);
+    }
+    return box;
+  }
   if (f.kind === "text") {
     const input = make("input");
     input.id = "input-" + f.id;
@@ -417,7 +436,7 @@ document.addEventListener("keydown", (e) => {
 
 async function main() {
   await init();
-  const names = ["strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about", "blind", "clips", "criteria", "look"];
+  const names = ["strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about", "blind", "clips", "criteria", "look", "goal_set"];
   const texts = await Promise.all([
     fetch("data/strings.json"),
     fetch("data/intake.json"),
@@ -433,6 +452,7 @@ async function main() {
     fetch("data/clips.json"),
     fetch("data/criteria.json"),
     fetch("data/look.json"),
+    fetch("data/goal_set.json"),
   ].map((p) => p.then((r) => r.text())));
   const bundle = {};
   names.forEach((n, k) => (bundle[n] = texts[k]));

@@ -19,7 +19,7 @@ fn read(name: &str) -> String {
 
 const FILES: &[&str] = &[
     "strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about",
-    "blind", "clips", "criteria", "look",
+    "blind", "clips", "criteria", "look", "goal_set",
 ];
 
 fn bundle() -> String {
@@ -492,6 +492,31 @@ fn probe_blind_scores() {
         );
     }
     assert_eq!(scores.rows.len(), 3);
+}
+
+/// A probe, not a pass mark: prints the goal box's scores on the written
+/// goals and each line's ticks (P21).
+#[test]
+fn probe_goal_scores() {
+    let s = session();
+    let d = &s.data;
+    let g = &d.goal_scores;
+    eprintln!(
+        "goal box: hit {}/{}, wrong {}/{} ticks, quiet {}/{}, shown {}",
+        g.hits, g.with, g.wrong, g.ticks, g.quiet, g.without, g.shown
+    );
+    let set: tool_core::data::GoalSet =
+        serde_json::from_str(&std::fs::read_to_string(root().join("data/goal_set.json")).unwrap()).unwrap();
+    let a = tool_core::goals::score(&set, &set.lines, &d.intake.goals, &d.words, &d.vectors);
+    eprintln!(
+        "lines (built in view): hit {}/{}, wrong {}/{}, quiet {}/{}",
+        a.hits, a.with, a.wrong, a.ticks, a.quiet, a.without
+    );
+    for l in set.lines.iter().chain(&set.held_out) {
+        let got = tool_core::goals::matches(&l.q, &d.intake.goals, &d.words, &d.vectors);
+        let mark = if got == l.goals { " " } else { "x" };
+        eprintln!("{mark} {:?} meant {:?} got {:?}", l.q, l.goals, got);
+    }
 }
 
 #[test]
@@ -1066,4 +1091,129 @@ fn the_chat_closes_and_opens_every_more_without_moving_a_step() {
         .iter()
         .all(|i| i.get("more").is_none()));
     assert!(ui.to_string().contains("down to its headline"));
+}
+
+/// The bundle with the goal set's bar at zero, so the goal box shows
+/// whatever it scores: for the box's behaviour, which the real bar hides
+/// while the held-out lines fail it (R4.11).
+fn app_with_goal_box() -> App {
+    let mut b: Value = serde_json::from_str(&bundle()).unwrap();
+    let mut set: Value = serde_json::from_str(b["goal_set"].as_str().unwrap()).unwrap();
+    set["bar"] = serde_json::json!({"hit_pct": 0, "wrong_pct_max": 100, "none_pct": 0});
+    b["goal_set"] = Value::String(set.to_string());
+    App::start(&b.to_string(), &read("GLOSSARY.md"))
+}
+
+fn field_named<'a>(ui: &'a Value, id: &str) -> Option<&'a Value> {
+    panel_named(ui, "intake")["fields"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|f| f["id"] == id)
+}
+
+fn goals_on(ui: &Value) -> Vec<String> {
+    field_named(ui, "goals").unwrap()["options"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|o| o["on"] == true)
+        .map(|o| o["value"].as_str().unwrap().to_string())
+        .collect()
+}
+
+/// GP-Q28 A: the box shows only when its scores on the held-out written
+/// goals meet the bar, and its actions do nothing while it's hidden.
+#[test]
+fn the_goal_box_shows_only_when_the_held_out_lines_meet_the_bar() {
+    let s = session();
+    let mut a = app();
+    let ui = ok(&a.act("screen.same", ""));
+    assert_eq!(field_named(&ui, "words").is_some(), s.data.goal_scores.shown);
+    if !s.data.goal_scores.shown {
+        assert!(a.act("intake.words", "start a business").contains("error"));
+        assert!(a.act("intake.match", "").contains("error"));
+    }
+    let mut b = app_with_goal_box();
+    let ui = ok(&b.act("screen.same", ""));
+    let f = field_named(&ui, "words").expect("the box shows when the bar is met");
+    assert_eq!(f["kind"], "words");
+    assert_eq!(f["button"]["name"], "intake.match");
+    let ids: Vec<&str> = panel_named(&ui, "intake")["fields"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| f["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        ids,
+        [
+            "age",
+            "money",
+            "zip",
+            "words",
+            "goals",
+            "time_frame",
+            "experience"
+        ]
+    );
+}
+
+/// The box ticks the goals its words match, never one the user unticked,
+/// and says which matched, or that none did.
+#[test]
+fn the_goal_box_ticks_what_it_matches_and_not_what_was_unticked() {
+    let mut a = app_with_goal_box();
+    ok(&a.act("intake.words", "start my own business and get a part time job"));
+    let ui = ok(&a.act("intake.match", ""));
+    // In the intake's order: investing, job, money, business, scholarship.
+    assert_eq!(goals_on(&ui), ["job", "business"]);
+    let note = field_named(&ui, "words").unwrap()["note"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    assert!(note.contains("Finding a job, Starting a business"), "{note}");
+    ok(&a.act("intake.goals", "job"));
+    let ui = ok(&a.act("intake.match", ""));
+    assert_eq!(goals_on(&ui), ["business"], "an unticked goal stays unticked");
+    ok(&a.act("intake.goals", "job"));
+    ok(&a.act("intake.words", "learn to play guitar"));
+    let ui = ok(&a.act("intake.match", ""));
+    assert_eq!(goals_on(&ui), ["job", "business"], "no match changes nothing");
+    let note = field_named(&ui, "words").unwrap()["note"].as_str().unwrap();
+    assert!(note.starts_with("That doesn't match"), "{note}");
+}
+
+/// GP-Q28 A: the box's words aren't saved, printed or put in the file. Once
+/// the intake is done they're gone from every screen the core describes.
+#[test]
+fn the_goal_box_words_are_never_kept() {
+    let mut a = app_with_goal_box();
+    let words = "start a lemonade business";
+    ok(&a.act("intake.words", words));
+    ok(&a.act("intake.match", ""));
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+    ] {
+        ok(&a.act(n, v));
+    }
+    let mut seen = vec![a.act("intake.done", "")];
+    for (n, v) in [
+        ("deck.keep", ""),
+        ("deck.done", ""),
+        ("plan.make", ""),
+        ("plan.print", ""),
+        ("plan.keep", ""),
+        ("plan.file", ""),
+        ("screen.show", "intake"),
+    ] {
+        seen.push(a.act(n, v));
+    }
+    for (k, text) in seen.iter().enumerate() {
+        assert!(!text.contains("lemonade"), "the words came back at step {k}");
+    }
 }

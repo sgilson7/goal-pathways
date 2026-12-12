@@ -62,6 +62,11 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [str.intake.experience.missing line ≤42 characters] Pick how much you've done.
 [str.intake.state line ≤105 characters] Your zip code says {state}. The app kept the state and dropped the zip code.
 [str.intake.state.nc line ≤58 characters] You'll also see North Carolina sources.
+[str.intake.words.label line ≤46 characters] Your goals, in your own words
+[str.intake.words.hint line ≤105 characters] Optional. Like "save up for a car". It stays on this device and isn't saved.
+[str.intake.words.match label ≤17 characters] Find my goals
+[str.intake.words.matched line ≤75 characters] That sounds like {goals}. Untick any that don't fit.
+[str.intake.words.none line ≤83 characters] That doesn't match the five goals below. Pick any that fit.
 [str.deck.progress line ≤86 characters] Card {at} of {count} in this deck, deck {decks_at} of {decks}
 [str.deck.keep label ≤8 characters] Keep
 [str.deck.skip label ≤8 characters] Skip

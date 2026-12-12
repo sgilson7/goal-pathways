@@ -48,6 +48,10 @@ const NOT_OUR_WORDS: &[(&str, &str)] = &[
         "data/blind.json",
         "the blind request set, in its writer's words, never shown and never edited (GP-12)",
     ),
+    (
+        "data/goal_set.json",
+        "the written goals the goal box is scored on, typed the way a student might, never shown and never edited (P21)",
+    ),
 ];
 
 /// Keys whose strings are someone else's words, quoted, wherever they are:

@@ -20,7 +20,7 @@ use crate::intake::{self, Answers, Typed, ADULT_AGE, MAX_AGE, MAX_CENTS, MIN_AGE
 use crate::library::{self, Passage};
 use crate::pathways::{self, Deck, PathStep};
 use crate::retrieve::{self, Hit, Index, Mode};
-use crate::{glossary, rank, save};
+use crate::{glossary, goals, rank, save};
 
 fn ok<T: Serialize>(value: &T) -> String {
     serde_json::json!({ "ok": value }).to_string()
@@ -104,6 +104,11 @@ pub const REQUIRED: &[&str] = &[
     "intake.experience.missing",
     "intake.state",
     "intake.state.nc",
+    "intake.words.label",
+    "intake.words.hint",
+    "intake.words.match",
+    "intake.words.matched",
+    "intake.words.none",
     "deck.progress",
     "deck.keep",
     "deck.skip",
@@ -249,6 +254,12 @@ pub struct Field {
     pub inputmode: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub options: Vec<Opt>,
+    /// A button that acts on what's typed (the goal box's match).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub button: Option<Action>,
+    /// A line under the field saying what that button found.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub note: String,
 }
 
 /// One item in a panel: a step, a chat message, a source, a criterion.
@@ -455,6 +466,9 @@ pub struct Data {
     pub clips: Clips,
     pub criteria: Criteria,
     pub look: Look,
+    /// The goal box's scores on the written goals (P21); the box shows only
+    /// when they meet the set's bar.
+    pub goal_scores: goals::GoalScores,
     pub hints: Vec<Hint>,
     pub passages: Vec<Passage>,
     pub index: Index,
@@ -511,6 +525,7 @@ impl Data {
         let clips: Clips = parse("clips", &b.clips)?;
         let criteria: Criteria = parse("criteria", &b.criteria)?;
         let look: Look = parse("look", &b.look)?;
+        let goal_set: GoalSet = parse("goal_set", &b.goal_set)?;
         let goals: Vec<String> = intake.goals.iter().map(|g| g.id.clone()).collect();
         let decks: Vec<String> = intake.decks.iter().map(|d| d.id.clone()).collect();
         if let Some(p) = library::problems(&library, &texts, &goals, &decks).first() {
@@ -550,6 +565,7 @@ impl Data {
             .map(|p| &texts.texts[&library.sources[p.source].id][p.start..p.end])
             .collect();
         let index = Index::new(&passage_texts, &words, &vectors);
+        let goal_scores = goals::score(&goal_set, &goal_set.held_out, &intake.goals, &words, &vectors);
         Ok(Data {
             strings,
             intake,
@@ -566,6 +582,7 @@ impl Data {
             clips,
             criteria,
             look,
+            goal_scores,
             hints,
             passages,
             index,
@@ -692,6 +709,13 @@ pub struct State {
     pub confirm: bool,
     /// The plan's steps whose More is open (GP-Q33 A).
     pub more: Vec<String>,
+    /// The goal box's words (P21, GP-Q28 A). Held only while the intake
+    /// shows, never saved, printed or put in the file; cleared when it's done.
+    pub goal_words: String,
+    /// Goals the user unticked, which a match doesn't tick again.
+    pub declined: Vec<String>,
+    /// What the last match found, said under the box.
+    pub goal_note: String,
 }
 
 /// The blind set's scores (GP-12, GP-Q14): top-1 and top-3 for the topic,
@@ -773,13 +797,20 @@ impl Session {
             "intake.goals" => {
                 self.known(&self.data.intake.goals, value)?;
                 let g = &mut self.state.typed.goals;
+                let d = &mut self.state.declined;
                 match g.iter().position(|x| x == value) {
                     Some(k) => {
                         g.remove(k);
+                        d.push(value.to_string());
                     }
-                    None => g.push(value.to_string()),
+                    None => {
+                        g.push(value.to_string());
+                        d.retain(|x| x != value);
+                    }
                 }
             }
+            "intake.words" if self.data.goal_scores.shown => self.state.goal_words = value.to_string(),
+            "intake.match" if self.data.goal_scores.shown => self.match_goals(),
             "intake.time_frame" => {
                 self.known(&self.data.intake.time_frames, value)?;
                 self.state.typed.time_frame = value.to_string();
@@ -900,6 +931,24 @@ impl Session {
         Ok(())
     }
 
+    /// Ticks the goals the box's words match, except any the user unticked,
+    /// and says which matched (GP-Q28 A).
+    fn match_goals(&mut self) {
+        let d = &self.data;
+        let found = goals::matches(&self.state.goal_words, &d.intake.goals, &d.words, &d.vectors);
+        for g in &found {
+            if !self.state.typed.goals.contains(g) && !self.state.declined.contains(g) {
+                self.state.typed.goals.push(g.clone());
+            }
+        }
+        self.state.goal_note = if found.is_empty() {
+            d.s("intake.words.none", &[])
+        } else {
+            let names: Vec<String> = found.iter().map(|g| d.label(&d.intake.goals, g)).collect();
+            d.s("intake.words.matched", &[("goals", names.join(", "))])
+        };
+    }
+
     fn intake_done(&mut self, once: &mut Once) {
         match intake::read(&self.state.typed, &self.data.intake, &self.data.zip3) {
             Ok(a) => {
@@ -907,8 +956,11 @@ impl Session {
                 self.state.decks = pathways::decks(&self.data.pathways.pathways, &ids, &a);
                 self.state.answers = Some(a);
                 self.state.problems.clear();
-                // GP-Q7: the zip code is dropped once it has given a state.
+                // GP-Q7: the zip code is dropped once it has given a state;
+                // GP-Q28 A: the goal box's words once they've ticked goals.
                 self.state.typed.zip.clear();
+                self.state.goal_words.clear();
+                self.state.goal_note.clear();
                 self.state.deck_at = 0;
                 self.state.card_at = 0;
                 self.state.kept.clear();
@@ -1344,6 +1396,8 @@ impl Session {
             action: format!("intake.{id}"),
             inputmode: mode.into(),
             options: vec![],
+            button: None,
+            note: String::new(),
         };
         let choice = |id: &str, kind: &str, choices: &[Choice], on: &dyn Fn(&str) -> bool| Field {
             id: id.into(),
@@ -1363,11 +1417,34 @@ impl Session {
                     icon: d.icon(&c.icon),
                 })
                 .collect(),
+            button: None,
+            note: String::new(),
         };
-        let fields = vec![
+        let mut fields = vec![
             text("age", &t.age, "numeric"),
             text("money", &t.money, "decimal"),
             text("zip", &t.zip, "numeric"),
+        ];
+        // The goal box, above the goals, only when it scored well enough on
+        // the written goals (P21, GP-Q28 A).
+        if d.goal_scores.shown {
+            let mut find = action("intake.match", "", &d.s("intake.words.match", &[]));
+            find.icon = d.icon("search");
+            fields.push(Field {
+                id: "words".into(),
+                kind: "words".into(),
+                label: d.s("intake.words.label", &[]),
+                hint: d.s("intake.words.hint", &[]),
+                value: self.state.goal_words.clone(),
+                error: String::new(),
+                action: "intake.words".into(),
+                inputmode: String::new(),
+                options: vec![],
+                button: Some(find),
+                note: self.state.goal_note.clone(),
+            });
+        }
+        fields.extend([
             choice("goals", "multi", &d.intake.goals, &|id| {
                 t.goals.iter().any(|g| g == id)
             }),
@@ -1377,7 +1454,7 @@ impl Session {
             choice("experience", "choice", &d.intake.experience, &|id| {
                 t.experience == id
             }),
-        ];
+        ]);
         let mut lines = Vec::new();
         if let Some(a) = &self.state.answers {
             let name = d.zip3.names.get(&a.state).cloned().unwrap_or_default();

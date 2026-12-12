@@ -7,7 +7,7 @@
 //! them (R4.11). The words are
 //! matched and dropped; nothing here keeps them.
 
-use crate::data::{Choice, GoalLine, GoalSet, Words};
+use crate::data::{Choice, GoalBar, GoalLine, GoalSet, Words};
 use crate::embed::{cosine_micro, text_vector, Vectors};
 use crate::rank::{self, Card};
 use crate::retrieve::{TOPIC_MIN_COSINE, TOPIC_MIN_MICRO};
@@ -104,10 +104,56 @@ pub fn score(set: &GoalSet, lines: &[GoalLine], goals: &[Choice], words: &Words,
             }
         }
     }
-    let b = &set.bar;
-    // Compared as whole numbers, so a share exactly at the bar passes.
-    s.shown = s.hits * 100 >= b.hit_pct as usize * s.with
-        && s.wrong * 100 <= b.wrong_pct_max as usize * s.ticks
-        && s.quiet * 100 >= b.none_pct as usize * s.without;
+    s.shown = meets(&s, &set.bar);
     s
+}
+
+/// Whether scores meet a bar. Compared as whole numbers, so a share exactly
+/// at the bar passes.
+pub fn meets(s: &GoalScores, b: &GoalBar) -> bool {
+    s.hits * 100 >= b.hit_pct as usize * s.with
+        && s.wrong * 100 <= b.wrong_pct_max as usize * s.ticks
+        && s.quiet * 100 >= b.none_pct as usize * s.without
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn scores(
+        hits: usize,
+        with: usize,
+        wrong: usize,
+        ticks: usize,
+        quiet: usize,
+        without: usize,
+    ) -> GoalScores {
+        GoalScores {
+            lines: with + without,
+            with,
+            hits,
+            ticks,
+            wrong,
+            without,
+            quiet,
+            shown: false,
+        }
+    }
+
+    /// Worked by hand against the set's bar: 80% hit, at most 10% wrong, 80% quiet.
+    #[test]
+    fn the_bar_is_met_at_its_edges_and_missed_past_them() {
+        let bar = GoalBar {
+            hit_pct: 80,
+            wrong_pct_max: 10,
+            none_pct: 80,
+        };
+        assert!(meets(&scores(8, 10, 1, 10, 4, 5), &bar), "80%, 10%, 80% exactly");
+        assert!(!meets(&scores(7, 10, 1, 10, 4, 5), &bar), "70% hit");
+        assert!(!meets(&scores(8, 10, 2, 10, 4, 5), &bar), "20% wrong");
+        assert!(!meets(&scores(8, 10, 1, 10, 3, 5), &bar), "60% quiet");
+        // The held-out lines' first score: 20 of 28, 8 wrong of 30, 2 of 2.
+        assert!(!meets(&scores(20, 28, 8, 30, 2, 2), &bar));
+        assert_eq!((pct(20, 28), pct(8, 30), pct(0, 0)), (71, 26, 0));
+    }
 }

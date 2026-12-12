@@ -593,5 +593,33 @@
    "python3",
    "tests/astra_check.py"
   ]
+ },
+ {
+  "name": "a match leaves an unticked goal unticked",
+  "file": "crates/core/src/api.rs",
+  "find": "            if !self.state.typed.goals.contains(g) && !self.state.declined.contains(g) {",
+  "replace": "            if !self.state.typed.goals.contains(g) {",
+  "test": "the_goal_box_ticks_what_it_matches_and_not_what_was_unticked"
+ },
+ {
+  "name": "the goal box's words go when the intake is done",
+  "file": "crates/core/src/api.rs",
+  "find": "                self.state.goal_words.clear();\n",
+  "replace": "",
+  "test": "the_goal_box_words_are_never_kept"
+ },
+ {
+  "name": "the goal box hides while the held-out lines fail the bar",
+  "file": "crates/core/src/api.rs",
+  "find": "        if d.goal_scores.shown {\n            let mut find",
+  "replace": "        if true {\n            let mut find",
+  "test": "the_goal_box_shows_only_when_the_held_out_lines_meet_the_bar"
+ },
+ {
+  "name": "the goal bar counts wrong ticks",
+  "file": "crates/core/src/goals.rs",
+  "find": "        && s.wrong * 100 <= b.wrong_pct_max as usize * s.ticks\n",
+  "replace": "",
+  "test": "the_bar_is_met_at_its_edges_and_missed_past_them"
  }
 ]
