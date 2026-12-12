@@ -168,7 +168,8 @@ def mockup_and_live_problems(found_blocks, page):
             out.append(f"mockups entry {m.get('id')} was followed by a deploy with no 'against' entry setting it beside "
                        f'the build: add <article class="entry" data-kind="against" data-against="{m.get("id")}">')
     if lives:
-        newest = max(lives, key=lambda x: x[1])[0]
+        # Two deploys on one date: the later entry on the page is the newer.
+        newest = max(enumerate(lives), key=lambda x: (x[1][1], x[0]))[1][0]
         now = re.search(r'class="live-now"[^>]*data-commit="([^"]*)"', page) or re.search(r'data-commit="([^"]*)"[^>]*class="live-now"', page)
         if not newest.get("data-commit"):
             out.append(f"live entry {newest.get('id')} has no data-commit naming the deployed commit")
