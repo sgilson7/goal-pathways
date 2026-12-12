@@ -1,20 +1,20 @@
 {
  "id": "card-job-rules",
- "title": "The card arrives: Find a job you're allowed to do.",
- "summary": "The card arrives: Find a job you're allowed to do.",
+ "title": "Next card. Find jobs you can do at your age.",
+ "summary": "Next card. Find jobs you can do at your age.",
  "source": "data/clips.json clip card-job-rules, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/card.py",
  "params": {
-  "title": "Find a job you're allowed to do",
+  "title": "Find jobs you can do at your age",
   "deck": "Job opportunities"
  },
  "steps": [
   {
-   "t": "The card arrives: Find a job you're allowed to do.",
+   "t": "Next card. Find jobs you can do at your age.",
    "move_ms": 1400,
-   "hold_ms": 2500
+   "hold_ms": 2320
   }
  ]
 }

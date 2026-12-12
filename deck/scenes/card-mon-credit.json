@@ -1,20 +1,20 @@
 {
  "id": "card-mon-credit",
- "title": "The card arrives: Build credit with care.",
- "summary": "The card arrives: Build credit with care.",
+ "title": "Next card. Get to know your credit.",
+ "summary": "Next card. Get to know your credit.",
  "source": "data/clips.json clip card-mon-credit, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/card.py",
  "params": {
-  "title": "Build credit with care",
+  "title": "Get to know your credit",
   "deck": "Managing money"
  },
  "steps": [
   {
-   "t": "The card arrives: Build credit with care.",
+   "t": "Next card. Get to know your credit.",
    "move_ms": 1400,
-   "hold_ms": 2230
+   "hold_ms": 2050
   }
  ]
 }

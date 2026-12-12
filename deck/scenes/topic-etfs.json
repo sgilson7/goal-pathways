@@ -1,7 +1,7 @@
 {
  "id": "topic-etfs",
- "title": "The path rebuilds around ETFs.",
- "summary": "The path rebuilds around ETFs.",
+ "title": "Your plan starts with ETFs.",
+ "summary": "Your plan starts with ETFs.",
  "source": "data/clips.json clip topic-etfs, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around ETFs.",
+   "t": "Your plan starts with ETFs.",
    "move_ms": 2000,
-   "hold_ms": 1900
+   "hold_ms": 1810
   }
  ]
 }

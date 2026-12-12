@@ -1,7 +1,7 @@
 {
  "id": "card-job-business",
- "title": "The card arrives: Start a small business.",
- "summary": "The card arrives: Start a small business.",
+ "title": "Next card. Start a small business.",
+ "summary": "Next card. Start a small business.",
  "source": "data/clips.json clip card-job-business, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The card arrives: Start a small business.",
+   "t": "Next card. Start a small business.",
    "move_ms": 1400,
-   "hold_ms": 2230
+   "hold_ms": 2020
   }
  ]
 }

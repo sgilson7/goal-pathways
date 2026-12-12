@@ -1,7 +1,7 @@
 {
  "id": "deck-investing",
- "title": "A new deck: Investing.",
- "summary": "A new deck: Investing.",
+ "title": "Next deck. Investing.",
+ "summary": "Next deck. Investing.",
  "source": "data/clips.json clip deck-investing, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -17,9 +17,9 @@
  },
  "steps": [
   {
-   "t": "A new deck: Investing.",
+   "t": "Next deck. Investing.",
    "move_ms": 1400,
-   "hold_ms": 1660
+   "hold_ms": 1630
   }
  ]
 }

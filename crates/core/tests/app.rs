@@ -165,7 +165,7 @@ fn the_mockups_user_gets_the_decks_worked_by_hand() {
     let mut a = app();
     let ui = mockup_user(&mut a);
     assert_eq!(ui["screen"], "deck");
-    assert_eq!(ui["panels"][0]["heading"], "Learn the big ideas first");
+    assert_eq!(ui["panels"][0]["heading"], "Get to know investing");
     let s = {
         let mut s = session();
         for (n, v) in [
@@ -260,7 +260,7 @@ fn a_key_and_a_button_do_the_same_as_a_swipe() {
 fn helper_notes_show_under_eighteen_only() {
     let mut a = app();
     let ui = mockup_user(&mut a);
-    let helpers = |ui: &Value| ui.to_string().matches("Who helps").count();
+    let helpers = |ui: &Value| ui.to_string().matches("Help from ").count();
     // The first card's steps name no helper; keep it and the second card,
     // inv-start, shows inv-account's helper to a 16-year-old.
     assert_eq!(helpers(&ui), 0);
@@ -279,7 +279,7 @@ fn helper_notes_show_under_eighteen_only() {
         ok(&b.act(n, v));
     }
     let ui = ok(&b.act("deck.keep", ""));
-    assert_eq!(ui["panels"][0]["heading"], "Open an account and start small");
+    assert_eq!(ui["panels"][0]["heading"], "Your first investing account");
     assert_eq!(helpers(&ui), 0);
 }
 
@@ -348,7 +348,7 @@ fn the_plan_file_holds_no_zip_age_or_money() {
     }
     let ui = ok(&a.act("plan.file", ""));
     let text = ui["download"]["text"].as_str().unwrap();
-    assert!(text.contains("Source:"));
+    assert!(text.contains("”, read "), "the file cites its sources");
     for gone in ["27601", "$500", "500", "16 "] {
         assert!(!text.contains(gone), "the file holds {gone:?}");
     }
@@ -686,8 +686,8 @@ fn the_plan_file_names_helpers_under_eighteen_only() {
             .unwrap()
             .to_string()
     };
-    assert!(file("16").contains("Who helps"));
-    assert!(!file("18").contains("Who helps"));
+    assert!(file("16").contains("Help from "));
+    assert!(!file("18").contains("Help from "));
 }
 
 fn panel_named<'a>(ui: &'a Value, id: &str) -> &'a Value {
@@ -776,7 +776,7 @@ fn the_paths_steps_are_numbered_once_across_their_groups() {
 /// investment can lose value; a quote about pay doesn't need it.
 #[test]
 fn an_investing_quote_carries_the_lose_line_and_a_pay_quote_does_not() {
-    let lose = "Any investment can lose value, index funds and ETFs included.";
+    let lose = "Any investment can lose value, including index funds and ETFs.";
     let mut a = app();
     mockup_user(&mut a);
     let ui = ok(&a.act("chat.ask", "what is an index fund"));
@@ -826,7 +826,7 @@ fn the_viewer_names_the_passage_it_highlights() {
     ok(&a.act("chat.ask", "what is an index fund"));
     let ui = ok(&a.act("source.open", "inv-index#1"));
     let v = &panel_named(&ui, "viewer")["viewer"];
-    assert_eq!(v["label"], "The passage the chat quoted");
+    assert_eq!(v["label"], "What the side chat quoted");
     assert!(v["mark"]
         .as_str()
         .unwrap()
@@ -974,7 +974,7 @@ fn done_swiping_asks_first_and_needs_a_kept_pathway() {
     ok(&a.act("deck.keep", ""));
     let ui = ok(&a.act("deck.done", ""));
     let card = panel_named(&ui, "card");
-    assert!(card["text"].as_str().unwrap().contains("You kept 1."));
+    assert!(card["text"].as_str().unwrap().contains("You've kept 1."));
     assert_eq!(actions_of(card)[1], ("plan.make".to_string(), true));
     let ui = ok(&a.act("plan.make", ""));
     assert_eq!(ui["screen"], "path");
@@ -1021,10 +1021,10 @@ fn a_card_shows_headlines_and_the_plan_opens_full_text_on_more() {
         .cloned()
         .collect();
     let index = steps.iter().find(|i| i["id"] == "inv-what-index").unwrap();
-    assert_eq!(index["heading"], "What an index fund is");
+    assert_eq!(index["heading"], "What's an index fund?");
     assert_eq!(
         index["text"],
-        "It holds a market index and moves up and down with it."
+        "It follows a market index, so your investment moves with it."
     );
     assert!(index.get("more").is_none());
     let names: Vec<&str> = index["actions"]
@@ -1042,7 +1042,10 @@ fn a_card_shows_headlines_and_the_plan_opens_full_text_on_more() {
         .find(|i| i["id"] == "inv-what-index")
         .unwrap()
         .clone();
-    assert!(index["more"].as_str().unwrap().starts_with("An index fund holds"));
+    assert!(index["more"]
+        .as_str()
+        .unwrap()
+        .starts_with("An index fund aims to match a market index."));
     let names: Vec<&str> = index["actions"]
         .as_array()
         .unwrap()
@@ -1082,7 +1085,7 @@ fn the_chat_closes_and_opens_every_more_without_moving_a_step() {
         .filter(|i| i["kind"] == "step")
         .all(|i| i.get("more").is_some());
     assert!(all_open);
-    assert!(ui.to_string().contains("every step is open"));
+    assert!(ui.to_string().contains("All steps are open"));
     let ui = ok(&a.act("chat.ask", "make my plan simpler please"));
     assert_eq!(shape(&ui), shape(&before));
     assert!(panel_named(&ui, "path")["items"]
@@ -1090,7 +1093,7 @@ fn the_chat_closes_and_opens_every_more_without_moving_a_step() {
         .unwrap()
         .iter()
         .all(|i| i.get("more").is_none()));
-    assert!(ui.to_string().contains("down to its headline"));
+    assert!(ui.to_string().contains("just the headline and short line"));
 }
 
 /// The bundle with the goal set's bar at zero, so the goal box shows
@@ -1172,7 +1175,7 @@ fn the_goal_box_ticks_what_it_matches_and_not_what_was_unticked() {
         .as_str()
         .unwrap()
         .to_string();
-    assert!(note.contains("Finding a job, Starting a business"), "{note}");
+    assert!(note.contains("Find a job, Start a business"), "{note}");
     ok(&a.act("intake.goals", "job"));
     let ui = ok(&a.act("intake.match", ""));
     assert_eq!(goals_on(&ui), ["business"], "an unticked goal stays unticked");
@@ -1181,7 +1184,7 @@ fn the_goal_box_ticks_what_it_matches_and_not_what_was_unticked() {
     let ui = ok(&a.act("intake.match", ""));
     assert_eq!(goals_on(&ui), ["job", "business"], "no match changes nothing");
     let note = field_named(&ui, "words").unwrap()["note"].as_str().unwrap();
-    assert!(note.starts_with("That doesn't match"), "{note}");
+    assert!(note.starts_with("We couldn't match that"), "{note}");
 }
 
 /// GP-Q28 A: the box's words aren't saved, printed or put in the file. Once

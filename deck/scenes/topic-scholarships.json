@@ -1,7 +1,7 @@
 {
  "id": "topic-scholarships",
- "title": "The path rebuilds around Scholarships and grants.",
- "summary": "The path rebuilds around Scholarships and grants.",
+ "title": "Your plan starts with Scholarships and grants.",
+ "summary": "Your plan starts with Scholarships and grants.",
  "source": "data/clips.json clip topic-scholarships, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Scholarships and grants.",
+   "t": "Your plan starts with Scholarships and grants.",
    "move_ms": 2000,
-   "hold_ms": 2470
+   "hold_ms": 2380
   }
  ]
 }

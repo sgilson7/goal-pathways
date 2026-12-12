@@ -1,7 +1,7 @@
 {
  "id": "card-inv-not-yet",
- "title": "The card arrives: Save first, invest later.",
- "summary": "The card arrives: Save first, invest later.",
+ "title": "Next card. Save first, invest later.",
+ "summary": "Next card. Save first, invest later.",
  "source": "data/clips.json clip card-inv-not-yet, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The card arrives: Save first, invest later.",
+   "t": "Next card. Save first, invest later.",
    "move_ms": 1400,
-   "hold_ms": 2290
+   "hold_ms": 2080
   }
  ]
 }

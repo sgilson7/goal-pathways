@@ -76,8 +76,8 @@ class Kit(unittest.TestCase):
         # inv-what-index is on two pathway cards and in the index-funds topic.
         paths = (self.tmp / "data" / "pathways.json").read_text()
         topics = (self.tmp / "data" / "topics.json").read_text()
-        self.assertEqual(paths.count('"headline": "What an index fund is"'), 2)
-        self.assertEqual(topics.count('"headline": "What an index fund is"'), 1)
+        self.assertEqual(paths.count('"headline": "What\'s an index fund?"'), 2)
+        self.assertEqual(topics.count('"headline": "What\'s an index fund?"'), 1)
         before = self.snapshot()
         self.rewrite("step.inv-what-index.headline", "Index funds in one line")
         r, out = self.back()
@@ -99,6 +99,18 @@ class Kit(unittest.TestCase):
         self.assertEqual(r, 0, out)
         after = (self.tmp / "data" / "strings.json").read_text()
         self.assertIn('"chat.try": ["So what\'s an index fund?", "What do fees cost me?"', after)
+        self.assertEqual(len(before.splitlines()), len(after.splitlines()))
+
+    def test_an_item_of_a_list_over_several_lines_lands_in_its_slot(self):
+        # chat.found_topic is written one item a line in strings.json
+        self.rewrite("str.chat.found_topic.1", "{publisher} explains {topic} like this.")
+        before = (self.tmp / "data" / "strings.json").read_text()
+        r, out = self.back()
+        self.assertEqual(r, 0, out)
+        after = (self.tmp / "data" / "strings.json").read_text()
+        self.assertIn('  "chat.found_topic": [\n'
+                      '    "Sounds like {topic}. Here\'s what {publisher} says.",\n'
+                      '    "{publisher} explains {topic} like this.",\n', after)
         self.assertEqual(len(before.splitlines()), len(after.splitlines()))
 
     def test_losing_a_number_is_refused(self):

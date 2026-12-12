@@ -1,7 +1,7 @@
 {
  "id": "topic-work-permit",
- "title": "The path rebuilds around Work permits in North Carolina.",
- "summary": "The path rebuilds around Work permits in North Carolina.",
+ "title": "Your plan starts with Work permits in North Carolina.",
+ "summary": "Your plan starts with Work permits in North Carolina.",
  "source": "data/clips.json clip topic-work-permit, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Work permits in North Carolina.",
+   "t": "Your plan starts with Work permits in North Carolina.",
    "move_ms": 2000,
-   "hold_ms": 2680
+   "hold_ms": 2590
   }
  ]
 }

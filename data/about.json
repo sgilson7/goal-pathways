@@ -4,39 +4,39 @@
     {
       "heading": "How it works",
       "text": [
-        "You answer six questions. The SI picks pathways from a list people wrote ahead of time, using your goals, age, time frame, experience, money and state. It doesn't invent steps.",
-        "Every step cites one of {sources} public sources: {federal} federal pages, {state} North Carolina pages and {research} research reports, each read on the date shown.",
-        "The side chat finds the passage closest to your question two ways: a word match that counts shared words, rare ones counting more, and an embedding search that compares lists of whole numbers made for each word ahead of time. It ranks {passages} passages and quotes the best one word for word.",
-        "The embeddings come from {model}, cut to {words} words with {dims} numbers each and turned into whole numbers. Nothing is sent anywhere and nothing new is written."
+        "You answer six questions. The SI matches pathways people wrote ahead of time to your goals, age, time frame, experience, money and state. It doesn't invent steps.",
+        "Every step cites one of {sources} public sources. That's {federal} federal pages, {state} North Carolina pages and {research} research reports. Each shows when it was read.",
+        "The SI searches in two ways. It counts words your question shares with a passage, giving rare words more weight. It also compares embeddings, lists of whole numbers made for each word ahead of time. It ranks {passages} passages and quotes the best match word for word.",
+        "The embeddings come from {model}, using {words} words with {dims} numbers each, converted to whole numbers. Nothing is sent anywhere, and the SI doesn't write new text."
       ],
       "clip": "explain-search"
     },
     {
       "heading": "What it can't do",
       "text": [
-        "It isn't a financial advisor and doesn't know your whole situation. It shares general information, and every quote comes from a source a person chose.",
-        "It doesn't search the internet. If the library doesn't hold an answer, the chat says so and lists the topics it knows.",
-        "It never promises a money result and never tells you to buy a particular investment. Any investment can lose value."
+        "The SI isn't a financial advisor and doesn't know your full situation. It shares general information. Every quote comes from a source a person chose.",
+        "The SI doesn't search the internet. If it can't find an answer in the library, it says so and shows you the topics it knows.",
+        "The SI never promises a money result or tells you to buy a particular investment. Any investment can lose value."
       ]
     },
     {
-      "heading": "Why some funds may be named",
+      "heading": "How fund examples work",
       "text": [
-        "The team may name a few broad index funds as examples of a kind. They'd be the same for everyone, never picked from your answers, and each would sit beside its source."
+        "The team may list a few broad index funds to show you examples. Everyone sees the same ones, regardless of their answers. Each appears with its source."
       ]
     },
     {
-      "heading": "What it keeps",
+      "heading": "What stays here",
       "text": [
-        "Your answers stay in this tab and are gone when you close it. Your zip code is used once to find your state, then dropped.",
-        "If you press Keep in this browser, it keeps the ids of your path's steps and sources, nothing you typed. Save as a file gives you the same path as text."
+        "Your answers stay in this tab until you close it. The app uses your ZIP code once to find your state, then drops the ZIP code.",
+        "Keep in this browser saves the IDs of your plan's steps and sources. It doesn't save what you typed. Save as file gives you the same plan as text."
       ]
     },
     {
-      "heading": "Who made it",
+      "heading": "About this app",
       "text": [
         "A student team designed it for the Presidential SI Challenge. Sam Gilson built it with Builder and Claude, an AI model, as tools.",
-        "Sources last checked {checked}. A source read more than {library.max_age_days} days before that fails the app's own tests."
+        "Sources were last checked {checked}. Any source read more than {library.max_age_days} days before then fails the app's tests."
       ]
     }
   ]

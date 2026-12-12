@@ -1,6 +1,6 @@
 {
  "scene": "card-edu-cost",
- "scene_sha256": "c9cfbcf490e9094dea82318f40e188b14491f97213c4b27e7c41baa698415db3",
+ "scene_sha256": "707746544cd0a59f361f05d78ab83c1c2b1c5844b1230229fe1ac22ca7cc789d",
  "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "924ad2b3fbb0e07bbe848f7249385e50e11f43357a0159f95dc295cf7f6b16b1",
-    "bytes": 33997,
+    "sha256": "90cc456cb6500cf5ec19820dc334a9c291bb75dc1b36807c7840ab8905815782",
+    "bytes": 35500,
     "frames": 35,
     "ms": 1400,
     "png": "light/step-01.png",
-    "png_sha256": "c1a83e95957009284558984cd9a8cc4855ba0cddcee8a57fae1dd55f3de33286",
-    "png_bytes": 13615
+    "png_sha256": "55d82f6562bfffe3544b6832fbcfcb283887b847c54b41f977044e600a997c32",
+    "png_bytes": 13867
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "57fc0bfad8ad976dd6665e2756f7a0dd2755c4832a159692f0a60b22b87df238",
-    "bytes": 31981,
+    "sha256": "957254d86879ea76facc9359a447a1e71f8e08088b2468f35599d037d71af1fc",
+    "bytes": 32127,
     "frames": 35,
     "ms": 1400,
     "png": "dark/step-01.png",
-    "png_sha256": "01ac6c9c35f0005dc020e512f9ba0205c08494c55a22c9ee6a7eec968871bdde",
-    "png_bytes": 13879
+    "png_sha256": "dc8fa5652b4efc813bec662402e63885d1380d3952772ea3eccfe541d8fecaa6",
+    "png_bytes": 14084
    }
   ]
  }

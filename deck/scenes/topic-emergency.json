@@ -1,7 +1,7 @@
 {
  "id": "topic-emergency",
- "title": "The path rebuilds around Emergency funds.",
- "summary": "The path rebuilds around Emergency funds.",
+ "title": "Your plan starts with Emergency funds.",
+ "summary": "Your plan starts with Emergency funds.",
  "source": "data/clips.json clip topic-emergency, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Emergency funds.",
+   "t": "Your plan starts with Emergency funds.",
    "move_ms": 2000,
-   "hold_ms": 2230
+   "hold_ms": 2140
   }
  ]
 }

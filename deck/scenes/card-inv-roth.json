@@ -1,20 +1,20 @@
 {
  "id": "card-inv-roth",
- "title": "The card arrives: Put job money in a Roth IRA.",
- "summary": "The card arrives: Put job money in a Roth IRA.",
+ "title": "Next card. Job money and a Roth IRA.",
+ "summary": "Next card. Job money and a Roth IRA.",
  "source": "data/clips.json clip card-inv-roth, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/card.py",
  "params": {
-  "title": "Put job money in a Roth IRA",
+  "title": "Job money and a Roth IRA",
   "deck": "Investing"
  },
  "steps": [
   {
-   "t": "The card arrives: Put job money in a Roth IRA.",
+   "t": "Next card. Job money and a Roth IRA.",
    "move_ms": 1400,
-   "hold_ms": 2380
+   "hold_ms": 2080
   }
  ]
 }

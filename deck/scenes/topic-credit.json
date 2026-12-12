@@ -1,7 +1,7 @@
 {
  "id": "topic-credit",
- "title": "The path rebuilds around Credit reports and scores.",
- "summary": "The path rebuilds around Credit reports and scores.",
+ "title": "Your plan starts with Credit reports and scores.",
+ "summary": "Your plan starts with Credit reports and scores.",
  "source": "data/clips.json clip topic-credit, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Credit reports and scores.",
+   "t": "Your plan starts with Credit reports and scores.",
    "move_ms": 2000,
-   "hold_ms": 2530
+   "hold_ms": 2440
   }
  ]
 }

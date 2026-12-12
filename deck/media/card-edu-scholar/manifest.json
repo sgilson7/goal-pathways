@@ -1,6 +1,6 @@
 {
  "scene": "card-edu-scholar",
- "scene_sha256": "303c6565ddb9402a36af6642b11a06523970f30a5ba4ea83dd125193fe09a6f0",
+ "scene_sha256": "5651eecf7ac747a7afeeb87097b1ca852e9dc26d795dbf131c26b19650633348",
  "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "753965971d0f487e89d998b0ee39be21cad5c14d863a67f7d17ebd5010fcf307",
-    "bytes": 31440,
+    "sha256": "6017eef6592aa43c75319b7dcde03c6c048f9ad12dc145a3f73f2ace108c328d",
+    "bytes": 36832,
     "frames": 35,
     "ms": 1400,
     "png": "light/step-01.png",
-    "png_sha256": "08cc8ff709055fe3076ee8fdabf441eb20b79cbd25a81733fa30e41be62953ee",
-    "png_bytes": 11427
+    "png_sha256": "df5c82401e869afd4195870e783a3534d633f97a181a9120cd49ca0a55c57a4f",
+    "png_bytes": 13198
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "614abd9eeb3d46975380d885fea331c66bb9bf689e1b31352aee279b0f302fcb",
-    "bytes": 29857,
+    "sha256": "b228c20e75db0b53f39450ce9d1a4ed866de76cc4537d6f5fcdbb57ccc875fce",
+    "bytes": 32335,
     "frames": 35,
     "ms": 1400,
     "png": "dark/step-01.png",
-    "png_sha256": "462fe4b152b8b70fd11c3f95eb9840978e70079a573171737a2552307e48af4e",
-    "png_bytes": 11531
+    "png_sha256": "2cbc96bf3b3ab130d6246c8f8f169bf74b36e0dc8b5c1d8558ed7932a9fc2fc0",
+    "png_bytes": 13397
    }
   ]
  }

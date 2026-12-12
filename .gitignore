@@ -6,3 +6,4 @@ __pycache__/
 /notes/runs/
 /notes/index/
 /.venv-manim/
+.DS_Store

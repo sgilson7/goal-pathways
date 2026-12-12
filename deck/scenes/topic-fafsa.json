@@ -1,7 +1,7 @@
 {
  "id": "topic-fafsa",
- "title": "The path rebuilds around The FAFSA.",
- "summary": "The path rebuilds around The FAFSA.",
+ "title": "Your plan starts with The FAFSA.",
+ "summary": "Your plan starts with The FAFSA.",
  "source": "data/clips.json clip topic-fafsa, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around The FAFSA.",
+   "t": "Your plan starts with The FAFSA.",
    "move_ms": 2000,
-   "hold_ms": 2050
+   "hold_ms": 1960
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "id": "deck-education",
- "title": "A new deck: Education.",
- "summary": "A new deck: Education.",
+ "title": "Next deck. Education.",
+ "summary": "Next deck. Education.",
  "source": "data/clips.json clip deck-education, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -17,9 +17,9 @@
  },
  "steps": [
   {
-   "t": "A new deck: Education.",
+   "t": "Next deck. Education.",
    "move_ms": 1400,
-   "hold_ms": 1660
+   "hold_ms": 1630
   }
  ]
 }

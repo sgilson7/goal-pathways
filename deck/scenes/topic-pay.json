@@ -1,20 +1,20 @@
 {
  "id": "topic-pay",
- "title": "The path rebuilds around Pay and the minimum wage.",
- "summary": "The path rebuilds around Pay and the minimum wage.",
+ "title": "Your plan starts with Pay and minimum wage.",
+ "summary": "Your plan starts with Pay and minimum wage.",
  "source": "data/clips.json clip topic-pay, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/topic.py",
  "params": {
-  "topic": "Pay and the minimum wage",
+  "topic": "Pay and minimum wage",
   "deck": "Job opportunities"
  },
  "steps": [
   {
-   "t": "The path rebuilds around Pay and the minimum wage.",
+   "t": "Your plan starts with Pay and minimum wage.",
    "move_ms": 2000,
-   "hold_ms": 2500
+   "hold_ms": 2290
   }
  ]
 }

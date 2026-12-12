@@ -1,20 +1,20 @@
 {
  "id": "topic-fees",
- "title": "The path rebuilds around Fees.",
- "summary": "The path rebuilds around Fees.",
+ "title": "Your plan starts with Investment fees.",
+ "summary": "Your plan starts with Investment fees.",
  "source": "data/clips.json clip topic-fees, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/topic.py",
  "params": {
-  "topic": "Fees",
+  "topic": "Investment fees",
   "deck": "Investing"
  },
  "steps": [
   {
-   "t": "The path rebuilds around Fees.",
+   "t": "Your plan starts with Investment fees.",
    "move_ms": 2000,
-   "hold_ms": 1900
+   "hold_ms": 2140
   }
  ]
 }

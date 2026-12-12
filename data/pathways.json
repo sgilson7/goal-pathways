@@ -5,8 +5,8 @@
     {
       "id": "inv-learn",
       "deck": "investing",
-      "title": "Learn the big ideas first",
-      "blurb": "What an index fund and an ETF are, how compound interest works, and why any investment can drop.",
+      "title": "Get to know investing",
+      "blurb": "Learn what an index fund and an ETF do, how compound interest works, and why any investment can lose value.",
       "goals": [
         "investing"
       ],
@@ -25,9 +25,9 @@
       "steps": [
         {
           "id": "inv-what-index",
-          "text": "An index fund holds the investments in a market index, so it goes up and down with that index instead of trying to beat it. It usually trades less and charges less than a fund that picks.",
-          "headline": "What an index fund is",
-          "line": "It holds a market index and moves up and down with it.",
+          "text": "An index fund aims to match a market index. It usually trades less and charges less than a fund that picks investments.",
+          "headline": "What's an index fund?",
+          "line": "It follows a market index, so your investment moves with it.",
           "cite": "inv-index",
           "when": "first",
           "explainer": true,
@@ -36,9 +36,9 @@
         },
         {
           "id": "inv-what-etf",
-          "text": "An ETF is a fund you buy and sell on an exchange during the day, the way one stock trades. Many ETFs follow an index, and each one lists what it holds.",
-          "headline": "What an ETF is",
-          "line": "A fund you buy and sell during the day, like one stock.",
+          "text": "An ETF is a fund you can buy or sell on an exchange during the day. Many follow an index. Each lists what it holds.",
+          "headline": "What's an ETF?",
+          "line": "You can trade an ETF during the day, like a stock.",
           "cite": "inv-etf",
           "when": "first",
           "explainer": true,
@@ -46,9 +46,9 @@
         },
         {
           "id": "inv-compound",
-          "text": "Compound interest is interest paid on your earlier interest as well as on what you put in. Money left invested longer gives that more time to add up, and it can still lose value.",
-          "headline": "How compound interest works",
-          "line": "You earn interest on your interest too. Time helps, and it can still drop.",
+          "text": "Compound interest means you earn interest on what you put in and on earlier interest. Leaving money invested gives it time to add up. Any investment can lose value.",
+          "headline": "How compound interest adds up",
+          "line": "You earn interest on your earlier interest too. Investments can still lose value.",
           "cite": "inv-compound",
           "when": "first",
           "explainer": true,
@@ -57,9 +57,9 @@
         },
         {
           "id": "inv-lose",
-          "text": "Any investment can lose value, index funds and ETFs included. Money you'll need soon usually stays out of riskier investments, and money you won't need for years can ride out the ups and downs.",
+          "text": "Any investment can lose value, including index funds and ETFs. If you need the money soon, you'll usually keep it out of riskier investments. Years give you more time to wait out the ups and downs.",
           "headline": "Any investment can lose value",
-          "line": "Money you'll need soon usually stays out of riskier investments.",
+          "line": "You'll usually keep money you need soon out of riskier investments.",
           "cite": "inv-allocation",
           "when": "first",
           "explainer": true,
@@ -67,9 +67,9 @@
         },
         {
           "id": "inv-fees-check",
-          "text": "Look up a fund's expense ratio before you buy. A fee that looks small comes out every year, and so does what that money would have earned.",
-          "headline": "Check the fee before you buy",
-          "line": "A small fee comes out every year, and so does what it would have earned.",
+          "text": "Check a fund's expense ratio before you buy. Even a small yearly fee costs you that money plus what it would've earned.",
+          "headline": "What will a fund cost?",
+          "line": "A yearly fee costs you the money it takes and what that money would've earned.",
           "cite": "inv-fees",
           "when": "soon",
           "clip": "explain-fees",
@@ -82,8 +82,8 @@
     {
       "id": "inv-start",
       "deck": "investing",
-      "title": "Open an account and start small",
-      "blurb": "Clear high-interest debt, open an account the right way, and buy a broad fund with low fees.",
+      "title": "Your first investing account",
+      "blurb": "Learn why high-interest debt comes first, how to open an account, and how to compare broad funds with low fees.",
       "goals": [
         "investing"
       ],
@@ -102,37 +102,37 @@
       "steps": [
         {
           "id": "inv-debt-first",
-          "text": "Pay off high-interest debt, such as a credit card balance, before you invest. Few investments earn more than a credit card charges.",
-          "headline": "Pay off card debt first",
-          "line": "Few investments earn more than a credit card charges.",
+          "text": "If you have high-interest debt, like a credit card balance, pay it off before investing. Few investments earn more than your card charges.",
+          "headline": "Pay off high-interest debt first",
+          "line": "Few investments earn more than a credit card charges you.",
           "cite": "mon-students",
           "when": "first",
           "icon": "card"
         },
         {
           "id": "inv-account",
-          "text": "Open a brokerage account. Expect to give your name, address, date of birth, Social Security number and what you're investing for.",
-          "headline": "Open a brokerage account",
-          "line": "Have your name, address, birth date and Social Security number ready.",
+          "text": "When you open a brokerage account, expect to share your name, address, date of birth and Social Security number. You'll also say what you're investing for.",
+          "headline": "Opening a brokerage account",
+          "line": "You'll need your name, address, birth date and Social Security number.",
           "cite": "inv-brokerage",
           "when": "soon",
-          "helper": "Under {intake.adult_age}, an adult opens the account for you, often as a custodial account, and you run it together.",
+          "helper": "Under {intake.adult_age}, an adult opens your account, often as a custodial account. You manage it together.",
           "icon": "bank"
         },
         {
           "id": "inv-cash-account",
-          "text": "Pick a cash account, not a margin account. In a cash account you pay the full price of what you buy, so you never owe the broker.",
-          "headline": "Pick a cash account",
-          "line": "You pay in full for what you buy, so you never owe the broker.",
+          "text": "With a cash account, you pay the full price of what you buy. Unlike a margin account, it doesn't involve borrowing from the broker to buy investments.",
+          "headline": "How a cash account works",
+          "line": "You pay the full price for what you buy, without borrowing from the broker.",
           "cite": "inv-brokerage",
           "when": "soon",
           "icon": "cash"
         },
         {
           "id": "inv-what-etf",
-          "text": "An ETF is a fund you buy and sell on an exchange during the day, the way one stock trades. Many ETFs follow an index, and each one lists what it holds.",
-          "headline": "What an ETF is",
-          "line": "A fund you buy and sell during the day, like one stock.",
+          "text": "An ETF is a fund you can buy or sell on an exchange during the day. Many follow an index. Each lists what it holds.",
+          "headline": "What's an ETF?",
+          "line": "You can trade an ETF during the day, like a stock.",
           "cite": "inv-etf",
           "when": "first",
           "explainer": true,
@@ -140,9 +140,9 @@
         },
         {
           "id": "inv-fees-check",
-          "text": "Look up a fund's expense ratio before you buy. A fee that looks small comes out every year, and so does what that money would have earned.",
-          "headline": "Check the fee before you buy",
-          "line": "A small fee comes out every year, and so does what it would have earned.",
+          "text": "Check a fund's expense ratio before you buy. Even a small yearly fee costs you that money plus what it would've earned.",
+          "headline": "What will a fund cost?",
+          "line": "A yearly fee costs you the money it takes and what that money would've earned.",
           "cite": "inv-fees",
           "when": "soon",
           "clip": "explain-fees",
@@ -150,9 +150,9 @@
         },
         {
           "id": "inv-allocation",
-          "text": "Choose your mix of stocks, bonds and cash. The further off you'll need the money, the more ups and downs you can usually wait out.",
-          "headline": "Choose your mix",
-          "line": "Stocks, bonds and cash. Money needed later can wait out more ups and downs.",
+          "text": "Choose a mix of stocks, bonds and cash based on when you'll need the money. More time usually lets you wait out more ups and downs.",
+          "headline": "What's in your investment mix?",
+          "line": "Stocks, bonds and cash. More time usually lets you wait out more ups and downs.",
           "cite": "inv-allocation",
           "when": "later",
           "icon": "pie"
@@ -164,8 +164,8 @@
     {
       "id": "inv-roth",
       "deck": "investing",
-      "title": "Put job money in a Roth IRA",
-      "blurb": "If you earn money from work, a Roth IRA lets it grow for later.",
+      "title": "Job money and a Roth IRA",
+      "blurb": "Earn money from work? A Roth IRA lets you invest it for later.",
       "goals": [
         "investing",
         "job"
@@ -185,9 +185,9 @@
       "steps": [
         {
           "id": "inv-roth-what",
-          "text": "A Roth IRA is a retirement account. You don't deduct what you put in, and qualified withdrawals later are tax-free.",
-          "headline": "What a Roth IRA is",
-          "line": "A retirement account. Qualified withdrawals later are tax-free.",
+          "text": "A Roth IRA is a retirement account. You don't deduct the money you put in. Qualified withdrawals later are tax-free.",
+          "headline": "What's a Roth IRA?",
+          "line": "It's a retirement account. Qualified withdrawals are tax-free.",
           "cite": "inv-roth",
           "when": "first",
           "explainer": true,
@@ -195,29 +195,29 @@
         },
         {
           "id": "inv-roth-limit",
-          "text": "Read the IRS's yearly limit before you put money in. How much you can add can depend on your income.",
-          "headline": "Check the yearly limit",
-          "line": "The IRS sets how much you can add. It can depend on income.",
+          "text": "Check the IRS's yearly limit before putting money in. Your income can affect how much you're allowed to add.",
+          "headline": "Check your yearly limit",
+          "line": "The IRS sets the limit. Your income can affect how much you can add.",
           "cite": "inv-roth",
           "when": "soon",
-          "helper": "Under {intake.adult_age}, a parent or guardian opens the IRA with you as a custodial account.",
+          "helper": "Under {intake.adult_age}, a parent or guardian opens your IRA with you as a custodial account.",
           "icon": "gauge"
         },
         {
           "id": "inv-account",
-          "text": "Open a brokerage account. Expect to give your name, address, date of birth, Social Security number and what you're investing for.",
-          "headline": "Open a brokerage account",
-          "line": "Have your name, address, birth date and Social Security number ready.",
+          "text": "When you open a brokerage account, expect to share your name, address, date of birth and Social Security number. You'll also say what you're investing for.",
+          "headline": "Opening a brokerage account",
+          "line": "You'll need your name, address, birth date and Social Security number.",
           "cite": "inv-brokerage",
           "when": "soon",
-          "helper": "Under {intake.adult_age}, an adult opens the account for you, often as a custodial account, and you run it together.",
+          "helper": "Under {intake.adult_age}, an adult opens your account, often as a custodial account. You manage it together.",
           "icon": "bank"
         },
         {
           "id": "inv-allocation",
-          "text": "Choose your mix of stocks, bonds and cash. The further off you'll need the money, the more ups and downs you can usually wait out.",
-          "headline": "Choose your mix",
-          "line": "Stocks, bonds and cash. Money needed later can wait out more ups and downs.",
+          "text": "Choose a mix of stocks, bonds and cash based on when you'll need the money. More time usually lets you wait out more ups and downs.",
+          "headline": "What's in your investment mix?",
+          "line": "Stocks, bonds and cash. More time usually lets you wait out more ups and downs.",
           "cite": "inv-allocation",
           "when": "later",
           "icon": "pie"
@@ -229,8 +229,8 @@
     {
       "id": "inv-spread",
       "deck": "investing",
-      "title": "Spread it out and keep it balanced",
-      "blurb": "A mix that fits when you'll need the money, spread wide, checked once or twice a year.",
+      "title": "Spread out your investments",
+      "blurb": "Build a mix for when you'll need the money. Spread it out and check it once or twice a year.",
       "goals": [
         "investing"
       ],
@@ -249,9 +249,9 @@
       "steps": [
         {
           "id": "inv-lose",
-          "text": "Any investment can lose value, index funds and ETFs included. Money you'll need soon usually stays out of riskier investments, and money you won't need for years can ride out the ups and downs.",
+          "text": "Any investment can lose value, including index funds and ETFs. If you need the money soon, you'll usually keep it out of riskier investments. Years give you more time to wait out the ups and downs.",
           "headline": "Any investment can lose value",
-          "line": "Money you'll need soon usually stays out of riskier investments.",
+          "line": "You'll usually keep money you need soon out of riskier investments.",
           "cite": "inv-allocation",
           "when": "first",
           "explainer": true,
@@ -259,36 +259,36 @@
         },
         {
           "id": "inv-allocation",
-          "text": "Choose your mix of stocks, bonds and cash. The further off you'll need the money, the more ups and downs you can usually wait out.",
-          "headline": "Choose your mix",
-          "line": "Stocks, bonds and cash. Money needed later can wait out more ups and downs.",
+          "text": "Choose a mix of stocks, bonds and cash based on when you'll need the money. More time usually lets you wait out more ups and downs.",
+          "headline": "What's in your investment mix?",
+          "line": "Stocks, bonds and cash. More time usually lets you wait out more ups and downs.",
           "cite": "inv-allocation",
           "when": "later",
           "icon": "pie"
         },
         {
           "id": "inv-diversify",
-          "text": "Spread your money across many investments, so one that drops hurts less. A broad index fund does part of this for you.",
-          "headline": "Spread your money out",
-          "line": "Many investments, so one that drops hurts less.",
+          "text": "Holding many investments means a drop in one hurts less. A broad index fund does part of this for you.",
+          "headline": "Spread out your investments",
+          "line": "When you hold many investments, a drop in one hurts less.",
           "cite": "inv-allocation",
           "when": "later",
           "icon": "spread"
         },
         {
           "id": "inv-rebalance",
-          "text": "Once or twice a year, check your mix and move it back to the one you chose.",
-          "headline": "Rebalance once or twice a year",
-          "line": "Check your mix and move it back to the one you chose.",
+          "text": "Once or twice a year, check your investment mix and bring it back to the one you chose.",
+          "headline": "Rebalance once or twice yearly",
+          "line": "Check your mix and bring it back to the mix you picked.",
           "cite": "inv-allocation",
           "when": "later",
           "icon": "scale"
         },
         {
           "id": "inv-fees-check",
-          "text": "Look up a fund's expense ratio before you buy. A fee that looks small comes out every year, and so does what that money would have earned.",
-          "headline": "Check the fee before you buy",
-          "line": "A small fee comes out every year, and so does what it would have earned.",
+          "text": "Check a fund's expense ratio before you buy. Even a small yearly fee costs you that money plus what it would've earned.",
+          "headline": "What will a fund cost?",
+          "line": "A yearly fee costs you the money it takes and what that money would've earned.",
           "cite": "inv-fees",
           "when": "soon",
           "clip": "explain-fees",
@@ -302,7 +302,7 @@
       "id": "inv-not-yet",
       "deck": "investing",
       "title": "Save first, invest later",
-      "blurb": "Money you'll need within a year usually waits in savings. Learn the ideas now.",
+      "blurb": "You'll usually want savings for money you need within a year. Learn about investing in the meantime.",
       "goals": [
         "investing"
       ],
@@ -321,9 +321,9 @@
       "steps": [
         {
           "id": "inv-lose",
-          "text": "Any investment can lose value, index funds and ETFs included. Money you'll need soon usually stays out of riskier investments, and money you won't need for years can ride out the ups and downs.",
+          "text": "Any investment can lose value, including index funds and ETFs. If you need the money soon, you'll usually keep it out of riskier investments. Years give you more time to wait out the ups and downs.",
           "headline": "Any investment can lose value",
-          "line": "Money you'll need soon usually stays out of riskier investments.",
+          "line": "You'll usually keep money you need soon out of riskier investments.",
           "cite": "inv-allocation",
           "when": "first",
           "explainer": true,
@@ -331,18 +331,18 @@
         },
         {
           "id": "mon-emergency-save",
-          "text": "Set money aside for emergencies before you invest money you might need soon.",
-          "headline": "Save for emergencies first",
-          "line": "Set money aside before you invest money you might need soon.",
+          "text": "Save for emergencies before you invest money you might need soon.",
+          "headline": "Save for the unexpected first",
+          "line": "Set some money aside before investing money you might need soon.",
           "cite": "mon-budget",
           "when": "soon",
           "icon": "jar"
         },
         {
           "id": "mon-fdic",
-          "text": "Money in a checking or savings account at an FDIC-insured bank is insured up to at least $250,000. Stocks, bonds, mutual funds and crypto aren't.",
-          "headline": "Bank money is insured",
-          "line": "Covered up to at least $250,000 at an FDIC-insured bank. Stocks and crypto aren't.",
+          "text": "FDIC insurance covers at least $250,000 in checking and savings deposits per depositor, per ownership category, at each insured bank. Stocks, bonds, mutual funds and crypto aren't covered.",
+          "headline": "How bank insurance works",
+          "line": "FDIC-insured bank deposits have coverage of at least $250,000. Stocks and crypto aren't covered.",
           "cite": "mon-fdic",
           "when": "first",
           "explainer": true,
@@ -350,9 +350,9 @@
         },
         {
           "id": "inv-what-index",
-          "text": "An index fund holds the investments in a market index, so it goes up and down with that index instead of trying to beat it. It usually trades less and charges less than a fund that picks.",
-          "headline": "What an index fund is",
-          "line": "It holds a market index and moves up and down with it.",
+          "text": "An index fund aims to match a market index. It usually trades less and charges less than a fund that picks investments.",
+          "headline": "What's an index fund?",
+          "line": "It follows a market index, so your investment moves with it.",
           "cite": "inv-index",
           "when": "first",
           "explainer": true,
@@ -366,8 +366,8 @@
     {
       "id": "edu-fafsa",
       "deck": "education",
-      "title": "Apply for aid with the FAFSA",
-      "blurb": "The form that opens federal aid, and many schools' own scholarships.",
+      "title": "Get started with the FAFSA",
+      "blurb": "One form helps you qualify for federal aid and many scholarships from schools.",
       "goals": [
         "scholarship"
       ],
@@ -388,9 +388,9 @@
       "steps": [
         {
           "id": "edu-aid-types",
-          "text": "Financial aid is money given or lent to help pay for college. It comes from the federal government, states, schools and private groups.",
-          "headline": "What financial aid is",
-          "line": "Money given or lent for college, from government, states, schools and groups.",
+          "text": "Financial aid is money you're given or lent to pay for college. It comes from the federal government, states, schools and private groups.",
+          "headline": "What's financial aid?",
+          "line": "Money given or lent to you for college by governments, schools and private groups.",
           "cite": "edu-cfnc",
           "when": "first",
           "explainer": true,
@@ -399,19 +399,19 @@
         },
         {
           "id": "edu-fafsa-first",
-          "text": "Fill out the FAFSA. It decides whether you can get federal aid, and many schools use it to award their own scholarships and grants.",
-          "headline": "Fill out the FAFSA",
-          "line": "It opens federal aid, and many schools use it for their own awards.",
+          "text": "Fill out the FAFSA to see if you qualify for federal aid. Many schools use it for their scholarships and grants too.",
+          "headline": "Start with the FAFSA",
+          "line": "It determines federal aid eligibility. Many schools use it for their awards too.",
           "cite": "edu-cfpb-college",
           "when": "first",
-          "helper": "A parent or guardian usually adds their information to the FAFSA too.",
+          "helper": "A parent or guardian usually needs to add their information to your FAFSA too.",
           "icon": "form"
         },
         {
           "id": "edu-nc-fafsa-help",
-          "text": "CFNC gives free help with the FAFSA to North Carolina students.",
-          "headline": "Get free FAFSA help",
-          "line": "CFNC helps North Carolina students with the FAFSA for free.",
+          "text": "If you're in North Carolina, CFNC offers free help with the FAFSA.",
+          "headline": "Get help with the FAFSA",
+          "line": "CFNC helps North Carolina students fill out the FAFSA for free.",
           "cite": "edu-cfnc",
           "when": "first",
           "state": "NC",
@@ -419,18 +419,18 @@
         },
         {
           "id": "edu-scholar-details",
-          "text": "For each scholarship or grant you get, read the details: what it covers and what you have to keep doing to keep it.",
-          "headline": "Read each award's details",
-          "line": "What it covers, and what you have to keep doing to keep it.",
+          "text": "When you get a scholarship or grant, read the details. Find out what it covers and what you'll need to do to keep it.",
+          "headline": "Know what each award covers",
+          "line": "Check what it pays for and what you need to do to keep it.",
           "cite": "edu-cfpb-path",
           "when": "soon",
           "icon": "list"
         },
         {
           "id": "edu-tax",
-          "text": "Keep your award letters. Scholarships and grants can count as taxable income on a tax return.",
-          "headline": "Keep your award letters",
-          "line": "Scholarships and grants can count as taxable income.",
+          "text": "Keep your award letters. Scholarships and grants can count as taxable income when you file your tax return.",
+          "headline": "Hang on to award letters",
+          "line": "Some scholarships and grants can count as taxable income.",
           "cite": "edu-irs",
           "when": "later",
           "icon": "letter"
@@ -442,8 +442,8 @@
     {
       "id": "edu-scholar",
       "deck": "education",
-      "title": "Hunt for scholarships",
-      "blurb": "Find awards that fit you, read the fine print, and keep the letters.",
+      "title": "Find scholarships that fit you",
+      "blurb": "Find awards you qualify for, check what they cover and keep your award letters.",
       "goals": [
         "scholarship"
       ],
@@ -463,19 +463,19 @@
       "steps": [
         {
           "id": "edu-fafsa-first",
-          "text": "Fill out the FAFSA. It decides whether you can get federal aid, and many schools use it to award their own scholarships and grants.",
-          "headline": "Fill out the FAFSA",
-          "line": "It opens federal aid, and many schools use it for their own awards.",
+          "text": "Fill out the FAFSA to see if you qualify for federal aid. Many schools use it for their scholarships and grants too.",
+          "headline": "Start with the FAFSA",
+          "line": "It determines federal aid eligibility. Many schools use it for their awards too.",
           "cite": "edu-cfpb-college",
           "when": "first",
-          "helper": "A parent or guardian usually adds their information to the FAFSA too.",
+          "helper": "A parent or guardian usually needs to add their information to your FAFSA too.",
           "icon": "form"
         },
         {
           "id": "edu-nc-scholar",
-          "text": "Use CFNC's scholarship search for North Carolina awards.",
-          "headline": "Search NC scholarships",
-          "line": "CFNC's scholarship search finds North Carolina awards.",
+          "text": "Find North Carolina awards with CFNC's scholarship search.",
+          "headline": "Find North Carolina scholarships",
+          "line": "Look for North Carolina awards with CFNC's scholarship search.",
           "cite": "edu-cfnc",
           "when": "soon",
           "state": "NC",
@@ -483,18 +483,18 @@
         },
         {
           "id": "edu-scholar-details",
-          "text": "For each scholarship or grant you get, read the details: what it covers and what you have to keep doing to keep it.",
-          "headline": "Read each award's details",
-          "line": "What it covers, and what you have to keep doing to keep it.",
+          "text": "When you get a scholarship or grant, read the details. Find out what it covers and what you'll need to do to keep it.",
+          "headline": "Know what each award covers",
+          "line": "Check what it pays for and what you need to do to keep it.",
           "cite": "edu-cfpb-path",
           "when": "soon",
           "icon": "list"
         },
         {
           "id": "edu-tax",
-          "text": "Keep your award letters. Scholarships and grants can count as taxable income on a tax return.",
-          "headline": "Keep your award letters",
-          "line": "Scholarships and grants can count as taxable income.",
+          "text": "Keep your award letters. Scholarships and grants can count as taxable income when you file your tax return.",
+          "headline": "Hang on to award letters",
+          "line": "Some scholarships and grants can count as taxable income.",
           "cite": "edu-irs",
           "when": "later",
           "icon": "letter"
@@ -506,8 +506,8 @@
     {
       "id": "edu-cost",
       "deck": "education",
-      "title": "Know what college will cost",
-      "blurb": "Estimate what you'd borrow and what you'd need to earn to pay it back.",
+      "title": "What will college cost you?",
+      "blurb": "Work out how much you'd borrow and what you'd need to earn to pay it back.",
       "goals": [
         "scholarship",
         "money"
@@ -528,9 +528,9 @@
       "steps": [
         {
           "id": "edu-earnings",
-          "text": "For people aged 25 to 34 working full time, those with more education had higher median earnings in 2022.",
-          "headline": "Education and earnings",
-          "line": "Among full-time workers aged 25 to 34, more education meant higher median earnings in 2022.",
+          "text": "In 2022, full-time workers aged 25 to 34 with more education had higher median earnings.",
+          "headline": "How education relates to pay",
+          "line": "In 2022, full-time workers aged 25 to 34 with more education had higher median earnings.",
           "cite": "edu-nces-earnings",
           "when": "first",
           "explainer": true,
@@ -538,28 +538,28 @@
         },
         {
           "id": "edu-path-tool",
-          "text": "Use the CFPB's Your Financial Path to Graduation tool to estimate what you'd owe in loans and what you'd need to earn to repay them.",
-          "headline": "Estimate what you'd owe",
-          "line": "The CFPB's tool shows the loans you'd owe and the pay you'd need.",
+          "text": "The CFPB's Your Financial Path to Graduation tool helps estimate your loans and how much you'd need to earn to repay them.",
+          "headline": "Work out what you'd owe",
+          "line": "The CFPB's tool estimates your debt and the pay you'd need to repay it.",
           "cite": "edu-cfpb-path",
           "when": "first",
-          "helper": "The tool suggests using it with someone you trust: a parent, guardian or school counselor.",
+          "helper": "The tool suggests working through it with someone you trust, like a parent, guardian or school counselor.",
           "icon": "calc"
         },
         {
           "id": "edu-loans-compare",
-          "text": "If you'll need loans, compare them before you borrow. Federal loans and private loans have different rules.",
-          "headline": "Compare loans before borrowing",
-          "line": "Federal and private loans have different rules.",
+          "text": "If you need loans, compare them before you borrow. Federal and private loans have different rules.",
+          "headline": "Compare loans before you borrow",
+          "line": "Federal and private loans work by different rules.",
           "cite": "edu-cfpb-college",
           "when": "soon",
           "icon": "compare"
         },
         {
           "id": "edu-moment",
-          "text": "Learn a money skill right before you'll use it, such as reading a loan offer the week you get one. Research finds that's when money lessons stick best.",
-          "headline": "Learn skills right when needed",
-          "line": "Money lessons stick best right before you use them, research finds.",
+          "text": "Learn a money skill when you're about to use it, like reading a loan offer the week you get it. Research finds that's when lessons stick best.",
+          "headline": "Learn skills as you need them",
+          "line": "Research finds money lessons stick best just before you use them.",
           "cite": "edu-kaiser",
           "when": "soon",
           "explainer": true,
@@ -572,8 +572,8 @@
     {
       "id": "edu-529",
       "deck": "education",
-      "title": "Save for school in an NC 529",
-      "blurb": "A North Carolina account for school savings, often opened by family.",
+      "title": "Save for school with an NC 529",
+      "blurb": "An account for school savings in North Carolina. Family often opens it for you.",
       "goals": [
         "scholarship",
         "investing"
@@ -595,9 +595,9 @@
       "steps": [
         {
           "id": "edu-529-what",
-          "text": "A 529 plan is an account for saving toward school. In the NC 529 Plan, earnings grow tax-free while they're used for qualified education costs.",
-          "headline": "What a 529 plan is",
-          "line": "An account for school savings. NC 529 earnings grow tax-free for qualified costs.",
+          "text": "A 529 plan is an account for school savings. In the NC 529 Plan, earnings are tax-free when used for qualified education costs.",
+          "headline": "What's a 529 plan?",
+          "line": "It's for school savings. NC 529 earnings grow tax-free for qualified education costs.",
           "cite": "edu-nc529",
           "when": "first",
           "explainer": true,
@@ -606,9 +606,9 @@
         },
         {
           "id": "edu-529-open",
-          "text": "Open an NC 529 account, or ask family to give to one, and name the student who'll use it.",
-          "headline": "Open an NC 529 account",
-          "line": "Or ask family to give to one, naming the student who'll use it.",
+          "text": "Open an NC 529 account or ask family to give to one. Name the student who'll use it.",
+          "headline": "Opening an NC 529 account",
+          "line": "Family can also contribute to one that names the student who'll use it.",
           "cite": "edu-nc529",
           "when": "soon",
           "helper": "Under {intake.adult_age}, a parent, guardian or relative opens the account and names you as the beneficiary.",
@@ -617,9 +617,9 @@
         },
         {
           "id": "edu-529-careful",
-          "text": "Money taken out of a 529 for something that isn't an education cost owes tax, and a penalty on the earnings.",
-          "headline": "Spend 529 money on school",
-          "line": "Money taken out for other things owes tax and a penalty on earnings.",
+          "text": "If you take money from a 529 for non-education costs, you owe tax and a penalty on the earnings.",
+          "headline": "Know what 529 money covers",
+          "line": "Other withdrawals come with tax and a penalty on the earnings.",
           "cite": "edu-nc529",
           "when": "later",
           "state": "NC",
@@ -632,8 +632,8 @@
     {
       "id": "edu-learn",
       "deck": "education",
-      "title": "Learn money skills when they count",
-      "blurb": "Money lessons stick best right before you use them.",
+      "title": "Learn money skills as you need them",
+      "blurb": "Money lessons stick best just before you put them to use.",
       "goals": [
         "money",
         "scholarship"
@@ -653,9 +653,9 @@
       "steps": [
         {
           "id": "edu-moment",
-          "text": "Learn a money skill right before you'll use it, such as reading a loan offer the week you get one. Research finds that's when money lessons stick best.",
-          "headline": "Learn skills right when needed",
-          "line": "Money lessons stick best right before you use them, research finds.",
+          "text": "Learn a money skill when you're about to use it, like reading a loan offer the week you get it. Research finds that's when lessons stick best.",
+          "headline": "Learn skills as you need them",
+          "line": "Research finds money lessons stick best just before you use them.",
           "cite": "edu-kaiser",
           "when": "soon",
           "explainer": true,
@@ -663,9 +663,9 @@
         },
         {
           "id": "mon-budget-what",
-          "text": "A budget is a plan for how to spend and save the money you have coming in.",
-          "headline": "What a budget is",
-          "line": "A plan for spending and saving the money coming in.",
+          "text": "A budget lets you plan how you'll spend and save the money coming in.",
+          "headline": "What's a budget?",
+          "line": "It's your plan for spending and saving the money you get.",
           "cite": "mon-budget",
           "when": "first",
           "explainer": true,
@@ -674,9 +674,9 @@
         },
         {
           "id": "edu-earnings",
-          "text": "For people aged 25 to 34 working full time, those with more education had higher median earnings in 2022.",
-          "headline": "Education and earnings",
-          "line": "Among full-time workers aged 25 to 34, more education meant higher median earnings in 2022.",
+          "text": "In 2022, full-time workers aged 25 to 34 with more education had higher median earnings.",
+          "headline": "How education relates to pay",
+          "line": "In 2022, full-time workers aged 25 to 34 with more education had higher median earnings.",
           "cite": "edu-nces-earnings",
           "when": "first",
           "explainer": true,
@@ -689,8 +689,8 @@
     {
       "id": "mon-budget",
       "deck": "money",
-      "title": "Make a budget",
-      "blurb": "Plan where your money goes before it goes.",
+      "title": "Make your money plan",
+      "blurb": "Give your money a plan before you spend it.",
       "goals": [
         "money"
       ],
@@ -711,9 +711,9 @@
       "steps": [
         {
           "id": "mon-budget-what",
-          "text": "A budget is a plan for how to spend and save the money you have coming in.",
-          "headline": "What a budget is",
-          "line": "A plan for spending and saving the money coming in.",
+          "text": "A budget lets you plan how you'll spend and save the money coming in.",
+          "headline": "What's a budget?",
+          "line": "It's your plan for spending and saving the money you get.",
           "cite": "mon-budget",
           "when": "first",
           "explainer": true,
@@ -722,18 +722,18 @@
         },
         {
           "id": "mon-50-30-20",
-          "text": "Try the 50-30-20 rule: about half of what you earn for needs, a little under a third for wants, and a fifth for savings goals.",
+          "text": "Try the 50-30-20 rule. Set aside about half your earnings for needs, a little under a third for wants and a fifth for savings goals.",
           "headline": "Try the 50-30-20 rule",
-          "line": "About half for needs, under a third for wants, a fifth for savings.",
+          "line": "About half for needs, a little under a third for wants, a fifth for savings.",
           "cite": "mon-budget",
           "when": "soon",
           "icon": "pie"
         },
         {
           "id": "mon-emergency-save",
-          "text": "Set money aside for emergencies before you invest money you might need soon.",
-          "headline": "Save for emergencies first",
-          "line": "Set money aside before you invest money you might need soon.",
+          "text": "Save for emergencies before you invest money you might need soon.",
+          "headline": "Save for the unexpected first",
+          "line": "Set some money aside before investing money you might need soon.",
           "cite": "mon-budget",
           "when": "soon",
           "icon": "jar"
@@ -745,8 +745,8 @@
     {
       "id": "mon-bank",
       "deck": "money",
-      "title": "Open a bank account",
-      "blurb": "Somewhere insured to keep your money, and the fees to watch.",
+      "title": "Your first bank account",
+      "blurb": "Find an insured place to keep your money and learn which fees to watch for.",
       "goals": [
         "money"
       ],
@@ -766,9 +766,9 @@
       "steps": [
         {
           "id": "mon-fdic",
-          "text": "Money in a checking or savings account at an FDIC-insured bank is insured up to at least $250,000. Stocks, bonds, mutual funds and crypto aren't.",
-          "headline": "Bank money is insured",
-          "line": "Covered up to at least $250,000 at an FDIC-insured bank. Stocks and crypto aren't.",
+          "text": "FDIC insurance covers at least $250,000 in checking and savings deposits per depositor, per ownership category, at each insured bank. Stocks, bonds, mutual funds and crypto aren't covered.",
+          "headline": "How bank insurance works",
+          "line": "FDIC-insured bank deposits have coverage of at least $250,000. Stocks and crypto aren't covered.",
           "cite": "mon-fdic",
           "when": "first",
           "explainer": true,
@@ -776,19 +776,19 @@
         },
         {
           "id": "mon-bank-checklist",
-          "text": "Open a checking or savings account. The CFPB's checklist says what to bring and what to compare.",
-          "headline": "Open a bank account",
-          "line": "The CFPB's checklist says what to bring and what to compare.",
+          "text": "When opening a checking or savings account, use the CFPB's checklist to see what to bring and what to compare.",
+          "headline": "Opening a bank account",
+          "line": "CFPB's checklist helps you see what to bring and what to compare.",
           "cite": "mon-bank",
           "when": "first",
-          "helper": "Under {intake.adult_age}, bring a parent or guardian: each bank sets its own rules for young customers.",
+          "helper": "Under {intake.adult_age}, bring a parent or guardian. Each bank has its own rules for young customers.",
           "icon": "list"
         },
         {
           "id": "mon-overdraft",
-          "text": "Find out what overdraft coverage is before you say yes to it. Overdraft fees add up fast.",
-          "headline": "Know overdraft before saying yes",
-          "line": "Overdraft fees add up fast.",
+          "text": "Before you agree to overdraft coverage, find out how it works. The fees can add up fast.",
+          "headline": "Know how overdraft works",
+          "line": "Overdraft fees can add up fast.",
           "cite": "mon-bank",
           "when": "soon",
           "icon": "warning"
@@ -800,8 +800,8 @@
     {
       "id": "mon-credit",
       "deck": "money",
-      "title": "Build credit with care",
-      "blurb": "What a credit report and score are, and how to keep yours clean.",
+      "title": "Get to know your credit",
+      "blurb": "Learn what your credit report and score mean and how to keep your credit in good shape.",
       "goals": [
         "money"
       ],
@@ -821,9 +821,9 @@
       "steps": [
         {
           "id": "mon-credit-what",
-          "text": "A credit report lists how you've borrowed and paid back. A credit score is a number made from it, and lenders use both.",
-          "headline": "What credit reports and scores are",
-          "line": "A report lists how you've borrowed and repaid. Lenders use it and your score.",
+          "text": "Your credit report lists how you've borrowed and paid money back. Your score is a number based on that report. Lenders use both.",
+          "headline": "How credit reports and scores work",
+          "line": "Your report lists borrowing and repayments. Lenders use it along with your score.",
           "cite": "mon-credit",
           "when": "first",
           "explainer": true,
@@ -831,18 +831,18 @@
         },
         {
           "id": "inv-debt-first",
-          "text": "Pay off high-interest debt, such as a credit card balance, before you invest. Few investments earn more than a credit card charges.",
-          "headline": "Pay off card debt first",
-          "line": "Few investments earn more than a credit card charges.",
+          "text": "If you have high-interest debt, like a credit card balance, pay it off before investing. Few investments earn more than your card charges.",
+          "headline": "Pay off high-interest debt first",
+          "line": "Few investments earn more than a credit card charges you.",
           "cite": "mon-students",
           "when": "first",
           "icon": "card"
         },
         {
           "id": "mon-credit-check",
-          "text": "Check your credit reports at least once a year for mistakes. Checking your own report doesn't lower your score.",
-          "headline": "Check your reports every year",
-          "line": "Look for mistakes. Checking your own report doesn't lower your score.",
+          "text": "Check your credit reports at least once a year for mistakes. Looking at your own report won't lower your score.",
+          "headline": "Check your credit reports yearly",
+          "line": "Look for mistakes. Checking your own report won't lower your score.",
           "cite": "mon-credit",
           "when": "later",
           "icon": "search"
@@ -855,7 +855,7 @@
       "id": "mon-emergency",
       "deck": "money",
       "title": "Build an emergency fund",
-      "blurb": "Savings for surprises, so one bill doesn't knock your plan over.",
+      "blurb": "Set money aside for surprises so an unexpected bill doesn't knock your plan off track.",
       "goals": [
         "money",
         "investing"
@@ -877,8 +877,8 @@
       "steps": [
         {
           "id": "mon-emergency-why",
-          "text": "In a Federal Reserve survey, 63 percent of adults said they'd cover a surprise $400 expense with cash or its equivalent. Savings set aside for surprises is what makes that possible.",
-          "headline": "Why an emergency fund helps",
+          "text": "In a Federal Reserve survey, 63 percent of adults said they'd cover a surprise $400 expense with cash or its equivalent. That's where savings for surprises help.",
+          "headline": "Why save for surprises?",
           "line": "63 percent of adults said they'd cover a surprise $400 with cash or its equivalent.",
           "cite": "mon-shed",
           "when": "first",
@@ -887,18 +887,18 @@
         },
         {
           "id": "mon-emergency-save",
-          "text": "Set money aside for emergencies before you invest money you might need soon.",
-          "headline": "Save for emergencies first",
-          "line": "Set money aside before you invest money you might need soon.",
+          "text": "Save for emergencies before you invest money you might need soon.",
+          "headline": "Save for the unexpected first",
+          "line": "Set some money aside before investing money you might need soon.",
           "cite": "mon-budget",
           "when": "soon",
           "icon": "jar"
         },
         {
           "id": "mon-fdic",
-          "text": "Money in a checking or savings account at an FDIC-insured bank is insured up to at least $250,000. Stocks, bonds, mutual funds and crypto aren't.",
-          "headline": "Bank money is insured",
-          "line": "Covered up to at least $250,000 at an FDIC-insured bank. Stocks and crypto aren't.",
+          "text": "FDIC insurance covers at least $250,000 in checking and savings deposits per depositor, per ownership category, at each insured bank. Stocks, bonds, mutual funds and crypto aren't covered.",
+          "headline": "How bank insurance works",
+          "line": "FDIC-insured bank deposits have coverage of at least $250,000. Stocks and crypto aren't covered.",
           "cite": "mon-fdic",
           "when": "first",
           "explainer": true,
@@ -906,9 +906,9 @@
         },
         {
           "id": "mon-habits",
-          "text": "Money habits start young. Practise small choices now, like saving part of what you get before you spend.",
-          "headline": "Start small money habits now",
-          "line": "Save part of what you get before you spend it.",
+          "text": "Money habits start young. Practice small choices now, like setting aside part of what you get before spending.",
+          "headline": "Start with small money habits",
+          "line": "Save some of what you get before you spend it.",
           "cite": "mon-cfpb-blocks",
           "when": "soon",
           "icon": "repeat"
@@ -920,8 +920,8 @@
     {
       "id": "job-rules",
       "deck": "jobs",
-      "title": "Find a job you're allowed to do",
-      "blurb": "Which jobs and hours are open at your age, and the paperwork.",
+      "title": "Find jobs you can do at your age",
+      "blurb": "See what jobs and hours are open to you, plus the paperwork you'll need.",
       "goals": [
         "job"
       ],
@@ -942,19 +942,19 @@
       "steps": [
         {
           "id": "job-check-first",
-          "text": "Before you take a job, check that it's allowed at your age. The rules depend on your age and the work.",
-          "headline": "Check the job fits your age",
-          "line": "The rules depend on your age and the work.",
+          "text": "Before you take a job, check that you can do it at your age. The rules depend on your age and the kind of work.",
+          "headline": "Can you take this job?",
+          "line": "The rules depend on your age and the kind of work you'd do.",
           "cite": "job-young",
           "when": "first",
-          "helper": "Under {intake.adult_age}, a parent or guardian can check the rules with you.",
+          "helper": "Under {intake.adult_age}, ask a parent or guardian to check the rules with you.",
           "icon": "id"
         },
         {
           "id": "job-age-rules",
-          "text": "Federal law limits the jobs and hours for workers under 18. At 14 and 15 you can work outside school hours in many non-hazardous jobs, for limited hours.",
-          "headline": "Work rules under 18",
-          "line": "At 14 and 15, many non-hazardous jobs are open outside school, for limited hours.",
+          "text": "Federal law limits jobs and hours for workers under 18. At 14 and 15 you can work many non-hazardous jobs outside school, for limited hours.",
+          "headline": "Job rules for under 18",
+          "line": "At 14 and 15, many non-hazardous jobs are open outside school for limited hours.",
           "cite": "job-flsa",
           "when": "first",
           "explainer": true,
@@ -962,9 +962,9 @@
         },
         {
           "id": "job-hazard",
-          "text": "No one under 18 may work in a job the Secretary of Labor has declared hazardous.",
+          "text": "If you're under 18, you can't work a job the Secretary of Labor has declared hazardous.",
           "headline": "No hazardous jobs under 18",
-          "line": "The Secretary of Labor decides which jobs count as hazardous.",
+          "line": "The Secretary of Labor decides which jobs are hazardous.",
           "cite": "job-flsa",
           "when": "first",
           "explainer": true,
@@ -972,12 +972,12 @@
         },
         {
           "id": "job-nc-cert",
-          "text": "In North Carolina, workers under 18 need a Youth Employment Certificate. Your employer starts it, then you sign it online.",
-          "headline": "Get an NC work certificate",
-          "line": "Under 18 in North Carolina? Your employer starts it, then you sign online.",
+          "text": "If you're under 18 and work in North Carolina, you need a Youth Employment Certificate. Your employer starts it, then you sign online.",
+          "headline": "Get your NC work certificate",
+          "line": "Under 18 in North Carolina? Your employer starts the certificate, then you sign online.",
           "cite": "job-nc-youth",
           "when": "first",
-          "helper": "A parent or guardian signs the certificate too, by email.",
+          "helper": "Your parent or guardian signs the certificate by email too.",
           "state": "NC",
           "icon": "badge"
         }
@@ -988,8 +988,8 @@
     {
       "id": "job-pay",
       "deck": "jobs",
-      "title": "Know your pay and taxes",
-      "blurb": "The minimum wage, the W-4, and what counts as income.",
+      "title": "Where does your pay go?",
+      "blurb": "Learn the minimum wage, what a W-4 does and what counts as income.",
       "goals": [
         "job",
         "money"
@@ -1011,9 +1011,9 @@
       "steps": [
         {
           "id": "job-minwage",
-          "text": "The federal minimum wage is $7.25 an hour. Many states set their own, and where a state's is higher, workers get the higher one.",
-          "headline": "Know the minimum wage",
-          "line": "$7.25 an hour federally. Where your state's is higher, you get that.",
+          "text": "The federal minimum wage is $7.25 an hour. Many states have their own minimum wage. Where it's higher, workers get the higher rate.",
+          "headline": "What's the minimum wage?",
+          "line": "The federal minimum is $7.25 an hour. If your state's is higher, you get that.",
           "cite": "job-minwage",
           "when": "first",
           "explainer": true,
@@ -1021,26 +1021,26 @@
         },
         {
           "id": "job-w4",
-          "text": "When you start a job you'll fill out a Form W-4, so your employer knows how much federal income tax to take out of each paycheck.",
-          "headline": "Fill out a W-4",
-          "line": "It tells your employer how much federal income tax to take out.",
+          "text": "When you start a job, you'll fill out a Form W-4. It tells your employer how much federal income tax to withhold from your paycheck.",
+          "headline": "Fill out your W-4",
+          "line": "It tells your employer how much federal income tax to take from your pay.",
           "cite": "job-irs-summer",
           "when": "first",
           "icon": "form"
         },
         {
           "id": "job-tips",
-          "text": "Tips are taxable income. Keep a daily log of them.",
-          "headline": "Log your tips",
-          "line": "Tips are taxable income. Keep a daily log.",
+          "text": "Tips are taxable income. Write down what you get each day.",
+          "headline": "Keep track of your tips",
+          "line": "Tips count as taxable income. Keep track of them daily.",
           "cite": "job-irs-summer",
           "when": "soon",
           "icon": "coin"
         },
         {
           "id": "job-self",
-          "text": "Babysitting, lawn care and gig work usually count as self-employment, and that money is taxable too.",
-          "headline": "Gig money is taxable too",
+          "text": "Money from babysitting, lawn care and gig work is taxable too. These jobs usually count as self-employment.",
+          "headline": "Gig money counts as income",
           "line": "Babysitting, lawn care and gig work usually count as self-employment.",
           "cite": "job-irs-summer",
           "when": "later",
@@ -1054,7 +1054,7 @@
       "id": "job-apprentice",
       "deck": "jobs",
       "title": "Earn while you learn",
-      "blurb": "Apprenticeships pay you to train for a skilled career.",
+      "blurb": "Get paid to train for a skilled career through an apprenticeship.",
       "goals": [
         "job",
         "scholarship"
@@ -1075,9 +1075,9 @@
       "steps": [
         {
           "id": "job-apprentice-what",
-          "text": "An apprenticeship pays you to train on the job while you take classes toward a skilled career.",
-          "headline": "What an apprenticeship is",
-          "line": "You're paid to train on the job while taking classes.",
+          "text": "An apprenticeship lets you earn money while training on the job and taking classes for a skilled career.",
+          "headline": "What's an apprenticeship?",
+          "line": "You get paid to train on the job while you take classes.",
           "cite": "job-apprentice",
           "when": "first",
           "explainer": true,
@@ -1085,8 +1085,8 @@
         },
         {
           "id": "job-education-pays",
-          "text": "Among 25- to 34-year-olds, the more education people had, the more likely they were to have a job.",
-          "headline": "Education and jobs",
+          "text": "Among 25- to 34-year-olds, people with more education were more likely to have jobs.",
+          "headline": "How education relates to jobs",
           "line": "Among 25- to 34-year-olds, people with more education were more likely to have jobs.",
           "cite": "job-nces-employment",
           "when": "soon",
@@ -1095,9 +1095,9 @@
         },
         {
           "id": "edu-moment",
-          "text": "Learn a money skill right before you'll use it, such as reading a loan offer the week you get one. Research finds that's when money lessons stick best.",
-          "headline": "Learn skills right when needed",
-          "line": "Money lessons stick best right before you use them, research finds.",
+          "text": "Learn a money skill when you're about to use it, like reading a loan offer the week you get it. Research finds that's when lessons stick best.",
+          "headline": "Learn skills as you need them",
+          "line": "Research finds money lessons stick best just before you use them.",
           "cite": "edu-kaiser",
           "when": "soon",
           "explainer": true,
@@ -1111,7 +1111,7 @@
       "id": "job-business",
       "deck": "jobs",
       "title": "Start a small business",
-      "blurb": "Find customers, write the plan, and count the costs first.",
+      "blurb": "Find out who'd buy from you, make a plan and work out the costs.",
       "goals": [
         "business"
       ],
@@ -1132,35 +1132,35 @@
       "steps": [
         {
           "id": "job-biz-market",
-          "text": "Start with market research: find out who your customers would be and who else sells to them.",
-          "headline": "Research your market",
-          "line": "Find out who your customers would be and who else sells to them.",
+          "text": "Start by finding out who your customers would be and who else sells to them. That's market research.",
+          "headline": "Who would buy from you?",
+          "line": "Find out who'd buy from you and who else is selling to them.",
           "cite": "job-sba",
           "when": "first",
           "icon": "people"
         },
         {
           "id": "job-biz-plan",
-          "text": "Write a business plan. The SBA calls it the foundation of a business.",
-          "headline": "Write a business plan",
-          "line": "The SBA calls it the foundation of a business.",
+          "text": "Write a business plan. It's what the SBA calls the foundation of a business.",
+          "headline": "Write your business plan",
+          "line": "The SBA calls it the foundation of your business.",
           "cite": "job-sba",
           "when": "soon",
           "icon": "pen"
         },
         {
           "id": "job-biz-costs",
-          "text": "Work out your startup costs before you spend anything.",
-          "headline": "Count your startup costs",
-          "line": "Work them out before you spend anything.",
+          "text": "Work out what your business will cost to start before you spend anything.",
+          "headline": "Work out your startup costs",
+          "line": "Figure out what it'll cost before you spend anything.",
           "cite": "job-sba",
           "when": "soon",
           "icon": "calc"
         },
         {
           "id": "job-self",
-          "text": "Babysitting, lawn care and gig work usually count as self-employment, and that money is taxable too.",
-          "headline": "Gig money is taxable too",
+          "text": "Money from babysitting, lawn care and gig work is taxable too. These jobs usually count as self-employment.",
+          "headline": "Gig money counts as income",
           "line": "Babysitting, lawn care and gig work usually count as self-employment.",
           "cite": "job-irs-summer",
           "when": "later",
@@ -1173,8 +1173,8 @@
     {
       "id": "job-first-gig",
       "deck": "jobs",
-      "title": "Earn with small gigs",
-      "blurb": "Babysitting, lawn care and other gigs, and the taxes that come with them.",
+      "title": "Make money with small gigs",
+      "blurb": "Learn how babysitting, lawn care and other gigs count when it's time to do your taxes.",
       "goals": [
         "business",
         "job"
@@ -1195,18 +1195,18 @@
       "steps": [
         {
           "id": "job-check-first",
-          "text": "Before you take a job, check that it's allowed at your age. The rules depend on your age and the work.",
-          "headline": "Check the job fits your age",
-          "line": "The rules depend on your age and the work.",
+          "text": "Before you take a job, check that you can do it at your age. The rules depend on your age and the kind of work.",
+          "headline": "Can you take this job?",
+          "line": "The rules depend on your age and the kind of work you'd do.",
           "cite": "job-young",
           "when": "first",
-          "helper": "Under {intake.adult_age}, a parent or guardian can check the rules with you.",
+          "helper": "Under {intake.adult_age}, ask a parent or guardian to check the rules with you.",
           "icon": "id"
         },
         {
           "id": "job-self",
-          "text": "Babysitting, lawn care and gig work usually count as self-employment, and that money is taxable too.",
-          "headline": "Gig money is taxable too",
+          "text": "Money from babysitting, lawn care and gig work is taxable too. These jobs usually count as self-employment.",
+          "headline": "Gig money counts as income",
           "line": "Babysitting, lawn care and gig work usually count as self-employment.",
           "cite": "job-irs-summer",
           "when": "later",
@@ -1214,18 +1214,18 @@
         },
         {
           "id": "job-tips",
-          "text": "Tips are taxable income. Keep a daily log of them.",
-          "headline": "Log your tips",
-          "line": "Tips are taxable income. Keep a daily log.",
+          "text": "Tips are taxable income. Write down what you get each day.",
+          "headline": "Keep track of your tips",
+          "line": "Tips count as taxable income. Keep track of them daily.",
           "cite": "job-irs-summer",
           "when": "soon",
           "icon": "coin"
         },
         {
           "id": "mon-budget-what",
-          "text": "A budget is a plan for how to spend and save the money you have coming in.",
-          "headline": "What a budget is",
-          "line": "A plan for spending and saving the money coming in.",
+          "text": "A budget lets you plan how you'll spend and save the money coming in.",
+          "headline": "What's a budget?",
+          "line": "It's your plan for spending and saving the money you get.",
           "cite": "mon-budget",
           "when": "first",
           "explainer": true,

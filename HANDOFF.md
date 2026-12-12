@@ -47,6 +47,9 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R3.16: every clip now loads at start-up (about 2.8 MB more on a first visit) so the clips fetched don't show the server which card or topic someone is on; the browser check now skips in-memory `blob:` reads. Confirm both.
 - R3.18: the explainer clips' two $1,000 example starts and the labels drawn inside them (listed under the notebook's strings).
 - R3.22: a proposal for Builder: `break_tests.py` running a non-cargo check through `run`.
+- R4.12: GP-Q37, whether the About credit takes Astra's line (it would change GP-Q3 A); GP-Q38, what to do with the five lines the checks refused.
+- R4.14: check the step facts Astra flagged against their sources.
+- R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file.
 - R4.3: the 49 steps' headlines and lines and the 48 line icons are mine; read them against the sources (every one is in `review/astra/goal-pathways-text-kit.md`, with its source's quote above it).
 - R3.28: the home-screen icon I drew (`web/icons/icon-512.png`): three steps rising to a flag on a card. Say if it should change.
 - R3.29: a proposal for Builder: the boundary scan's `web_files` reads every file under `web/` as text and stops on an image; this project skips `.png` and checks each is a real PNG.

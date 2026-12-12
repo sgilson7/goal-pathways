@@ -1,7 +1,7 @@
 {
  "id": "topic-compound-interest",
- "title": "The path rebuilds around Compound interest.",
- "summary": "The path rebuilds around Compound interest.",
+ "title": "Your plan starts with Compound interest.",
+ "summary": "Your plan starts with Compound interest.",
  "source": "data/clips.json clip topic-compound-interest, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Compound interest.",
+   "t": "Your plan starts with Compound interest.",
    "move_ms": 2000,
-   "hold_ms": 2290
+   "hold_ms": 2200
   }
  ]
 }

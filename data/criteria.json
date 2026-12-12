@@ -11,7 +11,7 @@
         "data/strings.json: Swipe through pathways toward your goals. Every step cites a public source.",
         "data/library.json: Youth under the age of 18 who work in North Carolina must have a Youth Employment Certificate."
       ],
-      "gap": "the team's statement of the problem in their own community, in their words"
+      "gap": "Your team's description of the local problem, in your own words"
     },
     {
       "id": "relevance",
@@ -19,7 +19,7 @@
       "points": 10,
       "rubric": "The team's project is relevant to the priorities, values, or vision of the President and his Administration.",
       "evidence": [],
-      "gap": "the team writes this; the app makes no claim about it"
+      "gap": "Your team's explanation of how the project fits the priorities"
     },
     {
       "id": "technical",
@@ -51,7 +51,7 @@
         "crates/core/src/api.rs: Scores the blind set for each retrieval",
         "scripts/library_check.py: each entry's quote is in its saved copy, word for word;"
       ],
-      "gap": "user feedback from the team's own tries"
+      "gap": "Feedback from your team's own testing"
     },
     {
       "id": "originality",
@@ -61,7 +61,7 @@
       "evidence": [
         "data/strings.json: Swipe right or press the right arrow to keep. Swipe left or press the left arrow to skip."
       ],
-      "gap": "the team's own account of what's new"
+      "gap": "Your team's explanation of what's new"
     },
     {
       "id": "narrative",
@@ -69,7 +69,7 @@
       "points": 10,
       "rubric": "The team explains the purpose, development journey, AI technologies used, community impact, and future enhancements.",
       "evidence": [],
-      "gap": "the team writes the narrative"
+      "gap": "Your team's project narrative"
     },
     {
       "id": "media",
@@ -79,7 +79,7 @@
       "evidence": [
         "data/clips.json: The card arrives"
       ],
-      "gap": "a demo video or walkthrough, made by the team"
+      "gap": "A demo video or walkthrough your team makes"
     }
   ]
 }

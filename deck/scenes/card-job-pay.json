@@ -1,20 +1,20 @@
 {
  "id": "card-job-pay",
- "title": "The card arrives: Know your pay and taxes.",
- "summary": "The card arrives: Know your pay and taxes.",
+ "title": "Next card. Where does your pay go?",
+ "summary": "Next card. Where does your pay go?",
  "source": "data/clips.json clip card-job-pay, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/card.py",
  "params": {
-  "title": "Know your pay and taxes",
+  "title": "Where does your pay go?",
   "deck": "Job opportunities"
  },
  "steps": [
   {
-   "t": "The card arrives: Know your pay and taxes.",
+   "t": "Next card. Where does your pay go?",
    "move_ms": 1400,
-   "hold_ms": 2260
+   "hold_ms": 2020
   }
  ]
 }

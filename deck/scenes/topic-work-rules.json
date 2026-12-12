@@ -1,7 +1,7 @@
 {
  "id": "topic-work-rules",
- "title": "The path rebuilds around Jobs at your age.",
- "summary": "The path rebuilds around Jobs at your age.",
+ "title": "Your plan starts with Jobs at your age.",
+ "summary": "Your plan starts with Jobs at your age.",
  "source": "data/clips.json clip topic-work-rules, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Jobs at your age.",
+   "t": "Your plan starts with Jobs at your age.",
    "move_ms": 2000,
-   "hold_ms": 2260
+   "hold_ms": 2170
   }
  ]
 }

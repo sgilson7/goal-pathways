@@ -1,7 +1,7 @@
 {
  "id": "topic-apprenticeship",
- "title": "The path rebuilds around Apprenticeships.",
- "summary": "The path rebuilds around Apprenticeships.",
+ "title": "Your plan starts with Apprenticeships.",
+ "summary": "Your plan starts with Apprenticeships.",
  "source": "data/clips.json clip topic-apprenticeship, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Apprenticeships.",
+   "t": "Your plan starts with Apprenticeships.",
    "move_ms": 2000,
-   "hold_ms": 2230
+   "hold_ms": 2140
   }
  ]
 }

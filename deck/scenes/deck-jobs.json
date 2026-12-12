@@ -1,7 +1,7 @@
 {
  "id": "deck-jobs",
- "title": "A new deck: Job opportunities.",
- "summary": "A new deck: Job opportunities.",
+ "title": "Next deck. Job opportunities.",
+ "summary": "Next deck. Job opportunities.",
  "source": "data/clips.json clip deck-jobs, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -17,9 +17,9 @@
  },
  "steps": [
   {
-   "t": "A new deck: Job opportunities.",
+   "t": "Next deck. Job opportunities.",
    "move_ms": 1400,
-   "hold_ms": 1900
+   "hold_ms": 1870
   }
  ]
 }

@@ -296,17 +296,23 @@ def enc(value):
 
 
 def put_string(source, key, index, old, new):
-    """strings.json keeps its own layout (lists on one line): replace in place."""
-    value = json.loads(source)[key]
+    """strings.json keeps its own layout (a list on one line or on several): replace in place."""
     if index is None:
         a, b = f"{enc(key)}: {enc(old)}", f"{enc(key)}: {enc(new)}"
-    else:
-        changed = list(value)
-        changed[index] = new
-        a, b = f"{enc(key)}: {enc(value)}", f"{enc(key)}: {enc(changed)}"
-    if source.count(a) != 1:
-        raise SystemExit(f"strings.json {key}: found {source.count(a)} times")
-    return source.replace(a, b)
+        if source.count(a) != 1:
+            raise SystemExit(f"strings.json {key}: found {source.count(a)} times")
+        return source.replace(a, b)
+    head = f"{enc(key)}: ["
+    if source.count(head) != 1:
+        raise SystemExit(f"strings.json {key}: found {source.count(head)} times")
+    start = source.index(head) + len(head) - 1
+    value, end = json.JSONDecoder().raw_decode(source, start)
+    if value[index] != old:
+        raise SystemExit(f"strings.json {key}.{index} isn't the kit's old text")
+    block = source[start:end]
+    if block.count(enc(old)) != 1:
+        raise SystemExit(f"strings.json {key}.{index}: found {block.count(enc(old))} times")
+    return source[:start] + block.replace(enc(old), enc(new)) + source[end:]
 
 
 def put(data, where, old, new):

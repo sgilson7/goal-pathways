@@ -1,7 +1,7 @@
 {
  "id": "deck-money",
- "title": "A new deck: Managing money.",
- "summary": "A new deck: Managing money.",
+ "title": "Next deck. Managing money.",
+ "summary": "Next deck. Managing money.",
  "source": "data/clips.json clip deck-money, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -17,9 +17,9 @@
  },
  "steps": [
   {
-   "t": "A new deck: Managing money.",
+   "t": "Next deck. Managing money.",
    "move_ms": 1400,
-   "hold_ms": 1810
+   "hold_ms": 1780
   }
  ]
 }

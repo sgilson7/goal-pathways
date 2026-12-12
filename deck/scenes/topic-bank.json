@@ -1,7 +1,7 @@
 {
  "id": "topic-bank",
- "title": "The path rebuilds around Bank accounts.",
- "summary": "The path rebuilds around Bank accounts.",
+ "title": "Your plan starts with Bank accounts.",
+ "summary": "Your plan starts with Bank accounts.",
  "source": "data/clips.json clip topic-bank, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Bank accounts.",
+   "t": "Your plan starts with Bank accounts.",
    "move_ms": 2000,
-   "hold_ms": 2170
+   "hold_ms": 2080
   }
  ]
 }

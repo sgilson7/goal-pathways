@@ -1,7 +1,7 @@
 {
  "id": "path-built",
- "title": "The cards you kept fold into one path, each step once.",
- "summary": "The cards you kept fold into one path, each step once.",
+ "title": "The pathways you kept form one plan, with each step appearing once.",
+ "summary": "The pathways you kept form one plan, with each step appearing once.",
  "source": "data/clips.json clip path-built, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -9,9 +9,9 @@
  "params": {},
  "steps": [
   {
-   "t": "The cards you kept fold into one path, each step once.",
+   "t": "The pathways you kept form one plan, with each step appearing once.",
    "move_ms": 2400,
-   "hold_ms": 2620
+   "hold_ms": 3010
   }
  ]
 }

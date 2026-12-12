@@ -1,7 +1,7 @@
 {
  "id": "topic-budget",
- "title": "The path rebuilds around Budgets.",
- "summary": "The path rebuilds around Budgets.",
+ "title": "Your plan starts with Budgets.",
+ "summary": "Your plan starts with Budgets.",
  "source": "data/clips.json clip topic-budget, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Budgets.",
+   "t": "Your plan starts with Budgets.",
    "move_ms": 2000,
-   "hold_ms": 1990
+   "hold_ms": 1900
   }
  ]
 }

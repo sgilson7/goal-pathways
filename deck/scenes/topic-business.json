@@ -1,7 +1,7 @@
 {
  "id": "topic-business",
- "title": "The path rebuilds around Starting a business.",
- "summary": "The path rebuilds around Starting a business.",
+ "title": "Your plan starts with Starting a business.",
+ "summary": "Your plan starts with Starting a business.",
  "source": "data/clips.json clip topic-business, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Starting a business.",
+   "t": "Your plan starts with Starting a business.",
    "move_ms": 2000,
-   "hold_ms": 2350
+   "hold_ms": 2260
   }
  ]
 }

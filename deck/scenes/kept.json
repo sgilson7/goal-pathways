@@ -1,7 +1,7 @@
 {
  "id": "kept",
- "title": "The card slides right into your path.",
- "summary": "The card slides right into your path.",
+ "title": "Swipe right and the card joins your plan.",
+ "summary": "Swipe right and the card joins your plan.",
  "source": "data/clips.json clip kept, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -11,9 +11,9 @@
  },
  "steps": [
   {
-   "t": "The card slides right into your path.",
+   "t": "Swipe right and the card joins your plan.",
    "move_ms": 1000,
-   "hold_ms": 2110
+   "hold_ms": 2230
   }
  ]
 }

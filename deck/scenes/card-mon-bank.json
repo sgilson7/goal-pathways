@@ -1,20 +1,20 @@
 {
  "id": "card-mon-bank",
- "title": "The card arrives: Open a bank account.",
- "summary": "The card arrives: Open a bank account.",
+ "title": "Next card. Your first bank account.",
+ "summary": "Next card. Your first bank account.",
  "source": "data/clips.json clip card-mon-bank, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/card.py",
  "params": {
-  "title": "Open a bank account",
+  "title": "Your first bank account",
   "deck": "Managing money"
  },
  "steps": [
   {
-   "t": "The card arrives: Open a bank account.",
+   "t": "Next card. Your first bank account.",
    "move_ms": 1400,
-   "hold_ms": 2140
+   "hold_ms": 2050
   }
  ]
 }

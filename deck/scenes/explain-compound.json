@@ -1,7 +1,7 @@
 {
  "id": "explain-compound",
- "title": "Compound interest: each year's interest is added on, and the next year's interest counts it too.",
- "summary": "Compound interest: each year's interest is added on, and the next year's interest counts it too.",
+ "title": "Compound interest adds this year's interest to the amount you'll earn interest on next year.",
+ "summary": "Compound interest adds this year's interest to the amount you'll earn interest on next year.",
  "source": "data/clips.json clip explain-compound, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -66,9 +66,9 @@
  },
  "steps": [
   {
-   "t": "Compound interest: each year's interest is added on, and the next year's interest counts it too.",
+   "t": "Compound interest adds this year's interest to the amount you'll earn interest on next year.",
    "move_ms": 5000,
-   "hold_ms": 3880
+   "hold_ms": 3760
   }
  ]
 }

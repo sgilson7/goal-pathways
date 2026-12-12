@@ -1,7 +1,7 @@
 {
  "id": "topic-roth",
- "title": "The path rebuilds around Roth IRAs.",
- "summary": "The path rebuilds around Roth IRAs.",
+ "title": "Your plan starts with Roth IRAs.",
+ "summary": "Your plan starts with Roth IRAs.",
  "source": "data/clips.json clip topic-roth, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "The path rebuilds around Roth IRAs.",
+   "t": "Your plan starts with Roth IRAs.",
    "move_ms": 2000,
-   "hold_ms": 2050
+   "hold_ms": 1960
   }
  ]
 }

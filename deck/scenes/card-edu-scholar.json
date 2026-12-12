@@ -1,20 +1,20 @@
 {
  "id": "card-edu-scholar",
- "title": "The card arrives: Hunt for scholarships.",
- "summary": "The card arrives: Hunt for scholarships.",
+ "title": "Next card. Find scholarships that fit you.",
+ "summary": "Next card. Find scholarships that fit you.",
  "source": "data/clips.json clip card-edu-scholar, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/card.py",
  "params": {
-  "title": "Hunt for scholarships",
+  "title": "Find scholarships that fit you",
   "deck": "Education"
  },
  "steps": [
   {
-   "t": "The card arrives: Hunt for scholarships.",
+   "t": "Next card. Find scholarships that fit you.",
    "move_ms": 1400,
-   "hold_ms": 2200
+   "hold_ms": 2260
   }
  ]
 }

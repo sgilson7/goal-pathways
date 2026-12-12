@@ -6,7 +6,7 @@ Expected values are worked out by hand from the data files and the brief
 
 - The mockups' user (16, $500, 27601, investing and a job, one to five years,
   new) is dealt the investing deck first; its first card is inv-learn,
-  "Learn the big ideas first", and its second is inv-start, "Open an account
+  "Get to know investing", and its second is inv-start, "Open an account
   and start small" (data/pathways.json; worked in crates/core/tests/app.rs).
 - A swipe, a button and an arrow key each move to that second card.
 - After ready, the page makes no request at all (the privacy kit), and the
@@ -24,8 +24,8 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STRINGS = json.loads((ROOT / "data" / "strings.json").read_text())
 LOOK = json.loads((ROOT / "data" / "look.json").read_text())
-FIRST = "Learn the big ideas first"
-SECOND = "Open an account and start small"
+FIRST = "Get to know investing"
+SECOND = "Your first investing account"
 
 
 def answer(page):
@@ -153,16 +153,23 @@ def run(page, check, engine):
     if phone:
         check(page.get_attribute("#side", "data-open") == "false" and not page.is_visible("#ask"),
               "on a phone the side chat starts as a closed sheet")
-        # The first card is long: with its top at the top of the screen,
-        # Keep is pinned to the foot of the screen, where the sheet's bar is.
+        # A card taller than the screen pins its buttons (Skip, Keep and,
+        # under them, Done swiping) to the foot of the screen, where the
+        # sheet's bar is. The check stretches the card past the screen and
+        # looks at every button, not only Keep (R4.15).
         covered = page.evaluate(
             """() => { const card = document.getElementById('card');
+                       card.style.minHeight = (innerHeight * 2) + 'px';
                        scrollTo(0, card.getBoundingClientRect().top + scrollY);
-                       const k = document.querySelector("button[data-action='deck.keep']").getBoundingClientRect();
                        const bar = document.getElementById('side').getBoundingClientRect();
-                       const hit = document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2);
-                       return k.bottom > bar.top || !(hit && hit.closest("[data-action='deck.keep']")); }""")
-        check(not covered, "the closed sheet leaves Keep uncovered")
+                       const hidden = [...card.querySelectorAll('.actions button')].filter(b => {
+                         const r = b.getBoundingClientRect();
+                         const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                         return r.bottom > bar.top || !(hit && b.contains(hit)); }).map(b => b.dataset.action);
+                       card.style.minHeight = '';
+                       scrollTo(0, 0);
+                       return hidden; }""")
+        check(not covered, f"the closed sheet leaves Keep and the card's other buttons uncovered {covered}")
         page.tap("#sheet-toggle")
         check(page.is_visible("#ask") and page.evaluate("() => document.activeElement.id") == "ask",
               "the sheet's button opens the chat with the cursor in the box")

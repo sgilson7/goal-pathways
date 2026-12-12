@@ -1,7 +1,7 @@
 {
  "id": "explain-budget",
- "title": "A budget sends what comes in to needs, wants and savings.",
- "summary": "A budget sends what comes in to needs, wants and savings.",
+ "title": "A budget divides the money you get into needs, wants and savings.",
+ "summary": "A budget divides the money you get into needs, wants and savings.",
  "source": "data/clips.json clip explain-budget, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -25,9 +25,9 @@
  },
  "steps": [
   {
-   "t": "A budget sends what comes in to needs, wants and savings.",
+   "t": "A budget divides the money you get into needs, wants and savings.",
    "move_ms": 3600,
-   "hold_ms": 2710
+   "hold_ms": 2950
   }
  ]
 }

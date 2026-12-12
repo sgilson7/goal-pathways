@@ -1,6 +1,6 @@
 {
  "scene": "card-job-first-gig",
- "scene_sha256": "1895b8029dd82c09932204e5d1cb2ef409217960d2500f5fe4f60ec10a3b7322",
+ "scene_sha256": "be2883ebe4fb3829d9b759c905df39ec032819bd885afe8b4f26181681a73007",
  "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "ceb291785610bb62efbbbd05a8927c1f5396988d5cd4826f3d184a59b5f60cc3",
-    "bytes": 34925,
+    "sha256": "1eb7514cc73647742f167d5e78f47588624df9de65785d27973153da90712601",
+    "bytes": 38198,
     "frames": 35,
     "ms": 1400,
     "png": "light/step-01.png",
-    "png_sha256": "7bd7780c4c453b6a94bbe6cdf973007a0303340874a12860638431664007079d",
-    "png_bytes": 12447
+    "png_sha256": "4e9dce38c402228fce3136c274fff14d7cdfca4be0ce9b8b2fcdb1e2e86396a8",
+    "png_bytes": 14739
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "f4d2f61d037f7ff852e39d343474a6cb25d23c1dcee18a8912bd7b5febc4ec55",
-    "bytes": 31208,
+    "sha256": "c371dddb27f51cd827cff3f21fba7a39755ee78cb882ec002352af5185171587",
+    "bytes": 33771,
     "frames": 35,
     "ms": 1400,
     "png": "dark/step-01.png",
-    "png_sha256": "68e66552258c85c9cefb9c1b257e3431d7021448b01027e8575bf12ef0a400a7",
-    "png_bytes": 12650
+    "png_sha256": "cd24728dcb202fea4bcc2441a634c0d02d28814fdfb233560aa0af55d542f11a",
+    "png_bytes": 14989
    }
   ]
  }

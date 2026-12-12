@@ -1,20 +1,20 @@
 {
  "id": "card-inv-start",
- "title": "The card arrives: Open an account and start small.",
- "summary": "The card arrives: Open an account and start small.",
+ "title": "Next card. Your first investing account.",
+ "summary": "Next card. Your first investing account.",
  "source": "data/clips.json clip card-inv-start, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/card.py",
  "params": {
-  "title": "Open an account and start small",
+  "title": "Your first investing account",
   "deck": "Investing"
  },
  "steps": [
   {
-   "t": "The card arrives: Open an account and start small.",
+   "t": "Next card. Your first investing account.",
    "move_ms": 1400,
-   "hold_ms": 2500
+   "hold_ms": 2200
   }
  ]
 }

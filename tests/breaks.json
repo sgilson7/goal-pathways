@@ -107,8 +107,8 @@
  {
   "name": "the card's steps carry no buttons",
   "file": "crates/core/src/api.rs",
-  "find": "            actions: if on_card {\n                Vec::new()\n            } else {",
-  "replace": "            actions: if false {\n                Vec::new()\n            } else {",
+  "find": "        if on_card {\n            return it;\n        }",
+  "replace": "        if false {\n            return it;\n        }",
   "test": "the_card_holds_only_its_steps_so_keep_and_skip_sit_under_it"
  },
  {
@@ -142,8 +142,8 @@
  {
   "name": "a word the data gains needs a vector",
   "file": "data/strings.json",
-  "find": "\"chat.try_heading\": \"Try asking\"",
-  "replace": "\"chat.try_heading\": \"Try asking zqxwvj\"",
+  "find": "\"chat.try_heading\": \"Try a question\"",
+  "replace": "\"chat.try_heading\": \"Try a question zqxwvj\"",
   "test": "every_word_in_the_data_has_a_vector"
  },
  {
@@ -198,15 +198,15 @@
  {
   "name": "an explainer plays on the path, not the card",
   "file": "crates/core/src/api.rs",
-  "find": "clip: if on_card { None } else { d.clip(&s.clip) },",
-  "replace": "clip: d.clip(&s.clip),",
+  "find": "        if on_card {\n            return it;\n        }",
+  "replace": "        if on_card {\n            it.clip = d.clip(&s.clip);\n            return it;\n        }",
   "test": "an_explainer_plays_beside_its_step_on_the_path_and_not_on_the_card"
  },
  {
   "name": "a scene file stays in step with clips.json",
   "file": "data/clips.json",
-  "find": "\"The card slides right into your path.\"",
-  "replace": "\"The card slides right into the path.\"",
+  "find": "\"Swipe right and the card joins your plan.\"",
+  "replace": "\"Swipe right and the card joins the plan.\"",
   "test": "tools/manim/clips.py --check",
   "run": [
    "python3",
@@ -395,11 +395,11 @@
   ]
  },
  {
-  "name": "the closed sheet leaves Keep uncovered",
+  "name": "the closed sheet leaves the card's buttons uncovered",
   "file": "web/style.css",
   "find": "  body:has(#side:not([hidden])) .card .actions { bottom: var(--sheet-bar); }\n",
   "replace": "",
-  "test": "browser: the closed sheet leaves Keep uncovered",
+  "test": "browser: the closed sheet leaves Keep and the card's other buttons uncovered",
   "run": [
    "sh",
    "-c",
@@ -463,8 +463,8 @@
  {
   "name": "asking for more detail opens every step",
   "file": "crates/core/src/api.rs",
-  "find": "            self.state.more = self.path().iter().map(|p| p.step.id.clone()).collect();",
-  "replace": "            self.state.more.clear();",
+  "find": "        let reply = if asks(\"chat.more_asks\") {\n            self.state.more = self.path().iter().map(|p| p.step.id.clone()).collect();",
+  "replace": "        let reply = if asks(\"chat.more_asks\") {\n            self.state.more.clear();",
   "test": "the_chat_closes_and_opens_every_more_without_moving_a_step"
  },
  {
@@ -491,8 +491,8 @@
  {
   "name": "an opening line of two sentences is refused",
   "file": "data/strings.json",
-  "find": "  \"intake.intro\": \"What you type stays on this device.\",",
-  "replace": "  \"intake.intro\": \"Six questions. What you type stays on this device.\",",
+  "find": "  \"intake.intro\": \"Your answers stay on this device.\",",
+  "replace": "  \"intake.intro\": \"Six questions. Your answers stay on this device.\",",
   "test": "each_opening_line_is_one_short_sentence"
  },
  {
@@ -621,5 +621,16 @@
   "find": "        && s.wrong * 100 <= b.wrong_pct_max as usize * s.ticks\n",
   "replace": "",
   "test": "the_bar_is_met_at_its_edges_and_missed_past_them"
+ },
+ {
+  "name": "the kit writes an item of a list laid over several lines",
+  "file": "tools/astra/rewrite.py",
+  "find": "    head = f\"{enc(key)}: [\"\n",
+  "replace": "    head = f\"{enc(key)}: {enc(json.loads(source)[key])}\"[:-len(enc(json.loads(source)[key][0]))-1]\n",
+  "test": "tests/astra_check.py test_an_item_of_a_list_over_several_lines_lands_in_its_slot",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
  }
 ]

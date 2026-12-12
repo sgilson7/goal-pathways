@@ -1,7 +1,7 @@
 {
  "id": "explain-fees",
- "title": "A yearly fee takes a slice every year, and what that slice would have earned.",
- "summary": "A yearly fee takes a slice every year, and what that slice would have earned.",
+ "title": "A yearly fee takes money out. You also lose what that money would've earned.",
+ "summary": "A yearly fee takes money out. You also lose what that money would've earned.",
  "source": "data/clips.json clip explain-fees, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -92,9 +92,9 @@
  },
  "steps": [
   {
-   "t": "A yearly fee takes a slice every year, and what that slice would have earned.",
+   "t": "A yearly fee takes money out. You also lose what that money would've earned.",
    "move_ms": 5000,
-   "hold_ms": 3310
+   "hold_ms": 3280
   }
  ]
 }
