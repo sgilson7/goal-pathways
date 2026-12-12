@@ -188,6 +188,9 @@ pub struct Action {
     pub enabled: bool,
     #[serde(skip_serializing_if = "is_false")]
     pub current: bool,
+    /// A line icon drawn on the button: path data from look.json.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub icon: Vec<String>,
 }
 
 fn is_false(b: &bool) -> bool {
@@ -201,6 +204,7 @@ fn action(name: &str, value: &str, label: &str) -> Action {
         label: label.into(),
         enabled: true,
         current: false,
+        icon: Vec::new(),
     }
 }
 
@@ -210,6 +214,9 @@ pub struct Opt {
     pub value: String,
     pub label: String,
     pub on: bool,
+    /// A line icon for the choice's tile, or none (GP-Q35 A).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub icon: Vec<String>,
 }
 
 /// One form field. `kind` is text, choice (one of) or multi (any of).
@@ -263,6 +270,12 @@ pub struct Item {
     /// An explainer clip drawn beside the step, once it is rendered.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub clip: Option<Clip>,
+    /// The step's line icon (GP-Q34 A).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub icon: Vec<String>,
+    /// The step's full text, when its More is open (GP-Q33 A).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub more: String,
 }
 
 /// A source's saved copy cut around the passage to highlight.
@@ -308,6 +321,9 @@ pub struct Panel {
     /// Tabs shown above the panel, the current one marked; nothing to press.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub tabs: Vec<Action>,
+    /// A large line icon at the top of the panel (a card's pathway).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub icon: Vec<String>,
     /// A line under the actions.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub foot: String,
@@ -404,6 +420,9 @@ pub struct Look {
     /// The smallest touch target, in CSS pixels (the mobile kit, D3). The
     /// stylesheet's --touch draws it; a test keeps the two the same.
     pub touch_px: i32,
+    /// Line icons by name (GP-Q34 A): path data on a 24 by 24 grid, drawn
+    /// with one stroke. Written by tools/icons/icons.py.
+    pub icons: BTreeMap<String, Vec<String>>,
 }
 
 /// Everything parsed and derived once at start.
@@ -484,6 +503,25 @@ impl Data {
         if let Some(p) = library::problems(&library, &texts, &goals, &decks).first() {
             return Err(p.clone());
         }
+        let has_icon = |i: &str| look.icons.contains_key(i);
+        if let Some(p) = pathways::short_problems(&pathways, &has_icon).first() {
+            return Err(p.clone());
+        }
+        let choices = [
+            &intake.goals,
+            &intake.decks,
+            &intake.when,
+            &intake.time_frames,
+            &intake.experience,
+        ];
+        for c in choices.iter().flat_map(|c| c.iter()) {
+            if !c.icon.is_empty() && !has_icon(&c.icon) {
+                return Err(format!(
+                    "Choice \"{}\" names icon \"{}\", which look.json doesn't have.",
+                    c.id, c.icon
+                ));
+            }
+        }
         let values = rule_values();
         let hints = glossary::parse(glossary_md)
             .map_err(|e| e.message())?
@@ -519,6 +557,17 @@ impl Data {
             passages,
             index,
         })
+    }
+
+    /// A line icon's path data by name; none for an empty or unknown name
+    /// (load refuses a step, pathway or choice naming an unknown one).
+    pub fn icon(&self, name: &str) -> Vec<String> {
+        self.look.icons.get(name).cloned().unwrap_or_default()
+    }
+
+    /// The phrases a string holds, every line of it (the chat's asks).
+    pub fn phrases(&self, key: &str) -> Vec<String> {
+        self.strings.get(key).map(|l| l.all()).unwrap_or_default()
     }
 
     /// A string, with the rule values and the given values filled in.
@@ -617,6 +666,10 @@ pub struct State {
     pub scores: Option<Scores>,
     /// Whether the side chat's sheet is open on a phone (GP-Q16 A).
     pub chat_open: bool,
+    /// Whether the card's place shows "Done swiping?" (GP-Q32 A).
+    pub confirm: bool,
+    /// The plan's steps whose More is open (GP-Q33 A).
+    pub more: Vec<String>,
 }
 
 /// The blind set's scores (GP-12, GP-Q14): top-1 and top-3 for the topic,
@@ -715,12 +768,38 @@ impl Session {
             }
             "intake.done" => self.intake_done(&mut once),
             "deck.keep" | "deck.skip" => self.swipe(name == "deck.keep", &mut once),
+            "deck.done" => {
+                self.state.confirm = true;
+                once.focus = "card".into();
+            }
+            "deck.back" => {
+                self.state.confirm = false;
+                once.focus = "card".into();
+            }
+            "plan.make" => {
+                if self.state.kept.is_empty() {
+                    return Err("Nothing is kept, so there's no plan to make.".into());
+                }
+                self.state.confirm = false;
+                self.state.screen = "path".into();
+                once.clip = self.data.clip("path-built");
+                once.focus = "path".into();
+            }
+            "step.more" => {
+                if let Some(k) = self.state.more.iter().position(|m| m == value) {
+                    self.state.more.remove(k);
+                } else {
+                    self.state.more.push(value.to_string());
+                }
+            }
             "deck.next" => {
                 self.next_deck(&mut once);
             }
             "chat.ask" => {
                 self.state.chat_open = true;
-                self.ask(value, &mut once);
+                if !self.plan_request(value) {
+                    self.ask(value, &mut once);
+                }
             }
             "chat.toggle" => {
                 self.state.chat_open = !self.state.chat_open;
@@ -808,6 +887,8 @@ impl Session {
                 self.state.card_at = 0;
                 self.state.kept.clear();
                 self.state.swiped = 0;
+                self.state.confirm = false;
+                self.state.more.clear();
                 self.state.screen = "deck".into();
                 once.clip = self.card_clip();
                 once.focus = "card".into();
@@ -827,6 +908,9 @@ impl Session {
     }
 
     fn swipe(&mut self, keep: bool, once: &mut Once) {
+        if self.state.confirm {
+            return;
+        }
         let Some(deck) = self.state.decks.get(self.state.deck_at) else {
             return;
         };
@@ -853,10 +937,41 @@ impl Session {
                 .data
                 .clip(&format!("deck-{}", self.state.decks[self.state.deck_at].id));
         } else {
+            // After the last card the question shows in place of a jump to
+            // the plan (GP-Q32 A); Make my plan goes there.
             self.state.deck_at = self.state.decks.len();
-            self.state.screen = "path".into();
-            once.clip = self.data.clip("path-built");
+            self.state.confirm = true;
         }
+    }
+
+    /// "Make it simpler" and "more detail" asked in the chat close or open
+    /// every step's More, and the chat says so (GP-Q33 A). The headings,
+    /// order and sources don't move. Anything else goes to the library.
+    fn plan_request(&mut self, question: &str) -> bool {
+        let q = question.to_lowercase();
+        let asks = |key: &str| self.data.phrases(key).iter().any(|p| q.contains(p.as_str()));
+        let reply = if asks("chat.more_asks") {
+            self.state.more = self.path().iter().map(|p| p.step.id.clone()).collect();
+            "chat.more_detail"
+        } else if asks("chat.simpler_asks") {
+            self.state.more.clear();
+            "chat.simpler"
+        } else {
+            return false;
+        };
+        self.state.chat.push(Msg {
+            from_you: true,
+            text: question.trim().to_string(),
+            hit: None,
+            topic: None,
+        });
+        self.state.chat.push(Msg {
+            from_you: false,
+            text: self.data.s(reply, &[]),
+            hit: None,
+            topic: None,
+        });
+        true
     }
 
     fn ask(&mut self, question: &str, once: &mut Once) {
@@ -1116,6 +1231,7 @@ impl Session {
             label: d.s(&format!("nav.{id}"), &[]),
             enabled,
             current: st.screen == id || (id == "sources" && st.screen == "source"),
+            icon: Vec::new(),
         };
         let has_path = st.answers.is_some() || st.restored.is_some();
         let nav = vec![
@@ -1130,7 +1246,7 @@ impl Session {
         let mut swipe = None;
         let mut panels = match st.screen.as_str() {
             "deck" => {
-                if st.deck_at < st.decks.len() {
+                if st.deck_at < st.decks.len() && !st.confirm {
                     keys = vec![
                         Key {
                             key: "ArrowRight".into(),
@@ -1218,6 +1334,7 @@ impl Session {
                     value: c.id.clone(),
                     label: c.label.clone(),
                     on: on(&c.id),
+                    icon: d.icon(&c.icon),
                 })
                 .collect(),
         };
@@ -1257,6 +1374,10 @@ impl Session {
 
     /// A step as an item. On a card it carries no buttons and no draft line
     /// (the card says it once), so Keep and Skip sit right under it.
+    /// A step as a card or plan item. On a card: its icon and headline only
+    /// (GP-Q35 A). On the plan: icon, headline, one line, source and Done,
+    /// and More, which opens the full text with View the source and its
+    /// clip (GP-Q33 A).
     fn step_item(&self, s: &Step, done: bool, number: usize, on_card: bool) -> Item {
         let d = &self.data;
         let helper = match &self.state.answers {
@@ -1265,33 +1386,44 @@ impl Session {
             }
             _ => String::new(),
         };
-        let draft = d.source(&s.cite).map(|(_, x)| x.draft).unwrap_or(false);
-        Item {
+        let mut it = Item {
             id: s.id.clone(),
             kind: "step".into(),
             number: number.to_string(),
-            badge: if s.explainer {
-                d.s("deck.explainer", &[])
-            } else {
-                String::new()
-            },
-            text: s.text.clone(),
+            heading: s.headline.clone(),
             helper,
-            cite: d.cite_line(&s.cite),
-            note: if draft && !on_card {
-                d.s("path.draft", &[])
-            } else {
-                String::new()
-            },
+            icon: d.icon(&s.icon),
             done,
-            actions: if on_card {
-                Vec::new()
-            } else {
-                vec![action("source.open", &s.cite, &d.s("path.view", &[]))]
-            },
-            clip: if on_card { None } else { d.clip(&s.clip) },
             ..Item::default()
+        };
+        if on_card {
+            return it;
         }
+        let open = self.state.more.contains(&s.id);
+        it.text = s.line.clone();
+        it.cite = d.cite_line(&s.cite);
+        it.badge = if s.explainer {
+            d.s("deck.explainer", &[])
+        } else {
+            String::new()
+        };
+        let label = if done { "path.undone" } else { "path.done" };
+        it.actions.push(action("plan.done", &s.id, &d.s(label, &[])));
+        let mut more = action(
+            "step.more",
+            &s.id,
+            &d.s(if open { "path.less" } else { "path.more" }, &[]),
+        );
+        more.current = open;
+        more.icon = d.icon(if open { "less" } else { "more" });
+        it.actions.push(more);
+        if open {
+            it.more = s.text.clone();
+            it.actions
+                .push(action("source.open", &s.cite, &d.s("path.view", &[])));
+            it.clip = d.clip(&s.clip);
+        }
+        it
     }
 
     fn deck_panels(&self) -> Vec<Panel> {
@@ -1300,22 +1432,47 @@ impl Session {
         let Some(a) = &st.answers else {
             return Vec::new();
         };
+        let kept = st.kept.len().to_string();
+        let mut make = action("plan.make", "", &d.s("deck.make_plan", &[]));
+        make.enabled = !st.kept.is_empty();
+        let none = if st.kept.is_empty() {
+            d.s("deck.confirm_none", &[])
+        } else {
+            String::new()
+        };
         let Some(deck) = st.decks.get(st.deck_at) else {
+            // After the last card (GP-Q32 A): nothing left to swipe.
             return vec![Panel {
                 id: "card".into(),
-                kind: "text".into(),
+                kind: "confirm".into(),
                 heading: d.s("deck.finished", &[]),
-                text: d.s("deck.kept_count", &[("kept", st.kept.len().to_string())]),
-                actions: vec![action("screen.show", "path", &d.s("deck.see_path", &[]))],
+                text: d.s("deck.kept_count", &[("kept", kept)]),
+                actions: vec![make],
+                foot: none,
                 ..Panel::default()
             }];
         };
+        if st.confirm {
+            return vec![Panel {
+                id: "card".into(),
+                kind: "confirm".into(),
+                heading: d.s("deck.confirm", &[]),
+                text: d.s("deck.confirm_text", &[("kept", kept)]),
+                actions: vec![action("deck.back", "", &d.s("deck.keep_swiping", &[])), make],
+                foot: none,
+                ..Panel::default()
+            }];
+        }
         let deck_name = d.label(&d.intake.decks, &deck.id);
         let p = &d.pathways.pathways[deck.pathways[st.card_at]];
         let steps = pathways::steps_for(p, a);
         let any_draft = steps
             .iter()
             .any(|s| d.source(&s.cite).map(|(_, x)| x.draft).unwrap_or(false));
+        let mut skip = action("deck.skip", "", &d.s("deck.skip", &[]));
+        skip.icon = d.icon("cross");
+        let mut keep = action("deck.keep", "", &d.s("deck.keep", &[]));
+        keep.icon = d.icon("check");
         let items = steps
             .into_iter()
             .enumerate()
@@ -1331,6 +1488,13 @@ impl Session {
                 label: d.label(&d.intake.decks, &dk.id),
                 enabled: false,
                 current: k == st.deck_at,
+                icon: d
+                    .intake
+                    .decks
+                    .iter()
+                    .find(|c| c.id == dk.id)
+                    .map(|c| d.icon(&c.icon))
+                    .unwrap_or_default(),
             })
             .collect();
         let progress = d.s(
@@ -1355,10 +1519,8 @@ impl Session {
             },
             items,
             tabs,
-            actions: vec![
-                action("deck.skip", "", &d.s("deck.skip", &[])),
-                action("deck.keep", "", &d.s("deck.keep", &[])),
-            ],
+            actions: vec![skip, keep, action("deck.done", "", &d.s("deck.done", &[]))],
+            icon: d.icon(&p.icon),
             // the card's clip plays once over the screen as it arrives
             // (`card_clip`); drawn in the card too, it was a picture of the
             // card inside the card (R3.23)
@@ -1386,6 +1548,13 @@ impl Session {
         if path.is_empty() {
             lines.push(d.s("path.empty", &[]));
         }
+        // One draft line for the plan, in place of one under every step.
+        if path
+            .iter()
+            .any(|p| d.source(&p.step.cite).map(|(_, x)| x.draft).unwrap_or(false))
+        {
+            lines.push(d.s("deck.draft", &[]));
+        }
         // Steps grouped by when they come.
         let mut items = Vec::new();
         let mut number = 0;
@@ -1398,14 +1567,12 @@ impl Session {
                 id: format!("when-{}", w.id),
                 kind: "group".into(),
                 heading: w.label.clone(),
+                icon: d.icon(&w.icon),
                 ..Item::default()
             });
             for p in group {
                 number += 1;
-                let mut it = self.step_item(&p.step, st.done.contains(&p.step.id), number, false);
-                let label = if it.done { "path.undone" } else { "path.done" };
-                it.actions.push(action("plan.done", &p.step.id, &d.s(label, &[])));
-                items.push(it);
+                items.push(self.step_item(&p.step, st.done.contains(&p.step.id), number, false));
             }
         }
         actions.extend([
@@ -1672,6 +1839,7 @@ impl Session {
                     label: d.s("source.original", &[]),
                     enabled: true,
                     current: false,
+                    icon: Vec::new(),
                 },
             ],
             ..Panel::default()

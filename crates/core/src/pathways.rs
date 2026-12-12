@@ -5,7 +5,7 @@
 //! From the pathways kept to your path: each step once, in order of when it
 //! comes, then deck, then the pathway's place, then the step's place.
 
-use crate::data::{Pathway, Step};
+use crate::data::{Pathway, Pathways, Step};
 use crate::intake::{Answers, ADULT_AGE};
 
 /// The most pathways a deck shows (P5).
@@ -143,6 +143,49 @@ pub fn combine(
     out
 }
 
+/// The most words a step's headline may have (GP-Q33 A).
+pub const HEADLINE_WORDS: usize = 6;
+/// The most words a step's line may have.
+pub const LINE_WORDS: usize = 15;
+
+/// What's wrong with the plan's short words and pictures (GP-Q33 A, GP-Q34
+/// A): every step needs a headline and a line within their word caps and an
+/// icon `has_icon` knows; every pathway needs an icon.
+pub fn short_problems(p: &Pathways, has_icon: &dyn Fn(&str) -> bool) -> Vec<String> {
+    let words = |t: &str| t.split_whitespace().count();
+    let mut out = Vec::new();
+    for pw in &p.pathways {
+        if !has_icon(&pw.icon) {
+            out.push(format!(
+                "Pathway \"{}\" names icon \"{}\", which look.json doesn't have.",
+                pw.id, pw.icon
+            ));
+        }
+        for st in &pw.steps {
+            let (h, l) = (words(&st.headline), words(&st.line));
+            if h == 0 || h > HEADLINE_WORDS {
+                out.push(format!(
+                    "Step \"{}\" has a headline of {h} words; it needs 1 to {HEADLINE_WORDS}.",
+                    st.id
+                ));
+            }
+            if l == 0 || l > LINE_WORDS {
+                out.push(format!(
+                    "Step \"{}\" has a line of {l} words; it needs 1 to {LINE_WORDS}.",
+                    st.id
+                ));
+            }
+            if !has_icon(&st.icon) {
+                out.push(format!(
+                    "Step \"{}\" names icon \"{}\", which look.json doesn't have.",
+                    st.id, st.icon
+                ));
+            }
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -151,12 +194,15 @@ mod tests {
         Step {
             id: id.into(),
             text: format!("Do {id}."),
+            headline: format!("Do {id}"),
+            line: format!("Do {id} now."),
             cite: "src".into(),
             when: when.into(),
             helper: String::new(),
             explainer: false,
             state: String::new(),
             clip: String::new(),
+            icon: "check".into(),
         }
     }
 
@@ -175,6 +221,7 @@ mod tests {
             max_cents: 0,
             steps,
             clip: String::new(),
+            icon: "check".into(),
         }
     }
 
@@ -318,5 +365,27 @@ mod tests {
         assert_eq!(steps_for(&p, &a).len(), 1);
         a.age = 18;
         assert!(!shows_helper(&nc, &a));
+    }
+
+    #[test]
+    fn short_words_and_icons_are_checked() {
+        let ok = |i: &str| i == "check";
+        let mut p = Pathways {
+            about: String::new(),
+            examples: Vec::new(),
+            pathways: vec![pathway("a", "money", &["new"], vec![step("s1", "first")])],
+        };
+        assert!(short_problems(&p, &ok).is_empty());
+        p.pathways[0].steps[0].headline = "one two three four five six seven".into();
+        assert!(short_problems(&p, &ok)[0].contains("headline of 7 words"));
+        p.pathways[0].steps[0].headline = "Short".into();
+        p.pathways[0].steps[0].line = "w ".repeat(16);
+        assert!(short_problems(&p, &ok)[0].contains("line of 16 words"));
+        p.pathways[0].steps[0].line = "Short line.".into();
+        p.pathways[0].steps[0].icon = "nope".into();
+        assert!(short_problems(&p, &ok)[0].contains("icon \"nope\""));
+        p.pathways[0].steps[0].icon = "check".into();
+        p.pathways[0].icon = "nope".into();
+        assert!(short_problems(&p, &ok)[0].contains("Pathway \"a\""));
     }
 }

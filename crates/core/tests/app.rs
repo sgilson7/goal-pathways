@@ -253,7 +253,7 @@ fn a_key_and_a_button_do_the_same_as_a_swipe() {
         .iter()
         .map(|b| b["name"].as_str().unwrap())
         .collect();
-    assert_eq!(buttons, vec!["deck.skip", "deck.keep"]);
+    assert_eq!(buttons, vec!["deck.skip", "deck.keep", "deck.done"]);
 }
 
 #[test]
@@ -623,6 +623,10 @@ fn an_explainer_plays_beside_its_step_on_the_path_and_not_on_the_card() {
     let ui = ok(&a.act("screen.show", "path"));
     let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
     let index = items.iter().find(|i| i["id"] == "inv-what-index").unwrap();
+    assert!(index.get("clip").is_none(), "the clip waits for More (GP-Q33 A)");
+    let ui = ok(&a.act("step.more", "inv-what-index"));
+    let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
+    let index = items.iter().find(|i| i["id"] == "inv-what-index").unwrap();
     assert_eq!(index["clip"]["file"], "media/explain-index/light/step-01.mp4");
     let etf = items.iter().find(|i| i["id"] == "inv-what-etf").unwrap();
     assert!(etf.get("clip").is_none());
@@ -683,7 +687,7 @@ fn the_card_holds_only_its_steps_so_keep_and_skip_sit_under_it() {
         .iter()
         .map(|x| x["name"].as_str().unwrap())
         .collect();
-    assert_eq!(names, ["deck.skip", "deck.keep"]);
+    assert_eq!(names, ["deck.skip", "deck.keep", "deck.done"]);
     let items = card["items"].as_array().unwrap();
     for it in items {
         assert!(
@@ -904,4 +908,163 @@ fn the_touch_floor_in_data_is_the_one_the_stylesheet_draws() {
         css.contains(&format!("--touch: {}px;", look["touch_px"])),
         "web/style.css's --touch is not data/look.json's touch_px"
     );
+}
+
+fn actions_of(p: &Value) -> Vec<(String, bool)> {
+    p["actions"]
+        .as_array()
+        .map(|a| {
+            a.iter()
+                .map(|x| {
+                    (
+                        x["name"].as_str().unwrap().to_string(),
+                        x["enabled"].as_bool().unwrap(),
+                    )
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// Done swiping asks first (GP-Q32 A): how many were kept, Keep swiping and
+/// Make my plan, which is off with nothing kept; no swipe while it asks.
+#[test]
+fn done_swiping_asks_first_and_needs_a_kept_pathway() {
+    let mut a = app();
+    mockup_user(&mut a);
+    let ui = ok(&a.act("deck.done", ""));
+    let card = panel_named(&ui, "card");
+    assert_eq!(card["kind"], "confirm");
+    assert_eq!(
+        actions_of(card),
+        vec![("deck.back".to_string(), true), ("plan.make".to_string(), false)]
+    );
+    assert!(card["foot"].as_str().unwrap().contains("at least one"));
+    assert!(ui.get("swipe").is_none() && ui.get("keys").is_none());
+    assert!(
+        a.act("plan.make", "").contains("error"),
+        "a plan with nothing kept"
+    );
+    ok(&a.act("deck.back", ""));
+    ok(&a.act("deck.keep", ""));
+    let ui = ok(&a.act("deck.done", ""));
+    let card = panel_named(&ui, "card");
+    assert!(card["text"].as_str().unwrap().contains("You kept 1."));
+    assert_eq!(actions_of(card)[1], ("plan.make".to_string(), true));
+    let ui = ok(&a.act("plan.make", ""));
+    assert_eq!(ui["screen"], "path");
+}
+
+/// After the last card the question shows in place of a jump to the plan.
+#[test]
+fn after_the_last_card_the_question_shows() {
+    let mut a = app();
+    let mut ui = mockup_user(&mut a);
+    for _ in 0..200 {
+        if panel_named(&ui, "card")["kind"] == "confirm" {
+            break;
+        }
+        ui = ok(&a.act("deck.keep", ""));
+    }
+    assert_eq!(ui["screen"], "deck");
+    let card = panel_named(&ui, "card");
+    assert_eq!(card["kind"], "confirm");
+    assert_eq!(actions_of(card), vec![("plan.make".to_string(), true)]);
+}
+
+/// A card's steps are icon and headline only (GP-Q35 A); on the plan a step
+/// is icon, headline, line, source and Done, and More opens its full text
+/// (GP-Q33 A).
+#[test]
+fn a_card_shows_headlines_and_the_plan_opens_full_text_on_more() {
+    let mut a = app();
+    let ui = mockup_user(&mut a);
+    let card = panel_named(&ui, "card");
+    assert!(!card["icon"].as_array().unwrap().is_empty(), "the card's picture");
+    for it in card["items"].as_array().unwrap() {
+        assert!(!it["heading"].as_str().unwrap().is_empty());
+        assert!(!it["icon"].as_array().unwrap().is_empty());
+        assert!(it.get("text").is_none() && it.get("more").is_none(), "{it}");
+    }
+    ok(&a.act("deck.keep", ""));
+    let ui = ok(&a.act("screen.show", "path"));
+    let steps: Vec<Value> = panel_named(&ui, "path")["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|i| i["kind"] == "step")
+        .cloned()
+        .collect();
+    let index = steps.iter().find(|i| i["id"] == "inv-what-index").unwrap();
+    assert_eq!(index["heading"], "What an index fund is");
+    assert_eq!(
+        index["text"],
+        "It holds a market index and moves up and down with it."
+    );
+    assert!(index.get("more").is_none());
+    let names: Vec<&str> = index["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|x| x["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["plan.done", "step.more"]);
+    let ui = ok(&a.act("step.more", "inv-what-index"));
+    let index = panel_named(&ui, "path")["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|i| i["id"] == "inv-what-index")
+        .unwrap()
+        .clone();
+    assert!(index["more"].as_str().unwrap().starts_with("An index fund holds"));
+    let names: Vec<&str> = index["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|x| x["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["plan.done", "step.more", "source.open"]);
+}
+
+/// Asking the chat for it simpler closes every More; for more detail opens
+/// them all; the steps, their order and their sources don't move (GP-Q33 A).
+#[test]
+fn the_chat_closes_and_opens_every_more_without_moving_a_step() {
+    let mut a = app();
+    mockup_user(&mut a);
+    ok(&a.act("deck.keep", ""));
+    ok(&a.act("deck.keep", ""));
+    let shape = |ui: &Value| -> Vec<(String, String)> {
+        panel_named(ui, "path")["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|i| {
+                (
+                    i["id"].as_str().unwrap().to_string(),
+                    i["cite"].as_str().unwrap_or("").to_string(),
+                )
+            })
+            .collect()
+    };
+    let before = ok(&a.act("screen.show", "path"));
+    let ui = ok(&a.act("chat.ask", "can you give me more detail?"));
+    assert_eq!(shape(&ui), shape(&before));
+    let all_open = panel_named(&ui, "path")["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|i| i["kind"] == "step")
+        .all(|i| i.get("more").is_some());
+    assert!(all_open);
+    assert!(ui.to_string().contains("every step is open"));
+    let ui = ok(&a.act("chat.ask", "make my plan simpler please"));
+    assert_eq!(shape(&ui), shape(&before));
+    assert!(panel_named(&ui, "path")["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|i| i.get("more").is_none()));
+    assert!(ui.to_string().contains("down to its headline"));
 }

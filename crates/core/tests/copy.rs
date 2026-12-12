@@ -276,3 +276,43 @@ fn bare_digits_are_found_outside_placeholders() {
     assert!(has_bare_digit("Adds 8 Housing."));
     assert!(!has_bare_digit("Adds {brood_cell.housing} Housing."));
 }
+
+/// Each screen's opening line, and the swipe hint under the card (GP-Q35 A).
+const OPENINGS: &[&str] = &[
+    "app.tagline",
+    "intake.intro",
+    "path.intro",
+    "chat.intro",
+    "deck.keys",
+];
+/// The most words an opening line may have.
+const OPENING_WORDS: usize = 20;
+
+/// How many sentences a text holds: a stop, question or exclamation mark
+/// followed by a space ends one, and so does the end of the text.
+fn sentences(text: &str) -> usize {
+    let t = text.trim();
+    let inner = t
+        .char_indices()
+        .filter(|&(i, c)| matches!(c, '.' | '?' | '!') && t[i + 1..].starts_with(' '))
+        .count();
+    inner + usize::from(!t.is_empty())
+}
+
+#[test]
+fn each_opening_line_is_one_short_sentence() {
+    let strings: serde_json::Value = serde_json::from_str(&read("data/strings.json")).unwrap();
+    for key in OPENINGS {
+        let text = strings[key].as_str().unwrap_or_else(|| panic!("no string {key}"));
+        assert_eq!(sentences(text), 1, "{key} is more than one sentence: {text}");
+        let words = text.split_whitespace().count();
+        assert!(words <= OPENING_WORDS, "{key} has {words} words: {text}");
+    }
+}
+
+#[test]
+fn sentences_are_counted_at_their_stops() {
+    assert_eq!(sentences("One. Two? Three!"), 3);
+    assert_eq!(sentences("Keys: right keeps, left skips."), 1);
+    assert_eq!(sentences("$7.25 an hour."), 1);
+}

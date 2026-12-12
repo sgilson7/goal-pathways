@@ -34,6 +34,9 @@ pub struct Bundle {
 pub struct Choice {
     pub id: String,
     pub label: String,
+    /// A line icon from look.json drawn on the choice's tile, or empty (GP-Q35 A).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub icon: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -111,7 +114,12 @@ pub struct SourceTexts {
 #[serde(deny_unknown_fields)]
 pub struct Step {
     pub id: String,
+    /// The full step, shown when More is open and on paper.
     pub text: String,
+    /// The step in a few words, on the card and the plan (GP-Q33 A).
+    pub headline: String,
+    /// The step in one short line under the headline on the plan.
+    pub line: String,
     /// The library id the step cites (GP-4).
     pub cite: String,
     /// When in the path the step comes: an id from intake.json's `when`.
@@ -128,6 +136,8 @@ pub struct Step {
     /// An explainer clip from clips.json drawn beside the step, or empty.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub clip: String,
+    /// The line icon from look.json drawn beside the step (GP-Q34 A).
+    pub icon: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
@@ -153,6 +163,8 @@ pub struct Pathway {
     /// A clip id from clips.json shown as the card arrives, or empty.
     #[serde(default)]
     pub clip: String,
+    /// The line icon from look.json drawn large on the card (GP-Q34 A).
+    pub icon: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]

@@ -424,5 +424,75 @@
   "find": "            bytes.starts_with(b\"\\x89PNG\\r\\n\\x1a\\n\"),",
   "replace": "            bytes.starts_with(b\"GIF89a\"),",
   "test": "page_images_are_images"
+ },
+ {
+  "name": "Make my plan is off with nothing kept",
+  "file": "crates/core/src/api.rs",
+  "find": "        make.enabled = !st.kept.is_empty();",
+  "replace": "        make.enabled = true;",
+  "test": "done_swiping_asks_first_and_needs_a_kept_pathway"
+ },
+ {
+  "name": "the done-swiping question turns the swipe off",
+  "file": "crates/core/src/api.rs",
+  "find": "                if st.deck_at < st.decks.len() && !st.confirm {",
+  "replace": "                if st.deck_at < st.decks.len() {",
+  "test": "done_swiping_asks_first_and_needs_a_kept_pathway"
+ },
+ {
+  "name": "after the last card the question shows, not the plan",
+  "file": "crates/core/src/api.rs",
+  "find": "            self.state.deck_at = self.state.decks.len();\n            self.state.confirm = true;",
+  "replace": "            self.state.deck_at = self.state.decks.len();\n            self.state.screen = \"path\".into();",
+  "test": "after_the_last_card_the_question_shows"
+ },
+ {
+  "name": "a card's step shows its headline only",
+  "file": "crates/core/src/api.rs",
+  "find": "        if on_card {\n            return it;\n        }",
+  "replace": "        if on_card {\n            it.text = s.text.clone();\n            return it;\n        }",
+  "test": "a_card_shows_headlines_and_the_plan_opens_full_text_on_more"
+ },
+ {
+  "name": "More opens the step's full text",
+  "file": "crates/core/src/api.rs",
+  "find": "            it.more = s.text.clone();",
+  "replace": "            it.more = String::new();",
+  "test": "a_card_shows_headlines_and_the_plan_opens_full_text_on_more"
+ },
+ {
+  "name": "asking for more detail opens every step",
+  "file": "crates/core/src/api.rs",
+  "find": "            self.state.more = self.path().iter().map(|p| p.step.id.clone()).collect();",
+  "replace": "            self.state.more.clear();",
+  "test": "the_chat_closes_and_opens_every_more_without_moving_a_step"
+ },
+ {
+  "name": "asking for it simpler closes every step",
+  "file": "crates/core/src/api.rs",
+  "find": "            self.state.more.clear();\n            \"chat.simpler\"",
+  "replace": "            \"chat.simpler\"",
+  "test": "the_chat_closes_and_opens_every_more_without_moving_a_step"
+ },
+ {
+  "name": "a headline over six words is refused",
+  "file": "crates/core/src/pathways.rs",
+  "find": "            if h == 0 || h > HEADLINE_WORDS {",
+  "replace": "            if h == 0 {",
+  "test": "short_words_and_icons_are_checked"
+ },
+ {
+  "name": "a step naming an unknown icon is refused",
+  "file": "crates/core/src/pathways.rs",
+  "find": "            if !has_icon(&st.icon) {",
+  "replace": "            if false {",
+  "test": "short_words_and_icons_are_checked"
+ },
+ {
+  "name": "an opening line of two sentences is refused",
+  "file": "data/strings.json",
+  "find": "  \"intake.intro\": \"What you type stays on this device.\",",
+  "replace": "  \"intake.intro\": \"Six questions. What you type stays on this device.\",",
+  "test": "each_opening_line_is_one_short_sentence"
  }
 ]

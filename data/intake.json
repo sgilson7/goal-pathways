@@ -3,23 +3,28 @@
   "goals": [
     {
       "id": "investing",
-      "label": "Investing"
+      "label": "Investing",
+      "icon": "index"
     },
     {
       "id": "job",
-      "label": "Finding a job"
+      "label": "Finding a job",
+      "icon": "job"
     },
     {
       "id": "money",
-      "label": "Managing money"
+      "label": "Managing money",
+      "icon": "wallet"
     },
     {
       "id": "business",
-      "label": "Starting a business"
+      "label": "Starting a business",
+      "icon": "shop"
     },
     {
       "id": "scholarship",
-      "label": "Getting a scholarship"
+      "label": "Getting a scholarship",
+      "icon": "cap"
     }
   ],
   "time_frames": [
@@ -53,33 +58,40 @@
   "decks": [
     {
       "id": "investing",
-      "label": "Investing"
+      "label": "Investing",
+      "icon": "index"
     },
     {
       "id": "education",
-      "label": "Education"
+      "label": "Education",
+      "icon": "cap"
     },
     {
       "id": "money",
-      "label": "Managing money"
+      "label": "Managing money",
+      "icon": "wallet"
     },
     {
       "id": "jobs",
-      "label": "Job opportunities"
+      "label": "Job opportunities",
+      "icon": "job"
     }
   ],
   "when": [
     {
       "id": "first",
-      "label": "Start here"
+      "label": "Start here",
+      "icon": "flag"
     },
     {
       "id": "soon",
-      "label": "Next"
+      "label": "Next",
+      "icon": "next"
     },
     {
       "id": "later",
-      "label": "Later on"
+      "label": "Later on",
+      "icon": "later"
     }
   ]
 }
