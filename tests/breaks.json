@@ -494,5 +494,104 @@
   "find": "  \"intake.intro\": \"What you type stays on this device.\",",
   "replace": "  \"intake.intro\": \"Six questions. What you type stays on this device.\",",
   "test": "each_opening_line_is_one_short_sentence"
+ },
+ {
+  "name": "the kit's fingerprint covers the saved sources",
+  "file": "tools/astra/rewrite.py",
+  "find": "        h.update(path.name.encode() + b\"\\0\" + path.read_bytes() + b\"\\0\")",
+  "replace": "        pass",
+  "test": "tests/astra_check.py test_a_source_changed_since_the_kit_was_made_is_refused",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "a source line changed in the kit is refused",
+  "file": "tools/astra/rewrite.py",
+  "find": "    if quoted != want:",
+  "replace": "    if False:",
+  "test": "tests/astra_check.py test_a_changed_source_line_in_the_kit_is_refused",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "a step is written into every copy",
+  "file": "tools/astra/rewrite.py",
+  "find": "                    swap(s, at[1])",
+  "replace": "                    swap(s, at[1])\n                    return n",
+  "test": "tests/astra_check.py test_a_step_lands_in_every_copy_and_nowhere_else",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "a headline is held to the core's word cap",
+  "file": "tools/astra/rewrite.py",
+  "find": "        size = len(new.split()) if unit == \"words\" else len(new)",
+  "replace": "        size = len(new)",
+  "test": "tests/astra_check.py test_a_headline_over_the_cores_word_cap_is_refused",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "a failed copy test puts the files back",
+  "file": "tools/astra/rewrite.py",
+  "find": "                (root / \"data\" / f\"{name}.json\").write_text(files[name])",
+  "replace": "                pass",
+  "test": "tests/astra_check.py test_a_failed_copy_test_puts_every_file_back",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "a lost line break is refused",
+  "file": "tools/astra/rewrite.py",
+  "find": "    r\"|\\n\"  # a line break, written \\n in the kit\n",
+  "replace": "",
+  "test": "tests/astra_check.py test_losing_a_line_break_is_refused",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "losing lose value is refused",
+  "file": "tools/astra/rewrite.py",
+  "find": "(\"draft\", re.I),\n         (\"lose value\", re.I)]",
+  "replace": "(\"draft\", re.I)]",
+  "test": "tests/astra_check.py test_losing_lose_value_or_a_glossary_term_is_refused",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "an unchanged kit leaves the files byte for byte",
+  "file": "tools/astra/rewrite.py",
+  "find": "        if data[name] != json.loads(files[name]):\n            out[name] = json.dumps(data[name], indent=2, ensure_ascii=False)",
+  "replace": "        if True:\n            out[name] = json.dumps(data[name], indent=1, ensure_ascii=False)",
+  "test": "tests/astra_check.py test_an_unchanged_kit_leaves_every_file_byte_for_byte",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "the input words stay out of the kit",
+  "file": "tools/astra/rewrite.py",
+  "find": "        if key.startswith(\"_\") or key.endswith(\"_asks\") or key in SKIP_STRINGS:",
+  "replace": "        if key.startswith(\"_\"):",
+  "test": "tests/astra_check.py test_the_sources_and_input_words_are_not_entries",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
  }
 ]

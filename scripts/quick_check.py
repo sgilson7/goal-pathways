@@ -47,7 +47,9 @@ COMMANDS = {
     "core": lambda: ["cargo", "test", "--workspace", "--quiet"],
     "build": lambda: ["./scripts/build.sh"],
     "wasm": lambda: [py(), "scripts/wasm_imports.py", "dist"],
-    "art": lambda: [py(), "tests/art_check.py"] if (ROOT / "tests/art_check.py").exists() else ["true"],
+    # the art pipeline, if any, then the Astra kit's round trip (P22)
+    "art": lambda: ["sh", "-c", (f"{py()} tests/art_check.py && " if (ROOT / "tests/art_check.py").exists() else "")
+                    + "python3 tests/astra_check.py && python3 tools/icons/icons.py --check"],
     # the Manim clips (P12): the kit's checks of scenes and renders, then the
     # scene files against data/clips.json; neither needs Manim
     "clips": lambda: ["sh", "-c", "python3 -m unittest discover -s tests/manim && python3 tools/manim/clips.py --check"],

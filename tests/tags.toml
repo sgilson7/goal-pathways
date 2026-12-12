@@ -26,8 +26,9 @@ name = "the page and its data"
 # tools/manifest.py writes the manifest at build time; tools/icon.py draws web/icons
 files = ["web/**", "data/**", "sources/**", "tools/library/**", "tools/embed/**", "tests/saves/**", "scripts/library_check.py",
          "tools/manifest.py", "tools/icon.py"]
-# clips.py --check reads clips.json, pathways.json, topics.json and intake.json
-steps = ["core", "clips", "build", "wasm", "browser"]
+# clips.py --check reads clips.json, pathways.json, topics.json and intake.json;
+# the Astra kit (art step) reads data/ and sources/
+steps = ["core", "clips", "art", "build", "wasm", "browser"]
 
 [[rule]]
 name = "the Manim clips"
@@ -40,6 +41,18 @@ steps = ["clips", "core", "build", "browser"]
 name = "the words"
 files = ["GLOSSARY.md", "TONE.md"]
 steps = ["core"]
+
+[[rule]]
+name = "the Astra kit"
+# tools/astra/rewrite.py reads the core's word caps from pathways.rs
+files = ["tools/astra/**", "tests/astra_check.py", "review/astra/**", "crates/core/src/pathways.rs"]
+steps = ["art"]
+
+[[rule]]
+name = "the line icons"
+# tools/icons/icons.py writes data/look.json's icons; --check runs in the art step
+files = ["tools/icons/**"]
+steps = ["art", "core", "build", "browser"]
 
 [[rule]]
 name = "the art pipeline"

@@ -61,14 +61,16 @@ One row per assumption, surprise or open item. **Kind** is *divergence* (what wa
 | R3.29 | finding | The boundary scan reads every file under `web/` as text. | The home-screen icons are PNGs under `web/icons/`, and the scan stopped on the first one ("stream did not contain valid UTF-8"). | The scan now leaves out `.png` files, and a new test, `page_images_are_images`, fails on any `.png` under `web/` that doesn't start with the PNG signature, so no script can hide under an image's name; a break proves it. A proposal for Builder, for Sam: the template's `web_files` meets the same wall as soon as a kit puts an image in `web/` (the mobile kit's icons do). | `crates/core/tests/boundary.rs` | person |
 | R3.30 | divergence | Nothing is deployed until the drafts are read and the name is chosen (GP-Q17 A, GP-Q11 A, "Do not publish"). | Sam asked to publish, then said "deploy now override that" (T17). | Recorded as a new PERMISSIONS line in `BRIEF.md` and a rule in `CLAUDE.md`. The deployed page keeps every draft marked as a draft. `.claude/settings.json` still blocks `git push`, `gh repo create` and `scripts/publish.sh` for me, so Sam runs them, and the repository, which GitHub Pages serves free only when public, makes every project file public (the notebook, the handoff, the measurements; no one on the team is named, and no address or email is in a tracked file). Sam created the repository, pushed `main` and ran `scripts/publish.sh` (after setting this repository's git name and email, which the publish commit needed). Live at https://sgilson7.github.io/goal-pathways/ from e705690 (build 14050bd86021); the browser check against the live address passes in all five engines. | `BRIEF.md` Autonomy, `CLAUDE.md`, the journal's Live now | done |
 | R3.31 | finding | The browser check gives the same answer at the root of an origin and under a folder. | Against the live address it failed "every clip loads at start" in all five engines while loading 108 of 108: it compared paths from the origin's root, and GitHub Pages serves the site under `/goal-pathways/`. | It now compares paths relative to the page. The live check passes, the local check passes, and the break is still caught. The fix is after e705690, so it isn't in the deployed build; it changes only the check. | `tests/browser/interactions.py` | done |
-| R4.1 | divergence | GP-Q30 A and GP-Q31 A: a paragraph per step, and a simpler one, flipped by a switch or the chat. | Sam set the paragraph drafts aside the same day (T23); GP-Q33 A replaced them: each step has a headline (6 words at most) and a line (15 at most) on the plan, and More opens today's full text. The chat's "simpler" and "more detail" close or open every More. | rule: `pathways::short_problems` (load refuses a step over the caps), tests in `crates/core/tests/app.rs` | done |
-| R4.2 | finding | The round-3 intake counted 75 steps to write paragraphs for. | 75 counts a step once per card it's on; there are 49 different steps. Every copy of a step (in pathways.json and topics.json) carries the same headline, line and icon, held by the existing test that shared steps match. | `a_step_shared_by_two_pathways_has_the_same_words_in_both` | done |
-| R4.3 | person | The 98 headlines and lines, and the 48 line icons, are the agent's drafts. | Shortened from each step's text in `data/pathways.json`; facts and numbers kept. Icons drawn by `tools/icons/icons.py` on a 24 by 24 grid, one stroke. They're listed for Sam and the team to read against the sources, like the steps. | `data/pathways.json`, `tools/icons/icons.py` | person |
-| R4.4 | finding | The embedding model was in a scratch folder. | It was gone after a restart; re-downloaded minishlab/potion-base-2M into the session scratchpad and rebuilt `data/embed.json` (new words: the icon names and new strings). The blind scores' test still passes. | `STATE.md` (how to rebuild) | done |
-| R4.5 | assumption | The printed plan holds the full text (P18). | The page prints what's on screen, so `plan.print` opens every step's More first; they stay open after. The file always holds the full text. | `crates/core/src/api.rs` `plan.print` | done |
-| R4.6 | assumption | A closed step's source line is the publisher only. | The full "Source: publisher, title, read date" wrapped to four lines under a short step; More shows it whole. Every step still names its source. | `cite_short` in `api.rs`, `path.cite_short` | done |
-| R4.7 | divergence | Each screen's opening line is one sentence (GP-Q35 A). | The intake's intro lost "Answer these and the SI deals you pathways for each category"; the chat's intro lost "puts that topic's steps first". Both are Astra's to rewrite next (P22). | `each_opening_line_is_one_short_sentence` in `crates/core/tests/copy.rs` | done |
-| R4.8 | assumption | The clips take the page's colours (P20). | The neutrals do (bg, panel, fg, muted). The page's --line (#e2e8f0) vanishes as a 1px diagram stroke, so the clips' line is #cbd5e1. The explainers' charts need six colours that stay apart, and the page has one accent, so the clips keep their own amber (#f2c35b), orange (#e07b39), light teal (#64a6a0) and red (#b42318) beside the page's teal; dark mode has its own set. The app icon has teal steps on white, and the phone's bar is the white header. All 54 clips were rendered again in light and dark. | `data/manim/theme.json`, `data/manifest.json` | done |
+| R4.1 | divergence | GP-Q30 A and GP-Q31 A: a paragraph per step, and a simpler one, flipped by a switch or the chat. | Sam set the paragraph drafts aside the same day (T23); GP-Q33 A replaced them: each step has a headline (6 words at most) and a line (15 at most) on the plan, and More opens today's full text. The chat's "simpler" and "more detail" close or open every More. | Built GP-Q33 A in place of the paragraph drafts (P17, P18). | rule: `pathways::short_problems` (load refuses a step over the caps), tests in `crates/core/tests/app.rs` | done |
+| R4.2 | finding | The round-3 intake counted 75 steps to write paragraphs for. | 75 counts a step once per card it's on; there are 49 different steps. Every copy of a step (in pathways.json and topics.json) carries the same headline, line and icon, held by the existing test that shared steps match. | The agreed entry was corrected to 49. | `a_step_shared_by_two_pathways_has_the_same_words_in_both` | done |
+| R4.3 | worklist | The 98 headlines and lines, and the 48 line icons, are the agent's drafts. | Shortened from each step's text in `data/pathways.json`; facts and numbers kept. Icons drawn by `tools/icons/icons.py` on a 24 by 24 grid, one stroke. They're listed for Sam and the team to read against the sources, like the steps. | For Sam or the team to read against the sources, like the steps. |  | person |
+| R4.4 | finding | The embedding model was in a scratch folder. | It was gone after a restart; re-downloaded minishlab/potion-base-2M into the session scratchpad and rebuilt `data/embed.json` (new words: the icon names and new strings). The blind scores' test still passes. | `data/embed.json` rebuilt; STATE.md says how. | `STATE.md` (how to rebuild) | done |
+| R4.5 | divergence | The printed plan holds the full text (P18). | The page prints what's on screen, so `plan.print` opens every step's More first; they stay open after. The file always holds the full text. | `plan.print` opens every More first. | `crates/core/src/api.rs` `plan.print` | done |
+| R4.6 | divergence | A closed step's source line is the publisher only. | The full "Source: publisher, title, read date" wrapped to four lines under a short step; More shows it whole. Every step still names its source. | `cite_short` on a closed step; the full line behind More. | `cite_short` in `api.rs`, `path.cite_short` | done |
+| R4.7 | divergence | Each screen's opening line is one sentence (GP-Q35 A). | The intake's intro lost "Answer these and the SI deals you pathways for each category"; the chat's intro lost "puts that topic's steps first". Both are Astra's to rewrite next (P22). | Two clauses moved out of the openings, for Astra to place. | `each_opening_line_is_one_short_sentence` in `crates/core/tests/copy.rs` | done |
+| R4.8 | divergence | The clips take the page's colours (P20). | The neutrals do (bg, panel, fg, muted). The page's --line (#e2e8f0) vanishes as a 1px diagram stroke, so the clips' line is #cbd5e1. The explainers' charts need six colours that stay apart, and the page has one accent, so the clips keep their own amber (#f2c35b), orange (#e07b39), light teal (#64a6a0) and red (#b42318) beside the page's teal; dark mode has its own set. The app icon has teal steps on white, and the phone's bar is the white header. All 54 clips were rendered again in light and dark. | `data/manim/theme.json` and `data/manifest.json` in look D; 54 clips rendered again. | `data/manim/theme.json`, `data/manifest.json` | done |
+| R4.9 | divergence | The Astra kit is the SI Challenge lesson's `tools/astra/rewrite.py` and its tests, ported (P22). | Sam: "write a kit for astra to rewrite the text according to the fun modern style, but NO verbatim source text may be edited". So the sources' words are never entries: the saved copies, each library entry's title, publisher, quote, address and licence, the rubric's words and the blind requests. A step's cited quote is `>` context; `in` refuses a kit whose `>` lines changed, and a 16-character fingerprint of all of it, written by `out`, must match before and after the write. Added: a step is listed once and written into every copy; headline and line are held to the core's caps, read from `pathways.rs`; quoted phrases ("{title}" in curly quotes) and line breaks (`\n`) must survive; "lose value", "draft", "SI" and the money terms must stay; the chat's matching words, topic match words and the working name stay out. `in` runs the core's copy test and puts every file back if it fails (checked by hand with "Simply put", which `copy.rs` refused). 16 tests in `tests/astra_check.py`, 9 breaks, all caught. | `tools/astra/rewrite.py`, `tests/astra_check.py` and `review/astra/goal-pathways-text-kit.md` added. | `tools/astra/rewrite.py`, `tests/astra_check.py`, check step 6 | done |
+| R4.10 | finding | `data/criteria.json`'s evidence quotes the app's strings. | Its Problem evidence still quotes the old tagline ("Swipe through pathways toward your goals. Every step cites a public source."), which round 3 changed, and no test compares them. An Astra rewrite would leave more of them stale. Not fixed here: the evidence is the Criteria tab's, which P14 rebuilds. | Nothing yet; P14 rebuilds the Criteria tab. | P14 | open |
 
 ## Strings written by the agent
 
@@ -77,7 +79,7 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | Key | String |
 | --- | --- |
 | `app.title` | Goal Pathways |
-| `app.tagline` | Swipe through pathways toward your goals. Every step cites a public source. |
+| `app.tagline` | Swipe through pathways to your goals, each step from a public source. |
 | `app.data_error` | The app's data can't be read: {problem} |
 | `nav.intake` | Your answers |
 | `nav.deck` | Swipe |
@@ -86,7 +88,7 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | `nav.about` | About the SI |
 | `nav.criteria` | Criteria |
 | `intake.heading` | Six quick questions |
-| `intake.intro` | Answer these and the SI deals you pathways for each category. What you type stays on this device. |
+| `intake.intro` | What you type stays on this device. |
 | `intake.age.label` | How old are you? |
 | `intake.age.hint` | In whole years. |
 | `intake.money.label` | How much money do you have to work with? |
@@ -118,16 +120,22 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | `deck.progress` | Card {at} of {count} in this deck, deck {decks_at} of {decks} |
 | `deck.keep` | Keep |
 | `deck.skip` | Skip |
-| `deck.keys` | Swipe right or press the right arrow to keep. Swipe left or press the left arrow to skip. |
+| `deck.keys` | Swipe or use the arrow keys: right keeps, left skips. |
 | `deck.empty` | No pathway in this deck fits your answers. |
 | `deck.steps` | Steps |
 | `deck.explainer` | Explainer |
-| `deck.finished` | That's every deck. |
-| `deck.kept_count` | You kept {kept}. Your path is ready. |
+| `deck.finished` | That's every card. |
+| `deck.kept_count` | You kept {kept}. |
 | `deck.see_path` | See your path |
 | `deck.next_deck` | Next deck |
+| `deck.done` | Done swiping? Make my plan |
+| `deck.confirm` | Done swiping? |
+| `deck.confirm_text` | You kept {kept}. Cards you haven't swiped yet won't be in your plan. |
+| `deck.confirm_none` | Keep at least one pathway to make a plan. |
+| `deck.keep_swiping` | Keep swiping |
+| `deck.make_plan` | Make my plan |
 | `path.heading` | Your path |
-| `path.intro` | Made from the {kept} pathways you kept, each step once, in the order to take them. |
+| `path.intro` | Made from the {kept} pathways you kept, in the order to take them. |
 | `path.empty` | No steps yet. Keep a pathway, or ask the side chat about a topic. |
 | `path.topic` | Rebuilt around {topic}: its explainer steps come first. |
 | `path.topic_clear` | Take the topic off |
@@ -151,9 +159,12 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | `path.file_head` | Your path  General information from public sources, picked by matching your answers. Not financial advice. |
 | `path.file_foot` | Any investment can lose value. Check each source for its latest version before you act on it. |
 | `path.view` | View the source |
+| `path.cite_short` | Source: {publisher} |
 | `path.start_over` | Start over |
+| `path.more` | More |
+| `path.less` | Less |
 | `chat.heading` | Side chat |
-| `chat.intro` | Ask about any part of your path. The SI answers with a passage from a source, word for word, and puts that topic's steps first. |
+| `chat.intro` | Ask about any step, and the SI answers in a source's own words. |
 | `chat.placeholder` | Ask about any step |
 | `chat.send` | Ask |
 | `chat.you` | You |
@@ -170,6 +181,10 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | `chat.try_heading` | Try asking |
 | `chat.try` | What's an index fund? / What do fees cost me? / Can I get a job at 15? |
 | `chat.rebuilt` | Your path now starts with {topic}. |
+| `chat.simpler_asks` | simpler / simple / easier / shorter / less detail / fewer words / plainer |
+| `chat.more_asks` | more detail / more details / explain more / tell me more / longer / full text / open them |
+| `chat.simpler` | Done: every step is down to its headline and one line, in the same order. Ask for more detail to open them all. |
+| `chat.more_detail` | Done: every step is open with its full text, in the same order. Ask for it simpler to close them. |
 | `chat.cite` | {publisher}, “{title}”, read {read} |
 | `sources.heading` | Sources |
 | `sources.intro` | Every source the SI can quote: {count} of them, last checked {checked}. |
@@ -209,3 +224,5 @@ Each reader-visible string the agent wrote, with its key, for the person to read
 | `data/about.json` | the About page's five sections, written by the agent |
 | `data/clips.json` | each clip's words, written by the agent |
 | `data/pathways.json`, `data/topics.json` | every card, step, helper and topic, drafts written by the agent (GP-Q17) |
+| step `headline`, `line`, `icon` | the 49 steps' short words (R4.3), drafts by the agent; every one is listed, with its source's quote above it, in `review/astra/goal-pathways-text-kit.md` |
+| `data/look.json` `icons` | the 48 line icons, drawn by the agent (`tools/icons/icons.py`, R4.3) |

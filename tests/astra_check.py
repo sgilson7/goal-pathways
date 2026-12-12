@@ -1,0 +1,182 @@
+"""The Astra kit's round trip (tools/astra/rewrite.py, P22), on a copy of the data.
+
+    python3 tests/astra_check.py
+
+Each case edits a fresh kit the way Astra might and checks what `in` does with
+it. Ported from the SI Challenge lesson's tests/astra_check.py, with cases for
+what this app adds: a step written into every copy, the word caps, line
+breaks, and the sources' own words, which can't be changed (R4.9).
+"""
+import io
+import shutil
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "astra"))
+import rewrite  # noqa: E402
+
+PASS, FAIL = ["true"], ["false"]  # stand-ins for the core's copy tests
+
+
+def quiet(f, *a, **k):
+    with redirect_stdout(io.StringIO()) as out:
+        r = f(*a, **k)
+    return r, out.getvalue()
+
+
+class Kit(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        shutil.copytree(ROOT / "data", self.tmp / "data")
+        shutil.copytree(ROOT / "sources", self.tmp / "sources")
+        (self.tmp / "crates" / "core" / "src").mkdir(parents=True)
+        shutil.copy2(ROOT / "crates" / "core" / "src" / "pathways.rs", self.tmp / "crates" / "core" / "src")
+        self.kit = self.tmp / "kit.md"
+        quiet(rewrite.main, ["out", str(self.kit)], root=self.tmp, lint=PASS)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def snapshot(self):
+        return {p.relative_to(self.tmp): p.read_bytes() for p in sorted(self.tmp.rglob("*")) if p.is_file()
+                and p != self.kit}
+
+    def line(self, cid):
+        line = next(x for x in self.kit.read_text().splitlines() if x.startswith(f"[{cid} "))
+        return line, line.split("] ", 1)[1]
+
+    def rewrite(self, cid, new):
+        line, text = self.line(cid)
+        whole = self.kit.read_text()
+        self.assertEqual(whole.count(line), 1, line)
+        self.kit.write_text(whole.replace(line, line[: len(line) - len(text)] + new))
+
+    def back(self, lint=PASS):
+        return quiet(rewrite.main, ["in", str(self.kit)], root=self.tmp, lint=lint)
+
+    def refused(self, *needles):
+        before = self.snapshot()
+        r, out = self.back()
+        self.assertEqual(r, 1, out)
+        for n in needles:
+            self.assertIn(n, out)
+        self.assertEqual(self.snapshot(), before, "nothing written")
+
+    def test_an_unchanged_kit_leaves_every_file_byte_for_byte(self):
+        before = self.snapshot()
+        r, out = self.back()
+        self.assertEqual(r, 0, out)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_a_step_lands_in_every_copy_and_nowhere_else(self):
+        # inv-what-index is on two pathway cards and in the index-funds topic.
+        paths = (self.tmp / "data" / "pathways.json").read_text()
+        topics = (self.tmp / "data" / "topics.json").read_text()
+        self.assertEqual(paths.count('"headline": "What an index fund is"'), 2)
+        self.assertEqual(topics.count('"headline": "What an index fund is"'), 1)
+        before = self.snapshot()
+        self.rewrite("step.inv-what-index.headline", "Index funds in one line")
+        r, out = self.back()
+        self.assertEqual(r, 0, out)
+        self.assertIn("in 3 places", out)
+        after = self.snapshot()
+        changed = {k for k in after if after[k] != before[k]}
+        self.assertEqual(changed, {Path("data/pathways.json"), Path("data/topics.json")})
+        for name, n in (("pathways", 2), ("topics", 1)):
+            old, new = before[Path(f"data/{name}.json")].decode(), after[Path(f"data/{name}.json")].decode()
+            self.assertEqual(new.count('"headline": "Index funds in one line"'), n)
+            diff = [(a, b) for a, b in zip(old.splitlines(), new.splitlines()) if a != b]
+            self.assertEqual(len(diff), n, diff)
+
+    def test_a_list_item_lands_in_its_slot_and_the_layout_stays(self):
+        self.rewrite("str.chat.try.0", "So what's an index fund?")
+        before = (self.tmp / "data" / "strings.json").read_text()
+        r, out = self.back()
+        self.assertEqual(r, 0, out)
+        after = (self.tmp / "data" / "strings.json").read_text()
+        self.assertIn('"chat.try": ["So what\'s an index fund?", "What do fees cost me?"', after)
+        self.assertEqual(len(before.splitlines()), len(after.splitlines()))
+
+    def test_losing_a_number_is_refused(self):
+        line, text = self.line("str.intake.money.hint")
+        self.assertIn("250", text)
+        self.rewrite("str.intake.money.hint", text.replace("250 or ", ""))
+        self.refused("str.intake.money.hint lost 250")
+
+    def test_losing_a_placeholder_is_refused(self):
+        self.rewrite("str.app.data_error", "The app's data can't be read.")
+        self.refused("str.app.data_error lost {problem}")
+
+    def test_losing_the_quote_marks_round_a_title_is_refused(self):
+        self.rewrite("str.path.cite", "Source: {publisher}, {title}, read {read}")
+        self.refused("str.path.cite lost “{title}”")
+
+    def test_losing_a_line_break_is_refused(self):
+        _line, text = self.line("str.path.file_head")
+        self.assertIn("\\n\\n", text)
+        self.rewrite("str.path.file_head", text.replace("\\n\\n", " ", 1))
+        self.refused("str.path.file_head lost")
+
+    def test_losing_lose_value_or_a_glossary_term_is_refused(self):
+        self.rewrite("str.chat.lose", "Investments go down sometimes.")
+        self.refused('lost the glossary term "lose value"', 'lost the glossary term "index fund"',
+                     'lost the glossary term "ETF"')
+
+    def test_a_headline_over_the_cores_word_cap_is_refused(self):
+        self.rewrite("step.inv-what-index.headline", "So here is what an index fund is")
+        self.refused("step.inv-what-index.headline is 8 words; it has room for 6")
+
+    def test_a_kit_with_a_missing_entry_is_refused(self):
+        line, _ = self.line("str.nav.deck")
+        self.kit.write_text(self.kit.read_text().replace(line + "\n", ""))
+        self.refused("missing: ['str.nav.deck']")
+
+    def test_a_changed_source_line_in_the_kit_is_refused(self):
+        whole = self.kit.read_text()
+        old = "> These funds follow a passive investment strategy"
+        self.assertEqual(whole.count(old), 1)
+        self.kit.write_text(whole.replace(old, "> These funds just follow a passive investment strategy"))
+        self.refused("a source's own words changed in the kit")
+
+    def test_a_source_changed_since_the_kit_was_made_is_refused(self):
+        saved = sorted((self.tmp / "sources").glob("*.txt"))[0]
+        saved.write_text(saved.read_text() + " ")
+        self.rewrite("str.nav.deck", "Swipe it")
+        self.refused("the sources' words changed since this kit was made")
+
+    def test_the_sources_and_input_words_are_not_entries(self):
+        whole = self.kit.read_text()
+        ids = [x.split(" ", 1)[0][1:] for x in whole.splitlines() if x.startswith("[")]
+        self.assertFalse([i for i in ids if i.endswith("_asks") or ".simpler_asks." in i or ".more_asks." in i])
+        self.assertNotIn("str.app.title", ids)
+        self.assertFalse([i for i in ids if i.startswith(("library.", "source.", "blind."))])
+        quote = "These funds follow a passive investment strategy"
+        self.assertTrue(all(x.startswith(">") for x in whole.splitlines() if quote in x))
+
+    def test_a_failed_copy_test_puts_every_file_back(self):
+        before = self.snapshot()
+        self.rewrite("str.nav.deck", "Swipe it")
+        r, out = self.back(lint=FAIL)
+        self.assertEqual(r, 1, out)
+        self.assertIn("every file is back as it was", out)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_notes_come_back_and_are_printed(self):
+        self.kit.write_text(self.kit.read_text() + "The FAFSA step reads stiff to me.\n")
+        r, out = self.back()
+        self.assertEqual(r, 0, out)
+        self.assertIn("The FAFSA step reads stiff to me.", out)
+
+    def test_a_retitled_card_names_its_clip_to_render_again(self):
+        self.rewrite("path.inv-learn.title", "Get the big ideas first")
+        r, out = self.back()
+        self.assertEqual(r, 0, out)
+        self.assertIn("card-inv-learn", out)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)
