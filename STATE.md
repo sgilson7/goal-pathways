@@ -18,6 +18,7 @@ Stage 5-6, the first slice (`PLAN.md` P1-P14), built from Sam's "ok build it" (2
 
 ## What is next
 
+00. Round 3 (the team's notes, T18-T22): the journal's intake entry `2026-12-11-intake-round3` (page Round 3) asks GP-Q28 to GP-Q32 with mockups in `img/round3/` (rendered by scratchpad `round3_mock.py` over `dist`). Stop until Sam answers; then an *agreed* entry, `PLAN.md` rows, and the build. T22 is smallest; T20 and T21 are 150 paragraphs.
 0. Live from e705690 (T17, R3.30, journal `2026-12-11-live`); `main` on GitHub is at e705690 and later commits are local. The agent can't push or publish (deny list); a redeploy is Sam's `git push` and `./scripts/publish.sh`, then `BUILDER_ORIGIN=https://sgilson7.github.io/goal-pathways .venv/bin/python tests/browser/check.py`, a new *live* entry and the Live now page rewritten.
 1. P14: port Cyber Academy's `tools/review/crosswalk.py` (`../refs/digests/cyber-academy.md:37`) to check `data/criteria.json`.
 2. R3.25: load `data/embed.json` after the first draw (core: `Data` builds `Index` from the vectors at `crates/core/src/api.rs` around `let index = Index::new`; the chat waits until it arrives), or a compacter table (score the blind set again).
