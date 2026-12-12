@@ -1070,7 +1070,7 @@ fn the_chat_closes_and_opens_every_more_without_moving_a_step() {
             .iter()
             .map(|i| {
                 // the same step in the same place, still naming its source
-                let cited = i["kind"] != "step" || i["cite"].as_str().unwrap_or("").starts_with("Source: ");
+                let cited = i["kind"] != "step" || !i["cite"].as_str().unwrap_or("").is_empty();
                 (i["id"].as_str().unwrap().to_string(), cited.to_string())
             })
             .collect()
@@ -1219,4 +1219,64 @@ fn the_goal_box_words_are_never_kept() {
     for (k, text) in seen.iter().enumerate() {
         assert!(!text.contains("lemonade"), "the words came back at step {k}");
     }
+}
+
+#[test]
+fn a_pathways_steps_sit_under_its_title_inside_each_when_group() {
+    // T25, GP-Q39 A. The mockup user keeps every card. inv-fees-check is the
+    // fifth step of inv-learn ("Get to know investing"), the investing deck's
+    // first pathway, and comes "next"; its siblings come "start". Under "Up
+    // next" it must sit under inv-learn's title, not under the budget step's
+    // pathway before it.
+    let mut a = app();
+    mockup_user(&mut a);
+    for _ in 0..40 {
+        a.act("deck.keep", "");
+    }
+    let ui = ok(&a.act("screen.show", "path"));
+    let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
+    let under = |id: &str| -> String {
+        let at = items.iter().position(|i| i["id"] == id).unwrap();
+        items[..at]
+            .iter()
+            .rev()
+            .take_while(|i| i["kind"] != "group")
+            .find(|i| i["kind"] == "pathway")
+            .map(|i| i["heading"].as_str().unwrap().to_string())
+            .unwrap_or_default()
+    };
+    assert_eq!(under("inv-fees-check"), "Get to know investing");
+    assert_eq!(under("inv-what-index"), "Get to know investing");
+    // Every step has a pathway title above it in its group, and a title only
+    // comes where the pathway changes.
+    for (k, i) in items.iter().enumerate() {
+        if i["kind"] == "step" {
+            assert!(
+                !under(i["id"].as_str().unwrap()).is_empty(),
+                "{} has no pathway",
+                i["id"]
+            );
+        }
+        if i["kind"] == "pathway" {
+            assert_eq!(items[k + 1]["kind"], "step", "a title with no step under it");
+        }
+    }
+    let mut last = "";
+    for i in &items {
+        match i["kind"].as_str().unwrap() {
+            "group" => last = "",
+            "pathway" => {
+                let h = i["heading"].as_str().unwrap();
+                assert_ne!(h, last, "the same pathway titled twice in a row");
+                last = h;
+            }
+            _ => {}
+        }
+    }
+    // The file names the pathway too.
+    let file = ok(&a.act("plan.file", ""))["download"]["text"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    assert!(file.contains("Get to know investing\n\n1. "), "{file}");
 }

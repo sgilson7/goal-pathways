@@ -1265,12 +1265,32 @@ impl Session {
 
     /// The plan as a text file: steps, who helps, sources with addresses.
     /// No zip code, age or money (GP-Q6 B, GP-Q7).
+    /// The title of the pathway a plan step came from, or of the topic that
+    /// put it first.
+    fn pathway_title(&self, p: &PathStep) -> String {
+        let d = &self.data;
+        match p.from {
+            Some(i) => d.pathways.pathways[i].title.clone(),
+            None => self
+                .state
+                .topic
+                .map(|t| d.topics.topics[t].title.clone())
+                .unwrap_or_default(),
+        }
+    }
+
     pub fn plan_file(&self) -> Download {
         let d = &self.data;
         let mut text = d.s("path.file_head", &[]);
         text.push_str("\n\n");
         let path = self.path();
+        let mut last: Option<String> = None;
         for (k, p) in path.iter().enumerate() {
+            let from = self.pathway_title(p);
+            if last.as_ref() != Some(&from) {
+                text.push_str(&format!("{from}\n\n"));
+                last = Some(from);
+            }
             let when = d.label(&d.intake.when, &p.step.when);
             text.push_str(&format!("{}. [{when}] {}\n", k + 1, p.step.text));
             if self
@@ -1679,7 +1699,20 @@ impl Session {
                 icon: d.icon(&w.icon),
                 ..Item::default()
             });
+            // Inside a when group, a pathway's steps sit together under its
+            // title, so a step keeps the pathway it came from (GP-Q39 A, T25).
+            let mut last: Option<String> = None;
             for p in group {
+                let from = self.pathway_title(p);
+                if last.as_ref() != Some(&from) {
+                    items.push(Item {
+                        id: format!("from-{}-{}", w.id, number + 1),
+                        kind: "pathway".into(),
+                        heading: from.clone(),
+                        ..Item::default()
+                    });
+                    last = Some(from);
+                }
                 number += 1;
                 items.push(self.step_item(&p.step, st.done.contains(&p.step.id), number, false));
             }

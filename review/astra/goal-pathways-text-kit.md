@@ -223,8 +223,8 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 
 > Step inv-fees-check cites U.S. Securities and Exchange Commission (Investor.gov), "How Fees and Expenses Affect Your Investment Portfolio" (the source's own words):
 > These fees may seem small, but over time they can have a major impact on your investment portfolio.
-[step.inv-fees-check.headline step headline ≤6 words] What will a fund cost?
-[step.inv-fees-check.line step line, under the headline ≤15 words] A yearly fee costs you the money it takes and what that money would've earned.
+[step.inv-fees-check.headline step headline ≤6 words] Check a fund's fee first
+[step.inv-fees-check.line step line, under the headline ≤15 words] Its expense ratio comes out every year, and small fees add up over time.
 [step.inv-fees-check.text step full text, behind More ≤158 characters] Check a fund's expense ratio before you buy. Even a small yearly fee costs you that money plus what it would've earned.
 [path.inv-start.title pathway title, on the card and in its clip ≤40 characters] Your first investing account
 [path.inv-start.blurb pathway blurb, under the title ≤148 characters] Learn why high-interest debt comes first, how to open an account, and how to compare broad funds with low fees.

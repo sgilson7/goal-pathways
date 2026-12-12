@@ -632,5 +632,19 @@
    "python3",
    "tests/astra_check.py"
   ]
+ },
+ {
+  "name": "a pathway's title heads its steps on the plan",
+  "file": "crates/core/src/api.rs",
+  "find": "                if last.as_ref() != Some(&from) {\n                    items.push(Item {",
+  "replace": "                if false {\n                    items.push(Item {",
+  "test": "a_pathways_steps_sit_under_its_title_inside_each_when_group"
+ },
+ {
+  "name": "the plan file names each pathway",
+  "file": "crates/core/src/api.rs",
+  "find": "            if last.as_ref() != Some(&from) {\n                text.push_str(",
+  "replace": "            if false {\n                text.push_str(",
+  "test": "a_pathways_steps_sit_under_its_title_inside_each_when_group"
  }
 ]

@@ -145,7 +145,7 @@ function item(it) {
   const body = it.icon && it.icon.length ? make("div", null, "body") : li;
   if (body !== li) li.append(body);
   if (it.badge) body.append(make("span", it.badge, "badge"));
-  if (it.heading) body.append(make(it.kind === "group" ? "h3" : "strong", it.heading, "item-heading"));
+  if (it.heading) body.append(make(it.kind === "group" ? "h3" : it.kind === "pathway" ? "h4" : "strong", it.heading, "item-heading"));
   if (it.text) body.append(make("p", it.text, "item-text"));
   if (it.quote) body.append(make("blockquote", it.quote));
   if (it.caution) body.append(make("p", it.caution, "caution"));
