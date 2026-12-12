@@ -1,7 +1,7 @@
 {
  "scene": "explain-index",
  "scene_sha256": "9e40f016fa1d68e20d8c8427cbc2d291748197b744c6e6547d070d523d3fef0a",
- "theme_sha256": "24bffd4a2bc50e91f21383c182cd2bc532732705f3caa90e1578a50c359296ca",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
   "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "4a5a5f016531780a8f06e38a6ad2fbeb3ee505bc5f553eea9be4ad28daffc5c4",
-    "bytes": 63574,
+    "sha256": "a73b8c703565d68bc400ef7deffc2a280163cca22ba6b2e4ab4662f888856b49",
+    "bytes": 64335,
     "frames": 80,
     "ms": 3200,
     "png": "light/step-01.png",
-    "png_sha256": "3fc7ec4d647211eb2c29d7487e107206699e3663e8a403640eb7072d33feb95b",
-    "png_bytes": 11761
+    "png_sha256": "d8c7688ee7d6deae7b802d3567b178953811f0755bd096de22817ebcbd3ad21b",
+    "png_bytes": 11598
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "2b015135b0d28fa156af86366ed3a0b2d41e2add7b17f1926a2171b3b3b8d498",
-    "bytes": 63401,
+    "sha256": "e60e741379c0d4b812d5c18070204e8e93c16239638eca25c7d58e80283e554d",
+    "bytes": 61751,
     "frames": 80,
     "ms": 3200,
     "png": "dark/step-01.png",
-    "png_sha256": "5859c27bd9406eb5d5a8b893d1435c124ea8fe3bdbed828f14729f314a4b78f6",
-    "png_bytes": 11816
+    "png_sha256": "7e45a3350ff1849e00604b0c1b55b1b8aa315a1cbcbd073598cd5df0f2728672",
+    "png_bytes": 11837
    }
   ]
  }

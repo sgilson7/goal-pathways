@@ -1,7 +1,7 @@
 {
  "scene": "card-job-apprentice",
  "scene_sha256": "fe483e74c853ec821b052f8c9525a5e46ad775750631398462dce902536eee41",
- "theme_sha256": "24bffd4a2bc50e91f21383c182cd2bc532732705f3caa90e1578a50c359296ca",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
   "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "4b0dea3734fdb518b030743a6a89bc74d5ee9501f1f470cb7f15f5c7b68cf6cb",
-    "bytes": 33856,
+    "sha256": "71b637b46650f2427f47c37fdcd636c22323ed17343a7940fb8e69a8e06d3ded",
+    "bytes": 35004,
     "frames": 35,
     "ms": 1400,
     "png": "light/step-01.png",
-    "png_sha256": "ce2943cd23c87565e81f611f6faf2f09656329f4bd5ca5924e8a2abf3f39ae14",
-    "png_bytes": 11849
+    "png_sha256": "38d788071f063dbad0a6bc23ea73406ee8d61d8522818e3058a6cb2f8a9b845f",
+    "png_bytes": 11789
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "7b6c36ede94b6c433addcf4d970bffc7d26b6a0cf660f2e1dfbd04ec3ae34a85",
-    "bytes": 31462,
+    "sha256": "3135f840dfd784a26206a0e6ebaf5e355f2fd783d242237a803b71a7a4b2fce4",
+    "bytes": 30529,
     "frames": 35,
     "ms": 1400,
     "png": "dark/step-01.png",
-    "png_sha256": "eaa6631a92afa2df3b3587947f283efc7df1e20e1d7b54021832fb5953820f37",
-    "png_bytes": 12032
+    "png_sha256": "f238fcdd4e295697a094ab7bdea1e2879a142ac2f89ac2e41cc47e1c712402f1",
+    "png_bytes": 12019
    }
   ]
  }

@@ -1,5 +1,5 @@
 {
-  "_about": "One palette for the Manim clips (P12). The colours are the page's own, from web/style.css :root and its dark scheme, so a clip sits on the page like part of it; the extra keys (card, amber, helper, keep, teal) are the page's names. The fonts are the kit's. Text sizes are pixels in the scene's own units. Change a colour here and render again: every manifest goes stale until you do. From the Manim kit (builder/kits/manim/data/manim/theme.json).",
+  "_about": "One palette for the Manim clips (P12), in look D (GP-Q29 D, P20). The neutrals are the page's own, from web/style.css :root and its dark scheme, so a clip sits on the page like part of it: bg is --outside, panel --paper, fg --ink, muted --muted. line is one step darker than the page's --line, because a 1px diagram stroke in --line vanishes. The series keys (teal, amber, keep, helper, bad, muted) must stay apart in the explainers' charts, so they keep their own hues around the page's teal; see SECOND-ORDER R4.8. The fonts are the kit's. Text sizes are pixels in the scene's own units. Change a colour here and render again: every manifest goes stale until you do. From the Manim kit (builder/kits/manim/data/manim/theme.json).",
   "fonts": {
     "body": {
       "family": "Public Sans",
@@ -69,77 +69,77 @@
     "live": 55
   },
   "light": {
-    "bg": "#f6e7c4",
-    "panel": "#fff6e0",
-    "fg": "#3b2340",
-    "muted": "#6e5d6c",
-    "line": "#c9bca8",
-    "accent": "#2f6f6b",
-    "ok": "#6fa77a",
-    "bad": "#b8452f",
-    "lit": "#efc46a",
-    "lit_line": "#ffb000",
-    "req": "#2f6f6b",
-    "res": "#6fa77a",
-    "stream": "#b8452f",
-    "msg": "#3b2340",
+    "bg": "#f8fafc",
+    "panel": "#ffffff",
+    "fg": "#0f172a",
+    "muted": "#475569",
+    "line": "#cbd5e1",
+    "accent": "#176b68",
+    "ok": "#5f9f7a",
+    "bad": "#b42318",
+    "lit": "#fde68a",
+    "lit_line": "#d97706",
+    "req": "#176b68",
+    "res": "#5f9f7a",
+    "stream": "#b42318",
+    "msg": "#0f172a",
     "zone_a": [
-      "#2f6f6b",
+      "#176b68",
       8
     ],
     "zone_b": [
-      "#6fa77a",
+      "#5f9f7a",
       8
     ],
     "zone_c": [
-      "#efc46a",
+      "#f2c35b",
       14
     ],
     "zone_d": [
-      "#b8452f",
+      "#b42318",
       8
     ],
     "card": "#ffffff",
-    "amber": "#efc46a",
-    "helper": "#ffb000",
-    "keep": "#6fa77a",
-    "teal": "#2f6f6b"
+    "amber": "#f2c35b",
+    "helper": "#e07b39",
+    "keep": "#64a6a0",
+    "teal": "#176b68"
   },
   "dark": {
-    "bg": "#1a0f1d",
-    "panel": "#241528",
-    "fg": "#fff6e0",
-    "muted": "#cdbfcb",
-    "line": "#5a4660",
-    "accent": "#8fd3cf",
-    "ok": "#3e7b4c",
-    "bad": "#ec8b74",
-    "lit": "#8a6a2a",
-    "lit_line": "#b07a00",
-    "req": "#8fd3cf",
-    "res": "#3e7b4c",
-    "stream": "#ec8b74",
-    "msg": "#fff6e0",
+    "bg": "#0b1220",
+    "panel": "#111a2b",
+    "fg": "#e6edf5",
+    "muted": "#a6b3c4",
+    "line": "#3b4d66",
+    "accent": "#6cc9c1",
+    "ok": "#3e8a5c",
+    "bad": "#f0907a",
+    "lit": "#6b5414",
+    "lit_line": "#c58a12",
+    "req": "#6cc9c1",
+    "res": "#3e8a5c",
+    "stream": "#f0907a",
+    "msg": "#e6edf5",
     "zone_a": [
-      "#8fd3cf",
+      "#6cc9c1",
       10
     ],
     "zone_b": [
-      "#3e7b4c",
+      "#3e8a5c",
       14
     ],
     "zone_c": [
-      "#8a6a2a",
+      "#a8802c",
       20
     ],
     "zone_d": [
-      "#ec8b74",
+      "#f0907a",
       10
     ],
-    "card": "#301d35",
-    "amber": "#8a6a2a",
-    "helper": "#b07a00",
-    "keep": "#3e7b4c",
-    "teal": "#8fd3cf"
+    "card": "#16223a",
+    "amber": "#a8802c",
+    "helper": "#c2632a",
+    "keep": "#2f7f78",
+    "teal": "#6cc9c1"
   }
 }

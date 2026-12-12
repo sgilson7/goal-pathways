@@ -1,7 +1,7 @@
 {
  "scene": "topic-education-pays",
  "scene_sha256": "b5165dc6088b3611fc4f80176772c43395f3298212e33c8719a7e39de43da65f",
- "theme_sha256": "24bffd4a2bc50e91f21383c182cd2bc532732705f3caa90e1578a50c359296ca",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
   "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "1765de0ece28949e7ad2006ba3fe71aa54662452c8f0a9dbf5d8129308eb58b0",
-    "bytes": 38428,
+    "sha256": "2ef3bc053ec7eb10926ab86f301fa71e490c1161458f2aa2300aae90e92b38eb",
+    "bytes": 39956,
     "frames": 50,
     "ms": 2000,
     "png": "light/step-01.png",
-    "png_sha256": "a560c6facd7892ab691ad6b85796d26f1d31091cb4a8d71d6ebd4fa36abd5eb8",
-    "png_bytes": 12594
+    "png_sha256": "33c4e44722763d7b2800d55f9e966ba8fb964fd2e0f705d5691922bae645270c",
+    "png_bytes": 12813
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "3393e2abac6846967a2d6aaadf6cbdb5dd23900a4109edd78461f6373bfecd1b",
-    "bytes": 37641,
+    "sha256": "82cb480eeffed0ed0aeaaa79da2d08207bc92454dd4b076a2e8b3b1cee3d54c0",
+    "bytes": 38805,
     "frames": 50,
     "ms": 2000,
     "png": "dark/step-01.png",
-    "png_sha256": "fc906b1f8b527adef6a7fab7ad6c74290dbfb970d6bcce999d6ac1533cf52bf6",
-    "png_bytes": 12885
+    "png_sha256": "84dd8c6711207e1d526af18f2db2cbf84b8362cc01af86cece2f056fbc2f579b",
+    "png_bytes": 12761
    }
   ]
  }

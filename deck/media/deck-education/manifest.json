@@ -1,7 +1,7 @@
 {
  "scene": "deck-education",
  "scene_sha256": "3601b774babd2469d6c20ee428a36a57d15399df4ef41343accdf2d906d2be17",
- "theme_sha256": "24bffd4a2bc50e91f21383c182cd2bc532732705f3caa90e1578a50c359296ca",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
   "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "dd1be3a6884a116feded8907faf70a6421996ff1cd1494ec47b40133b1977ebf",
-    "bytes": 20746,
+    "sha256": "98980aa288c527103c087da2249ef91be53ce8f1c9dfbdd82da6c7c8831cf24f",
+    "bytes": 20072,
     "frames": 35,
     "ms": 1400,
     "png": "light/step-01.png",
-    "png_sha256": "313173479f82630de631967caab05f4211a90e0323f60e822d34bfcce76780fb",
-    "png_bytes": 12364
+    "png_sha256": "25174970d799768b5a29e121783901d81b35e4757bf45dab70230b2161e6f2f8",
+    "png_bytes": 12297
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "b59ae1e4dca2efafaf2395c6823237b5b11818950937309680cb09436b5da73a",
-    "bytes": 20772,
+    "sha256": "5665b60d724024dd1b99a7a196591975d4f3929ce28f906f14f4bc4b622d7833",
+    "bytes": 20028,
     "frames": 35,
     "ms": 1400,
     "png": "dark/step-01.png",
-    "png_sha256": "df0456560789d8df079be5014399a5c0e6c66a7324702e47bf6052e91cb81d6a",
-    "png_bytes": 12732
+    "png_sha256": "34262de00e045495e3cd4d3a90610c434e427106836cd83cf45b3fbf008a02c3",
+    "png_bytes": 12676
    }
   ]
  }

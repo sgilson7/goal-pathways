@@ -188,6 +188,18 @@ def run(page, check, engine):
     page.click("button[data-action='deck.keep']")
     page.keyboard.press("ArrowLeft")
 
+    # Done swiping asks first (P16, GP-Q32 A); Keep swiping goes back to the
+    # same card, and the arrow keys do nothing while the question shows.
+    third = card_heading(page)
+    page.click("button[data-action='deck.done']")
+    check(page.get_by_text(STRINGS["deck.confirm"], exact=True).count() == 1
+          and page.locator("button[data-action='plan.make']").count() == 1,
+          "Done swiping asks first, with Make my plan")
+    page.keyboard.press("ArrowRight")
+    check(page.locator("button[data-action='plan.make']").count() == 1, "the arrow keys wait while the question shows")
+    page.click("button[data-action='deck.back']")
+    check(card_heading(page) == third, "Keep swiping goes back to the same card")
+
     # The side chat quotes a passage and rebuilds the path around its topic.
     open_chat(page)
     page.fill("#ask", "help walk me through this pathway but build it around investing and explaining how to invest")
@@ -200,12 +212,39 @@ def run(page, check, engine):
     page.wait_for_selector("body[data-screen='path']")
     check(page.locator("#path .item.step").count() > 0, "your path lists steps")
     check(page.get_by_text(STRINGS["path.lose"]).count() >= 1, "the path says any investment can lose value")
+    # A step shows its picture, headline and line; More opens the full text
+    # (P18, GP-Q33 A), and Done is a round tick that says whether it's pressed.
+    step = page.locator("#path .item.step").first
+    check(step.locator(".pic svg").count() == 1 and step.locator(".more-text").count() == 0,
+          "a closed step shows its picture and short words, not the full text")
+    step.locator("button[data-action='step.more']").click()
+    check(step.locator(".more-text").count() == 1 and step.locator("button[data-action='source.open']").count() == 1,
+          "More opens the step's full text and its source")
+    step.locator("button[data-action='plan.done']").click()
+    check(step.locator("button[data-action='plan.done']").get_attribute("aria-pressed") == "true",
+          "the round tick says the step is done")
+    step.locator("button[data-action='plan.done']").click()
+    check(not small_targets(page), f"every target on the plan is at least {LOOK['touch_px']} CSS pixels {small_targets(page)}")
+    # Asking the chat for more detail opens every step; simpler closes them.
+    open_chat(page)
+    page.fill("#ask", STRINGS["chat.more_asks"][0])
+    page.keyboard.press("Enter")
+    steps = page.locator("#path .item.step").count()
+    check(page.locator("#path .item.step .more-text").count() == steps, "asking for more detail opens every step")
+    if phone:
+        page.tap("#sheet-toggle")
     # An explainer's clip waits beside its step until pressed, then plays.
     fig = page.locator("#path figure.clip.inline").first
     idle = fig.locator("video").evaluate("v => v.paused && !v.getAttribute('src')")
     check(idle, "an explainer clip waits until it is pressed")
     fig.click()
     check(fig.locator("video").evaluate("v => !!v.getAttribute('src')"), "pressing an explainer plays it")
+    open_chat(page)
+    page.fill("#ask", STRINGS["chat.simpler_asks"][0])
+    page.keyboard.press("Enter")
+    check(page.locator("#path .item.step .more-text").count() == 0, "asking for it simpler closes every step")
+    if phone:
+        page.tap("#sheet-toggle")
 
     # Keep in this browser: one key, ids only.
     page.click("button[data-action='plan.keep']")

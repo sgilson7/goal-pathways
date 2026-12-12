@@ -1,7 +1,7 @@
 {
  "scene": "deck-investing",
  "scene_sha256": "812777f8caa9380d07697f3e0509651fa8424e23fcc6dcf839c4b223069144c2",
- "theme_sha256": "24bffd4a2bc50e91f21383c182cd2bc532732705f3caa90e1578a50c359296ca",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
   "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "47382c0df36c903a8004fdad3ec4c4643fcb682fce70f653e6deb821d99fb09c",
-    "bytes": 20237,
+    "sha256": "21348f7e65c6b2db374f54b06e6ebe19e06be9d359c62d4beaed944372c02457",
+    "bytes": 19281,
     "frames": 35,
     "ms": 1400,
     "png": "light/step-01.png",
-    "png_sha256": "58e4bf4b74462b39aa99ec73e4421fa067808d5f38306d55eee576513e190ae0",
-    "png_bytes": 12505
+    "png_sha256": "35515ad0f7ffa8f34b6152d7cded6a659d6468489fca7f734868a8cb43790ba7",
+    "png_bytes": 12461
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "bdbf524e2362f4ea2ff47c295eed74e85bf82f56303ec771c3c7d5209e4b7f9b",
-    "bytes": 20206,
+    "sha256": "60910968493030e814da643b6cffc5e0f17dd4bf90d956f6b3c3b08bb3d4f79b",
+    "bytes": 19387,
     "frames": 35,
     "ms": 1400,
     "png": "dark/step-01.png",
-    "png_sha256": "1684a00f2b3e96fd97bcda396a1ea3b91fa0113043247e32625be620ae4fd2ac",
-    "png_bytes": 12955
+    "png_sha256": "e1643aef1a8eb02ba7ea4563280858cd19eff2658b8582f6c2db9ca5a356ff42",
+    "png_bytes": 12854
    }
   ]
  }

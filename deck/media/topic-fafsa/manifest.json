@@ -1,7 +1,7 @@
 {
  "scene": "topic-fafsa",
  "scene_sha256": "dcc49f47ac12d44cd7424990d619eea5d055b23318fb9ede70e1be2f5ef34f6f",
- "theme_sha256": "24bffd4a2bc50e91f21383c182cd2bc532732705f3caa90e1578a50c359296ca",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
   "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "b254a364612c93f62df8a97217e4743609f3be5a49e58bf2c0ed0ee65e969903",
-    "bytes": 35866,
+    "sha256": "54459f106a2aaaaeed9b9b2e60ea3d259174943c8961ac502a306becc77e1a42",
+    "bytes": 35055,
     "frames": 50,
     "ms": 2000,
     "png": "light/step-01.png",
-    "png_sha256": "09676134389b14f9860cfed9b0800283f2bc8f5ba9c4ddb0cbdc5bf5199153fd",
-    "png_bytes": 10102
+    "png_sha256": "7eef76d9d44c4693d1cf01b2dc5f21d0ce2d65ac71548daa2dec9da07079aafc",
+    "png_bytes": 10200
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "d6e0520f607ddf9d6736c1d7676cebed6914f68f178e57393aba6667f0695048",
-    "bytes": 33997,
+    "sha256": "eb5e884bde4a07b7f0270778fb2697b785fb121d6832942d1c067cb4e2fb17fc",
+    "bytes": 34564,
     "frames": 50,
     "ms": 2000,
     "png": "dark/step-01.png",
-    "png_sha256": "65b46493d8d281dad9262e66b26edebc9bb68aaf11639ed112d690314d4bd364",
-    "png_bytes": 10205
+    "png_sha256": "c6a947571a2c1e5b4c74ae85dd49722e36e1440f5e73b1f8383f1c6aa83eda22",
+    "png_bytes": 10081
    }
   ]
  }
