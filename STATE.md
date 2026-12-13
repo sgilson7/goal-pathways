@@ -2,7 +2,7 @@
 
 The project's long-term memory, at most two pages. Rewrite it at each milestone (a stage boundary, a finished feature, a deploy) and before a handoff. After a compaction or in a new session, read this file and ask `tools/ask.py` for cards; do not re-read files it already summarises. `scripts/context_check.py` checks its size, its commit and the cards it cites.
 
-Commit: a34eb58 (plan A, sys tests, T32, T33; live from 799e7c8, checked in five engines; journal `2026-12-12-live-t25`)
+Commit: 7a5661a (plan A, sys tests, T32-T34; live from 799e7c8, checked in five engines; journal `2026-12-12-live-t25`)
 
 ## Where the build is
 
