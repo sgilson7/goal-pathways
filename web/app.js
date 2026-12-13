@@ -419,6 +419,9 @@ function draw(result) {
   if (ui.forget) store.forget();
   if (ui.keep_refused) store.keepRefused(ui.keep_refused);
   if (ui.print) window.print();
+  // Answers are never stored (GP-Q6 B), so while there are any, leaving the
+  // page asks first; the core says when (R4.27). Phones may not ask.
+  window.onbeforeunload = ui.guard ? (e) => { e.preventDefault(); e.returnValue = ""; } : null;
   // Keep typing where it was: the form is drawn again on every keystroke.
   const again = focusId && el(focusId);
   if (again && !ui.focus) {

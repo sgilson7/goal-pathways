@@ -20,7 +20,7 @@ Rewrite the text after each `]` in a fun, modern style. Change nothing else on t
 
 Write anything for Sam (a fact you doubt, a source line that reads badly, a string you couldn't fit) under the "Notes for Sam" heading at the end.
 
-<!-- verbatim sources: f93a25eef6ecbb5f (rewrite.py checks this; leave it) -->
+<!-- verbatim sources: a4147d35fd7b1f9b (rewrite.py checks this; leave it) -->
 
 ## The screens: headings, buttons and messages
 
@@ -157,6 +157,7 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [str.kind.federal label ≤11 characters] Federal
 [str.kind.state label ≤18 characters] North Carolina
 [str.kind.research label ≤12 characters] Research
+[str.kind.company label ≤11 characters] Company
 [str.source.read label ≤16 characters] Read {read}.
 [str.source.licence label ≤22 characters] License {licence}.
 [str.source.address label ≤14 characters] Link {url}
@@ -620,31 +621,37 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [path.job-first-gig.title pathway title, on the card and in its clip ≤40 characters] Make money with small gigs
 [path.job-first-gig.blurb pathway blurb, under the title ≤117 characters] Learn how babysitting, lawn care and other gigs count when it's time to do your taxes.
 [path.job-resume.title pathway title, on the card and in its clip ≤40 characters] Write your first resume
-[path.job-resume.blurb pathway blurb, under the title ≤115 characters] Read the job post, put your contact details on top, and fit your resume to each job.
+[path.job-resume.blurb pathway blurb, under the title ≤155 characters] Count what you've already done, put your contact details on top, and for a federal job, read the announcement first.
 
-> Step job-resume-read cites U.S. Department of the Treasury, "Tips for Building an Effective Resume" (the source's own words):
-> Before you write your resume, read the job announcement closely.
-[step.job-resume-read.headline step headline ≤6 words] Read the job post first
-[step.job-resume-read.line step line, under the headline ≤15 words] It says what the job needs and what to include.
-[step.job-resume-read.text step full text, behind More ≤153 characters] Before you write your resume, read the job post closely. It says what the job needs and what to put in your resume.
+> Step job-resume-experience cites Microsoft, Microsoft Life, "Limited experience? Shape your resume and profile to highlight why you’re right for the job" (the source's own words):
+> Aside from jobs, consider other experiences you can include, such as organizations you’ve joined, sports you’ve played, boards you’ve sat on, or volunteer activities.
+[step.job-resume-experience.headline step headline ≤6 words] Count what you've already done
+[step.job-resume-experience.line step line, under the headline ≤15 words] Clubs, sports, volunteering and small jobs can count as experience.
+[step.job-resume-experience.text step full text, behind More ≤297 characters] Don't skip the Experience part of your resume just because you haven't had a job like the one you want. Clubs, sports, volunteer work and small jobs, like delivering newspapers, can count. Say what you learned and what came of it.
 
 > Step job-resume-top cites U.S. Department of the Treasury, "Tips for Building an Effective Resume" (the source's own words):
 > Before you write your resume, read the job announcement closely.
 [step.job-resume-top.headline step headline ≤6 words] Put your contact details on top
-[step.job-resume-top.line step line, under the headline ≤15 words] Your full name, email address and phone number.
-[step.job-resume-top.text step full text, behind More ≤146 characters] Put your contact details at the top of your resume: your full name, your email address and your phone number.
-
-> Step job-resume-plain cites U.S. Department of the Treasury, "Tips for Building an Effective Resume" (the source's own words):
-> Before you write your resume, read the job announcement closely.
-[step.job-resume-plain.headline step headline ≤6 words] Keep it plain and fitted
-[step.job-resume-plain.line step line, under the headline ≤15 words] Skip hard terms, and fit your resume to each job.
-[step.job-resume-plain.text step full text, behind More ≤167 characters] Use plain words, and skip terms a reader might not know. Fit your resume to each job, with the experience that matters for it.
+[step.job-resume-top.line step line, under the headline ≤15 words] Treasury's tips for federal jobs: your full name, email and phone number.
+[step.job-resume-top.text step full text, behind More ≤222 characters] The U.S. Treasury's tips for applying to federal jobs say to put your contact details at the top of your resume: your full name, your email address and your phone number.
 
 > Step job-ncworks cites North Carolina Department of Commerce, "NCWorks Career Centers" (the source's own words):
 > Résumé and cover letter preparation
 [step.job-ncworks.headline step headline ≤6 words] Get free help in NC
 [step.job-ncworks.line step line, under the headline ≤15 words] NCWorks Career Centers help with resumes and job searches at no charge.
 [step.job-ncworks.text step full text, behind More ≤226 characters] North Carolina's NCWorks Career Centers help with job searches, resumes, cover letters and practice interviews at no charge. You can also search job posts on NCWorks Online.
+
+> Step job-resume-read cites U.S. Department of the Treasury, "Tips for Building an Effective Resume" (the source's own words):
+> Before you write your resume, read the job announcement closely.
+[step.job-resume-read.headline step headline ≤6 words] Federal job? Read the announcement
+[step.job-resume-read.line step line, under the headline ≤15 words] Treasury's tips for federal jobs: the announcement says what to include.
+[step.job-resume-read.text step full text, behind More ≤237 characters] Applying for a federal job? The U.S. Treasury's tips say to read the job announcement closely before you write your resume. It says what the job needs and what to put in your resume.
+
+> Step job-resume-plain cites U.S. Department of the Treasury, "Tips for Building an Effective Resume" (the source's own words):
+> Before you write your resume, read the job announcement closely.
+[step.job-resume-plain.headline step headline ≤6 words] Keep it plain and fitted
+[step.job-resume-plain.line step line, under the headline ≤15 words] Treasury's tips for federal jobs: plain words, fitted to each job.
+[step.job-resume-plain.text step full text, behind More ≤237 characters] For a federal job, the U.S. Treasury's tips say to use plain words and skip terms a reader might not know, and to fit your resume to each job with the experience that matters for it.
 [path.bus-market.title pathway title, on the card and in its clip ≤40 characters] Get your business out there
 [path.bus-market.blurb pathway blurb, under the title ≤97 characters] Find who'd buy, make a marketing plan, and decide how you'll get paid.
 
@@ -696,7 +703,7 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 
 [about.0.heading heading ≤16 characters] How it works
 [about.0.text.0 paragraph ≤212 characters] You answer six questions. The SI matches pathways people wrote ahead of time to your goals, age, time frame, experience, money and state. It doesn't invent steps.
-[about.0.text.1 paragraph ≤225 characters] Every step cites one of {sources} public sources. That's {federal} federal pages, {state} North Carolina pages and {research} research reports. Each shows when it was read.
+[about.0.text.1 paragraph ≤278 characters] Every step cites one of {sources} public sources. That's {federal} federal pages, {state} North Carolina pages, {research} research reports and {company} from a company's careers advice. Each shows when it was read.
 [about.0.text.2 paragraph ≤345 characters] The SI searches in two ways. It counts words your question shares with a passage, giving rare words more weight. It also compares embeddings, lists of whole numbers made for each word ahead of time. It ranks {passages} passages and quotes the best match word for word.
 [about.0.text.3 paragraph ≤220 characters] The embeddings come from {model}, using {words} words with {dims} numbers each, converted to whole numbers. Nothing is sent anywhere, and the SI doesn't write new text.
 [about.1.heading heading ≤20 characters] What it can't do

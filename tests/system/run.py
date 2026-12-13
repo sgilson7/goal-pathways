@@ -175,6 +175,15 @@ class User:
         self.context.add_init_script(init)
         self.page = self.context.new_page()
         self.page.set_default_timeout(8000)
+        # Leaving with answers asks first (R4.27): count each ask and say yes.
+        self.asked = 0
+
+        def on_dialog(d):
+            if d.type == "beforeunload":
+                self.asked += 1
+            d.accept()
+
+        self.page.on("dialog", on_dialog)
         self.page.on("pageerror", lambda e: self.errors.append("page error: " + str(e)))
         self.page.on("console", lambda m: self.errors.append("console: " + m.text) if m.type == "error" else None)
         self.load()
@@ -500,6 +509,12 @@ def sys07(u):
     u.deal()
     u.swipe_all()
     u.check(u.make_plan(), "SYS-07 the plan is made")
+    # R4.27: with every card kept, only Start here's first three open, and
+    # its line counts the pathways instead of naming them all.
+    opened = u.page.locator("#path .item.step:has(.more-text)").count()
+    u.check(opened == LOOK["start_open"], f"SYS-07 {LOOK['start_open']} steps open, not every one ({opened})")
+    line = u.page.locator("#when-first .item-text").inner_text()
+    u.check(template(STRINGS["path.first_from"]).fullmatch(line), f"SYS-07 Start here's line counts its pathways {line[:80]!r}")
     n = u.page.locator("#path .item.step").count()
     for k in range(n):
         u.page.locator("#path .item.step").nth(k).locator("button[data-action='plan.done']").click()
@@ -984,11 +999,29 @@ def monkey(u, seed):
     u.check(True, f"SYS-24 seed {seed}: {STEPS} random actions, checked after each")
 
 
+def sys25(u):
+    """The one who leaves halfway: reloads, then goes back, with answers typed."""
+    guarded = "() => typeof window.onbeforeunload === 'function'"
+    u.check(not u.page.evaluate(guarded), "SYS-25 a fresh page lets you leave")
+    u.fill("age", "16")
+    u.check(u.page.evaluate(guarded), "SYS-25 one typed answer and leaving asks first")
+    if u.engine == "chromium":
+        u.load(reload=True)
+        u.check(u.asked == 1, f"SYS-25 the reload asked first ({u.asked})")
+    u.answer()
+    u.deal()
+    u.press("deck.keep")
+    u.make_plan()
+    u.check(u.page.evaluate(guarded), "SYS-25 with a plan, leaving asks first")
+    u.press("plan.start_over")
+    u.check(not u.page.evaluate(guarded), "SYS-25 after Start over, nothing to lose, so no asking")
+
+
 PLANS = {
     "SYS-01": sys01, "SYS-02": sys02, "SYS-03": sys03, "SYS-04": sys04, "SYS-05": sys05, "SYS-06": sys06,
     "SYS-07": sys07, "SYS-08": sys08, "SYS-09": sys09, "SYS-10": sys10, "SYS-11": sys11, "SYS-12": sys12,
     "SYS-13": sys13, "SYS-14": sys14, "SYS-15": sys15, "SYS-16": sys16, "SYS-17": sys17, "SYS-18": None,
-    "SYS-19": sys19, "SYS-20": sys20, "SYS-21": sys21, "SYS-22": sys22, "SYS-23": sys23, "SYS-24": None,
+    "SYS-19": sys19, "SYS-20": sys20, "SYS-21": sys21, "SYS-22": sys22, "SYS-23": sys23, "SYS-24": None, "SYS-25": sys25,
 }
 OPTIONS = {"SYS-21": [dict(width=320), dict(width=390, zoom=200)], "SYS-22": [dict(dark=True, reduced=True)]}
 

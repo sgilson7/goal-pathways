@@ -1,5 +1,5 @@
 {
-  "_about": "The library (P3, GP-4, GP-5). Every source the app quotes: where it is, who published it, when it was read and under what licence, the quote that shows what it says, and who it fits. `checked` is the day the whole library was last checked; a source read more than 365 days before it fails a core test (GP-Q15). `draft` stays true until Sam or the team reads the entry (GP-Q17). `cut` and `drop` say which part of the page is the saved copy (tools/library/cut.py).",
+  "_about": "The library (P3, GP-4, GP-5). Every source the app quotes: where it is, who published it, when it was read and under what licence, the quote that shows what it says, and who it fits. `checked` is the day the whole library was last checked; a source read more than 365 days before it fails a core test (GP-Q15). `draft` stays true until Sam or the team reads the entry (GP-Q17). `cut` and `drop` say which part of the page is the saved copy (tools/library/cut.py). `kind` company (R4.28): a company's own careers advice, not openly licensed, quoted only until Sam says.",
   "checked": "2026-12-13",
   "sources": [
     {
@@ -855,7 +855,7 @@
         "job",
         "scholarship"
       ],
-      "deck": "jobs",
+      "deck": "education",
       "ages": [
         13,
         120
@@ -1065,6 +1065,41 @@
           "Looking for a job in North Carolina?",
           "Related Content"
         ]
+      ]
+    },
+    {
+      "id": "job-resume-first",
+      "kind": "company",
+      "url": "https://news.microsoft.com/life/resume-experience/",
+      "publisher": "Microsoft, Microsoft Life",
+      "title": "Limited experience? Shape your resume and profile to highlight why you’re right for the job",
+      "year": 2018,
+      "read": "2026-12-13",
+      "licence": "Not openly licensed; Microsoft's page under its Terms of Use, saved for quoting only until Sam says (R1.9)",
+      "quote": "Aside from jobs, consider other experiences you can include, such as organizations you’ve joined, sports you’ve played, boards you’ve sat on, or volunteer activities.",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Limited experience? Shape your resume",
+          "More Stories"
+        ]
+      ],
+      "drop": [
+        "Share on "
       ]
     },
     {

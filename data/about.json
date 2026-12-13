@@ -5,7 +5,7 @@
       "heading": "How it works",
       "text": [
         "You answer six questions. The SI matches pathways people wrote ahead of time to your goals, age, time frame, experience, money and state. It doesn't invent steps.",
-        "Every step cites one of {sources} public sources. That's {federal} federal pages, {state} North Carolina pages and {research} research reports. Each shows when it was read.",
+        "Every step cites one of {sources} public sources. That's {federal} federal pages, {state} North Carolina pages, {research} research reports and {company} from a company's careers advice. Each shows when it was read.",
         "The SI searches in two ways. It counts words your question shares with a passage, giving rare words more weight. It also compares embeddings, lists of whole numbers made for each word ahead of time. It ranks {passages} passages and quotes the best match word for word.",
         "The embeddings come from {model}, using {words} words with {dims} numbers each, converted to whole numbers. Nothing is sent anywhere, and the SI doesn't write new text."
       ],

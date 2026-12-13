@@ -4,7 +4,7 @@ T31. These plans walk every route through Goal Pathways the way a customer
 would who didn't read anything: they press the biggest button first, type
 words where numbers go, paste things, change their mind, reload, and mash
 keys. `tests/system/run.py` runs every plan here in a real browser. Each plan
-has an id (SYS-01 to SYS-24), and the runner prints the id beside every
+has an id (SYS-01 to SYS-25), and the runner prints the id beside every
 result, so a failure points back to this page.
 
     ./scripts/build.sh
@@ -86,7 +86,7 @@ Someone in California (90210) with every goal.
 
 ### SYS-07 Everything ticked
 Every goal, a pick for every goal, keeps every card in every deck, makes the plan, ticks every step done.
-- Expect: the plan's chart shows each group full ("n of n done"); every step has a source line; nothing is wider than the screen; the plan file holds no age, money or ZIP. The money typed is $437.19, a number no step holds (NC Promise's step says "$500", so $500 can't tell a leak from a source).
+- Expect: only Start here's first three steps open (`look.json` `start_open`), and its line counts the pathways rather than listing fifteen of them (R4.27); the plan's chart shows each group full ("n of n done"); every step has a source line; nothing is wider than the screen; the plan file holds no age, money or ZIP. The money typed is $437.19, a number no step holds (NC Promise's step says "$500", so $500 can't tell a leak from a source).
 
 ### SYS-08 Keeps nothing
 Skips every card in every deck, then presses Ready to make your plan?
@@ -155,6 +155,10 @@ Runs the mashing route with the page dark and motion reduced.
 ### SYS-23 The paper planner
 Makes a plan, presses Print and Save as file.
 - Expect: Print opens every step's full text first; the file holds every step's full text and source, no age, money or ZIP, and the line that any investment can lose value. The file holds each step's full text, not its headline, so the plan's headlines aren't in it.
+
+### SYS-25 The one who leaves halfway
+Types an age, reloads; answers everything, keeps a card, makes the plan; presses Start over.
+- Expect: a fresh page lets you leave; once anything is typed, leaving asks first (the browser's own "Leave site?"), and in Chromium the reload asks once; with a plan it still asks; after Start over there's nothing to lose, so it doesn't. Phones may not ask at all (iPhone Safari ignores it), which this can't fix while answers aren't stored (GP-Q6 B).
 
 ### SYS-24 The monkey
 A seeded random user: presses any enabled button, types random text (numbers, words, emoji, very long strings, HTML) into any box, presses random keys, and swipes, `SYSTEM_STEPS` times per seed.

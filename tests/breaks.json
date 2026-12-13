@@ -900,5 +900,64 @@
    "-c",
    "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-23"
   ]
+ },
+ {
+  "name": "R4.27: Start here opens only its first few",
+  "file": "crates/core/src/api.rs",
+  "find": "            .take(self.data.look.start_open)\n",
+  "replace": "",
+  "test": "start_here_opens_and_says_what_it_holds"
+ },
+ {
+  "name": "R4.27: one typed answer makes leaving ask first",
+  "file": "crates/core/src/api.rs",
+  "find": "guard: st.typed != Typed::default() || st.answers.is_some(),",
+  "replace": "guard: st.answers.is_some(),",
+  "test": "leaving_asks_first_only_while_there_are_answers"
+ },
+ {
+  "name": "R4.28: the About page counts the company page",
+  "file": "crates/core/src/api.rs",
+  "find": "            (\"company\", count(\"company\")),\n",
+  "replace": "",
+  "test": "a_company_page_is_counted_and_marked_on_its_own"
+ },
+ {
+  "name": "R4.28: Treasury's resume steps say they're for federal jobs",
+  "file": "data/pathways.json",
+  "find": "Treasury's tips for federal jobs: plain words, fitted to each job.",
+  "replace": "Plain words, fitted to each job.",
+  "test": "a_company_page_is_counted_and_marked_on_its_own"
+ },
+ {
+  "name": "R4.27 page: the page asks before it's left with answers",
+  "file": "web/app.js",
+  "find": "window.onbeforeunload = ui.guard ? (e) => { e.preventDefault(); e.returnValue = \"\"; } : null;",
+  "replace": "window.onbeforeunload = null;",
+  "test": "browser: with answers typed, leaving the page asks first (R4.27)",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "R4.27 system: leaving after Start over doesn't ask",
+  "file": "web/app.js",
+  "find": "window.onbeforeunload = ui.guard ? (e) => { e.preventDefault(); e.returnValue = \"\"; } : null;",
+  "replace": "window.onbeforeunload = (e) => { e.preventDefault(); e.returnValue = \"\"; };",
+  "test": "system: SYS-25 after Start over, no asking",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-25"
+  ]
+ },
+ {
+  "name": "R4.27: Start here's line counts pathways past three",
+  "file": "crates/core/src/api.rs",
+  "find": "} else if from.len() > d.look.start_names {",
+  "replace": "} else if false {",
+  "test": "start_heres_line_counts_pathways_past_three"
  }
 ]

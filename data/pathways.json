@@ -1338,7 +1338,7 @@
       "id": "job-resume",
       "deck": "jobs",
       "title": "Write your first resume",
-      "blurb": "Read the job post, put your contact details on top, and fit your resume to each job.",
+      "blurb": "Count what you've already done, put your contact details on top, and for a federal job, read the announcement first.",
       "goals": [
         "job"
       ],
@@ -1358,31 +1358,22 @@
       ],
       "steps": [
         {
-          "id": "job-resume-read",
-          "text": "Before you write your resume, read the job post closely. It says what the job needs and what to put in your resume.",
-          "headline": "Read the job post first",
-          "line": "It says what the job needs and what to include.",
-          "cite": "job-resume",
+          "id": "job-resume-experience",
+          "text": "Don't skip the Experience part of your resume just because you haven't had a job like the one you want. Clubs, sports, volunteer work and small jobs, like delivering newspapers, can count. Say what you learned and what came of it.",
+          "headline": "Count what you've already done",
+          "line": "Clubs, sports, volunteering and small jobs can count as experience.",
+          "cite": "job-resume-first",
           "when": "first",
-          "icon": "search"
+          "icon": "badge"
         },
         {
           "id": "job-resume-top",
-          "text": "Put your contact details at the top of your resume: your full name, your email address and your phone number.",
+          "text": "The U.S. Treasury's tips for applying to federal jobs say to put your contact details at the top of your resume: your full name, your email address and your phone number.",
           "headline": "Put your contact details on top",
-          "line": "Your full name, email address and phone number.",
+          "line": "Treasury's tips for federal jobs: your full name, email and phone number.",
           "cite": "job-resume",
           "when": "first",
           "icon": "id"
-        },
-        {
-          "id": "job-resume-plain",
-          "text": "Use plain words, and skip terms a reader might not know. Fit your resume to each job, with the experience that matters for it.",
-          "headline": "Keep it plain and fitted",
-          "line": "Skip hard terms, and fit your resume to each job.",
-          "cite": "job-resume",
-          "when": "soon",
-          "icon": "pen"
         },
         {
           "id": "job-ncworks",
@@ -1393,6 +1384,24 @@
           "when": "first",
           "state": "NC",
           "icon": "help"
+        },
+        {
+          "id": "job-resume-read",
+          "text": "Applying for a federal job? The U.S. Treasury's tips say to read the job announcement closely before you write your resume. It says what the job needs and what to put in your resume.",
+          "headline": "Federal job? Read the announcement",
+          "line": "Treasury's tips for federal jobs: the announcement says what to include.",
+          "cite": "job-resume",
+          "when": "soon",
+          "icon": "search"
+        },
+        {
+          "id": "job-resume-plain",
+          "text": "For a federal job, the U.S. Treasury's tips say to use plain words and skip terms a reader might not know, and to fit your resume to each job with the experience that matters for it.",
+          "headline": "Keep it plain and fitted",
+          "line": "Treasury's tips for federal jobs: plain words, fitted to each job.",
+          "cite": "job-resume",
+          "when": "soon",
+          "icon": "pen"
         }
       ],
       "clip": "card-job-resume",

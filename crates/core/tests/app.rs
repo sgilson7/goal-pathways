@@ -1634,7 +1634,13 @@ fn start_here_opens_and_says_what_it_holds() {
             &format!("{} {} {}", titles[0], s["path.and"].as_str().unwrap(), titles[1]),
         );
     assert_eq!(items[first_at]["text"], want.as_str());
-    assert!(first.iter().all(|i| i.get("more").is_some()), "Start here opens");
+    // The first three of Start here open (look.json start_open, R4.27);
+    // the mockup user's Start here holds more than three, so the rest wait.
+    assert!(first.len() > 3);
+    let open: Vec<bool> = first.iter().map(|i| i.get("more").is_some()).collect();
+    let mut want_open = vec![true; 3];
+    want_open.resize(first.len(), false);
+    assert_eq!(open, want_open, "Start here opens its first three");
     assert!(
         items[next_at..]
             .iter()
@@ -1723,4 +1729,122 @@ fn the_chart_counts_each_groups_steps_and_what_is_done() {
             .replace("{count}", &n.to_string())
             .as_str()
     );
+}
+
+#[test]
+fn leaving_asks_first_only_while_there_are_answers() {
+    // R4.27: answers are never stored (GP-Q6 B), so the page is told to ask
+    // before it's left while any are typed or read; Start over clears it.
+    let mut a = app();
+    let ui = ok(&a.ui());
+    assert!(ui.get("guard").is_none(), "a fresh page lets you leave");
+    let ui = ok(&a.act("intake.age", "16"));
+    assert_eq!(ui["guard"], true, "one typed answer is worth asking about");
+    let ui = ok(&a.act("intake.age", ""));
+    assert!(ui.get("guard").is_none(), "an emptied box isn't");
+    mockup_user(&mut a);
+    a.act("deck.keep", "");
+    let ui = ok(&a.act("deck.done", ""));
+    assert_eq!(ui["guard"], true);
+    let ui = ok(&a.act("plan.start_over", ""));
+    assert!(
+        ui.get("guard").is_none(),
+        "Start over clears everything, so nothing to lose"
+    );
+}
+
+#[test]
+fn a_company_page_is_counted_and_marked_on_its_own() {
+    // R4.28: Microsoft's careers advice is the one company page; the About
+    // page counts it apart from federal, state and research sources, and the
+    // Sources list marks it.
+    let s = strings();
+    let lib: Value = serde_json::from_str(&read("data/library.json")).unwrap();
+    let companies: Vec<&Value> = lib["sources"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|x| x["kind"] == "company")
+        .collect();
+    assert_eq!(companies.len(), 1);
+    assert_eq!(companies[0]["id"], "job-resume-first");
+    let mut a = app();
+    let ui = ok(&a.act("screen.show", "about"));
+    let text = ui.to_string();
+    assert!(
+        text.contains("research reports and 1 from a company's careers advice"),
+        "the count"
+    );
+    let ui = ok(&a.act("screen.show", "sources"));
+    assert!(
+        ui.to_string()
+            .contains(&format!("\"badge\":{}", s["kind.company"])),
+        "the badge"
+    );
+    // Every Treasury resume step says it's for federal jobs.
+    let p: Value = serde_json::from_str(&read("data/pathways.json")).unwrap();
+    for pw in p["pathways"].as_array().unwrap() {
+        for st in pw["steps"].as_array().unwrap() {
+            if st["cite"] == "job-resume" {
+                for k in ["text", "line"] {
+                    assert!(
+                        st[k].as_str().unwrap().contains("federal"),
+                        "{}: {k} says federal",
+                        st["id"]
+                    );
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn start_heres_line_counts_pathways_past_three() {
+    // R4.27: keep every card and Start here's steps come from many
+    // pathways; past three (look.json start_names) the line counts them.
+    let s = strings();
+    let mut a = app();
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.goals", "investing"),
+        ("intake.goals", "money"),
+        ("intake.goals", "job"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+        ("intake.done", ""),
+    ] {
+        a.act(n, v);
+    }
+    for _ in 0..40 {
+        let ui = ok(&a.act("deck.keep", ""));
+        if ui.to_string().contains("\"deck.next\"") {
+            a.act("deck.next", "");
+        }
+    }
+    a.act("deck.done", "");
+    let ui = ok(&a.act("plan.make", ""));
+    let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
+    let at = items.iter().position(|i| i["id"] == "when-first").unwrap();
+    let mut titles: Vec<&str> = Vec::new();
+    let mut count = 0;
+    for i in &items[at + 1..] {
+        if i["kind"] == "group" {
+            break;
+        }
+        if i["kind"] == "pathway" && !titles.contains(&i["heading"].as_str().unwrap()) {
+            titles.push(i["heading"].as_str().unwrap());
+        }
+        if i["kind"] == "step" {
+            count += 1;
+        }
+    }
+    assert!(titles.len() > 3, "{titles:?}");
+    let want = s["path.first_from"]
+        .as_str()
+        .unwrap()
+        .replace("{count}", &count.to_string())
+        .replace("{pathways}", &titles.len().to_string());
+    assert_eq!(items[at]["text"], want.as_str());
 }

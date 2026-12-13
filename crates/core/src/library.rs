@@ -12,7 +12,8 @@ pub const FIRST_PAPER_YEAR: u32 = 2016;
 /// A passage has at least this many words.
 pub const MIN_PASSAGE_WORDS: usize = 6;
 /// The source kinds the library holds.
-pub const KINDS: &[&str] = &["federal", "state", "research"];
+/// A company page is that company's own careers advice (R4.28).
+pub const KINDS: &[&str] = &["federal", "state", "research", "company"];
 
 /// One paragraph of a saved copy, by its byte place, so the viewer can show
 /// the text around it and a test can check it is the source's own words.

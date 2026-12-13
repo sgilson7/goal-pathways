@@ -89,6 +89,8 @@ def fresh(page):
 
 
 def run(page, check, engine):
+    # Leaving with answers asks first (R4.27); a reader who reloads says yes.
+    page.on("dialog", lambda d: d.accept())
     requests = []
     # A blob: URL is a clip the page already holds in memory (fetched at
     # start-up, R3.16): reading it sends nothing over the network, as
@@ -356,6 +358,8 @@ def run(page, check, engine):
     page.fill("#input-money", "500")
     page.fill("#input-zip", "27601")
     check(page.locator("#field-prefs").count() == 0, "no goal picked, no seventh question")
+    guarded = "() => typeof window.onbeforeunload === 'function'"
+    check(page.evaluate(guarded), "with answers typed, leaving the page asks first (R4.27)")
     page.click("#option-goals-job")
     check(page.get_by_text(STRINGS["intake.prefs.label"]).count() == 1, "picking a goal asks the seventh question")
     check(page.get_by_text(STRINGS["intake.prefs.hint"]).count() == 1, "the seventh question says it can be skipped")

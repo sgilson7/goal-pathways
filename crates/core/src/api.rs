@@ -61,6 +61,7 @@ pub const REQUIRED: &[&str] = &[
     "path.more",
     "path.first_one",
     "path.first_many",
+    "path.first_from",
     "path.and",
     "path.chart",
     "path.chart_done",
@@ -180,6 +181,7 @@ pub const REQUIRED: &[&str] = &[
     "kind.federal",
     "kind.state",
     "kind.research",
+    "kind.company",
     "source.read",
     "source.licence",
     "source.address",
@@ -453,6 +455,10 @@ pub struct Ui {
     /// A clip to play once, over the screen.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub clip: Option<Clip>,
+    /// Leaving the page now would lose answers, which are never stored
+    /// (GP-Q6 B), so the page asks first (R4.27).
+    #[serde(skip_serializing_if = "is_false")]
+    pub guard: bool,
 }
 
 // ---------------------------------------------------------------- the data
@@ -466,6 +472,10 @@ pub struct Look {
     /// The smallest touch target, in CSS pixels (the mobile kit, D3). The
     /// stylesheet's --touch draws it; a test keeps the two the same.
     pub touch_px: i32,
+    /// How many of Start here's steps open with their full text (R4.27).
+    pub start_open: usize,
+    /// How many pathways Start here's line names before it counts them (R4.27).
+    pub start_names: usize,
     /// Line icons by name (GP-Q34 A): path data on a 24 by 24 grid, drawn
     /// with one stroke. Written by tools/icons/icons.py.
     pub icons: BTreeMap<String, Vec<String>>,
@@ -961,8 +971,9 @@ impl Session {
         !self.state.decks.is_empty() && !self.answers_changed()
     }
 
-    /// The steps that start open: Start here's, so the first group says
-    /// the most (T28, GP-Q40 A). The rest open on More.
+    /// The steps that start open: the first few of Start here, so the
+    /// first group says the most (T28, GP-Q40 A) without a long scroll when
+    /// many pathways are kept (R4.27). The rest open on More.
     fn opens_first(&self) -> Vec<String> {
         let first = self
             .data
@@ -975,6 +986,7 @@ impl Session {
             .into_iter()
             .filter(|p| p.step.when == first)
             .map(|p| p.step.id)
+            .take(self.data.look.start_open)
             .collect()
     }
 
@@ -1488,6 +1500,7 @@ impl Session {
             forget: once.forget,
             keep_refused: once.keep_refused,
             clip: once.clip,
+            guard: st.typed != Typed::default() || st.answers.is_some(),
         }
     }
 
@@ -1817,6 +1830,15 @@ impl Session {
         };
         if group.len() == 1 {
             d.s("path.first_one", &[("pathways", names)])
+        } else if from.len() > d.look.start_names {
+            // Past a few names the line is a list nobody reads (R4.27).
+            d.s(
+                "path.first_from",
+                &[
+                    ("count", group.len().to_string()),
+                    ("pathways", from.len().to_string()),
+                ],
+            )
         } else {
             d.s(
                 "path.first_many",
@@ -2219,6 +2241,7 @@ impl Session {
             ("federal", count("federal")),
             ("state", count("state")),
             ("research", count("research")),
+            ("company", count("company")),
             ("checked", d.library.checked.clone()),
             ("passages", d.passages.len().to_string()),
             ("topics", d.topics.topics.len().to_string()),
