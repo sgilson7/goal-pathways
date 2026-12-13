@@ -54,6 +54,20 @@ pub struct IntakeData {
     pub experience: Vec<Choice>,
     pub decks: Vec<Choice>,
     pub when: Vec<Choice>,
+    /// The seventh question (T27, GP-Q40 A): for each goal, one optional
+    /// pick of what would help most. A pick puts the pathways that name it
+    /// first in their deck.
+    #[serde(default)]
+    pub prefs: Vec<PrefGroup>,
+}
+
+/// One goal's follow-up: its question and its picks.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PrefGroup {
+    pub goal: String,
+    pub label: String,
+    pub choices: Vec<Choice>,
 }
 
 // ---- zip3.json ----
@@ -170,6 +184,10 @@ pub struct Pathway {
     pub clip: String,
     /// The line icon from look.json drawn large on the card (GP-Q34 A).
     pub icon: String,
+    /// The seventh question's picks this pathway answers (T27): picked, it
+    /// comes first in its deck.
+    #[serde(default)]
+    pub prefs: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]

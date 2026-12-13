@@ -73,6 +73,11 @@ function field(f) {
   box.id = "field-" + f.id;
   const label = make(f.kind === "text" || f.kind === "words" ? "label" : "p", f.label, "label");
   box.append(label);
+  if (f.kind === "heading") {
+    // A question's heading over the fields that answer it (T27).
+    if (f.hint) box.append(make("p", f.hint, "hint"));
+    return box;
+  }
   if (f.kind === "words") {
     // The goal box (GP-Q28 A): what's typed goes to the core as it's typed;
     // the button asks the core to match it.
@@ -153,6 +158,26 @@ function item(it) {
   if (it.cite) body.append(make("p", it.cite, "cite"));
   if (it.note) body.append(make("p", it.note, "note"));
   if (it.more) body.append(make("p", it.more, "more-text"));
+  if (it.bars && it.bars.length) {
+    // The plan at a glance (T29): the core gives each bar's length and fill
+    // in whole percent, and the words beside it.
+    const chart = make("div", null, "bars");
+    it.bars.forEach((b) => {
+      const row = make("div", null, "bar-row");
+      row.append(make("span", b.label, "bar-label"));
+      const track = make("span", null, "bar-track");
+      const bar = make("span", null, "bar");
+      bar.style.width = b.width + "%";
+      const fill = make("span", null, "bar-fill");
+      fill.style.width = b.filled + "%";
+      bar.append(fill);
+      track.append(bar);
+      track.setAttribute("aria-hidden", "true");
+      row.append(track, make("span", b.text, "bar-text"));
+      chart.append(row);
+    });
+    body.append(chart);
+  }
   if (it.clip) body.append(clipBox(it.clip, true));
   if (it.actions && it.actions.length) {
     const row = make("div", null, "row");

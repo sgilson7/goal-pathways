@@ -59,6 +59,11 @@ pub const REQUIRED: &[&str] = &[
     "deck.keep_swiping",
     "deck.make_plan",
     "path.more",
+    "path.first_one",
+    "path.first_many",
+    "path.and",
+    "path.chart",
+    "path.chart_done",
     "path.less",
     "path.cite_short",
     "chat.simpler_asks",
@@ -105,6 +110,8 @@ pub const REQUIRED: &[&str] = &[
     "intake.state",
     "intake.state.nc",
     "intake.changed",
+    "intake.prefs.label",
+    "intake.prefs.hint",
     "intake.words.label",
     "intake.words.hint",
     "intake.words.match",
@@ -302,6 +309,19 @@ pub struct Item {
     /// The step's full text, when its More is open (GP-Q33 A).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub more: String,
+    /// A chart's bars (T29), every number counted by the core.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub bars: Vec<Bar>,
+}
+
+/// One bar of the plan's chart (T29): a when group, how long its bar is and
+/// how much of it is filled, both in whole percent, and the words beside it.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+pub struct Bar {
+    pub label: String,
+    pub text: String,
+    pub width: u32,
+    pub filled: u32,
 }
 
 /// A source's saved copy cut around the passage to highlight.
@@ -816,6 +836,25 @@ impl Session {
             }
             "intake.words" if self.data.goal_scores.shown => self.state.goal_words = value.to_string(),
             "intake.match" if self.data.goal_scores.shown => self.match_goals(),
+            "intake.pref" => {
+                // One pick per goal (T27): a second pick in the same group
+                // replaces the first, and picking it again clears it.
+                let group = self
+                    .data
+                    .intake
+                    .prefs
+                    .iter()
+                    .find(|g| g.choices.iter().any(|c| c.id == value))
+                    .ok_or_else(|| format!("There is no choice \"{value}\"."))?;
+                let had = self.state.typed.prefs.iter().any(|p| p == value);
+                self.state
+                    .typed
+                    .prefs
+                    .retain(|p| !group.choices.iter().any(|c| &c.id == p));
+                if !had {
+                    self.state.typed.prefs.push(value.to_string());
+                }
+            }
             "intake.time_frame" => {
                 self.known(&self.data.intake.time_frames, value)?;
                 self.state.typed.time_frame = value.to_string();
@@ -873,7 +912,7 @@ impl Session {
             }
             "plan.print" => {
                 // Paper holds every step's full text (P18): More opens on all.
-                self.state.more = self.path().iter().map(|p| p.step.id.clone()).collect();
+                self.open_all(true);
                 once.to_paper = true;
             }
             "plan.file" => once.download = Some(self.plan_file()),
@@ -920,6 +959,41 @@ impl Session {
     /// The Swipe tab opens only on decks dealt from the answers as they are.
     fn can_swipe(&self) -> bool {
         !self.state.decks.is_empty() && !self.answers_changed()
+    }
+
+    /// The steps that start open: Start here's, so the first group says
+    /// the most (T28, GP-Q40 A). The rest open on More.
+    fn opens_first(&self) -> Vec<String> {
+        let first = self
+            .data
+            .intake
+            .when
+            .first()
+            .map(|w| w.id.clone())
+            .unwrap_or_default();
+        self.path()
+            .into_iter()
+            .filter(|p| p.step.when == first)
+            .map(|p| p.step.id)
+            .collect()
+    }
+
+    /// Whether a step's More is open. `more` holds the steps flipped from
+    /// how they start.
+    fn is_open(&self, id: &str, first: &[String]) -> bool {
+        first.iter().any(|f| f == id) != self.state.more.iter().any(|m| m == id)
+    }
+
+    /// Every step open, or every step closed (the chat's "more detail" and
+    /// "simpler", and paper).
+    fn open_all(&mut self, open: bool) {
+        let first = self.opens_first();
+        self.state.more = self
+            .path()
+            .into_iter()
+            .map(|p| p.step.id)
+            .filter(|id| first.contains(id) != open)
+            .collect();
     }
 
     fn known(&self, choices: &[Choice], value: &str) -> Result<(), String> {
@@ -1051,10 +1125,10 @@ impl Session {
         let q = question.to_lowercase();
         let asks = |key: &str| self.data.phrases(key).iter().any(|p| q.contains(p.as_str()));
         let reply = if asks("chat.more_asks") {
-            self.state.more = self.path().iter().map(|p| p.step.id.clone()).collect();
+            self.open_all(true);
             "chat.more_detail"
         } else if asks("chat.simpler_asks") {
-            self.state.more.clear();
+            self.open_all(false);
             "chat.simpler"
         } else {
             return false;
@@ -1497,6 +1571,38 @@ impl Session {
                 t.experience == id
             }),
         ]);
+        // The seventh question (T27, GP-Q40 A): one optional pick for each
+        // goal chosen, in the goals' order.
+        let groups: Vec<&PrefGroup> = d
+            .intake
+            .goals
+            .iter()
+            .filter(|g| t.goals.contains(&g.id))
+            .filter_map(|g| d.intake.prefs.iter().find(|p| p.goal == g.id))
+            .collect();
+        if !groups.is_empty() {
+            fields.push(Field {
+                id: "prefs".into(),
+                kind: "heading".into(),
+                label: d.s("intake.prefs.label", &[]),
+                hint: d.s("intake.prefs.hint", &[]),
+                value: String::new(),
+                error: String::new(),
+                action: String::new(),
+                inputmode: String::new(),
+                options: vec![],
+                button: None,
+                note: String::new(),
+            });
+        }
+        for g in groups {
+            let mut f = choice(&format!("pref-{}", g.goal), "choice", &g.choices, &|id| {
+                t.prefs.iter().any(|p| p == id)
+            });
+            f.label = g.label.clone();
+            f.action = "intake.pref".into();
+            fields.push(f);
+        }
         let mut lines = Vec::new();
         if self.answers_changed() {
             lines.push(d.s("intake.changed", &[]));
@@ -1526,7 +1632,7 @@ impl Session {
     /// (GP-Q35 A). On the plan: icon, headline, one line, source and Done,
     /// and More, which opens the full text with View the source and its
     /// clip (GP-Q33 A).
-    fn step_item(&self, s: &Step, done: bool, number: usize, on_card: bool) -> Item {
+    fn step_item(&self, s: &Step, done: bool, number: usize, on_card: bool, open: bool) -> Item {
         let d = &self.data;
         let helper = match &self.state.answers {
             Some(a) if pathways::shows_helper(s, a) => {
@@ -1547,9 +1653,8 @@ impl Session {
         if on_card {
             return it;
         }
-        let open = self.state.more.contains(&s.id);
         it.text = s.line.clone();
-        it.cite = if self.state.more.contains(&s.id) {
+        it.cite = if open {
             d.cite_line(&s.cite)
         } else {
             d.cite_short(&s.cite)
@@ -1630,7 +1735,7 @@ impl Session {
         let items = steps
             .into_iter()
             .enumerate()
-            .map(|(k, s)| self.step_item(s, false, k + 1, true))
+            .map(|(k, s)| self.step_item(s, false, k + 1, true, false))
             .collect();
         let tabs = st
             .decks
@@ -1694,6 +1799,75 @@ impl Session {
         }]
     }
 
+    /// Start here's line: how many steps, and from which pathways (T28).
+    fn first_summary(&self, group: &[&PathStep]) -> String {
+        let d = &self.data;
+        let mut from: Vec<String> = Vec::new();
+        for p in group {
+            let t = self.pathway_title(p);
+            if !from.contains(&t) {
+                from.push(t);
+            }
+        }
+        let and = d.s("path.and", &[]);
+        let names = match from.len() {
+            0 => String::new(),
+            1 => from[0].clone(),
+            n => format!("{} {and} {}", from[..n - 1].join(", "), from[n - 1]),
+        };
+        if group.len() == 1 {
+            d.s("path.first_one", &[("pathways", names)])
+        } else {
+            d.s(
+                "path.first_many",
+                &[("count", group.len().to_string()), ("pathways", names)],
+            )
+        }
+    }
+
+    /// The plan at a glance (T29, GP-Q40 A): one bar per when group, its
+    /// length the group's share of the longest, filled by the steps done.
+    fn chart(&self, path: &[PathStep]) -> Option<Item> {
+        let d = &self.data;
+        let groups: Vec<(&Choice, usize, usize)> = d
+            .intake
+            .when
+            .iter()
+            .map(|w| {
+                let steps: Vec<&PathStep> = path.iter().filter(|p| p.step.when == w.id).collect();
+                let done = steps
+                    .iter()
+                    .filter(|p| self.state.done.contains(&p.step.id))
+                    .count();
+                (w, steps.len(), done)
+            })
+            .filter(|(_, n, _)| *n > 0)
+            .collect();
+        let longest = groups.iter().map(|(_, n, _)| *n).max()?;
+        let pct = |part: usize, whole: usize| -> u32 {
+            (part * 100 + whole / 2).checked_div(whole).unwrap_or(0) as u32
+        };
+        let bars = groups
+            .iter()
+            .map(|(w, n, done)| Bar {
+                label: w.label.clone(),
+                text: d.s(
+                    "path.chart_done",
+                    &[("done", done.to_string()), ("count", n.to_string())],
+                ),
+                width: pct(*n, longest),
+                filled: pct(*done, *n),
+            })
+            .collect();
+        Some(Item {
+            id: "chart".into(),
+            kind: "chart".into(),
+            heading: d.s("path.chart", &[]),
+            bars,
+            ..Item::default()
+        })
+    }
+
     fn path_panels(&self) -> Vec<Panel> {
         let d = &self.data;
         let st = &self.state;
@@ -1722,8 +1896,12 @@ impl Session {
         }
         // Steps grouped by when they come.
         let mut items = Vec::new();
+        let first = self.opens_first();
+        if let Some(chart) = self.chart(&path) {
+            items.push(chart);
+        }
         let mut number = 0;
-        for w in &d.intake.when {
+        for (k, w) in d.intake.when.iter().enumerate() {
             let group: Vec<&PathStep> = path.iter().filter(|p| p.step.when == w.id).collect();
             if group.is_empty() {
                 continue;
@@ -1732,6 +1910,12 @@ impl Session {
                 id: format!("when-{}", w.id),
                 kind: "group".into(),
                 heading: w.label.clone(),
+                // Start here says what it holds (T28, GP-Q40 A).
+                text: if k == 0 {
+                    self.first_summary(&group)
+                } else {
+                    String::new()
+                },
                 icon: d.icon(&w.icon),
                 ..Item::default()
             });
@@ -1750,7 +1934,8 @@ impl Session {
                     last = Some(from);
                 }
                 number += 1;
-                items.push(self.step_item(&p.step, st.done.contains(&p.step.id), number, false));
+                let open = self.is_open(&p.step.id, &first);
+                items.push(self.step_item(&p.step, st.done.contains(&p.step.id), number, false, open));
             }
         }
         actions.extend([

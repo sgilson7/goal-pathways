@@ -199,7 +199,10 @@ fn the_mockups_user_gets_the_decks_worked_by_hand() {
         vec![
             (
                 "investing".to_string(),
-                vec!["inv-learn", "inv-start", "inv-roth", "inv-spread"]
+                // inv-risk (round 4) fits someone new to investing, so it
+                // comes before inv-spread, which is for some or lots of
+                // experience, and the deck's four end at inv-roth.
+                vec!["inv-learn", "inv-start", "inv-risk", "inv-roth"]
             ),
             ("education".to_string(), vec!["edu-529"]),
             ("money".to_string(), vec!["mon-emergency"]),
@@ -575,8 +578,9 @@ fn every_clip_the_core_names_has_been_rendered() {
     // a render (its manifest is beside them).
     let clips: Value = serde_json::from_str(&read("data/clips.json")).unwrap();
     let ids = clips_the_core_names();
-    // 19 cards, 22 topics, 4 decks, 5 explainers, kept, skipped, the path, the source.
-    assert_eq!(ids.len(), 19 + 22 + 4 + 5 + 4);
+    // 24 cards (5 from round 4), 22 topics, 4 decks, 5 explainers, kept,
+    // skipped, the path, the source.
+    assert_eq!(ids.len(), 24 + 22 + 4 + 5 + 4);
     for id in &ids {
         let c = clips["clips"]
             .as_array()
@@ -647,12 +651,19 @@ fn an_explainer_plays_beside_its_step_on_the_path_and_not_on_the_card() {
     ok(&a.act("deck.keep", ""));
     let ui = ok(&a.act("screen.show", "path"));
     let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
+    // inv-what-index is under Start here, which opens with its full text
+    // (T28), so its clip shows; closing its More puts the clip away.
     let index = items.iter().find(|i| i["id"] == "inv-what-index").unwrap();
-    assert!(index.get("clip").is_none(), "the clip waits for More (GP-Q33 A)");
+    assert_eq!(index["clip"]["file"], "media/explain-index/light/step-01.mp4");
     let ui = ok(&a.act("step.more", "inv-what-index"));
     let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
     let index = items.iter().find(|i| i["id"] == "inv-what-index").unwrap();
-    assert_eq!(index["clip"]["file"], "media/explain-index/light/step-01.mp4");
+    assert!(
+        index.get("clip").is_none(),
+        "the clip goes with the full text (GP-Q33 A)"
+    );
+    let ui = ok(&a.act("step.more", "inv-what-index"));
+    let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
     let etf = items.iter().find(|i| i["id"] == "inv-what-etf").unwrap();
     assert!(etf.get("clip").is_none());
     let ui = ok(&a.act("screen.show", "about"));
@@ -1020,32 +1031,36 @@ fn a_card_shows_headlines_and_the_plan_opens_full_text_on_more() {
         .filter(|i| i["kind"] == "step")
         .cloned()
         .collect();
+    // A step under Start here opens with its full text (T28, GP-Q40 A).
     let index = steps.iter().find(|i| i["id"] == "inv-what-index").unwrap();
     assert_eq!(index["heading"], "What's an index fund?");
     assert_eq!(
         index["text"],
         "It follows a market index, so your investment moves with it."
     );
-    assert!(index.get("more").is_none());
-    let names: Vec<&str> = index["actions"]
+    assert!(index["more"]
+        .as_str()
+        .unwrap()
+        .starts_with("An index fund aims to match a market index."));
+    // A step under Up next shows its headline and line until More.
+    let fees = steps.iter().find(|i| i["id"] == "inv-fees-check").unwrap();
+    assert!(fees.get("more").is_none());
+    let names: Vec<&str> = fees["actions"]
         .as_array()
         .unwrap()
         .iter()
         .map(|x| x["name"].as_str().unwrap())
         .collect();
     assert_eq!(names, ["plan.done", "step.more"]);
-    let ui = ok(&a.act("step.more", "inv-what-index"));
+    let ui = ok(&a.act("step.more", "inv-fees-check"));
     let index = panel_named(&ui, "path")["items"]
         .as_array()
         .unwrap()
         .iter()
-        .find(|i| i["id"] == "inv-what-index")
+        .find(|i| i["id"] == "inv-fees-check")
         .unwrap()
         .clone();
-    assert!(index["more"]
-        .as_str()
-        .unwrap()
-        .starts_with("An index fund aims to match a market index."));
+    assert!(!index["more"].as_str().unwrap().is_empty());
     let names: Vec<&str> = index["actions"]
         .as_array()
         .unwrap()
@@ -1382,4 +1397,330 @@ fn each_card_says_which_of_your_goals_it_fits() {
         ui = ok(&a.act("deck.skip", ""));
     }
     assert!(seen >= 4, "only {seen} cards");
+}
+
+fn field_ids(ui: &Value) -> Vec<String> {
+    panel_named(ui, "intake")["fields"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| f["id"].as_str().unwrap().to_string())
+        .collect()
+}
+
+fn pressed(ui: &Value, field: &str) -> Vec<String> {
+    panel_named(ui, "intake")["fields"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|f| f["id"] == field)
+        .map(|f| {
+            f["options"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|o| o["on"] == true)
+                .map(|o| o["value"].as_str().unwrap().to_string())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+#[test]
+fn the_seventh_question_asks_one_optional_pick_per_goal() {
+    // T27, GP-Q40 A.
+    let mut a = app();
+    let ui = ok(&a.ui());
+    assert!(
+        !field_ids(&ui).iter().any(|f| f.starts_with("pref")),
+        "no goals, no seventh question"
+    );
+    a.act("intake.goals", "business");
+    let ui = ok(&a.act("intake.goals", "investing"));
+    let ids = field_ids(&ui);
+    let at = ids.iter().position(|f| f == "prefs").expect("its heading");
+    // in the goals' order, after the six questions
+    assert_eq!(&ids[at..], ["prefs", "pref-investing", "pref-business"]);
+    assert!(ids.iter().position(|f| f == "experience").unwrap() < at);
+    let ui = ok(&a.act("intake.pref", "investing-risk"));
+    assert_eq!(pressed(&ui, "pref-investing"), ["investing-risk"]);
+    let ui = ok(&a.act("intake.pref", "investing-learn"));
+    assert_eq!(
+        pressed(&ui, "pref-investing"),
+        ["investing-learn"],
+        "one pick per goal"
+    );
+    let ui = ok(&a.act("intake.pref", "business-buyers"));
+    assert_eq!(pressed(&ui, "pref-business"), ["business-buyers"]);
+    assert_eq!(
+        pressed(&ui, "pref-investing"),
+        ["investing-learn"],
+        "a pick in one goal leaves the other"
+    );
+    let ui = ok(&a.act("intake.pref", "investing-learn"));
+    assert!(
+        pressed(&ui, "pref-investing").is_empty(),
+        "picking it again clears it"
+    );
+    assert!(a.act("intake.pref", "nope").contains("error"));
+    // Skipping it still deals; a goal unticked takes its pick with it.
+    a.act("intake.pref", "investing-account");
+    a.act("intake.goals", "investing");
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+    ] {
+        a.act(n, v);
+    }
+    let ui = ok(&a.act("intake.done", ""));
+    assert_eq!(ui["screen"], "deck");
+    let s = {
+        let mut s = session();
+        for (n, v) in [
+            ("intake.age", "16"),
+            ("intake.money", "500"),
+            ("intake.zip", "27601"),
+            ("intake.goals", "business"),
+            ("intake.goals", "investing"),
+            ("intake.pref", "investing-account"),
+            ("intake.goals", "investing"),
+            ("intake.time_frame", "few"),
+            ("intake.experience", "new"),
+            ("intake.done", ""),
+        ] {
+            s.act(n, v).unwrap();
+        }
+        s
+    };
+    assert!(
+        s.state.answers.as_ref().unwrap().prefs.is_empty(),
+        "the unticked goal's pick is gone"
+    );
+}
+
+#[test]
+fn a_pick_puts_its_pathways_first_and_changes_the_deal() {
+    // T27: a deck shows four at most, so a pick changes which cards come.
+    let deal = |pick: &str| -> Vec<(String, Vec<String>)> {
+        let mut s = session();
+        for (n, v) in [
+            ("intake.age", "16"),
+            ("intake.money", "500"),
+            ("intake.zip", "27601"),
+            ("intake.goals", "investing"),
+            ("intake.goals", "job"),
+            ("intake.time_frame", "few"),
+            ("intake.experience", "new"),
+        ] {
+            s.act(n, v).unwrap();
+        }
+        if !pick.is_empty() {
+            s.act("intake.pref", pick).unwrap();
+        }
+        s.act("intake.done", "").unwrap();
+        let p = &s.data.pathways.pathways;
+        s.state
+            .decks
+            .iter()
+            .map(|d| {
+                (
+                    d.id.clone(),
+                    d.pathways.iter().map(|&k| p[k].id.clone()).collect(),
+                )
+            })
+            .collect()
+    };
+    let none = deal("");
+    let jobs = |d: &[(String, Vec<String>)]| d.iter().find(|x| x.0 == "jobs").unwrap().1.clone();
+    let invs = |d: &[(String, Vec<String>)]| d.iter().find(|x| x.0 == "investing").unwrap().1.clone();
+    assert!(
+        !jobs(&none).contains(&"job-resume".to_string()),
+        "without the pick the resume card isn't dealt"
+    );
+    let resume = deal("job-resume");
+    assert_eq!(jobs(&resume)[0], "job-resume", "with it, it's first");
+    assert_eq!(jobs(&resume).len(), 4);
+    let account = deal("investing-account");
+    assert_eq!(invs(&account)[0], "inv-start");
+    let spread = deal("investing-risk");
+    assert_eq!(
+        &invs(&spread)[..2],
+        ["inv-risk", "inv-spread"],
+        "both risk pathways first; for someone new, the one for new investors leads"
+    );
+}
+
+#[test]
+fn every_pick_names_a_pathway_for_its_goal() {
+    // The data: each pick puts at least one pathway of its goal first, and
+    // each pathway's picks are real picks for one of its goals.
+    let intake: Value = serde_json::from_str(&read("data/intake.json")).unwrap();
+    let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
+    let groups = intake["prefs"].as_array().unwrap();
+    let goals: Vec<&str> = intake["goals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|g| g["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(groups.len(), goals.len(), "one follow-up for each goal");
+    for g in groups {
+        let goal = g["goal"].as_str().unwrap();
+        for c in g["choices"].as_array().unwrap() {
+            let id = c["id"].as_str().unwrap();
+            assert!(
+                p.pathways
+                    .iter()
+                    .any(|x| x.prefs.iter().any(|q| q == id) && x.goals.iter().any(|q| q == goal)),
+                "{id} names no {goal} pathway"
+            );
+        }
+    }
+    for x in &p.pathways {
+        for q in &x.prefs {
+            let g = groups
+                .iter()
+                .find(|g| {
+                    g["choices"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .any(|c| c["id"] == q.as_str())
+                })
+                .unwrap_or_else(|| panic!("{}: no pick {q}", x.id));
+            assert!(
+                x.goals.iter().any(|y| y == g["goal"].as_str().unwrap()),
+                "{}: {q} is for another goal",
+                x.id
+            );
+        }
+    }
+}
+
+#[test]
+fn start_here_opens_and_says_what_it_holds() {
+    // T28, GP-Q40 A. The mockup user keeps the first two investing cards.
+    let s = strings();
+    let mut a = app();
+    mockup_user(&mut a);
+    a.act("deck.keep", "");
+    a.act("deck.keep", "");
+    let ui = ok(&a.act("screen.show", "path"));
+    let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
+    let first_at = items.iter().position(|i| i["id"] == "when-first").unwrap();
+    let next_at = items
+        .iter()
+        .position(|i| i["kind"] == "group" && i["id"] != "when-first")
+        .unwrap();
+    let first: Vec<&Value> = items[first_at..next_at]
+        .iter()
+        .filter(|i| i["kind"] == "step")
+        .collect();
+    let titles: Vec<&str> = items[first_at..next_at]
+        .iter()
+        .filter(|i| i["kind"] == "pathway")
+        .map(|i| i["heading"].as_str().unwrap())
+        .collect();
+    assert!(first.len() > 1 && titles.len() == 2);
+    let want = s["path.first_many"]
+        .as_str()
+        .unwrap()
+        .replace("{count}", &first.len().to_string())
+        .replace(
+            "{pathways}",
+            &format!("{} {} {}", titles[0], s["path.and"].as_str().unwrap(), titles[1]),
+        );
+    assert_eq!(items[first_at]["text"], want.as_str());
+    assert!(first.iter().all(|i| i.get("more").is_some()), "Start here opens");
+    assert!(
+        items[next_at..]
+            .iter()
+            .filter(|i| i["kind"] == "step")
+            .all(|i| i.get("more").is_none()),
+        "the rest wait for More"
+    );
+    // the chat's simpler closes every step, more detail opens every step
+    let ui = ok(&a.act("chat.ask", s["chat.simpler_asks"][0].as_str().unwrap()));
+    assert!(panel_named(&ui, "path")["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|i| i.get("more").is_none()));
+    let ui = ok(&a.act("chat.ask", s["chat.more_asks"][0].as_str().unwrap()));
+    assert!(panel_named(&ui, "path")["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|i| i["kind"] == "step")
+        .all(|i| i.get("more").is_some()));
+}
+
+#[test]
+fn the_chart_counts_each_groups_steps_and_what_is_done() {
+    // T29, GP-Q40 A: every number on the chart comes from the core.
+    let s = strings();
+    let mut a = app();
+    mockup_user(&mut a);
+    for _ in 0..3 {
+        a.act("deck.keep", "");
+    }
+    let ui = ok(&a.act("screen.show", "path"));
+    let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
+    assert_eq!(items[0]["kind"], "chart", "the chart comes first");
+    let count = |group: &str| -> usize {
+        let at = items
+            .iter()
+            .position(|i| i["id"] == format!("when-{group}"))
+            .unwrap();
+        items[at + 1..]
+            .iter()
+            .take_while(|i| i["kind"] != "group")
+            .filter(|i| i["kind"] == "step")
+            .count()
+    };
+    let bars = items[0]["bars"].as_array().unwrap();
+    let intake: Value = serde_json::from_str(&read("data/intake.json")).unwrap();
+    let whens: Vec<(&str, &str)> = intake["when"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|w| (w["id"].as_str().unwrap(), w["label"].as_str().unwrap()))
+        .collect();
+    let counts: Vec<usize> = whens.iter().map(|(id, _)| count(id)).collect();
+    let longest = *counts.iter().max().unwrap();
+    for (bar, ((_, label), n)) in bars.iter().zip(whens.iter().zip(counts.iter())) {
+        assert_eq!(bar["label"], *label);
+        let text = s["path.chart_done"]
+            .as_str()
+            .unwrap()
+            .replace("{done}", "0")
+            .replace("{count}", &n.to_string());
+        assert_eq!(bar["text"], text.as_str());
+        assert_eq!(
+            bar["width"].as_u64().unwrap(),
+            ((n * 100 + longest / 2) / longest) as u64
+        );
+        assert_eq!(bar["filled"], 0);
+    }
+    // Ticking a Start here step done fills its bar.
+    let first_step = items.iter().find(|i| i["kind"] == "step").unwrap()["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let ui = ok(&a.act("plan.done", &first_step));
+    let bar = &panel_named(&ui, "path")["items"][0]["bars"][0];
+    let n = counts[0];
+    assert_eq!(bar["filled"].as_u64().unwrap(), ((100 + n / 2) / n) as u64);
+    assert_eq!(
+        bar["text"],
+        s["path.chart_done"]
+            .as_str()
+            .unwrap()
+            .replace("{done}", "1")
+            .replace("{count}", &n.to_string())
+            .as_str()
+    );
 }

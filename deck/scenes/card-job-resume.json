@@ -1,0 +1,20 @@
+{
+ "id": "card-job-resume",
+ "title": "Next card. Write your first resume.",
+ "summary": "Next card. Write your first resume.",
+ "source": "data/clips.json clip card-job-resume, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Write your first resume",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "Next card. Write your first resume.",
+   "move_ms": 1400,
+   "hold_ms": 2050
+  }
+ ]
+}

@@ -24,6 +24,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STRINGS = json.loads((ROOT / "data" / "strings.json").read_text())
 LOOK = json.loads((ROOT / "data" / "look.json").read_text())
+PATHWAYS = json.loads((ROOT / "data" / "pathways.json").read_text())["pathways"]
 FIRST = "Get to know investing"
 SECOND = "Your first investing account"
 
@@ -221,12 +222,32 @@ def run(page, check, engine):
     check(page.get_by_text(STRINGS["path.lose"]).count() >= 1, "the path says any investment can lose value")
     # A step shows its picture, headline and line; More opens the full text
     # (P18, GP-Q33 A), and Done is a round tick that says whether it's pressed.
-    step = page.locator("#path .item.step").first
-    check(step.locator(".pic svg").count() == 1 and step.locator(".more-text").count() == 0,
+    # Start here opens with its full text and says what it holds (T28); a
+    # step under a later group shows its picture and short words until More.
+    first = page.locator("#path .item.step").first
+    check(first.locator(".more-text").count() == 1, "a step under Start here opens with its full text")
+    check(page.locator("#when-first .item-text").count() == 1, "Start here says how many steps and from where")
+    later = page.locator("#path .item.group:not(#when-first) ~ .item.step").first
+    check(later.locator(".pic svg").count() == 1 and later.locator(".more-text").count() == 0,
           "a closed step shows its picture and short words, not the full text")
-    step.locator("button[data-action='step.more']").click()
-    check(step.locator(".more-text").count() == 1 and step.locator("button[data-action='source.open']").count() == 1,
+    later.locator("button[data-action='step.more']").click()
+    check(later.locator(".more-text").count() == 1 and later.locator("button[data-action='source.open']").count() == 1,
           "More opens the step's full text and its source")
+    # The plan at a glance (T29): a bar for each group, its width from the core.
+    bars = page.locator("#chart .bar-row")
+    check(bars.count() == page.locator("#path .item.group").count(), "the chart has a bar for each group")
+    # Each bar's share of its track is its group's steps over the longest
+    # group's, counted here from the steps drawn (rounded to whole percent).
+    shares = page.evaluate("""() => [...document.querySelectorAll('#chart .bar')].map(b =>
+        b.getBoundingClientRect().width / b.parentElement.getBoundingClientRect().width)""")
+    counts = page.evaluate("""() => [...document.querySelectorAll('#path .item.group')].map(g => {
+        let n = 0, e = g.nextElementSibling;
+        while (e && !e.classList.contains('group')) { if (e.classList.contains('step')) n++; e = e.nextElementSibling; }
+        return n; })""")
+    want = [round(n * 100 / max(counts)) / 100 for n in counts] if counts else []
+    check(len(shares) == len(want) and all(abs(s - w) < 0.03 or (w < 0.1 and s < 0.15) for s, w in zip(shares, want)),
+          f"each bar's length is its group's share of the steps {shares} {want}")
+    step = first
     step.locator("button[data-action='plan.done']").click()
     check(step.locator("button[data-action='plan.done']").get_attribute("aria-pressed") == "true",
           "the round tick says the step is done")
@@ -327,3 +348,26 @@ def run(page, check, engine):
           f"dealt again without the ZIP code, the decks fit the new goals {tabs}")
     want = STRINGS["deck.for"].split("{goals}")[0]
     check(page.locator("#card .line", has_text=want).count() == 1, "the card says which goals it fits")
+
+    # T27: the seventh question. One optional pick per goal; a pick deals
+    # its pathway first.
+    fresh(page)
+    page.fill("#input-age", "16")
+    page.fill("#input-money", "500")
+    page.fill("#input-zip", "27601")
+    check(page.locator("#field-prefs").count() == 0, "no goal picked, no seventh question")
+    page.click("#option-goals-job")
+    check(page.get_by_text(STRINGS["intake.prefs.label"]).count() == 1, "picking a goal asks the seventh question")
+    check(page.get_by_text(STRINGS["intake.prefs.hint"]).count() == 1, "the seventh question says it can be skipped")
+    page.click("#option-pref-job-job-resume")
+    check(page.get_attribute("#option-pref-job-job-resume", "aria-pressed") == "true", "a pick shows as pressed")
+    page.click("#option-pref-job-job-find")
+    check(page.get_attribute("#option-pref-job-job-resume", "aria-pressed") == "false"
+          and page.get_attribute("#option-pref-job-job-find", "aria-pressed") == "true", "a second pick replaces the first")
+    page.click("#option-pref-job-job-resume")
+    page.click("#option-time_frame-few")
+    page.click("#option-experience-new")
+    page.click("button[data-action='intake.done']")
+    page.wait_for_selector("body[data-screen='deck']")
+    resume = next(p for p in PATHWAYS if p["id"] == "job-resume")["title"]
+    check(card_heading(page) == resume, f"the pick's pathway is dealt first ({card_heading(page)!r})")

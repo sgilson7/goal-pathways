@@ -23,6 +23,9 @@ pub struct Typed {
     pub goals: Vec<String>,
     pub time_frame: String,
     pub experience: String,
+    /// The seventh question's picks, at most one per goal (T27).
+    #[serde(default)]
+    pub prefs: Vec<String>,
 }
 
 /// The answers once read. No zip code: only the state it gave.
@@ -34,6 +37,9 @@ pub struct Answers {
     pub goals: Vec<String>,
     pub time_frame: String,
     pub experience: String,
+    /// The seventh question's picks for the goals chosen (T27).
+    #[serde(default)]
+    pub prefs: Vec<String>,
 }
 
 /// Why an answer can't be read: a key into strings.json and the values the
@@ -188,9 +194,18 @@ pub fn read(
             age,
             cents,
             state,
-            goals,
+            goals: goals.clone(),
             time_frame: typed.time_frame.clone(),
             experience: typed.experience.clone(),
+            // A pick only counts for a goal that's still chosen.
+            prefs: data
+                .prefs
+                .iter()
+                .filter(|g| goals.contains(&g.goal))
+                .flat_map(|g| g.choices.iter())
+                .filter(|c| typed.prefs.contains(&c.id))
+                .map(|c| c.id.clone())
+                .collect(),
         }),
         _ => Err(problems),
     }

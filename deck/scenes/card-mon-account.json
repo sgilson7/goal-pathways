@@ -1,0 +1,20 @@
+{
+ "id": "card-mon-account",
+ "title": "Next card. Pick an account that fits.",
+ "summary": "Next card. Pick an account that fits.",
+ "source": "data/clips.json clip card-mon-account, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Pick an account that fits",
+  "deck": "Managing money"
+ },
+ "steps": [
+  {
+   "t": "Next card. Pick an account that fits.",
+   "move_ms": 1400,
+   "hold_ms": 2110
+  }
+ ]
+}

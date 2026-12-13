@@ -693,5 +693,92 @@
    "-c",
    "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium .venv/bin/python tests/browser/check.py"
   ]
+ },
+ {
+  "name": "T27: a second pick in a goal replaces the first",
+  "file": "crates/core/src/api.rs",
+  "find": ".retain(|p| !group.choices.iter().any(|c| &c.id == p));",
+  "replace": ".retain(|_| true);",
+  "test": "the_seventh_question_asks_one_optional_pick_per_goal"
+ },
+ {
+  "name": "T27: picking a pick again clears it",
+  "file": "crates/core/src/api.rs",
+  "find": "                if !had {\n",
+  "replace": "                if true || !had {\n",
+  "test": "the_seventh_question_asks_one_optional_pick_per_goal"
+ },
+ {
+  "name": "T27: an unticked goal's pick doesn't count",
+  "file": "crates/core/src/intake.rs",
+  "find": ".filter(|g| goals.contains(&g.goal))",
+  "replace": ".filter(|_| true)",
+  "test": "the_seventh_question_asks_one_optional_pick_per_goal"
+ },
+ {
+  "name": "T27: a pick puts its pathways first in the deck",
+  "file": "crates/core/src/pathways.rs",
+  "find": "fitting.sort_by_key(|&k| (!picked(k), ",
+  "replace": "fitting.sort_by_key(|&k| (!picked(k) && false, ",
+  "test": "a_pick_puts_its_pathways_first_and_changes_the_deal"
+ },
+ {
+  "name": "T28: Start here opens with its full text",
+  "file": "crates/core/src/api.rs",
+  "find": "first.iter().any(|f| f == id) != self.state.more",
+  "replace": "false != self.state.more",
+  "test": "start_here_opens_and_says_what_it_holds"
+ },
+ {
+  "name": "T28: Start here says how many steps and from where",
+  "file": "crates/core/src/api.rs",
+  "find": "text: if k == 0 {",
+  "replace": "text: if k == 99 {",
+  "test": "start_here_opens_and_says_what_it_holds"
+ },
+ {
+  "name": "T28: the chat's simpler closes Start here too",
+  "file": "crates/core/src/api.rs",
+  "find": "            self.open_all(false);\n",
+  "replace": "            self.state.more.clear();\n",
+  "test": "start_here_opens_and_says_what_it_holds"
+ },
+ {
+  "name": "T29: the plan's chart comes first",
+  "file": "crates/core/src/api.rs",
+  "find": "        if let Some(chart) = self.chart(&path) {\n            items.push(chart);\n        }\n",
+  "replace": "",
+  "test": "the_chart_counts_each_groups_steps_and_what_is_done"
+ },
+ {
+  "name": "T29: a done step fills its bar",
+  "file": "crates/core/src/api.rs",
+  "find": "filled: pct(*done, *n),",
+  "replace": "filled: 0,",
+  "test": "the_chart_counts_each_groups_steps_and_what_is_done"
+ },
+ {
+  "name": "T29 page: a bar's length comes from the core",
+  "file": "web/app.js",
+  "find": "      bar.style.width = b.width + \"%\";\n",
+  "replace": "",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && .venv/bin/python tests/browser/check.py"
+  ],
+  "test": "browser: each bar's length is its group's share of the steps"
+ },
+ {
+  "name": "T27 page: the seventh question's heading shows its hint",
+  "file": "web/app.js",
+  "find": "    if (f.hint) box.append(make(\"p\", f.hint, \"hint\"));\n    return box;",
+  "replace": "    return box;",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && .venv/bin/python tests/browser/check.py"
+  ],
+  "test": "browser: the seventh question says it can be skipped"
  }
 ]

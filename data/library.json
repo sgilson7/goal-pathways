@@ -1,6 +1,6 @@
 {
   "_about": "The library (P3, GP-4, GP-5). Every source the app quotes: where it is, who published it, when it was read and under what licence, the quote that shows what it says, and who it fits. `checked` is the day the whole library was last checked; a source read more than 365 days before it fails a core test (GP-Q15). `draft` stays true until Sam or the team reads the entry (GP-Q17). `cut` and `drop` say which part of the page is the saved copy (tools/library/cut.py).",
-  "checked": "2026-12-11",
+  "checked": "2026-12-13",
   "sources": [
     {
       "id": "inv-compound",
@@ -906,6 +906,390 @@
       ],
       "state": "NC",
       "draft": true
+    },
+    {
+      "id": "inv-meaning",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/understand-what-it-means-invest",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Understand What It Means to Invest",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "When investing, you have a greater chance of losing your money than when you save.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-tolerance",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/gauge-your-risk-tolerance",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Gauge Your Risk Tolerance",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "On the other hand, if you are saving for a short-term goal, five years or less, you don’t want to choose risky investments, because when it’s time to sell, you may have to take a loss.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-options",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/learn-about-investment-options",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Learn About Investment Options",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Stocks, bonds, mutual funds and ETFs are the most common asset categories.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "job-resume",
+      "kind": "federal",
+      "url": "https://home.treasury.gov/about/careers-at-treasury/how-to-apply/resume-tips",
+      "publisher": "U.S. Department of the Treasury",
+      "title": "Tips for Building an Effective Resume",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Before you write your resume, read the job announcement closely.",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Tips for Building an Effective Resume",
+          "Find Careers at Treasury"
+        ]
+      ]
+    },
+    {
+      "id": "job-ncworks",
+      "kind": "state",
+      "url": "https://www.commerce.nc.gov/jobs-training/resources-job-seekers/ncworks-career-centers",
+      "publisher": "North Carolina Department of Commerce",
+      "title": "NCWorks Career Centers",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1); Sam confirms (R1.9)",
+      "quote": "Résumé and cover letter preparation",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true,
+      "cut": [
+        [
+          "Looking for a job in North Carolina?",
+          "Related Content"
+        ]
+      ]
+    },
+    {
+      "id": "bus-marketing",
+      "kind": "federal",
+      "url": "https://www.sba.gov/business-guide/manage-your-business/marketing-sales",
+      "publisher": "U.S. Small Business Administration",
+      "title": "Marketing and sales",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Make a marketing plan to persuade consumers to buy your products or services, then decide how you’ll accept payment when it’s time to make a sale.",
+      "goals": [
+        "business"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Make a marketing plan to persuade",
+          "SI for small businesses"
+        ]
+      ]
+    },
+    {
+      "id": "mon-young",
+      "kind": "federal",
+      "url": "https://www.fdic.gov/resources/consumers/consumer-news/2023-04.html",
+      "publisher": "Federal Deposit Insurance Corporation",
+      "title": "This is a great time to open your first bank account, too",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Overdraft fees may be especially challenging to manage, as they can add up quickly.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "This is a great time to open",
+          "For more information on teens and money"
+        ]
+      ]
+    },
+    {
+      "id": "mon-cu",
+      "kind": "federal",
+      "url": "https://mycreditunion.gov/about-credit-unions/credit-union-different-than-a-bank",
+      "publisher": "National Credit Union Administration (MyCreditUnion.gov)",
+      "title": "What is a Credit Union?",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Credit unions are owned and controlled by their members.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "A credit union is a not-for-profit",
+          "What is a Credit Union? Infographic"
+        ]
+      ]
+    },
+    {
+      "id": "mon-ncua",
+      "kind": "federal",
+      "url": "https://mycreditunion.gov/share-insurance",
+      "publisher": "National Credit Union Administration (MyCreditUnion.gov)",
+      "title": "What is Share Insurance?",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "NCUSIF coverage is similar to deposit insurance coverage provided by the FDIC.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Share insurance coverage offered through",
+          "Related Content"
+        ]
+      ]
+    },
+    {
+      "id": "edu-grants",
+      "kind": "state",
+      "url": "https://www.cfnc.org/pay-for-college/grants-and-scholarships/",
+      "publisher": "College Foundation of North Carolina",
+      "title": "Grants and Scholarships",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Not stated; a North Carolina program's page, saved for quoting only until Sam says (R1.9)",
+      "quote": "A great first place to look is your college's financial aid office.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "After you've submitted your FAFSA",
+          "CFNC Scholarship Search"
+        ]
+      ]
+    },
+    {
+      "id": "edu-nextnc",
+      "kind": "state",
+      "url": "https://www.nccommunitycolleges.edu/students/paying-for-college/options-for-paying-for-college/scholarships/nc-scholarship",
+      "publisher": "North Carolina Community College System",
+      "title": "Next NC Scholarship",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1); Sam confirms (R1.9)",
+      "quote": "Applying is simple. Just submit the FAFSA form.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true,
+      "cut": [
+        [
+          "Get money for college that you don",
+          "More Details"
+        ]
+      ]
+    },
+    {
+      "id": "edu-promise",
+      "kind": "state",
+      "url": "https://www.northcarolina.edu/impact/affordability-efficiency/",
+      "publisher": "The University of North Carolina System",
+      "title": "Affordability & Efficiency",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1); Sam confirms (R1.9)",
+      "quote": "NC Promise lowers the price of in-state tuition to $500 per semester at four universities: Elizabeth City State University, Fayetteville State University, University of North Carolina Pembroke, and Western Carolina University.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true,
+      "cut": [
+        [
+          "NORTH CAROLINA: THE HIGHER EDUCATION STATE",
+          null
+        ]
+      ]
     }
   ]
 }

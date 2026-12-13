@@ -20,7 +20,7 @@ Rewrite the text after each `]` in a fun, modern style. Change nothing else on t
 
 Write anything for Sam (a fact you doubt, a source line that reads badly, a string you couldn't fit) under the "Notes for Sam" heading at the end.
 
-<!-- verbatim sources: 5bbee781a18f4834 (rewrite.py checks this; leave it) -->
+<!-- verbatim sources: f93a25eef6ecbb5f (rewrite.py checks this; leave it) -->
 
 ## The screens: headings, buttons and messages
 
@@ -32,7 +32,7 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [str.nav.sources label ≤11 characters] Sources
 [str.nav.about label ≤16 characters] About the SI
 [str.nav.criteria label ≤12 characters] Criteria
-[str.intake.heading label ≤23 characters] Six quick questions
+[str.intake.heading label ≤25 characters] Seven quick questions
 [str.intake.intro line ≤51 characters] Your answers stay on this device.
 [str.intake.age.label label ≤20 characters] How old are you?
 [str.intake.age.hint label ≤20 characters] Use whole years.
@@ -62,11 +62,15 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [str.intake.experience.missing line ≤46 characters] Choose your experience level.
 [str.intake.state line ≤116 characters] You're in {state} based on your ZIP code. We kept the state and dropped the ZIP code.
 [str.intake.state.nc line ≤62 characters] You'll see sources for North Carolina too.
+[str.intake.changed line ≤90 characters] You changed your answers, so deal again for cards that fit them.
+[str.intake.prefs.label line ≤52 characters] Anything you want help with first?
+[str.intake.prefs.hint line ≤56 characters] Pick one for each goal, or skip this.
 [str.intake.words.label line ≤46 characters] Your goals, in your own words
 [str.intake.words.hint line ≤103 characters] Optional. Try "save up for a car". It stays on your device and isn't saved.
 [str.intake.words.match label ≤18 characters] Match my goals
 [str.intake.words.matched line ≤68 characters] Looks like {goals}. Uncheck any that don't fit.
 [str.intake.words.none line ≤92 characters] We couldn't match that to the five goals below. Pick any that fit.
+[str.deck.for line ≤46 characters] Fits what you picked: {goals}
 [str.deck.progress line ≤71 characters] Card {at} of {count} · Deck {decks_at} of {decks}
 [str.deck.keep label ≤8 characters] Keep
 [str.deck.skip label ≤8 characters] Skip
@@ -112,6 +116,11 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [str.path.cite_short label ≤22 characters] Source {publisher}
 [str.path.start_over label ≤14 characters] Start over
 [str.path.more label ≤8 characters] More
+[str.path.first_one line ≤66 characters] Do this step first. It comes from {pathways}.
+[str.path.first_many line ≤80 characters] Do these {count} steps first. They come from {pathways}.
+[str.path.and label ≤7 characters] and
+[str.path.chart label ≤25 characters] Your plan at a glance
+[str.path.chart_done label ≤26 characters] {done} of {count} done
 [str.path.less label ≤8 characters] Less
 [str.chat.heading label ≤13 characters] Side chat
 [str.chat.intro line ≤88 characters] Ask about any step, and the SI answers in a source's own words.
@@ -296,6 +305,26 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [step.mon-fdic.headline step headline ≤6 words] How bank insurance works
 [step.mon-fdic.line step line, under the headline ≤15 words] FDIC-insured bank deposits have coverage of at least $250,000. Stocks and crypto aren't covered.
 [step.mon-fdic.text step full text, behind More ≤245 characters] FDIC insurance covers at least $250,000 in checking and savings deposits per depositor, per ownership category, at each insured bank. Stocks, bonds, mutual funds and crypto aren't covered.
+[path.inv-risk.title pathway title, on the card and in its clip ≤40 characters] Know how much risk is OK
+[path.inv-risk.blurb pathway blurb, under the title ≤130 characters] See what you could lose, how your time frame changes the risk, and the main kinds of investment.
+
+> Step inv-lose-principal cites U.S. Securities and Exchange Commission (Investor.gov), "Understand What It Means to Invest" (the source's own words):
+> When investing, you have a greater chance of losing your money than when you save.
+[step.inv-lose-principal.headline step headline ≤6 words] Investing can lose money
+[step.inv-lose-principal.line step line, under the headline ≤15 words] Investments aren't federally insured. You could lose what you put in.
+[step.inv-lose-principal.text step full text, behind More ≤226 characters] When you invest, you have a greater chance of losing money than when you save. Investments aren't federally insured, so you could lose your principal, the amount you put in.
+
+> Step inv-time-risk cites U.S. Securities and Exchange Commission (Investor.gov), "Gauge Your Risk Tolerance" (the source's own words):
+> On the other hand, if you are saving for a short-term goal, five years or less, you don’t want to choose risky investments, because when it’s time to sell, you may have to take a loss.
+[step.inv-time-risk.headline step headline ≤6 words] Your time frame sets the risk
+[step.inv-time-risk.line step line, under the headline ≤15 words] For a goal five years away or less, risky investments can mean a loss.
+[step.inv-time-risk.text step full text, behind More ≤242 characters] The right choice depends on when you'll need the money, your goals, and how much risk you can live with. For a goal five years away or less, risky investments can mean selling at a loss.
+
+> Step inv-kinds cites U.S. Securities and Exchange Commission (Investor.gov), "Learn About Investment Options" (the source's own words):
+> Stocks, bonds, mutual funds and ETFs are the most common asset categories.
+[step.inv-kinds.headline step headline ≤6 words] Know the main kinds
+[step.inv-kinds.line step line, under the headline ≤15 words] Stocks, bonds, mutual funds and ETFs are the most common.
+[step.inv-kinds.text step full text, behind More ≤192 characters] Stocks, bonds, mutual funds and ETFs are the most common kinds of investment. Before you invest in any of them, understand its risks and its fees.
 
 ## Pathways: Education
 
@@ -396,6 +425,26 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [step.mon-budget-what.headline step headline ≤6 words] What's a budget?
 [step.mon-budget-what.line step line, under the headline ≤15 words] It's your plan for spending and saving the money you get.
 [step.mon-budget-what.text step full text, behind More ≤96 characters] A budget lets you plan how you'll spend and save the money coming in.
+[path.edu-aid.title pathway title, on the card and in its clip ≤40 characters] Find aid at the school you want
+[path.edu-aid.blurb pathway blurb, under the title ≤111 characters] Ask the school's aid office, and see what North Carolina's public colleges offer.
+
+> Step edu-aid-office cites College Foundation of North Carolina, "Grants and Scholarships" (the source's own words):
+> A great first place to look is your college's financial aid office.
+[step.edu-aid-office.headline step headline ≤6 words] Ask the school's aid office
+[step.edu-aid-office.line step line, under the headline ≤15 words] It's a great first place to look for that school's scholarships.
+[step.edu-aid-office.text step full text, behind More ≤213 characters] A great first place to look for scholarships is the financial aid office at the college you want. Ask them what they offer, and ask your high school counselor too.
+
+> Step edu-nextnc cites North Carolina Community College System, "Next NC Scholarship" (the source's own words):
+> Applying is simple. Just submit the FAFSA form.
+[step.edu-nextnc.headline step headline ≤6 words] The Next NC Scholarship
+[step.edu-nextnc.line step line, under the headline ≤15 words] From a household making $80,000 or less? The FAFSA is how you apply.
+[step.edu-nextnc.text step full text, behind More ≤291 characters] The Next NC Scholarship helps North Carolinians from households making $80,000 or less. It covers tuition and fees at any community college and gives at least $5,000 at a public university. You apply by filling out the FAFSA.
+
+> Step edu-promise cites The University of North Carolina System, "Affordability & Efficiency" (the source's own words):
+> NC Promise lowers the price of in-state tuition to $500 per semester at four universities: Elizabeth City State University, Fayetteville State University, University of North Carolina Pembroke, and Western Carolina University.
+[step.edu-promise.headline step headline ≤6 words] Look at NC Promise schools
+[step.edu-promise.line step line, under the headline ≤15 words] Four UNC System schools charge in-state students $500 a semester in tuition.
+[step.edu-promise.text step full text, behind More ≤200 characters] NC Promise lowers in-state tuition to $500 a semester at four universities: Elizabeth City State, Fayetteville State, UNC Pembroke and Western Carolina.
 
 ## Pathways: Managing money
 
@@ -450,6 +499,33 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [step.mon-habits.headline step headline ≤6 words] Start with small money habits
 [step.mon-habits.line step line, under the headline ≤15 words] Save some of what you get before you spend it.
 [step.mon-habits.text step full text, behind More ≤147 characters] Money habits start young. Practice small choices now, like setting aside part of what you get before spending.
+[path.mon-account.title pathway title, on the card and in its clip ≤40 characters] Pick an account that fits
+[path.mon-account.blurb pathway blurb, under the title ≤131 characters] Compare accounts for students, know the fees, look at credit unions, and check that it's insured.
+
+> Step mon-acct-compare cites Federal Deposit Insurance Corporation, "This is a great time to open your first bank account, too" (the source's own words):
+> Overdraft fees may be especially challenging to manage, as they can add up quickly.
+[step.mon-acct-compare.headline step headline ≤6 words] Compare accounts for students
+[step.mon-acct-compare.line step line, under the headline ≤15 words] Look at minimum balances, ATM fees and interest rates.
+[step.mon-acct-compare.text step full text, behind More ≤212 characters] Accounts have different features, so find out what's offered to students and young adults and compare them. Look at minimum balances, ATM fees and interest rates.
+[step.mon-acct-compare.helper who has to help, for someone under 18 ≤122 characters] Under {intake.adult_age}? You might need to open a joint account with a responsible adult.
+
+> Step mon-acct-fees cites Federal Deposit Insurance Corporation, "This is a great time to open your first bank account, too" (the source's own words):
+> Overdraft fees may be especially challenging to manage, as they can add up quickly.
+[step.mon-acct-fees.headline step headline ≤6 words] Know the fees first
+[step.mon-acct-fees.line step line, under the headline ≤15 words] Monthly and overdraft fees can add up quickly.
+[step.mon-acct-fees.text step full text, behind More ≤230 characters] Banks charge different fees, such as monthly maintenance fees and paper statement fees. Overdraft fees can add up quickly. The account agreement or fee schedule lists them all.
+
+> Step mon-acct-cu cites National Credit Union Administration (MyCreditUnion.gov), "What is a Credit Union?" (the source's own words):
+> Credit unions are owned and controlled by their members.
+[step.mon-acct-cu.headline step headline ≤6 words] Look at credit unions too
+[step.mon-acct-cu.line step line, under the headline ≤15 words] They're owned by their members and tend to charge lower fees.
+[step.mon-acct-cu.text step full text, behind More ≤308 characters] A credit union is a not-for-profit owned by its members. On average, credit unions offer higher savings rates and lower loan rates, and they tend to charge lower fees. You can join through work, family, where you live or a group you're in.
+
+> Step mon-acct-insured cites National Credit Union Administration (MyCreditUnion.gov), "What is Share Insurance?" (the source's own words):
+> NCUSIF coverage is similar to deposit insurance coverage provided by the FDIC.
+[step.mon-acct-insured.headline step headline ≤6 words] Check that it's insured
+[step.mon-acct-insured.line step line, under the headline ≤15 words] Look for the NCUA sign at a credit union, like the FDIC's at a bank.
+[step.mon-acct-insured.text step full text, behind More ≤191 characters] Federally insured credit unions must show the official NCUA sign where deposits are taken. NCUA insurance is like the FDIC's insurance at a bank.
 
 ## Pathways: Job opportunities
 
@@ -543,6 +619,53 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [step.job-biz-costs.text step full text, behind More ≤101 characters] Work out what your business will cost to start before you spend anything.
 [path.job-first-gig.title pathway title, on the card and in its clip ≤40 characters] Make money with small gigs
 [path.job-first-gig.blurb pathway blurb, under the title ≤117 characters] Learn how babysitting, lawn care and other gigs count when it's time to do your taxes.
+[path.job-resume.title pathway title, on the card and in its clip ≤40 characters] Write your first resume
+[path.job-resume.blurb pathway blurb, under the title ≤115 characters] Read the job post, put your contact details on top, and fit your resume to each job.
+
+> Step job-resume-read cites U.S. Department of the Treasury, "Tips for Building an Effective Resume" (the source's own words):
+> Before you write your resume, read the job announcement closely.
+[step.job-resume-read.headline step headline ≤6 words] Read the job post first
+[step.job-resume-read.line step line, under the headline ≤15 words] It says what the job needs and what to include.
+[step.job-resume-read.text step full text, behind More ≤153 characters] Before you write your resume, read the job post closely. It says what the job needs and what to put in your resume.
+
+> Step job-resume-top cites U.S. Department of the Treasury, "Tips for Building an Effective Resume" (the source's own words):
+> Before you write your resume, read the job announcement closely.
+[step.job-resume-top.headline step headline ≤6 words] Put your contact details on top
+[step.job-resume-top.line step line, under the headline ≤15 words] Your full name, email address and phone number.
+[step.job-resume-top.text step full text, behind More ≤146 characters] Put your contact details at the top of your resume: your full name, your email address and your phone number.
+
+> Step job-resume-plain cites U.S. Department of the Treasury, "Tips for Building an Effective Resume" (the source's own words):
+> Before you write your resume, read the job announcement closely.
+[step.job-resume-plain.headline step headline ≤6 words] Keep it plain and fitted
+[step.job-resume-plain.line step line, under the headline ≤15 words] Skip hard terms, and fit your resume to each job.
+[step.job-resume-plain.text step full text, behind More ≤167 characters] Use plain words, and skip terms a reader might not know. Fit your resume to each job, with the experience that matters for it.
+
+> Step job-ncworks cites North Carolina Department of Commerce, "NCWorks Career Centers" (the source's own words):
+> Résumé and cover letter preparation
+[step.job-ncworks.headline step headline ≤6 words] Get free help in NC
+[step.job-ncworks.line step line, under the headline ≤15 words] NCWorks Career Centers help with resumes and job searches at no charge.
+[step.job-ncworks.text step full text, behind More ≤226 characters] North Carolina's NCWorks Career Centers help with job searches, resumes, cover letters and practice interviews at no charge. You can also search job posts on NCWorks Online.
+[path.bus-market.title pathway title, on the card and in its clip ≤40 characters] Get your business out there
+[path.bus-market.blurb pathway blurb, under the title ≤97 characters] Find who'd buy, make a marketing plan, and decide how you'll get paid.
+
+> Step bus-edge cites U.S. Small Business Administration, "Plan your business" (the source's own words):
+> Your business plan is the foundation of your business.
+[step.bus-edge.headline step headline ≤6 words] Find what makes you different
+[step.bus-edge.line step line, under the headline ≤15 words] See who else sells it, and what would make yours stand out.
+[step.bus-edge.text step full text, behind More ≤172 characters] Market research helps you find customers. Looking at the businesses you'd compete with helps you make yours different from theirs.
+
+> Step bus-marketing cites U.S. Small Business Administration, "Marketing and sales" (the source's own words):
+> Make a marketing plan to persuade consumers to buy your products or services, then decide how you’ll accept payment when it’s time to make a sale.
+[step.bus-marketing.headline step headline ≤6 words] Make a marketing plan
+[step.bus-marketing.line step line, under the headline ≤15 words] A plan for how you'll get people to buy from you.
+[step.bus-marketing.text step full text, behind More ≤132 characters] Make a marketing plan to persuade people to buy what you sell, whether that's things or a service.
+[step.bus-marketing.helper who has to help, for someone under 18 ≤118 characters] Under {intake.adult_age}? Work with a parent or guardian before you sell to the public.
+
+> Step bus-paid cites U.S. Small Business Administration, "Marketing and sales" (the source's own words):
+> Make a marketing plan to persuade consumers to buy your products or services, then decide how you’ll accept payment when it’s time to make a sale.
+[step.bus-paid.headline step headline ≤6 words] Decide how you'll get paid
+[step.bus-paid.line step line, under the headline ≤15 words] Choose how you'll take payment before your first sale.
+[step.bus-paid.text step full text, behind More ≤116 characters] Before your first sale, decide how you'll take payment when it's time to make a sale.
 
 ## The side chat's topics
 
@@ -618,6 +741,11 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [clip.card-job-apprentice words beside a clip ≤50 characters] Next card. Earn while you learn.
 [clip.card-job-business words beside a clip ≤52 characters] Next card. Start a small business.
 [clip.card-job-first-gig words beside a clip ≤57 characters] Next card. Make money with small gigs.
+[clip.card-inv-risk words beside a clip ≤55 characters] Next card. Know how much risk is OK.
+[clip.card-job-resume words beside a clip ≤53 characters] Next card. Write your first resume.
+[clip.card-mon-account words beside a clip ≤56 characters] Next card. Pick an account that fits.
+[clip.card-edu-aid words beside a clip ≤63 characters] Next card. Find aid at the school you want.
+[clip.card-bus-market words beside a clip ≤58 characters] Next card. Get your business out there.
 [clip.topic-index-funds words beside a clip ≤52 characters] Your plan starts with Index funds.
 [clip.topic-etfs words beside a clip ≤43 characters] Your plan starts with ETFs.
 [clip.topic-compound-interest words beside a clip ≤60 characters] Your plan starts with Compound interest.

@@ -51,18 +51,15 @@ pub fn deck_order(decks: &[String], a: &Answers) -> Vec<String> {
 pub fn decks(all: &[Pathway], deck_ids: &[String], a: &Answers) -> Vec<Deck> {
     let mut out = Vec::new();
     for id in deck_order(deck_ids, a) {
-        let fitting: Vec<usize> = (0..all.len())
+        let mut fitting: Vec<usize> = (0..all.len())
             .filter(|&k| all[k].deck == id && fits(&all[k], a))
             .collect();
-        let matched = fitting
-            .iter()
-            .copied()
-            .filter(|&k| all[k].experience.contains(&a.experience));
-        let others = fitting
-            .iter()
-            .copied()
-            .filter(|&k| !all[k].experience.contains(&a.experience));
-        let chosen: Vec<usize> = matched.chain(others).take(MAX_PER_DECK).collect();
+        // A pathway the seventh question picked comes first (T27), then the
+        // best experience match, then the data's order. The deck shows at
+        // most MAX_PER_DECK, so a pick changes which cards are dealt.
+        let picked = |k: usize| all[k].prefs.iter().any(|p| a.prefs.contains(p));
+        fitting.sort_by_key(|&k| (!picked(k), !all[k].experience.contains(&a.experience), k));
+        let chosen: Vec<usize> = fitting.into_iter().take(MAX_PER_DECK).collect();
         if !chosen.is_empty() {
             out.push(Deck { id, pathways: chosen });
         }
@@ -222,6 +219,7 @@ mod tests {
             steps,
             clip: String::new(),
             icon: "check".into(),
+            prefs: Vec::new(),
         }
     }
 
@@ -233,6 +231,7 @@ mod tests {
             goals: goals.iter().map(|g| g.to_string()).collect(),
             time_frame: "year".into(),
             experience: "new".into(),
+            prefs: Vec::new(),
         }
     }
 

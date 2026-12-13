@@ -77,7 +77,10 @@
         }
       ],
       "clip": "card-inv-learn",
-      "icon": "book"
+      "icon": "book",
+      "prefs": [
+        "investing-learn"
+      ]
     },
     {
       "id": "inv-start",
@@ -159,7 +162,10 @@
         }
       ],
       "clip": "card-inv-start",
-      "icon": "bank"
+      "icon": "bank",
+      "prefs": [
+        "investing-account"
+      ]
     },
     {
       "id": "inv-roth",
@@ -224,7 +230,10 @@
         }
       ],
       "clip": "card-inv-roth",
-      "icon": "clock"
+      "icon": "clock",
+      "prefs": [
+        "investing-jobmoney"
+      ]
     },
     {
       "id": "inv-spread",
@@ -296,7 +305,10 @@
         }
       ],
       "clip": "card-inv-spread",
-      "icon": "spread"
+      "icon": "spread",
+      "prefs": [
+        "investing-risk"
+      ]
     },
     {
       "id": "inv-not-yet",
@@ -501,7 +513,10 @@
         }
       ],
       "clip": "card-edu-scholar",
-      "icon": "search"
+      "icon": "search",
+      "prefs": [
+        "scholarship-other"
+      ]
     },
     {
       "id": "edu-cost",
@@ -740,7 +755,10 @@
         }
       ],
       "clip": "card-mon-budget",
-      "icon": "wallet"
+      "icon": "wallet",
+      "prefs": [
+        "money-budget"
+      ]
     },
     {
       "id": "mon-bank",
@@ -795,7 +813,10 @@
         }
       ],
       "clip": "card-mon-bank",
-      "icon": "bank"
+      "icon": "bank",
+      "prefs": [
+        "money-bank"
+      ]
     },
     {
       "id": "mon-credit",
@@ -849,7 +870,10 @@
         }
       ],
       "clip": "card-mon-credit",
-      "icon": "report"
+      "icon": "report",
+      "prefs": [
+        "money-credit"
+      ]
     },
     {
       "id": "mon-emergency",
@@ -915,7 +939,10 @@
         }
       ],
       "clip": "card-mon-emergency",
-      "icon": "shield"
+      "icon": "shield",
+      "prefs": [
+        "money-save"
+      ]
     },
     {
       "id": "job-rules",
@@ -983,7 +1010,10 @@
         }
       ],
       "clip": "card-job-rules",
-      "icon": "id"
+      "icon": "id",
+      "prefs": [
+        "job-find"
+      ]
     },
     {
       "id": "job-pay",
@@ -1105,7 +1135,10 @@
         }
       ],
       "clip": "card-job-apprentice",
-      "icon": "wrench"
+      "icon": "wrench",
+      "prefs": [
+        "job-trade"
+      ]
     },
     {
       "id": "job-business",
@@ -1168,7 +1201,10 @@
         }
       ],
       "clip": "card-job-business",
-      "icon": "shop"
+      "icon": "shop",
+      "prefs": [
+        "business-plan"
+      ]
     },
     {
       "id": "job-first-gig",
@@ -1234,7 +1270,331 @@
         }
       ],
       "clip": "card-job-first-gig",
-      "icon": "person"
+      "icon": "person",
+      "prefs": [
+        "job-gigs",
+        "business-gigs"
+      ]
+    },
+    {
+      "id": "inv-risk",
+      "deck": "investing",
+      "title": "Know how much risk is OK",
+      "blurb": "See what you could lose, how your time frame changes the risk, and the main kinds of investment.",
+      "goals": [
+        "investing"
+      ],
+      "ages": [
+        13,
+        120
+      ],
+      "time_frames": [
+        "year",
+        "few",
+        "long"
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "steps": [
+        {
+          "id": "inv-lose-principal",
+          "text": "When you invest, you have a greater chance of losing money than when you save. Investments aren't federally insured, so you could lose your principal, the amount you put in.",
+          "headline": "Investing can lose money",
+          "line": "Investments aren't federally insured. You could lose what you put in.",
+          "cite": "inv-meaning",
+          "when": "first",
+          "icon": "warning"
+        },
+        {
+          "id": "inv-time-risk",
+          "text": "The right choice depends on when you'll need the money, your goals, and how much risk you can live with. For a goal five years away or less, risky investments can mean selling at a loss.",
+          "headline": "Your time frame sets the risk",
+          "line": "For a goal five years away or less, risky investments can mean a loss.",
+          "cite": "inv-tolerance",
+          "when": "first",
+          "icon": "clock"
+        },
+        {
+          "id": "inv-kinds",
+          "text": "Stocks, bonds, mutual funds and ETFs are the most common kinds of investment. Before you invest in any of them, understand its risks and its fees.",
+          "headline": "Know the main kinds",
+          "line": "Stocks, bonds, mutual funds and ETFs are the most common.",
+          "cite": "inv-options",
+          "when": "soon",
+          "icon": "layers"
+        }
+      ],
+      "clip": "card-inv-risk",
+      "icon": "gauge",
+      "prefs": [
+        "investing-risk",
+        "investing-learn"
+      ]
+    },
+    {
+      "id": "job-resume",
+      "deck": "jobs",
+      "title": "Write your first resume",
+      "blurb": "Read the job post, put your contact details on top, and fit your resume to each job.",
+      "goals": [
+        "job"
+      ],
+      "ages": [
+        13,
+        120
+      ],
+      "time_frames": [
+        "year",
+        "few",
+        "long"
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "steps": [
+        {
+          "id": "job-resume-read",
+          "text": "Before you write your resume, read the job post closely. It says what the job needs and what to put in your resume.",
+          "headline": "Read the job post first",
+          "line": "It says what the job needs and what to include.",
+          "cite": "job-resume",
+          "when": "first",
+          "icon": "search"
+        },
+        {
+          "id": "job-resume-top",
+          "text": "Put your contact details at the top of your resume: your full name, your email address and your phone number.",
+          "headline": "Put your contact details on top",
+          "line": "Your full name, email address and phone number.",
+          "cite": "job-resume",
+          "when": "first",
+          "icon": "id"
+        },
+        {
+          "id": "job-resume-plain",
+          "text": "Use plain words, and skip terms a reader might not know. Fit your resume to each job, with the experience that matters for it.",
+          "headline": "Keep it plain and fitted",
+          "line": "Skip hard terms, and fit your resume to each job.",
+          "cite": "job-resume",
+          "when": "soon",
+          "icon": "pen"
+        },
+        {
+          "id": "job-ncworks",
+          "text": "North Carolina's NCWorks Career Centers help with job searches, resumes, cover letters and practice interviews at no charge. You can also search job posts on NCWorks Online.",
+          "headline": "Get free help in NC",
+          "line": "NCWorks Career Centers help with resumes and job searches at no charge.",
+          "cite": "job-ncworks",
+          "when": "first",
+          "state": "NC",
+          "icon": "help"
+        }
+      ],
+      "clip": "card-job-resume",
+      "icon": "pen",
+      "prefs": [
+        "job-resume"
+      ]
+    },
+    {
+      "id": "mon-account",
+      "deck": "money",
+      "title": "Pick an account that fits",
+      "blurb": "Compare accounts for students, know the fees, look at credit unions, and check that it's insured.",
+      "goals": [
+        "money"
+      ],
+      "ages": [
+        13,
+        120
+      ],
+      "time_frames": [
+        "year",
+        "few",
+        "long"
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "steps": [
+        {
+          "id": "mon-acct-compare",
+          "text": "Accounts have different features, so find out what's offered to students and young adults and compare them. Look at minimum balances, ATM fees and interest rates.",
+          "headline": "Compare accounts for students",
+          "line": "Look at minimum balances, ATM fees and interest rates.",
+          "cite": "mon-young",
+          "when": "first",
+          "helper": "Under {intake.adult_age}? You might need to open a joint account with a responsible adult.",
+          "icon": "compare"
+        },
+        {
+          "id": "mon-acct-fees",
+          "text": "Banks charge different fees, such as monthly maintenance fees and paper statement fees. Overdraft fees can add up quickly. The account agreement or fee schedule lists them all.",
+          "headline": "Know the fees first",
+          "line": "Monthly and overdraft fees can add up quickly.",
+          "cite": "mon-young",
+          "when": "first",
+          "icon": "coin"
+        },
+        {
+          "id": "mon-acct-cu",
+          "text": "A credit union is a not-for-profit owned by its members. On average, credit unions offer higher savings rates and lower loan rates, and they tend to charge lower fees. You can join through work, family, where you live or a group you're in.",
+          "headline": "Look at credit unions too",
+          "line": "They're owned by their members and tend to charge lower fees.",
+          "cite": "mon-cu",
+          "when": "soon",
+          "icon": "people"
+        },
+        {
+          "id": "mon-acct-insured",
+          "text": "Federally insured credit unions must show the official NCUA sign where deposits are taken. NCUA insurance is like the FDIC's insurance at a bank.",
+          "headline": "Check that it's insured",
+          "line": "Look for the NCUA sign at a credit union, like the FDIC's at a bank.",
+          "cite": "mon-ncua",
+          "when": "first",
+          "icon": "shield"
+        }
+      ],
+      "clip": "card-mon-account",
+      "icon": "compare",
+      "prefs": [
+        "money-bank"
+      ]
+    },
+    {
+      "id": "edu-aid",
+      "deck": "education",
+      "title": "Find aid at the school you want",
+      "blurb": "Ask the school's aid office, and see what North Carolina's public colleges offer.",
+      "goals": [
+        "scholarship"
+      ],
+      "ages": [
+        13,
+        120
+      ],
+      "time_frames": [
+        "year",
+        "few",
+        "long"
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "steps": [
+        {
+          "id": "edu-aid-office",
+          "text": "A great first place to look for scholarships is the financial aid office at the college you want. Ask them what they offer, and ask your high school counselor too.",
+          "headline": "Ask the school's aid office",
+          "line": "It's a great first place to look for that school's scholarships.",
+          "cite": "edu-grants",
+          "when": "first",
+          "icon": "help"
+        },
+        {
+          "id": "edu-nextnc",
+          "text": "The Next NC Scholarship helps North Carolinians from households making $80,000 or less. It covers tuition and fees at any community college and gives at least $5,000 at a public university. You apply by filling out the FAFSA.",
+          "headline": "The Next NC Scholarship",
+          "line": "From a household making $80,000 or less? The FAFSA is how you apply.",
+          "cite": "edu-nextnc",
+          "when": "first",
+          "state": "NC",
+          "icon": "form"
+        },
+        {
+          "id": "edu-promise",
+          "text": "NC Promise lowers in-state tuition to $500 a semester at four universities: Elizabeth City State, Fayetteville State, UNC Pembroke and Western Carolina.",
+          "headline": "Look at NC Promise schools",
+          "line": "Four UNC System schools charge in-state students $500 a semester in tuition.",
+          "cite": "edu-promise",
+          "when": "soon",
+          "state": "NC",
+          "icon": "cap"
+        }
+      ],
+      "clip": "card-edu-aid",
+      "icon": "cap",
+      "prefs": [
+        "scholarship-unc",
+        "scholarship-cc",
+        "scholarship-other"
+      ]
+    },
+    {
+      "id": "bus-market",
+      "deck": "jobs",
+      "title": "Get your business out there",
+      "blurb": "Find who'd buy, make a marketing plan, and decide how you'll get paid.",
+      "goals": [
+        "business"
+      ],
+      "ages": [
+        13,
+        120
+      ],
+      "time_frames": [
+        "year",
+        "few",
+        "long"
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "steps": [
+        {
+          "id": "job-biz-market",
+          "text": "Start by finding out who your customers would be and who else sells to them. That's market research.",
+          "headline": "Who would buy from you?",
+          "line": "Find out who'd buy from you and who else is selling to them.",
+          "cite": "job-sba",
+          "when": "first",
+          "icon": "people"
+        },
+        {
+          "id": "bus-edge",
+          "text": "Market research helps you find customers. Looking at the businesses you'd compete with helps you make yours different from theirs.",
+          "headline": "Find what makes you different",
+          "line": "See who else sells it, and what would make yours stand out.",
+          "cite": "job-sba",
+          "when": "first",
+          "icon": "compare"
+        },
+        {
+          "id": "bus-marketing",
+          "text": "Make a marketing plan to persuade people to buy what you sell, whether that's things or a service.",
+          "headline": "Make a marketing plan",
+          "line": "A plan for how you'll get people to buy from you.",
+          "cite": "bus-marketing",
+          "when": "soon",
+          "helper": "Under {intake.adult_age}? Work with a parent or guardian before you sell to the public.",
+          "icon": "list"
+        },
+        {
+          "id": "bus-paid",
+          "text": "Before your first sale, decide how you'll take payment when it's time to make a sale.",
+          "headline": "Decide how you'll get paid",
+          "line": "Choose how you'll take payment before your first sale.",
+          "cite": "bus-marketing",
+          "when": "soon",
+          "icon": "cash"
+        }
+      ],
+      "clip": "card-bus-market",
+      "icon": "flag",
+      "prefs": [
+        "business-buyers"
+      ]
     }
   ]
 }

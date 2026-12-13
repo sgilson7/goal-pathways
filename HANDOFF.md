@@ -51,7 +51,8 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R4.14: check the step facts Astra flagged against their sources.
 - R4.17: two closed steps that still don't stand alone (the Roth IRA yearly limit, overdraft).
 - R4.18: a proposal for Builder: the journal check breaks a tie between same-day live entries by page order.
-- R4.19, T26 to T30: the team's second notes, with the stale-deck bug, read on the journal's Round 4 page; three plans wait on GP-Q40 to GP-Q42.
+- R4.19, T26 to T30: the team's second notes, read on the journal's Round 4 page. Plan A (GP-Q40 to GP-Q42 A) is built: T26 in de0403e, T27 to T30 after it (R4.20 to R4.23); neither is deployed.
+- R4.24: read plan A's 12 new sources and five pathways (drafts), the CFNC licence, the Next NC page's school year, and the seventh question's 17 pick labels.
 - R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file.
 - R4.3: the 49 steps' headlines and lines and the 48 line icons are mine; read them against the sources (every one is in `review/astra/goal-pathways-text-kit.md`, with its source's quote above it).
 - R3.28: the home-screen icon I drew (`web/icons/icon-512.png`): three steps rising to a flag on a card. Say if it should change.

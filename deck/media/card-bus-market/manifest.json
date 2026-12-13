@@ -1,0 +1,41 @@
+{
+ "scene": "card-bus-market",
+ "scene_sha256": "8c7168e96d61c318386d4060d335d5d0e55e956c00b993551d8e218570eaa3ed",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
+ "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
+ "fonts": {
+  "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+  "deck/fonts/JetBrainsMono-wght.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+ },
+ "manim": "0.22.1",
+ "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "width": 640,
+ "height": 360,
+ "fps": 25,
+ "clips": {
+  "light": [
+   {
+    "clip": "light/step-01.mp4",
+    "sha256": "e925abbc6a980aac16548b1ed4a7985b6efdc5de02fb813269d3f8dacbdb47cc",
+    "bytes": 38965,
+    "frames": 35,
+    "ms": 1400,
+    "png": "light/step-01.png",
+    "png_sha256": "f095d3ab76b2c2c98475eeca5b443cbe0c084d874e642f8aa465d3d40b25eaa3",
+    "png_bytes": 14314
+   }
+  ],
+  "dark": [
+   {
+    "clip": "dark/step-01.mp4",
+    "sha256": "3a792e57ac534893d620136f8f9c17a07fc373362d6e765f228bfa41eb17008d",
+    "bytes": 34162,
+    "frames": 35,
+    "ms": 1400,
+    "png": "dark/step-01.png",
+    "png_sha256": "fcea72d198541111b2551c9fa6a29aaf78ff7faabb7ad1515fb20f0cdd6bbbe5",
+    "png_bytes": 14616
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "card-edu-aid",
+ "title": "Next card. Find aid at the school you want.",
+ "summary": "Next card. Find aid at the school you want.",
+ "source": "data/clips.json clip card-edu-aid, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Find aid at the school you want",
+  "deck": "Education"
+ },
+ "steps": [
+  {
+   "t": "Next card. Find aid at the school you want.",
+   "move_ms": 1400,
+   "hold_ms": 2290
+  }
+ ]
+}

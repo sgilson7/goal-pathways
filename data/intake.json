@@ -1,5 +1,5 @@
 {
-  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path. A goal's `words` are what people type for it, which the goal box matches (P21, GP-Q28 A); they're never shown.",
+  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path. A goal's `words` are what people type for it, which the goal box matches (P21, GP-Q28 A); they're never shown. `prefs` is the seventh question (T27, GP-Q40 A): for each goal, one optional pick that puts the pathways naming it first in their deck.",
   "goals": [
     {
       "id": "investing",
@@ -97,6 +97,110 @@
       "id": "later",
       "label": "Later on",
       "icon": "later"
+    }
+  ],
+  "prefs": [
+    {
+      "goal": "investing",
+      "label": "Investing: what would help most?",
+      "choices": [
+        {
+          "id": "investing-learn",
+          "label": "How investing works"
+        },
+        {
+          "id": "investing-account",
+          "label": "Opening an account"
+        },
+        {
+          "id": "investing-jobmoney",
+          "label": "Investing job money"
+        },
+        {
+          "id": "investing-risk",
+          "label": "How much risk is OK"
+        }
+      ]
+    },
+    {
+      "goal": "job",
+      "label": "Find a job: what would help most?",
+      "choices": [
+        {
+          "id": "job-find",
+          "label": "Jobs at my age"
+        },
+        {
+          "id": "job-resume",
+          "label": "Writing a resume"
+        },
+        {
+          "id": "job-trade",
+          "label": "Learning a trade"
+        },
+        {
+          "id": "job-gigs",
+          "label": "Gigs on my own time"
+        }
+      ]
+    },
+    {
+      "goal": "money",
+      "label": "Manage money: what would help most?",
+      "choices": [
+        {
+          "id": "money-bank",
+          "label": "A first bank account"
+        },
+        {
+          "id": "money-budget",
+          "label": "A budget"
+        },
+        {
+          "id": "money-credit",
+          "label": "Building credit"
+        },
+        {
+          "id": "money-save",
+          "label": "An emergency fund"
+        }
+      ]
+    },
+    {
+      "goal": "business",
+      "label": "Start a business: what would help most?",
+      "choices": [
+        {
+          "id": "business-buyers",
+          "label": "Finding my first buyers"
+        },
+        {
+          "id": "business-plan",
+          "label": "Planning it out"
+        },
+        {
+          "id": "business-gigs",
+          "label": "Small gigs"
+        }
+      ]
+    },
+    {
+      "goal": "scholarship",
+      "label": "Get a scholarship: where do you want to go?",
+      "choices": [
+        {
+          "id": "scholarship-unc",
+          "label": "A UNC System university"
+        },
+        {
+          "id": "scholarship-cc",
+          "label": "A community college"
+        },
+        {
+          "id": "scholarship-other",
+          "label": "Another school"
+        }
+      ]
     }
   ]
 }
