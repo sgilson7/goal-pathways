@@ -646,5 +646,52 @@
   "find": "            if last.as_ref() != Some(&from) {\n                text.push_str(",
   "replace": "            if false {\n                text.push_str(",
   "test": "a_pathways_steps_sit_under_its_title_inside_each_when_group"
+ },
+ {
+  "name": "T26: the Swipe tab waits after a changed answer",
+  "file": "crates/core/src/api.rs",
+  "find": "!self.state.decks.is_empty() && !self.answers_changed()",
+  "replace": "!self.state.decks.is_empty()",
+  "test": "changing_an_answer_after_a_deal_waits_for_a_new_deal"
+ },
+ {
+  "name": "T26: a deal keeps the answers it was dealt from",
+  "file": "crates/core/src/api.rs",
+  "find": "self.state.dealt = Some(self.state.typed.clone());",
+  "replace": "",
+  "test": "changing_an_answer_after_a_deal_waits_for_a_new_deal"
+ },
+ {
+  "name": "T26: the answers screen says to deal again",
+  "file": "crates/core/src/api.rs",
+  "find": "lines.push(d.s(\"intake.changed\", &[]));",
+  "replace": "",
+  "test": "changing_an_answer_after_a_deal_waits_for_a_new_deal"
+ },
+ {
+  "name": "T26: dealing again keeps the state the ZIP code gave",
+  "file": "crates/core/src/intake.rs",
+  "find": "Some(k) if typed.zip.trim().is_empty() => Some(k.to_string()),",
+  "replace": "",
+  "test": "changing_an_answer_after_a_deal_waits_for_a_new_deal"
+ },
+ {
+  "name": "T26: each card names the goals it fits",
+  "file": "crates/core/src/api.rs",
+  "find": ".filter(|g| a.goals.contains(&g.id) && p.goals.contains(&g.id))",
+  "replace": ".filter(|g| a.goals.contains(&g.id))",
+  "test": "each_card_says_which_of_your_goals_it_fits"
+ },
+ {
+  "name": "T26 on the page: the Swipe tab waits after new goals",
+  "file": "crates/core/src/api.rs",
+  "find": "!self.state.decks.is_empty() && !self.answers_changed()",
+  "replace": "!self.state.decks.is_empty()",
+  "test": "browser: after new goals the Swipe tab waits for a new deal",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium .venv/bin/python tests/browser/check.py"
+  ]
  }
 ]

@@ -104,11 +104,13 @@ pub const REQUIRED: &[&str] = &[
     "intake.experience.missing",
     "intake.state",
     "intake.state.nc",
+    "intake.changed",
     "intake.words.label",
     "intake.words.hint",
     "intake.words.match",
     "intake.words.matched",
     "intake.words.none",
+    "deck.for",
     "deck.progress",
     "deck.keep",
     "deck.skip",
@@ -688,6 +690,9 @@ pub struct State {
     pub problems: Vec<intake::Problem>,
     pub answers: Option<Answers>,
     pub decks: Vec<Deck>,
+    /// The answers as they stood when the decks were dealt. Any change
+    /// after that and the decks are out of date until dealt again (T26).
+    pub dealt: Option<Typed>,
     pub deck_at: usize,
     pub card_at: usize,
     pub kept: Vec<usize>,
@@ -907,6 +912,16 @@ impl Session {
         Ok(self.ui(once))
     }
 
+    /// Whether an answer changed after the decks were dealt (T26).
+    fn answers_changed(&self) -> bool {
+        !self.state.decks.is_empty() && self.state.dealt.as_ref() != Some(&self.state.typed)
+    }
+
+    /// The Swipe tab opens only on decks dealt from the answers as they are.
+    fn can_swipe(&self) -> bool {
+        !self.state.decks.is_empty() && !self.answers_changed()
+    }
+
     fn known(&self, choices: &[Choice], value: &str) -> Result<(), String> {
         if choices.iter().any(|c| c.id == value) {
             Ok(())
@@ -918,7 +933,7 @@ impl Session {
     fn show(&mut self, screen: &str) -> Result<(), String> {
         let can = match screen {
             "intake" | "sources" | "about" | "criteria" => true,
-            "deck" => !self.state.decks.is_empty(),
+            "deck" => self.can_swipe(),
             "path" => self.state.answers.is_some() || self.state.restored.is_some(),
             _ => return Err(format!("There is no screen \"{screen}\".")),
         };
@@ -950,7 +965,13 @@ impl Session {
     }
 
     fn intake_done(&mut self, once: &mut Once) {
-        match intake::read(&self.state.typed, &self.data.intake, &self.data.zip3) {
+        let known = self.state.answers.as_ref().map(|a| a.state.clone());
+        match intake::read(
+            &self.state.typed,
+            &self.data.intake,
+            &self.data.zip3,
+            known.as_deref(),
+        ) {
             Ok(a) => {
                 let ids: Vec<String> = self.data.intake.decks.iter().map(|d| d.id.clone()).collect();
                 self.state.decks = pathways::decks(&self.data.pathways.pathways, &ids, &a);
@@ -967,6 +988,7 @@ impl Session {
                 self.state.swiped = 0;
                 self.state.confirm = false;
                 self.state.more.clear();
+                self.state.dealt = Some(self.state.typed.clone());
                 self.state.screen = "deck".into();
                 once.clip = self.card_clip();
                 once.focus = "card".into();
@@ -1334,7 +1356,7 @@ impl Session {
         let has_path = st.answers.is_some() || st.restored.is_some();
         let nav = vec![
             tab("intake", true),
-            tab("deck", !st.decks.is_empty()),
+            tab("deck", self.can_swipe()),
             tab("path", has_path),
             tab("sources", true),
             tab("about", true),
@@ -1476,6 +1498,9 @@ impl Session {
             }),
         ]);
         let mut lines = Vec::new();
+        if self.answers_changed() {
+            lines.push(d.s("intake.changed", &[]));
+        }
         if let Some(a) = &self.state.answers {
             let name = d.zip3.names.get(&a.state).cloned().unwrap_or_default();
             lines.push(d.s("intake.state", &[("state", name)]));
@@ -1641,10 +1666,21 @@ impl Session {
             kind: "card".into(),
             heading: p.title.clone(),
             text: p.blurb.clone(),
-            lines: if any_draft {
-                vec![progress, d.s("deck.draft", &[])]
-            } else {
-                vec![progress]
+            lines: {
+                // Which of your goals the card is here for, so a card that
+                // fits two goals reads as one (T26).
+                let goals: Vec<String> = d
+                    .intake
+                    .goals
+                    .iter()
+                    .filter(|g| a.goals.contains(&g.id) && p.goals.contains(&g.id))
+                    .map(|g| g.label.clone())
+                    .collect();
+                let mut lines = vec![d.s("deck.for", &[("goals", goals.join(", "))]), progress];
+                if any_draft {
+                    lines.push(d.s("deck.draft", &[]));
+                }
+                lines
             },
             items,
             tabs,

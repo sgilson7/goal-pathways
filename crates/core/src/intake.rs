@@ -144,11 +144,21 @@ fn known(id: &str, choices: &[crate::data::Choice]) -> bool {
 }
 
 /// Reads every answer. All problems come back at once, in the form's order.
-pub fn read(typed: &Typed, data: &IntakeData, zip3: &Zip3) -> Result<Answers, Vec<Problem>> {
+/// `kept_state` is the state an earlier ZIP code gave (GP-Q7 keeps it and drops
+/// the ZIP code): with the ZIP box left empty, dealing again uses it (T26).
+pub fn read(
+    typed: &Typed,
+    data: &IntakeData,
+    zip3: &Zip3,
+    kept_state: Option<&str>,
+) -> Result<Answers, Vec<Problem>> {
     let mut problems = Vec::new();
     let a = age(&typed.age).map_err(|e| problems.push(e)).ok();
     let c = cents(&typed.money).map_err(|e| problems.push(e)).ok();
-    let s = state(&typed.zip, zip3).map_err(|e| problems.push(e)).ok();
+    let s = match kept_state {
+        Some(k) if typed.zip.trim().is_empty() => Some(k.to_string()),
+        _ => state(&typed.zip, zip3).map_err(|e| problems.push(e)).ok(),
+    };
     let mut goals: Vec<String> = Vec::new();
     for g in &data.goals {
         if typed.goals.contains(&g.id) {

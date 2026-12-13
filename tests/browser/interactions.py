@@ -303,3 +303,27 @@ def run(page, check, engine):
     check(icons and not bad, f"every icon the manifest names loads as a PNG {bad}")
     touch_icon = page.get_attribute("link[rel=apple-touch-icon]", "href")
     check(page.request.get(base + "/" + touch_icon).ok, "the home-screen icon iOS uses loads")
+
+    # T26 (R4.19): new goals on the Your answers tab, and the Swipe tab waits
+    # for a new deal instead of going on with the old deck.
+    fresh(page)
+    answer(page)
+    page.click("button[data-action='deck.keep']")
+    page.click("button[data-action='deck.done']")
+    page.click("button[data-action='plan.make']")
+    page.wait_for_selector("body[data-screen='path']")
+    page.locator("button[data-action='screen.show']", has_text=STRINGS["nav.intake"]).click()
+    page.wait_for_selector("body[data-screen='intake']")
+    swipe = page.locator("button[data-action='screen.show']", has_text=STRINGS["nav.deck"])
+    check(swipe.is_enabled(), "before any change the Swipe tab still opens the deck")
+    for g in ["investing", "job", "business", "money"]:
+        page.click(f"#option-goals-{g}")
+    check(swipe.is_disabled(), "after new goals the Swipe tab waits for a new deal")
+    check(page.get_by_text(STRINGS["intake.changed"]).count() == 1, "the answers screen says to deal again")
+    page.click("button[data-action='intake.done']")
+    page.wait_for_selector("body[data-screen='deck']")
+    tabs = page.evaluate("() => [...document.querySelectorAll('.deck-tab')].map(t => t.innerText.trim())")
+    check("Investing" not in tabs and swipe.is_enabled(),
+          f"dealt again without the ZIP code, the decks fit the new goals {tabs}")
+    want = STRINGS["deck.for"].split("{goals}")[0]
+    check(page.locator("#card .line", has_text=want).count() == 1, "the card says which goals it fits")

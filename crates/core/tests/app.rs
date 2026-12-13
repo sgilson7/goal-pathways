@@ -1280,3 +1280,106 @@ fn a_pathways_steps_sit_under_its_title_inside_each_when_group() {
         .to_string();
     assert!(file.contains("Get to know investing\n\n1. "), "{file}");
 }
+
+fn strings() -> Value {
+    serde_json::from_str(&read("data/strings.json")).unwrap()
+}
+
+fn swipe_tab_on(ui: &Value) -> bool {
+    ui["nav"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["value"] == "deck")
+        .unwrap()["enabled"]
+        .as_bool()
+        .unwrap()
+}
+
+#[test]
+fn changing_an_answer_after_a_deal_waits_for_a_new_deal() {
+    // T26, R4.19: the team changed their goals by the Your answers tab and
+    // the Swipe tab went on with the deck dealt from the old ones.
+    let changed = strings()["intake.changed"].as_str().unwrap().to_string();
+    let mut a = app();
+    mockup_user(&mut a);
+    a.act("deck.keep", "");
+    a.act("screen.show", "path");
+    let ui = ok(&a.act("screen.show", "intake"));
+    assert!(
+        swipe_tab_on(&ui),
+        "nothing changed yet, so the deck is still yours"
+    );
+    assert!(!panel_named(&ui, "intake")["lines"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|l| l == &changed));
+    for g in ["investing", "job", "business", "money"] {
+        a.act("intake.goals", g);
+    }
+    let ui = ok(&a.act("screen.same", ""));
+    assert!(!swipe_tab_on(&ui), "the Swipe tab waits for a new deal");
+    assert!(
+        panel_named(&ui, "intake")["lines"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|l| l == &changed),
+        "the answers screen says why"
+    );
+    let ui = ok(&a.act("screen.show", "deck"));
+    assert_eq!(ui["screen"], "intake", "the old deck can't be reached");
+    // Dealt again with the ZIP box empty: the state it gave is kept (GP-Q7).
+    let ui = ok(&a.act("intake.done", ""));
+    assert_eq!(ui["screen"], "deck");
+    assert!(swipe_tab_on(&ui));
+    let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
+    let heading = panel_named(&ui, "card")["heading"].as_str().unwrap().to_string();
+    let first = p.pathways.iter().find(|x| x.title == heading).unwrap();
+    assert!(
+        first.goals.iter().any(|g| g == "business" || g == "money"),
+        "the new deal fits the new goals, not \"{heading}\""
+    );
+    // Changing an answer and changing it back leaves the deck as dealt.
+    a.act("screen.show", "intake");
+    a.act("intake.goals", "money");
+    assert!(!swipe_tab_on(&ok(&a.act("screen.same", ""))));
+    a.act("intake.goals", "money");
+    assert!(swipe_tab_on(&ok(&a.act("screen.same", ""))));
+}
+
+#[test]
+fn each_card_says_which_of_your_goals_it_fits() {
+    // T26: goals share cards, so a card says which of yours it's here for.
+    let s = strings();
+    let intake: Value = serde_json::from_str(&read("data/intake.json")).unwrap();
+    let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
+    let mut a = app();
+    let mut ui = mockup_user(&mut a);
+    let mut seen = 0;
+    while ui["screen"] == "deck" && panel_named(&ui, "card")["kind"] == "card" {
+        let card = panel_named(&ui, "card");
+        let heading = card["heading"].as_str().unwrap();
+        let pw = p.pathways.iter().find(|x| x.title == heading).unwrap();
+        let labels: Vec<&str> = intake["goals"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|g| {
+                let id = g["id"].as_str().unwrap();
+                ["investing", "job"].contains(&id) && pw.goals.iter().any(|x| x == id)
+            })
+            .map(|g| g["label"].as_str().unwrap())
+            .collect();
+        assert!(!labels.is_empty(), "\"{heading}\" fits none of the goals picked");
+        let want = s["deck.for"]
+            .as_str()
+            .unwrap()
+            .replace("{goals}", &labels.join(", "));
+        assert_eq!(card["lines"][0], want.as_str(), "on \"{heading}\"");
+        seen += 1;
+        ui = ok(&a.act("deck.skip", ""));
+    }
+    assert!(seen >= 4, "only {seen} cards");
+}
