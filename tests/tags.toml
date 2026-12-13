@@ -83,6 +83,13 @@ files = ["tests/browser/**"]
 steps = ["build", "browser"]
 
 [[rule]]
+name = "the system tests"
+# T31: tests/system/run.py runs on its own (about seven minutes in two
+# engines), before a deploy; a change to it rebuilds the page it drives.
+files = ["tests/system/**"]
+steps = ["build"]
+
+[[rule]]
 name = "the breaks"
 files = ["tests/breaks.json", "scripts/break_tests.py"]
 steps = ["core"]

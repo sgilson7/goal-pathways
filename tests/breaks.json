@@ -780,5 +780,125 @@
    "./scripts/build.sh >/dev/null && .venv/bin/python tests/browser/check.py"
   ],
   "test": "browser: the seventh question says it can be skipped"
+ },
+ {
+  "name": "R4.25 css: a long typed string wraps",
+  "file": "web/style.css",
+  "find": "#panels, #side { overflow-wrap: anywhere; }",
+  "replace": "",
+  "test": "system: SYS-14 I6 after a 2,000-character question",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-14"
+  ]
+ },
+ {
+  "name": "R4.25 css: Keep and Skip stack when they can't sit side by side",
+  "file": "web/style.css",
+  "find": ".card .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));",
+  "replace": ".card .actions { display: grid; grid-template-columns: 1fr 1fr;",
+  "test": "system: SYS-21 Keep fits across the screen",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-21"
+  ]
+ },
+ {
+  "name": "R4.25 css: the chart's bar drops under its label when narrow",
+  "file": "web/style.css",
+  "find": "  .bars .bar-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.2rem; }\n",
+  "replace": "",
+  "test": "system: SYS-21 nothing wider than the screen on the plan",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-21"
+  ]
+ },
+ {
+  "name": "R4.25 css: a narrow step puts its words under its picture",
+  "file": "web/style.css",
+  "find": "  .path .item.step .body { grid-column: 1 / -1; grid-row: 2; margin-top: 0.5rem; }\n",
+  "replace": "",
+  "test": "system: SYS-21 nothing wider than the screen on the plan",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-21"
+  ]
+ },
+ {
+  "name": "T31 I2: a request after ready fails the system suite",
+  "file": "web/app.js",
+  "find": "function send(name, value) {\n",
+  "replace": "function send(name, value) {\n  fetch(\"data/strings.json\");\n",
+  "test": "system: I2 no network after ready",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-01"
+  ]
+ },
+ {
+  "name": "T31 I5: a typed answer in storage fails the system suite",
+  "file": "web/app.js",
+  "find": "function send(name, value) {\n",
+  "replace": "function send(name, value) {\n  try { localStorage.setItem(\"save:typed\", JSON.stringify({ version: 1, steps: [String(value)] })); } catch (e) {}\n",
+  "test": "system: I5 storage holds ids only",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-02"
+  ]
+ },
+ {
+  "name": "T31 I10: typed text drawn as HTML fails the system suite",
+  "file": "web/app.js",
+  "find": "  if (text !== undefined && text !== null) node.textContent = text;\n",
+  "replace": "  if (text !== undefined && text !== null) node.innerHTML = text;\n",
+  "test": "system: I10 nothing typed runs",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-14"
+  ]
+ },
+ {
+  "name": "T31 I11: the Done tick without its name fails the system suite",
+  "file": "web/app.js",
+  "find": "        b.setAttribute(\"aria-label\", a.label);\n",
+  "replace": "",
+  "test": "system: I11 every button has a name",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-23"
+  ]
+ },
+ {
+  "name": "T31 I4: an unfilled placeholder fails the system suite",
+  "file": "crates/core/src/api.rs",
+  "find": "d.s(\"deck.for\", &[(\"goals\", goals.join(\", \"))])",
+  "replace": "d.s(\"deck.for\", &[(\"goalz\", goals.join(\", \"))])",
+  "test": "system: I4 no broken words",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-09"
+  ]
+ },
+ {
+  "name": "T31 I9: a button the core refuses fails the system suite",
+  "file": "crates/core/src/api.rs",
+  "find": "action(\"plan.print\", \"\", &d.s(\"path.print\", &[])),",
+  "replace": "action(\"plan.prin\", \"\", &d.s(\"path.print\", &[])),",
+  "test": "system: I9 no refused press",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-23"
+  ]
  }
 ]

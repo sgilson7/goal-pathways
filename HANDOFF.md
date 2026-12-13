@@ -52,6 +52,7 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R4.17: two closed steps that still don't stand alone (the Roth IRA yearly limit, overdraft).
 - R4.18: a proposal for Builder: the journal check breaks a tie between same-day live entries by page order.
 - R4.19, T26 to T30: the team's second notes, read on the journal's Round 4 page. Plan A (GP-Q40 to GP-Q42 A) is built: T26 in de0403e, T27 to T30 after it (R4.20 to R4.23); neither is deployed.
+- R4.25, R4.26: system tests in `tests/system/` (24 plans, 297 of 297 checks in Chromium and WebKit as an iPhone). Run `.venv/bin/python tests/system/run.py` before each deploy; it isn't part of check.sh.
 - R4.24: read plan A's 12 new sources and five pathways (drafts), the CFNC licence, the Next NC page's school year, and the seventh question's 17 pick labels.
 - R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file.
 - R4.3: the 49 steps' headlines and lines and the 48 line icons are mine; read them against the sources (every one is in `review/astra/goal-pathways-text-kit.md`, with its source's quote above it).
