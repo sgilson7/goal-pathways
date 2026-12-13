@@ -3,6 +3,10 @@
 
     python3 tools/astra/rewrite.py out KIT.md     write the kit
     python3 tools/astra/rewrite.py in KIT.md      check a rewritten kit, then put it back into data/
+    python3 tools/astra/rewrite.py out KIT.md --since OLD.md [--also ID,ID]
+        a partial kit: only the entries whose words differ from OLD.md (an
+        earlier kit, say the one her last rewrite came back in) or that OLD.md
+        lacks, plus each ID named; `in` takes it back like a whole one
 
 Ported from the SI Challenge lesson's tools/astra/rewrite.py (itself from
 Builder's presentations kit, card:kits.presentations.the-rewrite-round-trip):
@@ -30,6 +34,9 @@ and writes nothing then. Changed for this app (SECOND-ORDER R4.9):
   if they fail it puts every file back as it was.
 - Astra's notes go under "## Notes for Sam"; `in` prints them. An unchanged
   kit leaves every file byte for byte the same.
+- A partial kit (R4.31) carries a line with its count and a fingerprint of
+  its ids; `in` holds it to exactly those ids, so a partial kit that lost or
+  gained an entry is refused like a whole one that did.
 """
 import hashlib
 import json
@@ -53,6 +60,7 @@ TERMS = [("SI", 0), ("index fund", re.I), ("ETF", 0), ("expense ratio", re.I), (
 NOTES = "## Notes for Sam"
 BREAK = "\\n"  # a line break inside a string, as two characters on the kit's one line
 FINGERPRINT = "<!-- verbatim sources: {} (rewrite.py checks this; leave it) -->"
+PARTIAL = "<!-- partial kit: {} of {} entries, ids {} (rewrite.py checks this; leave it) -->"
 # Room on a card in the clips and on a goal tile: two lines of about 20 characters.
 TITLE_ROOM = 40
 SKIP_STRINGS = ("app.title",)
@@ -204,7 +212,7 @@ def entries(files, root):
 
 HEAD = """# Goal Pathways: the app's words, for a rewrite
 
-Goal Pathways is a browser tool for high school students (14 to 18) in the Presidential AI Challenge. You answer six questions, swipe through decks of pathways toward goals like investing, a first job or college, and the pathways you keep become one plan. Every step cites a public source, and the side chat answers by quoting a source word for word.
+Goal Pathways is a browser tool for high school students (14 to 18) in the Presidential AI Challenge. You answer seven quick questions (the last one's optional), swipe through decks of pathways toward goals like investing, a first job or college, and the pathways you keep become one plan. Every step cites a public source, and the side chat answers by quoting a source word for word.
 
 ## What to do
 
@@ -220,17 +228,38 @@ Rewrite the text after each `]` in a fun, modern style. Change nothing else on t
 - **No promises about money.** Never "guaranteed", "risk-free", "get rich" or "safe", and never a word that tells the reader to buy a particular investment.
 - **No stock words.** No "delve", "robust", "leverage", "seamless", "empower", "game-changer", "simply", "really" or "actually". *Every*, *always*, *never*, *only* and *nothing* only when they're literally true.
 
-## Notes
+{partial}## Notes
 
 Write anything for Sam (a fact you doubt, a source line that reads badly, a string you couldn't fit) under the "Notes for Sam" heading at the end.
 """
 
 
-def write_kit(path, rows, fingerprint):
-    lines = [HEAD, FINGERPRINT.format(fingerprint)]
+PARTIAL_NOTE = """## This kit is part of the app
+
+It holds only the {n} lines that are new or changed since your last rewrite, or that Sam asked to have done again. The app's other {rest} lines are already yours and stay as they are.
+
+"""
+
+
+def ids_mark(ids):
+    return hashlib.sha256("\n".join(sorted(ids)).encode()).hexdigest()[:16]
+
+
+def write_kit(path, rows, fingerprint, keep=None):
+    """keep: the ids of a partial kit; None writes every entry."""
+    picked = rows if keep is None else [r for r in rows if r[0] in keep]
+    note = "" if keep is None else PARTIAL_NOTE.format(n=len(picked), rest=len(rows) - len(picked))
+    lines = [HEAD.replace("{partial}", note), FINGERPRINT.format(fingerprint)]
+    if keep is not None:
+        lines.append(PARTIAL.format(len(picked), len(rows), ids_mark(r[0] for r in picked)))
+    current, shown = None, None
     for cid, kind, _where, text, (n, unit), context, section in rows:
-        if section:
-            lines.append(f"\n{section}\n")
+        current = section or current
+        if keep is not None and cid not in keep:
+            continue
+        if current != shown:
+            lines.append(f"\n{current}\n")
+            shown = current
         if context:
             lines.append(f"\n{context}")
         lines.append(f"[{cid} {kind} ≤{n} {unit}] {text.replace(chr(10), BREAK)}")
@@ -240,6 +269,7 @@ def write_kit(path, rows, fingerprint):
 
 def read_kit(path):
     got, quoted, notes, mark, in_notes = {}, [], [], None, False
+    partial = None
     for line in Path(path).read_text().splitlines():
         if line.strip() == NOTES:
             in_notes = True
@@ -254,12 +284,16 @@ def read_kit(path):
         if m:
             mark = m[1]
             continue
+        m = re.match(r"<!-- partial kit: (\d+) of \d+ entries, ids (\w+) ", line)
+        if m:
+            partial = (int(m[1]), m[2])
+            continue
         m = re.match(r"\[([\w.-]+) [^\]]*\] ?(.*)$", line)
         if m:
             if m[1] in got:
                 raise SystemExit(f"id twice in the kit: {m[1]}")
             got[m[1]] = m[2].strip().replace(BREAK, "\n")
-    return got, quoted, mark, "\n".join(notes).strip()
+    return got, quoted, mark, "\n".join(notes).strip(), partial
 
 
 def check(rows, got, quoted):
@@ -375,17 +409,47 @@ def rerender(rows, got):
 LINT = ["cargo", "test", "-q", "-p", "tool_core", "--test", "copy"]
 
 
+def partial_ids(rows, since, also):
+    """The entries a partial kit holds: new or changed since the kit at `since`, and `also`."""
+    old, _q, _m, _n, _p = read_kit(since)
+    known = {r[0] for r in rows}
+    unknown = [i for i in also if i not in known]
+    if unknown:
+        raise SystemExit(f"--also names entries the app doesn't have: {unknown}")
+    return {r[0] for r in rows if old.get(r[0]) != r[3]} | set(also)
+
+
 def main(argv, root=ROOT, lint=LINT):
-    if len(argv) != 2 or argv[0] not in ("out", "in"):
+    opts = dict(zip(argv[2::2], argv[3::2]))
+    if (len(argv) < 2 or argv[0] not in ("out", "in") or len(argv) % 2
+            or set(opts) - {"--since", "--also"} or (argv[0] == "in" and opts)
+            or ("--also" in opts and "--since" not in opts)):
         raise SystemExit(__doc__)
     files = load(root)
     rows = entries(files, root)
     before = verbatim(root, files)
     if argv[0] == "out":
-        write_kit(argv[1], rows, before)
-        print(f"wrote {len(rows)} entries to {argv[1]}")
+        keep = None
+        if "--since" in opts:
+            also = [i for i in opts.get("--also", "").split(",") if i]
+            keep = partial_ids(rows, opts["--since"], also)
+            if not keep:
+                print(f"nothing new or changed since {opts['--since']}; no kit written")
+                return 1
+        write_kit(argv[1], rows, before, keep)
+        print(f"wrote {len(rows) if keep is None else len(keep)} of {len(rows)} entries to {argv[1]}")
         return 0
-    got, quoted, mark, notes = read_kit(argv[1])
+    got, quoted, mark, notes, partial = read_kit(argv[1])
+    if partial:
+        # Held to exactly the ids it was written with (R4.31).
+        n, ids = partial
+        if len(got) != n or ids_mark(got) != ids:
+            known = {r[0] for r in rows}
+            print(f"ids changed in a partial kit: it was written with {n} entries and has {len(got)}"
+                  f"{'; not in the app: ' + str([i for i in got if i not in known]) if set(got) - known else ''}")
+            print("1 entries to look at; nothing in data/ changed")
+            return 1
+        rows = [r for r in rows if r[0] in got]
     problems = check(rows, got, quoted)
     if mark != before:
         problems.insert(0, f"the sources' words changed since this kit was made ({mark} then, {before} now): "

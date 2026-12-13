@@ -1,6 +1,6 @@
 # Goal Pathways: the app's words, for a rewrite
 
-Goal Pathways is a browser tool for high school students (14 to 18) in the Presidential AI Challenge. You answer six questions, swipe through decks of pathways toward goals like investing, a first job or college, and the pathways you keep become one plan. Every step cites a public source, and the side chat answers by quoting a source word for word.
+Goal Pathways is a browser tool for high school students (14 to 18) in the Presidential AI Challenge. You answer seven quick questions (the last one's optional), swipe through decks of pathways toward goals like investing, a first job or college, and the pathways you keep become one plan. Every step cites a public source, and the side chat answers by quoting a source word for word.
 
 ## What to do
 
@@ -118,6 +118,7 @@ Write anything for Sam (a fact you doubt, a source line that reads badly, a stri
 [str.path.more label ≤8 characters] More
 [str.path.first_one line ≤66 characters] Do this step first. It comes from {pathways}.
 [str.path.first_many line ≤80 characters] Do these {count} steps first. They come from {pathways}.
+[str.path.first_from line ≤101 characters] Do these {count} steps first. They come from {pathways} of your pathways.
 [str.path.and label ≤7 characters] and
 [str.path.chart label ≤25 characters] Your plan at a glance
 [str.path.chart_done label ≤26 characters] {done} of {count} done

@@ -959,5 +959,49 @@
   "find": "} else if from.len() > d.look.start_names {",
   "replace": "} else if false {",
   "test": "start_heres_line_counts_pathways_past_three"
+ },
+ {
+  "name": "R4.31: a partial kit holds only what's new or changed",
+  "file": "tools/astra/rewrite.py",
+  "find": "    return {r[0] for r in rows if old.get(r[0]) != r[3]} | set(also)",
+  "replace": "    return {r[0] for r in rows} | set(also)",
+  "test": "tests/astra_check.py test_a_partial_kit_holds_only_whats_new_or_changed_and_the_ones_named",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "R4.31: a partial kit holds the ids named with --also",
+  "file": "tools/astra/rewrite.py",
+  "find": "    return {r[0] for r in rows if old.get(r[0]) != r[3]} | set(also)",
+  "replace": "    return {r[0] for r in rows if old.get(r[0]) != r[3]}",
+  "test": "tests/astra_check.py test_a_partial_kit_holds_only_whats_new_or_changed_and_the_ones_named",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "R4.31: a partial kit is held to its ids",
+  "file": "tools/astra/rewrite.py",
+  "find": "        if len(got) != n or ids_mark(got) != ids:",
+  "replace": "        if False:",
+  "test": "tests/astra_check.py test_a_partial_kit_that_lost_an_entry_is_refused",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "R4.31: a partial kit's rewrite is put back",
+  "file": "tools/astra/rewrite.py",
+  "find": "        rows = [r for r in rows if r[0] in got]",
+  "replace": "        rows = []",
+  "test": "tests/astra_check.py test_a_partial_kits_rewrite_lands",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
  }
 ]

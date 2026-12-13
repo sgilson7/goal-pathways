@@ -189,6 +189,54 @@ class Kit(unittest.TestCase):
         self.assertEqual(r, 0, out)
         self.assertIn("card-inv-learn", out)
 
+    # A partial kit (R4.31): what's new or changed since an earlier kit, and the ids named.
+    WANT = {"str.nav.deck", "str.nav.sources", "step.inv-what-index.headline", "str.nav.about"}
+
+    def partial(self):
+        """An "earlier" kit where two entries read differently and one wasn't there yet,
+        then a partial kit since it, naming str.nav.about too; self.kit becomes the partial one."""
+        old = self.tmp / "old.md"
+        whole = self.kit.read_text()
+        for cid in ("str.nav.deck", "step.inv-what-index.headline"):
+            line, text = self.line(cid)
+            whole = whole.replace(line, line[: len(line) - len(text)] + "Something else")
+        line, _ = self.line("str.nav.sources")
+        whole = whole.replace(line + "\n", "")
+        old.write_text(whole)
+        self.kit = self.tmp / "partial.md"
+        r, out = quiet(rewrite.main, ["out", str(self.kit), "--since", str(old), "--also", "str.nav.about"],
+                       root=self.tmp, lint=PASS)
+        self.assertEqual(r, 0, out)
+
+    def test_a_partial_kit_holds_only_whats_new_or_changed_and_the_ones_named(self):
+        self.partial()
+        ids = {x.split(" ", 1)[0][1:] for x in self.kit.read_text().splitlines() if x.startswith("[")}
+        self.assertEqual(ids, self.WANT)
+        self.assertIn("It holds only the 4 lines", self.kit.read_text())
+        before = self.snapshot()
+        r, out = self.back()
+        self.assertEqual(r, 0, out)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_a_partial_kits_rewrite_lands(self):
+        self.partial()
+        self.rewrite("str.nav.deck", "Swipe it")
+        r, out = self.back()
+        self.assertEqual(r, 0, out)
+        self.assertIn('"nav.deck": "Swipe it"', (self.tmp / "data" / "strings.json").read_text())
+
+    def test_a_partial_kit_that_lost_an_entry_is_refused(self):
+        self.partial()
+        line, _ = self.line("str.nav.about")
+        self.kit.write_text(self.kit.read_text().replace(line + "\n", ""))
+        self.refused("ids changed in a partial kit: it was written with 4 entries and has 3")
+
+    def test_a_partial_kit_that_gained_an_entry_is_refused(self):
+        self.partial()
+        whole = self.kit.read_text()
+        self.kit.write_text(whole.replace("\n## Notes for Sam", "[str.nav.path label ≤13 characters] Your plan\n\n## Notes for Sam"))
+        self.refused("it was written with 4 entries and has 5")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
