@@ -1,6 +1,6 @@
 {
  "scene": "card-mon-account",
- "scene_sha256": "8f6353015cb8307d1036a04b3d558c45935fc209070c76b2e5372c23a8751c03",
+ "scene_sha256": "620804a3211b11b6f5d86144768ffdb75ddacb84ee408eba60ccb492e89e82aa",
  "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
  "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
  "fonts": {
@@ -16,25 +16,25 @@
   "light": [
    {
     "clip": "light/step-01.mp4",
-    "sha256": "3b7f94139f124fcf69ea5046e69248b6d1127b951d71af69ac402067ce6943b4",
-    "bytes": 34680,
+    "sha256": "b7c74603ea8614daea2f42bc55e2a09ec4cea1f27ee3216e0f360d434cc2453e",
+    "bytes": 36606,
     "frames": 35,
     "ms": 1400,
     "png": "light/step-01.png",
-    "png_sha256": "66248ad62d7a64b72b6d221ec85613a70c8ebeba27931204f0dae07f894797a8",
-    "png_bytes": 13006
+    "png_sha256": "5f9424506ab16aaf6cb3d3f4010ba82fc86ba3a79f3d562c06ae90f74307ffd5",
+    "png_bytes": 13756
    }
   ],
   "dark": [
    {
     "clip": "dark/step-01.mp4",
-    "sha256": "858082840bc3b89dab964e083a8cb90b38b58c444a5a28d11a82375579871e24",
-    "bytes": 31640,
+    "sha256": "c9200356a8ccdebd4dcbf28b42e1141ab06589173a0f9ab7caef128e8037de0d",
+    "bytes": 34408,
     "frames": 35,
     "ms": 1400,
     "png": "dark/step-01.png",
-    "png_sha256": "0656299ea3cc93a9361029f5e3fcebfa29bad6317c8362061a7f004b1fabed84",
-    "png_bytes": 13205
+    "png_sha256": "f90b22eb32c407b22867d676b99b892b37e3e7abc4d8900ab6704a1dfa829ef6",
+    "png_bytes": 13901
    }
   ]
  }

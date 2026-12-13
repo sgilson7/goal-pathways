@@ -68,8 +68,8 @@
         {
           "id": "inv-fees-check",
           "text": "Check a fund's expense ratio before you buy. Even a small yearly fee costs you that money plus what it would've earned.",
-          "headline": "Check a fund's fee first",
-          "line": "Its expense ratio comes out every year, and small fees add up over time.",
+          "headline": "Check what the fund charges",
+          "line": "The expense ratio is a yearly cost. Even small fees add up over time.",
           "cite": "inv-fees",
           "when": "soon",
           "clip": "explain-fees",
@@ -144,8 +144,8 @@
         {
           "id": "inv-fees-check",
           "text": "Check a fund's expense ratio before you buy. Even a small yearly fee costs you that money plus what it would've earned.",
-          "headline": "Check a fund's fee first",
-          "line": "Its expense ratio comes out every year, and small fees add up over time.",
+          "headline": "Check what the fund charges",
+          "line": "The expense ratio is a yearly cost. Even small fees add up over time.",
           "cite": "inv-fees",
           "when": "soon",
           "clip": "explain-fees",
@@ -296,8 +296,8 @@
         {
           "id": "inv-fees-check",
           "text": "Check a fund's expense ratio before you buy. Even a small yearly fee costs you that money plus what it would've earned.",
-          "headline": "Check a fund's fee first",
-          "line": "Its expense ratio comes out every year, and small fees add up over time.",
+          "headline": "Check what the fund charges",
+          "line": "The expense ratio is a yearly cost. Even small fees add up over time.",
           "cite": "inv-fees",
           "when": "soon",
           "clip": "explain-fees",
@@ -1279,8 +1279,8 @@
     {
       "id": "inv-risk",
       "deck": "investing",
-      "title": "Know how much risk is OK",
-      "blurb": "See what you could lose, how your time frame changes the risk, and the main kinds of investment.",
+      "title": "How much risk can you take?",
+      "blurb": "Any investment can lose value. See how your time frame affects risk and get to know the main types of investment.",
       "goals": [
         "investing"
       ],
@@ -1301,27 +1301,27 @@
       "steps": [
         {
           "id": "inv-lose-principal",
-          "text": "When you invest, you have a greater chance of losing money than when you save. Investments aren't federally insured, so you could lose your principal, the amount you put in.",
-          "headline": "Investing can lose money",
-          "line": "Investments aren't federally insured. You could lose what you put in.",
+          "text": "You're more likely to lose money investing than saving. Investments aren't federally insured against losses. Any investment can lose value, and you could lose your principal, the amount you put in.",
+          "headline": "Any investment can lose value",
+          "line": "Investments aren't federally insured against losses. You could lose the money you put in.",
           "cite": "inv-meaning",
           "when": "first",
           "icon": "warning"
         },
         {
           "id": "inv-time-risk",
-          "text": "The right choice depends on when you'll need the money, your goals, and how much risk you can live with. For a goal five years away or less, risky investments can mean selling at a loss.",
-          "headline": "Your time frame sets the risk",
-          "line": "For a goal five years away or less, risky investments can mean a loss.",
+          "text": "Think about your goals, when you'll need the money and how much risk you can take. Any investment can lose value. For a goal five years away or less, risky investments can mean selling at a loss.",
+          "headline": "When will you need the money?",
+          "line": "Need the money in five years or less? Risky investments can lose value.",
           "cite": "inv-tolerance",
           "when": "first",
           "icon": "clock"
         },
         {
           "id": "inv-kinds",
-          "text": "Stocks, bonds, mutual funds and ETFs are the most common kinds of investment. Before you invest in any of them, understand its risks and its fees.",
-          "headline": "Know the main kinds",
-          "line": "Stocks, bonds, mutual funds and ETFs are the most common.",
+          "text": "Stocks, bonds, mutual funds and ETFs are the most common types of investment. Any investment can lose value. Find out what each costs and what risks it carries before investing.",
+          "headline": "What can you invest in?",
+          "line": "Stocks, bonds, mutual funds and ETFs are the most common types. All can lose value.",
           "cite": "inv-options",
           "when": "soon",
           "icon": "layers"
@@ -1338,7 +1338,7 @@
       "id": "job-resume",
       "deck": "jobs",
       "title": "Write your first resume",
-      "blurb": "Count what you've already done, put your contact details on top, and for a federal job, read the announcement first.",
+      "blurb": "Show what you've done and put your contact details at the top. Applying for a federal job? Read the announcement first.",
       "goals": [
         "job"
       ],
@@ -1360,26 +1360,26 @@
         {
           "id": "job-resume-experience",
           "text": "Don't skip the Experience part of your resume just because you haven't had a job like the one you want. Clubs, sports, volunteer work and small jobs, like delivering newspapers, can count. Say what you learned and what came of it.",
-          "headline": "Count what you've already done",
-          "line": "Clubs, sports, volunteering and small jobs can count as experience.",
+          "headline": "Your experience counts",
+          "line": "Clubs, sports, volunteer work and small jobs can all count as experience.",
           "cite": "job-resume-first",
           "when": "first",
           "icon": "badge"
         },
         {
           "id": "job-resume-top",
-          "text": "The U.S. Treasury's tips for applying to federal jobs say to put your contact details at the top of your resume: your full name, your email address and your phone number.",
-          "headline": "Put your contact details on top",
-          "line": "Treasury's tips for federal jobs: your full name, email and phone number.",
+          "text": "Applying for a federal job? The U.S. Treasury's tips say to start your resume with your contact details. Put your full name, email address and phone number at the top.",
+          "headline": "How can they reach you?",
+          "line": "Treasury's tips for federal jobs include your full name, email and phone number.",
           "cite": "job-resume",
           "when": "first",
           "icon": "id"
         },
         {
           "id": "job-ncworks",
-          "text": "North Carolina's NCWorks Career Centers help with job searches, resumes, cover letters and practice interviews at no charge. You can also search job posts on NCWorks Online.",
-          "headline": "Get free help in NC",
-          "line": "NCWorks Career Centers help with resumes and job searches at no charge.",
+          "text": "At NCWorks Career Centers in North Carolina, you can get free help with job searches, resumes, cover letters and practice interviews. You can also look for jobs on NCWorks Online.",
+          "headline": "Get free job help in NC",
+          "line": "NCWorks Career Centers can help you write a resume and look for jobs for free.",
           "cite": "job-ncworks",
           "when": "first",
           "state": "NC",
@@ -1387,18 +1387,18 @@
         },
         {
           "id": "job-resume-read",
-          "text": "Applying for a federal job? The U.S. Treasury's tips say to read the job announcement closely before you write your resume. It says what the job needs and what to put in your resume.",
-          "headline": "Federal job? Read the announcement",
-          "line": "Treasury's tips for federal jobs: the announcement says what to include.",
+          "text": "For a federal job, the U.S. Treasury recommends reading the announcement closely before writing your resume. It tells you what the job needs and what you need to include.",
+          "headline": "Read the federal job announcement",
+          "line": "Treasury's tips for federal jobs explain that the announcement tells you what to include.",
           "cite": "job-resume",
           "when": "soon",
           "icon": "search"
         },
         {
           "id": "job-resume-plain",
-          "text": "For a federal job, the U.S. Treasury's tips say to use plain words and skip terms a reader might not know, and to fit your resume to each job with the experience that matters for it.",
-          "headline": "Keep it plain and fitted",
-          "line": "Treasury's tips for federal jobs: plain words, fitted to each job.",
+          "text": "For federal jobs, the U.S. Treasury recommends using words your reader will understand. Write your resume for each job and focus on the experience that matters for it.",
+          "headline": "Write for the job you want",
+          "line": "Treasury's tips for federal jobs recommend plain words and a resume for each job.",
           "cite": "job-resume",
           "when": "soon",
           "icon": "pen"
@@ -1413,8 +1413,8 @@
     {
       "id": "mon-account",
       "deck": "money",
-      "title": "Pick an account that fits",
-      "blurb": "Compare accounts for students, know the fees, look at credit unions, and check that it's insured.",
+      "title": "Find an account that fits you",
+      "blurb": "Compare student accounts, check what they charge, look at credit unions and find out whether your money's insured.",
       "goals": [
         "money"
       ],
@@ -1435,37 +1435,37 @@
       "steps": [
         {
           "id": "mon-acct-compare",
-          "text": "Accounts have different features, so find out what's offered to students and young adults and compare them. Look at minimum balances, ATM fees and interest rates.",
-          "headline": "Compare accounts for students",
-          "line": "Look at minimum balances, ATM fees and interest rates.",
+          "text": "See what accounts are available to students and young adults. Compare how much you need to keep in each account, what it costs to use an ATM and what interest rate you get.",
+          "headline": "Compare student accounts",
+          "line": "Compare minimum balances, ATM fees and the interest rates.",
           "cite": "mon-young",
           "when": "first",
-          "helper": "Under {intake.adult_age}? You might need to open a joint account with a responsible adult.",
+          "helper": "Under {intake.adult_age}? You might need an adult you trust to open a joint account with you.",
           "icon": "compare"
         },
         {
           "id": "mon-acct-fees",
-          "text": "Banks charge different fees, such as monthly maintenance fees and paper statement fees. Overdraft fees can add up quickly. The account agreement or fee schedule lists them all.",
-          "headline": "Know the fees first",
-          "line": "Monthly and overdraft fees can add up quickly.",
+          "text": "Banks can charge monthly fees to keep an account open or fees for paper statements. Overdraft fees can add up fast. Check the account agreement or fee schedule for the full list.",
+          "headline": "What does the account cost?",
+          "line": "Monthly fees and overdraft fees can add up fast.",
           "cite": "mon-young",
           "when": "first",
           "icon": "coin"
         },
         {
           "id": "mon-acct-cu",
-          "text": "A credit union is a not-for-profit owned by its members. On average, credit unions offer higher savings rates and lower loan rates, and they tend to charge lower fees. You can join through work, family, where you live or a group you're in.",
-          "headline": "Look at credit unions too",
-          "line": "They're owned by their members and tend to charge lower fees.",
+          "text": "A credit union is a not-for-profit owned by its members. On average, credit unions pay higher savings rates and charge lower loan rates. They tend to charge lower fees. You can join through work, family, where you live or a group you belong to.",
+          "headline": "How about a credit union?",
+          "line": "Credit unions belong to their members and tend to charge lower fees.",
           "cite": "mon-cu",
           "when": "soon",
           "icon": "people"
         },
         {
           "id": "mon-acct-insured",
-          "text": "Federally insured credit unions must show the official NCUA sign where deposits are taken. NCUA insurance is like the FDIC's insurance at a bank.",
-          "headline": "Check that it's insured",
-          "line": "Look for the NCUA sign at a credit union, like the FDIC's at a bank.",
+          "text": "Federally insured credit unions have to display the official NCUA sign where they take deposits. NCUA insurance works much like FDIC insurance at a bank.",
+          "headline": "Is your money insured?",
+          "line": "Look for the NCUA sign at a credit union or FDIC sign at a bank.",
           "cite": "mon-ncua",
           "when": "first",
           "icon": "shield"
@@ -1480,8 +1480,8 @@
     {
       "id": "edu-aid",
       "deck": "education",
-      "title": "Find aid at the school you want",
-      "blurb": "Ask the school's aid office, and see what North Carolina's public colleges offer.",
+      "title": "Find help paying for college",
+      "blurb": "Start with the school's financial aid office. See what North Carolina's public colleges offer.",
       "goals": [
         "scholarship"
       ],
@@ -1503,17 +1503,17 @@
         {
           "id": "edu-aid-office",
           "text": "A great first place to look for scholarships is the financial aid office at the college you want. Ask them what they offer, and ask your high school counselor too.",
-          "headline": "Ask the school's aid office",
-          "line": "It's a great first place to look for that school's scholarships.",
+          "headline": "Start with financial aid",
+          "line": "Ask the school's financial aid office what scholarships it offers.",
           "cite": "edu-grants",
           "when": "first",
           "icon": "help"
         },
         {
           "id": "edu-nextnc",
-          "text": "The Next NC Scholarship helps North Carolinians from households making $80,000 or less. It covers tuition and fees at any community college and gives at least $5,000 at a public university. You apply by filling out the FAFSA.",
+          "text": "The Next NC Scholarship helps eligible North Carolinians from households making $80,000 or less. It covers tuition and fees at any community college and provides at least $5,000 at a public university. Fill out the FAFSA to apply.",
           "headline": "The Next NC Scholarship",
-          "line": "From a household making $80,000 or less? The FAFSA is how you apply.",
+          "line": "Household income of $80,000 or less? You apply through the FAFSA.",
           "cite": "edu-nextnc",
           "when": "first",
           "state": "NC",
@@ -1521,9 +1521,9 @@
         },
         {
           "id": "edu-promise",
-          "text": "NC Promise lowers in-state tuition to $500 a semester at four universities: Elizabeth City State, Fayetteville State, UNC Pembroke and Western Carolina.",
-          "headline": "Look at NC Promise schools",
-          "line": "Four UNC System schools charge in-state students $500 a semester in tuition.",
+          "text": "NC Promise brings in-state tuition down to $500 a semester at four universities. They're Elizabeth City State, Fayetteville State, UNC Pembroke and Western Carolina.",
+          "headline": "Explore NC Promise schools",
+          "line": "Four UNC System schools charge $500 a semester for in-state tuition.",
           "cite": "edu-promise",
           "when": "soon",
           "state": "NC",
@@ -1542,7 +1542,7 @@
       "id": "bus-market",
       "deck": "jobs",
       "title": "Get your business out there",
-      "blurb": "Find who'd buy, make a marketing plan, and decide how you'll get paid.",
+      "blurb": "Find your customers, plan how to reach them and decide how you'll take payment.",
       "goals": [
         "business"
       ],
@@ -1572,28 +1572,28 @@
         },
         {
           "id": "bus-edge",
-          "text": "Market research helps you find customers. Looking at the businesses you'd compete with helps you make yours different from theirs.",
-          "headline": "Find what makes you different",
-          "line": "See who else sells it, and what would make yours stand out.",
+          "text": "Start by finding out who'd buy from you. Then look at who else sells to those customers and work out what would make your business different.",
+          "headline": "What makes your business different?",
+          "line": "Find out who else sells what you do and how yours could stand out.",
           "cite": "job-sba",
           "when": "first",
           "icon": "compare"
         },
         {
           "id": "bus-marketing",
-          "text": "Make a marketing plan to persuade people to buy what you sell, whether that's things or a service.",
+          "text": "A marketing plan is how you'll persuade people to buy from you, whether you're selling products or offering a service.",
           "headline": "Make a marketing plan",
-          "line": "A plan for how you'll get people to buy from you.",
+          "line": "How will you get people to buy what you sell?",
           "cite": "bus-marketing",
           "when": "soon",
-          "helper": "Under {intake.adult_age}? Work with a parent or guardian before you sell to the public.",
+          "helper": "Under {intake.adult_age}? Work with a parent or guardian before you start selling to the public.",
           "icon": "list"
         },
         {
           "id": "bus-paid",
           "text": "Before your first sale, decide how you'll take payment when it's time to make a sale.",
-          "headline": "Decide how you'll get paid",
-          "line": "Choose how you'll take payment before your first sale.",
+          "headline": "How will customers pay you?",
+          "line": "Work out how you'll take payment before you make your first sale.",
           "cite": "bus-marketing",
           "when": "soon",
           "icon": "cash"

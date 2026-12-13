@@ -219,7 +219,7 @@
     },
     {
       "id": "card-inv-risk",
-      "words": "Next card. Know how much risk is OK.",
+      "words": "Next card. How much risk can you take?",
       "file": "media/card-inv-risk/light/step-01.mp4",
       "still": "media/card-inv-risk/light/step-01.png",
       "file_dark": "media/card-inv-risk/dark/step-01.mp4",
@@ -227,7 +227,7 @@
     },
     {
       "id": "card-job-resume",
-      "words": "Next card. Write your first resume.",
+      "words": "Next card. Write your first resume",
       "file": "media/card-job-resume/light/step-01.mp4",
       "still": "media/card-job-resume/light/step-01.png",
       "file_dark": "media/card-job-resume/dark/step-01.mp4",
@@ -235,7 +235,7 @@
     },
     {
       "id": "card-mon-account",
-      "words": "Next card. Pick an account that fits.",
+      "words": "Next card. Find an account that fits you",
       "file": "media/card-mon-account/light/step-01.mp4",
       "still": "media/card-mon-account/light/step-01.png",
       "file_dark": "media/card-mon-account/dark/step-01.mp4",
@@ -243,7 +243,7 @@
     },
     {
       "id": "card-edu-aid",
-      "words": "Next card. Find aid at the school you want.",
+      "words": "Next card. Find help paying for college",
       "file": "media/card-edu-aid/light/step-01.mp4",
       "still": "media/card-edu-aid/light/step-01.png",
       "file_dark": "media/card-edu-aid/dark/step-01.mp4",
@@ -251,7 +251,7 @@
     },
     {
       "id": "card-bus-market",
-      "words": "Next card. Get your business out there.",
+      "words": "Next card. Get your business out there",
       "file": "media/card-bus-market/light/step-01.mp4",
       "still": "media/card-bus-market/light/step-01.png",
       "file_dark": "media/card-bus-market/dark/step-01.mp4",

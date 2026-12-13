@@ -888,8 +888,14 @@ def sys21(u):
     u.check(not broken, f"SYS-21 on Your answers no label breaks inside a word {broken[:4]}")
     u.deal()
     zoomed = u.page.evaluate("() => document.documentElement.style.fontSize") == "200%"
-    k = u.page.locator("button[data-action='deck.keep']").bounding_box()
-    sk = u.page.locator("button[data-action='deck.skip']").bounding_box()
+    # Both read in one instant: the deck scrolls into place for its first 160 ms or so, and
+    # two separate reads could catch the buttons at different points of that move (R4.32).
+    k, sk = u.page.evaluate("""() => ['keep', 'skip'].map(a => {
+        const b = document.querySelector(`button[data-action='deck.${a}']`);
+        if (!b) return null;
+        const r = b.getBoundingClientRect();
+        return {x: r.x, y: r.y, width: r.width, height: r.height};
+    })""")
     if not zoomed:
         u.check(k and sk and abs(k["y"] - sk["y"]) < k["height"] / 2 and k["x"] > sk["x"],
                 f"SYS-21 at normal text Skip and Keep sit side by side, Keep on the right {k} {sk}")

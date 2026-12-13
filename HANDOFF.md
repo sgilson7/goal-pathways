@@ -53,7 +53,7 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R4.18: a proposal for Builder: the journal check breaks a tie between same-day live entries by page order.
 - R4.19, T26 to T30: the team's second notes, read on the journal's Round 4 page. Plan A (GP-Q40 to GP-Q42 A) is built: T26 in de0403e, T27 to T30 after it (R4.20 to R4.23); neither is deployed.
 - R4.25, R4.26: system tests in `tests/system/` (24 plans, 297 of 297 checks in Chromium and WebKit as an iPhone). Run `.venv/bin/python tests/system/run.py` before each deploy; it isn't part of check.sh.
-- R4.30, R4.31: send Astra `review/astra/goal-pathways-text-kit-new.md` (87 lines); bring it back with `python3 tools/astra/rewrite.py in` on the returned file.
+- R4.34, GP-Q44: three of Astra's new lines were refused by the glossary test and still show my text; send them back, swap a word, or keep mine?
 - R4.29, GP-Q43: may the app quote Microsoft's careers post on resumes (not openly licensed, 2018)?
 - R4.24: read plan A's 12 new sources and five pathways (drafts), the CFNC licence, the Next NC page's school year, and the seventh question's 17 pick labels.
 - R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file.

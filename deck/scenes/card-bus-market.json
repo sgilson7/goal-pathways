@@ -1,7 +1,7 @@
 {
  "id": "card-bus-market",
- "title": "Next card. Get your business out there.",
- "summary": "Next card. Get your business out there.",
+ "title": "Next card. Get your business out there",
+ "summary": "Next card. Get your business out there",
  "source": "data/clips.json clip card-bus-market, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
@@ -12,9 +12,9 @@
  },
  "steps": [
   {
-   "t": "Next card. Get your business out there.",
+   "t": "Next card. Get your business out there",
    "move_ms": 1400,
-   "hold_ms": 2170
+   "hold_ms": 2140
   }
  ]
 }

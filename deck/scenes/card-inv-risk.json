@@ -1,20 +1,20 @@
 {
  "id": "card-inv-risk",
- "title": "Next card. Know how much risk is OK.",
- "summary": "Next card. Know how much risk is OK.",
+ "title": "Next card. How much risk can you take?",
+ "summary": "Next card. How much risk can you take?",
  "source": "data/clips.json clip card-inv-risk, written by tools/manim/clips.py",
  "width": 640,
  "height": 360,
  "code": "animations/card.py",
  "params": {
-  "title": "Know how much risk is OK",
+  "title": "How much risk can you take?",
   "deck": "Investing"
  },
  "steps": [
   {
-   "t": "Next card. Know how much risk is OK.",
+   "t": "Next card. How much risk can you take?",
    "move_ms": 1400,
-   "hold_ms": 2080
+   "hold_ms": 2140
   }
  ]
 }

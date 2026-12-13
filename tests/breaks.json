@@ -1003,5 +1003,17 @@
    "python3",
    "tests/astra_check.py"
   ]
+ },
+ {
+  "name": "R4.32: SYS-21 sees Keep and Skip stacked at normal text",
+  "file": "web/style.css",
+  "find": ".card .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));",
+  "replace": ".card .actions { display: grid; grid-template-columns: 1fr;",
+  "test": "system: SYS-21 at normal text Skip and Keep sit side by side",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-21"
+  ]
  }
 ]
