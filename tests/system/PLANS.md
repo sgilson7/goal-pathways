@@ -120,7 +120,7 @@ Asks nothing, asks `asdfghjkl`, asks 2,000 characters, asks `<img src=x onerror=
 
 ### SYS-15 The source opener
 Opens a step's source, then the viewer from a chat reply, then the Sources tab and each source in turn.
-- Expect: each viewer shows the source's URL, the date it was read and its licence; a viewer from a chat reply marks the quote; Open the original is a link that opens a new tab and is never followed by the page itself.
+- Expect: each viewer shows the source's URL, the date it was read and its licence; a step's View source marks the line it cites (R4.49) and a viewer from a chat reply marks the quote; Open the original is a link that opens a new tab and is never followed by the page itself.
 
 ### SYS-16 Under 18, then an adult
 Age 15 with a business goal, then age 25 with the same.

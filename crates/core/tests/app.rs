@@ -384,6 +384,55 @@ fn a_question_with_no_topic_gets_no_quote_and_the_topics() {
 }
 
 #[test]
+fn a_steps_view_source_marks_the_line_it_cites() {
+    // R4.49, GP-Q23 A: every step's View source opens on a marked line.
+    for s in all_steps() {
+        let mut a = app();
+        let ui = ok(&a.act("source.open", &format!("{}@{}", s.cite, s.id)));
+        let v = &panel_named(&ui, "viewer")["viewer"];
+        assert!(!v["mark"].as_str().unwrap().is_empty(), "{}", s.id);
+        assert_eq!(v["label"], "The line this step cites", "{}", s.id);
+        assert_eq!(ui["focus"], "mark", "{}", s.id);
+    }
+    // By hand: a compound interest step marks the SEC glossary's line.
+    let step = all_steps()
+        .into_iter()
+        .find(|s| s.cite == "inv-compound")
+        .unwrap();
+    let mut a = app();
+    let ui = ok(&a.act("source.open", &format!("inv-compound@{}", step.id)));
+    assert_eq!(
+        panel_named(&ui, "viewer")["viewer"]["mark"],
+        "Interest paid on principal and on accumulated interest."
+    );
+    // The plan's own button asks for the step's line. Start here's first
+    // steps are open, so their View source shows without pressing More.
+    let mut a = app();
+    mockup_user(&mut a);
+    a.act("deck.keep", "");
+    let ui = ok(&a.act("screen.show", "path"));
+    let (first, view) = ui["panels"][0]["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|i| i["kind"] == "step")
+        .find_map(|i| {
+            i["actions"]
+                .as_array()?
+                .iter()
+                .find(|x| x["name"] == "source.open")
+                .map(|x| {
+                    (
+                        i["id"].as_str().unwrap().to_string(),
+                        x["value"].as_str().unwrap().to_string(),
+                    )
+                })
+        })
+        .expect("an open step");
+    assert!(view.ends_with(&format!("@{first}")), "{view}");
+}
+
+#[test]
 fn the_plan_file_holds_no_zip_age_or_money() {
     let mut a = app();
     mockup_user(&mut a);

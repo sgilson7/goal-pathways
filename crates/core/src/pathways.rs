@@ -194,6 +194,7 @@ mod tests {
             headline: format!("Do {id}"),
             line: format!("Do {id} now."),
             cite: "src".into(),
+            quote: String::new(),
             when: when.into(),
             helper: String::new(),
             explainer: false,

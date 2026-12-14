@@ -175,6 +175,8 @@ pub const REQUIRED: &[&str] = &[
     "viewer.mark",
     "chat.rebuilt",
     "chat.add",
+    "viewer.step",
+    "source.step",
     "chat.cite",
     "sources.heading",
     "sources.intro",
@@ -713,6 +715,17 @@ pub struct Msg {
     pub topic: Option<usize>,
 }
 
+/// What the source viewer marks (R4.49).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mark {
+    /// Nothing: the source opens at its top.
+    Top,
+    /// A passage the side chat quoted.
+    Passage(usize),
+    /// The line a step cites, by byte place in the saved copy.
+    Step(usize, usize),
+}
+
 /// Where the app is.
 #[derive(Debug, Clone, Default)]
 pub struct State {
@@ -733,7 +746,8 @@ pub struct State {
     pub hits: Vec<Hit>,
     pub hit_at: usize,
     pub replies: usize,
-    pub viewing: Option<(usize, Option<usize>)>,
+    /// The source open in the viewer, and what it marks.
+    pub viewing: Option<(usize, Mark)>,
     pub restored: Option<save::Save>,
     pub done: Vec<String>,
     pub stored: bool,
@@ -1269,32 +1283,52 @@ impl Session {
         once.focus = "chat-last".into();
     }
 
-    /// "ID" opens a source at its top; "ID#N" opens it at passage N.
+    /// "ID" opens a source at its top; "ID#N" opens it at passage N;
+    /// "ID@STEP" opens it at the line that step cites (R4.49).
     fn open_source(&mut self, value: &str, once: &mut Once) -> Result<(), String> {
         if value.is_empty() {
             self.state.viewing = None;
             self.state.screen = "sources".into();
             return Ok(());
         }
-        let (id, passage) = match value.split_once('#') {
-            Some((id, n)) => (
+        let (id, passage, step) = match (value.split_once('#'), value.split_once('@')) {
+            (Some((id, n)), _) => (
                 id,
                 Some(n.parse::<usize>().map_err(|_| format!("No passage \"{n}\"."))?),
+                None,
             ),
-            None => (value, None),
+            (None, Some((id, step))) => (id, None, Some(step)),
+            (None, None) => (value, None, None),
         };
-        let (k, _) = self
+        let (k, src) = self
             .data
             .source(id)
             .ok_or(format!("There is no source \"{id}\"."))?;
-        if let Some(n) = passage {
-            if self.data.passages.get(n).map(|p| p.source) != Some(k) {
-                return Err(format!("Passage {n} isn't in \"{id}\"."));
+        let mark = match (passage, step) {
+            (Some(n), _) => {
+                if self.data.passages.get(n).map(|p| p.source) != Some(k) {
+                    return Err(format!("Passage {n} isn't in \"{id}\"."));
+                }
+                Mark::Passage(n)
             }
-        }
-        self.state.viewing = Some((k, passage));
+            (None, Some(step)) => {
+                let s = self
+                    .data
+                    .step(step)
+                    .filter(|s| s.cite == id)
+                    .ok_or(format!("No step \"{step}\" cites \"{id}\"."))?;
+                let quote = if s.quote.is_empty() { &src.quote } else { &s.quote };
+                let text = self.data.texts.texts.get(id).map(String::as_str).unwrap_or("");
+                let start = text
+                    .find(quote.as_str())
+                    .ok_or(format!("Step \"{step}\"'s quote isn't in \"{id}\"."))?;
+                Mark::Step(start, start + quote.len())
+            }
+            (None, None) => Mark::Top,
+        };
+        self.state.viewing = Some((k, mark));
         self.state.screen = "source".into();
-        once.focus = if passage.is_some() {
+        once.focus = if mark != Mark::Top {
             "mark".into()
         } else {
             "viewer".into()
@@ -1704,8 +1738,11 @@ impl Session {
         it.actions.push(more);
         if open {
             it.more = s.text.clone();
-            it.actions
-                .push(action("source.open", &s.cite, &d.s("path.view", &[])));
+            it.actions.push(action(
+                "source.open",
+                &format!("{}@{}", s.cite, s.id),
+                &d.s("path.view", &[]),
+            ));
             it.clip = d.clip(&s.clip);
         }
         it
@@ -2198,17 +2235,22 @@ impl Session {
 
     fn source_panels(&self) -> Vec<Panel> {
         let d = &self.data;
-        let Some((k, passage)) = self.state.viewing else {
+        let Some((k, mark)) = self.state.viewing else {
             return self.sources_panels();
         };
         let s = &d.library.sources[k];
         let text = d.texts.texts.get(&s.id).cloned().unwrap_or_default();
-        let viewer = match passage.map(|n| &d.passages[n]) {
-            Some(p) => Viewer {
-                before: text[..p.start].to_string(),
-                mark: text[p.start..p.end].to_string(),
-                after: text[p.end..].to_string(),
-                label: d.s("viewer.mark", &[]),
+        let span = match mark {
+            Mark::Passage(n) => Some((d.passages[n].start, d.passages[n].end, "viewer.mark")),
+            Mark::Step(a, b) => Some((a, b, "viewer.step")),
+            Mark::Top => None,
+        };
+        let viewer = match span {
+            Some((a, b, label)) => Viewer {
+                before: text[..a].to_string(),
+                mark: text[a..b].to_string(),
+                after: text[b..].to_string(),
+                label: d.s(label, &[]),
             },
             None => Viewer {
                 before: String::new(),
@@ -2223,8 +2265,10 @@ impl Session {
             d.s("source.licence", &[("licence", s.licence.clone())]),
             d.s("source.address", &[("url", s.url.clone())]),
         ];
-        if passage.is_some() {
-            lines.push(d.s("source.passage", &[]));
+        match mark {
+            Mark::Passage(_) => lines.push(d.s("source.passage", &[])),
+            Mark::Step(..) => lines.push(d.s("source.step", &[])),
+            Mark::Top => {}
         }
         if s.draft {
             lines.push(d.s("source.draft", &[]));

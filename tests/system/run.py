@@ -704,6 +704,7 @@ def sys15(u):
         u.check(link.count() >= 1 and (link.first.get_attribute("rel") or "").find("noopener") >= 0,
                 "SYS-15 Open the original is a new-tab link with noopener")
         u.check(bool(re.search(r"https?://", t)), "SYS-15 the viewer shows the URL")
+        u.check(u.page.locator("#mark").count() == 1, "SYS-15 a step's View source marks the line it cites")
     u.ask("what is an index fund")
     src = u.page.locator("#side button[data-action='source.open']:visible")
     if src.count():

@@ -141,6 +141,10 @@ pub struct Step {
     pub line: String,
     /// The library id the step cites (GP-4).
     pub cite: String,
+    /// The source's own words the step rests on, found in its saved copy;
+    /// empty means the source's `quote` (R4.49).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub quote: String,
     /// When in the path the step comes: an id from intake.json's `when`.
     pub when: String,
     /// Who has to help someone under the adult age, or empty (GP-6).

@@ -1142,5 +1142,31 @@
   "name": "R4.48: a lead-in loses its list",
   "find": "                if b.ends_with(':') && j + 1 == bs.len() {",
   "replace": "                if false && b.ends_with(':') && j + 1 == bs.len() {"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_steps_view_source_marks_the_line_it_cites",
+  "name": "R4.49: a step's View source opens at the top again",
+  "find": "                &format!(\"{}@{}\", s.cite, s.id),\n",
+  "replace": "                &s.cite,\n"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_steps_view_source_marks_the_line_it_cites",
+  "name": "R4.49: the viewer marks nothing for a step",
+  "find": "            Mark::Step(a, b) => Some((a, b, \"viewer.step\")),",
+  "replace": "            Mark::Step(..) => None,"
+ },
+ {
+  "name": "R4.49 system: a step's View source marks nothing in the browser",
+  "file": "crates/core/src/api.rs",
+  "find": "                &format!(\"{}@{}\", s.cite, s.id),\n",
+  "replace": "                &s.cite,\n",
+  "test": "system: SYS-15 a step's View source marks the line it cites",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-15"
+  ]
  }
 ]
