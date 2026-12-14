@@ -1015,5 +1015,38 @@
    "-c",
    "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-21"
   ]
+ },
+ {
+  "name": "R4.35: the judge kit quotes the guidebook word for word",
+  "file": "tools/astra/judge.py",
+  "find": "    return \"\\n\".join(f\"{n:>4}| {text[n - 1]}\".rstrip() for n in range(a, b + 1))",
+  "replace": "    return \"\\n\".join(f\"{n:>4}| {text[n - 1].strip()}\".rstrip() for n in range(a, b + 1))",
+  "test": "tests/astra_check.py test_every_rubric_line_in_the_kit_is_the_guidebooks_word_for_word",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "R4.35: the judge kit's points are the scoring guide's",
+  "file": "tools/astra/judge.py",
+  "find": "(\"Technical Implementation\", 20)",
+  "replace": "(\"Technical Implementation\", 15)",
+  "test": "tests/astra_check.py test_each_tracks_points_are_its_scoring_guides_and_add_up_to_100",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
+ },
+ {
+  "name": "R4.35: the judge kit's form has every criterion",
+  "file": "tools/astra/judge.py",
+  "find": "        for k, (name, pts) in enumerate(crit, 1):",
+  "replace": "        for k, (name, pts) in enumerate(crit[:-1], 1):",
+  "test": "tests/astra_check.py test_the_reply_form_has_one_entry_per_criterion",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ]
  }
 ]
