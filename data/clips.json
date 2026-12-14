@@ -447,8 +447,8 @@
       },
       "labels": {
         "start": "{amount} grows {rate} a year for {years} years",
-        "end_both": "Interest on interest too: {amount}",
-        "end_plain": "Interest on the start alone: {amount}",
+        "end_both": "Interest on interest too: you end with {amount}",
+        "end_plain": "Interest on the start alone: you end with {amount}",
         "extra": "The difference: {amount}",
         "note": "The SEC's example rate. Real growth goes up and down."
       },

@@ -56,8 +56,8 @@
    ]
   ],
   "texts": {
-   "end_both": "Interest on interest too: $2,191",
-   "end_plain": "Interest on the start alone: $1,800",
+   "end_both": "Interest on interest too: you end with $2,191",
+   "end_plain": "Interest on the start alone: you end with $1,800",
    "extra": "The difference: $391",
    "note": "The SEC's example rate. Real growth goes up and down.",
    "start": "$1,000 grows 4% a year for 20 years"

@@ -1231,5 +1231,12 @@
   "name": "GP-Q4 A: no note under 14",
   "find": "                if a.age < AUDIENCE_AGE && st.deck_at == 0 && st.card_at == 0 {",
   "replace": "                if false {"
+ },
+ {
+  "file": "data/clips.json",
+  "test": "the_compound_chart_labels_what_you_end_with",
+  "name": "P27: the chart calls an ending balance interest",
+  "find": "\"end_both\": \"Interest on interest too: you end with {amount}\"",
+  "replace": "\"end_both\": \"Interest on interest too: {amount}\""
  }
 ]

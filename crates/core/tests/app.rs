@@ -436,6 +436,20 @@ fn distress_and_what_to_buy_get_a_fixed_reply_before_any_search() {
 }
 
 #[test]
+fn the_compound_chart_labels_what_you_end_with() {
+    // P27, R4.40: by hand, $1,000 at 4% for 20 years. With interest on
+    // interest, 1,000 x 1.04^20 = $2,191.12; on the start alone, 1,000 +
+    // 20 x $40 = $1,800. The labels say what you end with, not the interest
+    // ($1,191 and $800), and the difference is $391.
+    let clips: tool_core::data::Clips = serde_json::from_str(&read("data/clips.json")).unwrap();
+    let c = clips.clips.iter().find(|c| c.id == "explain-compound").unwrap();
+    let t = tool_core::explain::draw(c).texts;
+    assert_eq!(t["end_both"], "Interest on interest too: you end with $2,191");
+    assert_eq!(t["end_plain"], "Interest on the start alone: you end with $1,800");
+    assert_eq!(t["extra"], "The difference: $391");
+}
+
+#[test]
 fn place_and_age_pick_the_steps_a_student_sees() {
     // R4.51: a state source carries its state, and so does each step citing it.
     let s = session();
