@@ -82,6 +82,8 @@ Agreed 2026-12-11 (journal entry `2026-12-11-agreed`; rules GP-1 to GP-19 and th
 - Round 4, agreed 2026-12-13 (journal entry `2026-12-13-agreed-round4`):
 - GP-Q41 A (T27): the app names no bank, credit union or other money firm. Money steps say what to look for in an account (insured, no monthly fee, low or no overdraft fee, an account a teen can open with an adult) and how to check that a bank or credit union is insured, from federal sources. GP-Q20 B's ETFs stay the only named examples.
 - GP-Q42 A (T27): no job listings, and the app stays off the network. Job steps name where to search as a source, like any other, and resume steps come from federal and state sources.
+- Fold-in, agreed 2026-12-14 (journal entry `2026-12-14-agreed-fold-in`):
+- GP-Q46 A (T38): an answer in the side chat never changes the plan. When a question matches a topic, the answer offers an "Add this to my plan" button; only that button (or its key) puts the topic's steps first. GP-Q45 A: the guide's twelve fixes, in order. GP-Q47 A: the team writes 32 held-out questions, never shown to the agent before the build is frozen and never used to tune it.
 
 ## Stopping
 

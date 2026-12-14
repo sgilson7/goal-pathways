@@ -294,7 +294,7 @@ fn the_emails_own_request_finds_investing() {
         "help walk me through this pathway but build it around investing and explaining how to invest",
     )
     .unwrap();
-    let t = s.state.topic.expect("a topic");
+    let t = s.state.chat.last().unwrap().topic.expect("a topic");
     assert_eq!(s.data.topics.topics[t].deck, "investing");
 }
 
@@ -825,7 +825,13 @@ fn each_suggested_question_finds_its_topic() {
     for (q, w) in asks.iter().zip(want) {
         let mut s = session();
         s.act("chat.ask", q).unwrap();
-        let t = s.state.topic.unwrap_or_else(|| panic!("{q} found no topic"));
+        let t = s
+            .state
+            .chat
+            .last()
+            .unwrap()
+            .topic
+            .unwrap_or_else(|| panic!("{q} found no topic"));
         assert_eq!(s.data.topics.topics[t].id, w, "{q}");
     }
 }
@@ -1847,4 +1853,55 @@ fn start_heres_line_counts_pathways_past_three() {
         .replace("{count}", &count.to_string())
         .replace("{pathways}", &titles.len().to_string());
     assert_eq!(items[at]["text"], want.as_str());
+}
+
+#[test]
+fn a_question_leaves_the_plan_alone_until_add_this_to_my_plan() {
+    // GP-Q46 A: an answer never changes the plan; only its button does.
+    let mut a = app();
+    mockup_user(&mut a);
+    a.act("deck.keep", "");
+    let before = ok(&a.act("screen.show", "path"))["panels"][0].clone();
+    let ui = ok(&a.act("chat.ask", "what is an index fund"));
+    assert_eq!(ui["panels"][0], before, "the question changed the plan");
+    let last = |ui: &Value| -> Value {
+        panel_named(ui, "chat")["items"]
+            .as_array()
+            .unwrap()
+            .last()
+            .unwrap()
+            .clone()
+    };
+    let reply = last(&ui);
+    let add: Vec<&Value> = reply["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|x| x["name"] == "chat.add")
+        .collect();
+    assert_eq!(add.len(), 1);
+    assert_eq!(add[0]["value"], "index-funds");
+    assert_eq!(add[0]["label"], "Add this to my plan");
+    assert!(!reply["note"].as_str().unwrap().contains("Your plan now starts"));
+    let ui = ok(&a.act("chat.add", "index-funds"));
+    let lines: Vec<&str> = ui["panels"][0]["lines"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|l| l.as_str().unwrap())
+        .collect();
+    assert!(
+        lines.contains(&"Your plan now starts with the steps that explain Index funds."),
+        "{lines:?}"
+    );
+    let reply = last(&ui);
+    assert!(reply["note"]
+        .as_str()
+        .unwrap()
+        .starts_with("Your plan now starts with Index funds."));
+    assert!(!reply["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|x| x["name"] == "chat.add"));
 }

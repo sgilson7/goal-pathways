@@ -130,6 +130,7 @@
   "chat.try_heading": "Try a question",
   "chat.try": ["What's an index fund?", "What do fees cost me?", "Can I get a job at 15?"],
   "chat.rebuilt": "Your plan now starts with {topic}.",
+  "chat.add": "Add this to my plan",
   "chat.simpler_asks": ["simpler", "simple", "easier", "shorter", "less detail", "fewer words", "plainer"],
   "chat.more_asks": ["more detail", "more details", "explain more", "tell me more", "longer", "full text", "open them"],
   "chat.simpler": "Your steps now show just the headline and short line, in the same order. Ask for more detail to open them all.",

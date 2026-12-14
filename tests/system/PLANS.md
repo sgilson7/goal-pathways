@@ -4,7 +4,7 @@ T31. These plans walk every route through Goal Pathways the way a customer
 would who didn't read anything: they press the biggest button first, type
 words where numbers go, paste things, change their mind, reload, and mash
 keys. `tests/system/run.py` runs every plan here in a real browser. Each plan
-has an id (SYS-01 to SYS-25), and the runner prints the id beside every
+has an id (SYS-01 to SYS-26), and the runner prints the id beside every
 result, so a failure points back to this page.
 
     ./scripts/build.sh
@@ -159,6 +159,10 @@ Makes a plan, presses Print and Save as file.
 ### SYS-25 The one who leaves halfway
 Types an age, reloads; answers everything, keeps a card, makes the plan; presses Start over.
 - Expect: a fresh page lets you leave; once anything is typed, leaving asks first (the browser's own "Leave site?"), and in Chromium the reload asks once; with a plan it still asks; after Start over there's nothing to lose, so it doesn't. Phones may not ask at all (iPhone Safari ignores it), which this can't fix while answers aren't stored (GP-Q6 B).
+
+### SYS-26 The one who asks the chat about something else
+Makes a plan, asks the side chat "what is an index fund", then presses Add this to my plan.
+- Expect: the question leaves the plan exactly as it was (GP-Q46 A); the answer offers one Add this to my plan button; after it the plan starts with Index funds, and on a phone the sheet puts itself away so the change is in view.
 
 ### SYS-24 The monkey
 A seeded random user: presses any enabled button, types random text (numbers, words, emoji, very long strings, HTML) into any box, presses random keys, and swipes, `SYSTEM_STEPS` times per seed.

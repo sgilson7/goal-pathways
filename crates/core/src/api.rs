@@ -174,6 +174,7 @@ pub const REQUIRED: &[&str] = &[
     "deck.draft",
     "viewer.mark",
     "chat.rebuilt",
+    "chat.add",
     "chat.cite",
     "sources.heading",
     "sources.intro",
@@ -916,6 +917,20 @@ impl Session {
             }
             "chat.next" => self.next_passage(&mut once),
             "topic.clear" => self.state.topic = None,
+            // GP-Q46 A: only this button puts a topic's steps first.
+            "chat.add" => {
+                let t = self.data.topics.topics.iter().position(|t| t.id == value);
+                let Some(t) = t else {
+                    return Err(format!("No topic \"{value}\"."));
+                };
+                self.state.topic = Some(t);
+                // On a phone the sheet covers the plan: put it away so the
+                // change the button made is in view.
+                if self.state.screen == "path" {
+                    self.state.chat_open = false;
+                    once.focus = "path".into();
+                }
+            }
             "source.open" => {
                 self.state.chat_open = false;
                 self.open_source(value, &mut once)?;
@@ -1189,7 +1204,6 @@ impl Session {
             _ => (Vec::new(), None),
         };
         if let Some(t) = topic {
-            self.state.topic = Some(t);
             once.clip = d.clip(&d.topics.topics[t].clip);
         }
         self.state.hits = hits;
@@ -2058,12 +2072,17 @@ impl Session {
                     if s.deck == "investing" {
                         it.caution = d.s("chat.lose", &[]);
                     }
+                    let mut add = None;
                     if let Some(t) = m.topic {
-                        note = format!(
-                            "{} {}",
-                            d.s("chat.rebuilt", &[("topic", d.topics.topics[t].title.clone())]),
-                            note
-                        );
+                        if self.state.topic == Some(t) {
+                            note = format!(
+                                "{} {}",
+                                d.s("chat.rebuilt", &[("topic", d.topics.topics[t].title.clone())]),
+                                note
+                            );
+                        } else {
+                            add = Some(action("chat.add", &d.topics.topics[t].id, &d.s("chat.add", &[])));
+                        }
                     }
                     it.note = note;
                     it.actions = vec![
@@ -2074,6 +2093,7 @@ impl Session {
                         ),
                         action("chat.next", "", &d.s("chat.next", &[])),
                     ];
+                    it.actions.extend(add);
                 }
                 it
             })

@@ -1023,11 +1023,31 @@ def sys25(u):
     u.check(not u.page.evaluate(guarded), "SYS-25 after Start over, nothing to lose, so no asking")
 
 
+
+def sys26(u):
+    u.answer()
+    u.deal()
+    u.press("deck.keep")
+    u.make_plan()
+    before = u.page.inner_text("#path")
+    u.ask("what is an index fund")
+    u.check(u.page.inner_text("#path") == before, "SYS-26 a question leaves the plan as it was")
+    add = u.page.locator("#side button[data-action='chat.add']:visible")
+    u.check(add.count() == 1, f"SYS-26 the answer offers Add this to my plan ({add.count()})")
+    if add.count():
+        add.last.click()
+        u.after("Add this to my plan")
+        u.check("Index funds" in u.page.inner_text("#path"), "SYS-26 after the button the plan starts with Index funds")
+        sheet = u.page.locator("#sheet-toggle")
+        if sheet.count() and sheet.is_visible():
+            u.check(u.page.get_attribute("#side", "data-open") == "false", "SYS-26 on a phone the sheet puts itself away")
+
 PLANS = {
     "SYS-01": sys01, "SYS-02": sys02, "SYS-03": sys03, "SYS-04": sys04, "SYS-05": sys05, "SYS-06": sys06,
     "SYS-07": sys07, "SYS-08": sys08, "SYS-09": sys09, "SYS-10": sys10, "SYS-11": sys11, "SYS-12": sys12,
     "SYS-13": sys13, "SYS-14": sys14, "SYS-15": sys15, "SYS-16": sys16, "SYS-17": sys17, "SYS-18": None,
     "SYS-19": sys19, "SYS-20": sys20, "SYS-21": sys21, "SYS-22": sys22, "SYS-23": sys23, "SYS-24": None, "SYS-25": sys25,
+    "SYS-26": sys26,
 }
 OPTIONS = {"SYS-21": [dict(width=320), dict(width=390, zoom=200)], "SYS-22": [dict(dark=True, reduced=True)]}
 

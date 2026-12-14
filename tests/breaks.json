@@ -1048,5 +1048,38 @@
    "python3",
    "tests/astra_check.py"
   ]
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "name": "R4.42: a question changes the plan by itself again (GP-Q46 A)",
+  "find": "        if let Some(t) = topic {\n            once.clip",
+  "replace": "        if let Some(t) = topic {\n            self.state.topic = Some(t);\n            once.clip",
+  "test": "a_question_leaves_the_plan_alone_until_add_this_to_my_plan"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "name": "R4.42: the answer has no Add this to my plan button",
+  "find": "                    it.actions.extend(add);\n",
+  "replace": "                    let _ = add;\n",
+  "test": "a_question_leaves_the_plan_alone_until_add_this_to_my_plan"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "name": "R4.42: the button doesn't change the plan",
+  "find": "                self.state.topic = Some(t);\n            }",
+  "replace": "                let _ = t;\n            }",
+  "test": "a_question_leaves_the_plan_alone_until_add_this_to_my_plan"
+ },
+ {
+  "name": "R4.42 system: a question changes the plan in the browser",
+  "file": "crates/core/src/api.rs",
+  "find": "        if let Some(t) = topic {\n            once.clip",
+  "replace": "        if let Some(t) = topic {\n            self.state.topic = Some(t);\n            once.clip",
+  "test": "system: SYS-26 a question leaves the plan as it was",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-26"
+  ]
  }
 ]
