@@ -280,5 +280,46 @@ class JudgeKit(unittest.TestCase):
                          "run python3 tools/astra/judge.py review/astra/goal-pathways-judge-kit.md")
 
 
+
+class JudgeKit2027(unittest.TestCase):
+    """The kit for judging the site against the 2027 rubric (tools/astra/judge2027.py, R4.45)."""
+
+    def setUp(self):
+        import judge2027
+        self.judge = judge2027
+        self.guide = judge2027.GUIDE.read_text().split("\n")
+        self.kit = judge2027.kit()
+
+    def test_every_rubric_line_in_the_kit_is_the_2027_guidebooks_word_for_word(self):
+        quoted = [l for l in self.kit.split("\n") if re.match(r"^ *\d+\| ?", l)]
+        self.assertGreater(len(quoted), 250)
+        for l in quoted:
+            n, text = l.split("|", 1)
+            self.assertEqual(text[1:] if text else "", self.guide[int(n) - 1].rstrip(), f"line {n}")
+
+    def test_each_2027_tracks_points_are_its_scoring_guides_and_add_up_to_100(self):
+        # By hand from the 2027 tables (pages 24 and 25): Standard 10 20 15 10 15 10 10 10,
+        # Trailblazer 15 10 20 15 20 10 10.
+        want = {"S": [10, 20, 15, 10, 15, 10, 10, 10], "T": [15, 10, 20, 15, 20, 10, 10]}
+        for tid, _h, _r, (a, b), crit, _how in self.judge.TRACKS:
+            table = [int(m[1]) for l in self.guide[a - 1:b] if len(l) > 60
+                     for m in [re.search(r"\s{3,}(\d{1,2})$", l)] if m]
+            self.assertEqual([pts for _name, pts in crit], table, tid)
+            self.assertEqual(table, want[tid], tid)
+            self.assertEqual(sum(table), 100, tid)
+
+    def test_the_2027_reply_form_has_one_entry_per_criterion_and_the_eligibility_check(self):
+        heads = re.findall(r"^#### (\w+)\.(\d+) (.+) \((\d+) points\)$", self.kit, re.M)
+        want = [(tid, str(k), name, str(pts)) for tid, _h, _r, _s, crit, _how in self.judge.TRACKS
+                for k, (name, pts) in enumerate(crit, 1)]
+        self.assertEqual(heads, want)
+        self.assertEqual(len(heads), 15)
+        self.assertEqual(self.kit.count("- Total: of 100"), 2)
+        self.assertEqual(self.kit.count("#### Eligibility check"), 1)
+
+    def test_the_2027_kit_in_review_is_up_to_date(self):
+        self.assertEqual((ROOT / "review" / "astra" / "goal-pathways-judge-kit-2027.md").read_text(), self.kit,
+                         "run python3 tools/astra/judge2027.py review/astra/goal-pathways-judge-kit-2027.md")
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

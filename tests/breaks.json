@@ -1081,5 +1081,38 @@
    "-c",
    "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-26"
   ]
+ },
+ {
+  "file": "tools/astra/judge2027.py",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ],
+  "name": "R4.45: the 2027 kit quotes a line off by one",
+  "find": "    return \"\\n\".join(f\"{n:>4}| {text[n - 1]}\".rstrip() for n in range(a, b + 1))",
+  "replace": "    return \"\\n\".join(f\"{n:>4}| {text[n]}\".rstrip() for n in range(a, b + 1))",
+  "test": "tests/astra_check.py test_every_rubric_line_in_the_kit_is_the_2027_guidebooks_word_for_word"
+ },
+ {
+  "file": "tools/astra/judge2027.py",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ],
+  "name": "R4.45: a 2027 criterion's points typed wrong",
+  "find": "(\"Use and Validation of SI Concepts\", 20)",
+  "replace": "(\"Use and Validation of SI Concepts\", 15)",
+  "test": "tests/astra_check.py test_each_2027_tracks_points_are_its_scoring_guides_and_add_up_to_100"
+ },
+ {
+  "file": "tools/astra/judge2027.py",
+  "run": [
+   "python3",
+   "tests/astra_check.py"
+  ],
+  "name": "R4.45: the Trailblazer form loses its eligibility check",
+  "find": "        if tid == \"T\":",
+  "replace": "        if tid == \"X\":",
+  "test": "tests/astra_check.py test_the_2027_reply_form_has_one_entry_per_criterion_and_the_eligibility_check"
  }
 ]
