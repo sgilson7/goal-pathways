@@ -2,11 +2,11 @@
 
 The project's long-term memory, at most two pages. Rewrite it at each milestone (a stage boundary, a finished feature, a deploy) and before a handoff. After a compaction or in a new session, read this file and ask `tools/ask.py` for cards; do not re-read files it already summarises. `scripts/context_check.py` checks its size, its commit and the cards it cites.
 
-Commit: 62d1fdd (round 5 phase 1 and P27; live from 55a7c93, deploy of 62d1fdd pending, T41)
+Commit: dc0c7ab (round 5 phase 1 and P27, live from dc0c7ab, T41)
 
 ## Where the build is
 
-Stage 7. Rounds 1-4 built; live from 55a7c93 (five engines). Three practice judges: Astra 59 and Claude 40 on the 2025-26 Track II; a 2027 judge running. Fixes from the fold-in guide are being built. T41: Sam asked to deploy phase 1 and P27 now; check.sh passed at 62d1fdd; after the deploy, run the live check, write the journal's deploy entry and Live now, then go on with P28.
+Stage 7. Rounds 1-4 built; round 5 phase 1 and P27 live from dc0c7ab (five engines). Three practice judges: Astra 59 and Claude 40 on the 2025-26 Track II; a 2027 judge running. Fixes from the fold-in guide are being built. T41: phase 1 and P27 deployed early at Sam's word, live from dc0c7ab; the live check passes in five engines. Next is P28.
 
 ## Decisions in force
 
