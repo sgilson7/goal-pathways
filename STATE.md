@@ -2,7 +2,7 @@
 
 The project's long-term memory, at most two pages. Rewrite it at each milestone (a stage boundary, a finished feature, a deploy) and before a handoff. After a compaction or in a new session, read this file and ask `tools/ask.py` for cards; do not re-read files it already summarises. `scripts/context_check.py` checks its size, its commit and the cards it cites.
 
-Commit: c7d7e73 (round 5 phase 1; live from 55a7c93)
+Commit: efc51dd (round 5 phase 1; live from 55a7c93)
 
 ## Where the build is
 
@@ -19,7 +19,7 @@ Stage 7. Rounds 1-4 built; live from 55a7c93 (five engines). Three practice judg
 ## What is next
 
 00. T38 (GP-Q45-47 A, journal page `fold-in`): the guide's twelve fixes in order, Part 3 of the page. Fix 1 done f867a48 (R4.43: `chat.add` in `crates/core/src/api.rs` act; reply panel offers it; test `a_question_leaves_the_plan_alone_until_add_this_to_my_plan`; SYS-26). Fix 2 done 11be4e6 (R4.47: no topic, no quote; `chat::ask`; probe `probe_floor`; `data/offtopic.json`). Fix 3 done (R4.48: `library::passages`). Fix 4 done (R4.49: `Mark`, `Step.quote`, "ID@STEP"). Next 5 chart labels (`data/clips.json` 450-451), 6 quotes, 7 age bands, 8 internal notes, 9 200% text, 10 Example funds/question count, 11 About, 12 loading. R4.44 (person): "1 pathways", CSP stylesheet.
-01. T40 round 5 (`PLAN.md` P23-P38, GP-Q50 A: in order, commit each phase, stop for a deploy after phase 3). Phase 1 done (R4.54: `chat::fixed`, `api.rs` `fixed_reply`, `pathways::shows`, Step `ages`, `intake.young` on the first card). Open: GP-Q51 (R4.55, default A), R4.56 word lists for Sam. Next phase 2: P27 chart labels (`data/clips.json` end_both/end_plain), P28 step quotes (judges' partly steps; R4.39 duplicate headline), P29 More box styling.
+01. T40 round 5 (`PLAN.md` P23-P38; GP-Q50 A: in order, commit each phase, stop for Sam's deploy after phase 3). Phase 1 done c7d7e73 (R4.54); P27 done efc51dd (R4.57). Open: GP-Q51 (R4.55), R4.56. NEXT P28, each step a judge marked partly gets its own `quote` (the sentence carrying its claim) or new words (drafts, listed at SECOND-ORDER foot): 2027 judge (`../agents/judge-review-2027/judge-review-2027/review/judge-reply.md:45-53`) edu-nextnc (SAI 7,500, 6 credit hours, 2024-25), inv-roth-limit and inv-account custodial help lines (no source says it: source or cut), 50-30-20 step (net income), edu-moment (World Bank: association, not "stick"), job-age-rules (add 3 h school day, 18 h school week, 7 a.m.-7 p.m.); second judge (`../agents/judge-review/judge-review/review/judge-reply.md`, "### Accuracy checks") mon-budget-what (net income), emergency-fund 63% ("exclusively"), job-nc-cert ("changing soon"), inv-compound ("time to add up" unsupported; caution needs its SEC source), edu-tax ("Keep your award letters"); R4.39 two steps headed "Any investment can lose value"; Astra R4.38 five investing steps. A step's copies in `data/topics.json` must match (test `a_step_shared_by_two_pathways...`). Then P29 (More box not styled as a quote), then phase 3.
 0. Live from 55a7c93 (T34). Unpushed local commits since. Redeploy: Sam's `git push` and `./scripts/publish.sh`, then `BUILDER_ORIGIN=https://sgilson7.github.io/goal-pathways .venv/bin/python tests/browser/check.py`, a *live* entry, Live now rewritten. Astra's returns stay in `../astra-returns/`.
 1. Earlier open items: GP-Q27 (funds), GP-Q36-38, GP-Q43, GP-Q44; R3.25 (embed.json loads before first paint); P14 crosswalk port (`../refs/digests/cyber-academy.md:37`).
 
