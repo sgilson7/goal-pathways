@@ -61,3 +61,14 @@ The rows above stand as measured; these replace them from here on (R3.14, R3.15)
 
 - "Before P13" with gzip was measured on a copy of the P13 build with the clips moved back before the first draw (a scratch copy; its second preload made its ready times meaningless, so only first paint is quoted).
 - The home-screen icons: 180, 192 and 512 pixels square, 8,208, 8,858 and 23,836 bytes, opaque RGB (`tools/manifest.py --check`).
+
+## The side chat's floor (T38 fix 2, R4.47), 2026-12-14
+
+Measured with `cargo test --test app probe_floor -- --nocapture` on the 88 blind questions (`data/blind.json`) and 24 off-topic questions (`data/offtopic.json`, written and committed in 1b22430 before this was measured). The team's held-out questions (GP-Q47 A) weren't used.
+
+| Set | A topic matched | Passage only, no topic | Nothing at all |
+|---|---|---|---|
+| Blind (88) | 87 | 1 ("what is a w-2 and a w-4": word match 0, closeness 0.52) | 0 |
+| Off-topic (24) | 2 ("what time is it in tokyo", "how do I train my dog to sit") | 21 (word match 0 to 8.4M, closeness 0 to 0.70) | 1 |
+
+No floor on a passage's own scores separated the one blind question from the 21 off-topic ones, so the chat now quotes only when a topic matches and otherwise says it can't find an answer and lists its topics. After the change: 22 of 24 off-topic questions get no quote, and 87 of 88 blind questions still do. The two off-topic questions that match a topic still get a quote; with two examples, tightening the topic thresholds would be fitting to them.

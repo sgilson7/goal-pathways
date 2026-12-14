@@ -16,17 +16,17 @@ use crate::retrieve::{self, Hit, Index, Mode};
 pub enum Found {
     /// Nothing was typed.
     Empty,
-    /// A topic matched: the path is rebuilt around it, and these passages
-    /// (from the topic's sources first) answer it.
+    /// A topic matched: these passages (from the topic's sources first)
+    /// answer it, and the reply offers to put the topic first (GP-Q46 A).
     Topic {
         topic: usize,
         words: i128,
         cosine: i64,
         hits: Vec<Hit>,
     },
-    /// No topic, but passages answer it.
-    Passages { hits: Vec<Hit> },
-    /// Nothing in the library matched.
+    /// No topic matched, so the chat says it can't find an answer. A
+    /// passage alone is never quoted: on the blind set and the off-topic
+    /// questions no floor on its scores told answers from misses (R4.47).
     Nothing,
 }
 
@@ -58,8 +58,8 @@ pub fn ask(
     if question.trim().is_empty() {
         return Found::Empty;
     }
-    let all = retrieve::passages(question, index, words, v, Mode::Both, &[]);
     if let Some((k, w, c)) = retrieve::topic(question, topics, words, v) {
+        let all = retrieve::passages(question, index, words, v, Mode::Both, &[]);
         let own = topic_sources(&topics[k], sources);
         let allowed: Vec<usize> = (0..passages.len())
             .filter(|&p| own.contains(&passages[p].source))
@@ -81,11 +81,7 @@ pub fn ask(
             hits,
         };
     }
-    if all.is_empty() {
-        Found::Nothing
-    } else {
-        Found::Passages { hits: all }
-    }
+    Found::Nothing
 }
 
 /// The passage's own words, byte for byte from its saved copy.

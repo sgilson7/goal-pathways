@@ -1200,7 +1200,6 @@ impl Session {
         self.state.replies += 1;
         let (hits, topic) = match found {
             Found::Topic { topic, hits, .. } => (hits, Some(topic)),
-            Found::Passages { hits } => (hits, None),
             _ => (Vec::new(), None),
         };
         if let Some(t) = topic {

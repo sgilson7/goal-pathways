@@ -1114,5 +1114,12 @@
   "find": "        if tid == \"T\":",
   "replace": "        if tid == \"X\":",
   "test": "tests/astra_check.py test_the_2027_reply_form_has_one_entry_per_criterion_and_the_eligibility_check"
+ },
+ {
+  "name": "R4.47: a question with no topic gets the closest passage again",
+  "file": "crates/core/src/chat.rs",
+  "find": "    Found::Nothing\n}",
+  "replace": "    let hits = retrieve::passages(question, index, words, v, Mode::Both, &[]);\n    if hits.is_empty() { Found::Nothing } else { Found::Topic { topic: 0, words: 0, cosine: 0, hits } }\n}",
+  "test": "a_question_with_no_topic_gets_no_quote_and_the_topics"
  }
 ]

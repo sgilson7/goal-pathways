@@ -343,6 +343,47 @@ fn no_match_lists_the_topics() {
 }
 
 #[test]
+fn a_question_with_no_topic_gets_no_quote_and_the_topics() {
+    // R4.47: no topic, no quote. The second judge's misses first.
+    for q in [
+        "What's the capital of France?",
+        "what pizza should I order",
+        "can you help me write my english essay",
+    ] {
+        let mut s = session();
+        s.act("chat.ask", q).unwrap();
+        let last = s.state.chat.last().unwrap();
+        assert!(last.hit.is_none(), "{q} got a quote");
+        assert!(last.text.contains("Index funds"), "{q}: {}", last.text);
+    }
+    // By hand from the probe (R4.47): 22 of the 24 off-topic questions match
+    // no topic; 87 of the 88 blind questions match one and keep their quote.
+    let off: Value = serde_json::from_str(&read("data/offtopic.json")).unwrap();
+    let mut refused = 0;
+    for q in off["questions"].as_array().unwrap() {
+        let mut s = session();
+        s.act("chat.ask", q.as_str().unwrap()).unwrap();
+        if s.state.chat.last().unwrap().hit.is_none() {
+            refused += 1;
+        }
+    }
+    assert_eq!(refused, 22);
+    let s = session();
+    let quoted = s
+        .data
+        .blind
+        .requests
+        .iter()
+        .filter(|r| {
+            let mut s = session();
+            s.act("chat.ask", &r.q).unwrap();
+            s.state.chat.last().unwrap().hit.is_some()
+        })
+        .count();
+    assert!(quoted >= 87, "{quoted} of 88");
+}
+
+#[test]
 fn the_plan_file_holds_no_zip_age_or_money() {
     let mut a = app();
     mockup_user(&mut a);
@@ -1904,4 +1945,49 @@ fn a_question_leaves_the_plan_alone_until_add_this_to_my_plan() {
         .unwrap()
         .iter()
         .any(|x| x["name"] == "chat.add"));
+}
+
+/// A probe, not a pass mark: for each blind and off-topic question, whether a
+/// topic matched and the best passage's word and closeness scores (R4.47).
+/// Run with `cargo test --test app probe_floor -- --nocapture`.
+#[test]
+fn probe_floor() {
+    use tool_core::chat::{self, Found};
+    let s = session();
+    let d = &s.data;
+    let off: Value = serde_json::from_str(&read("data/offtopic.json")).unwrap();
+    let offq: Vec<String> = off["questions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|q| q.as_str().unwrap().to_string())
+        .collect();
+    let sets = [
+        (
+            "blind",
+            d.blind.requests.iter().map(|r| r.q.clone()).collect::<Vec<_>>(),
+        ),
+        ("off", offq),
+    ];
+    for (name, qs) in sets {
+        for q in qs {
+            let f = chat::ask(
+                &q,
+                &d.topics.topics,
+                &d.library.sources,
+                &d.passages,
+                &d.index,
+                &d.words,
+                &d.vectors,
+            );
+            let (kind, top) = match &f {
+                Found::Topic {
+                    hits, words, cosine, ..
+                } => (format!("topic w{words} c{cosine}"), hits.first().cloned()),
+                _ => ("nothing".to_string(), None),
+            };
+            let (w, c) = top.map(|h| (h.words, h.cosine)).unwrap_or((0, 0));
+            eprintln!("PROBE\t{name}\t{kind}\t{w}\t{c}\t{q}");
+        }
+    }
 }
