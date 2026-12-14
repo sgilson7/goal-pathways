@@ -84,6 +84,9 @@ Agreed 2026-12-11 (journal entry `2026-12-11-agreed`; rules GP-1 to GP-19 and th
 - GP-Q42 A (T27): no job listings, and the app stays off the network. Job steps name where to search as a source, like any other, and resume steps come from federal and state sources.
 - Fold-in, agreed 2026-12-14 (journal entry `2026-12-14-agreed-fold-in`):
 - GP-Q46 A (T38): an answer in the side chat never changes the plan. When a question matches a topic, the answer offers an "Add this to my plan" button; only that button (or its key) puts the topic's steps first. GP-Q45 A: the guide's twelve fixes, in order. GP-Q47 A: the team writes 32 held-out questions, never shown to the agent before the build is frozen and never used to tune it.
+- 2027 rules, agreed 2026-12-14 (journal entry `2026-12-14-agreed-2027`):
+- GP-Q48 A (T40): the team enters the 2027 Standard Track. This replaces GP-Q1 B's Track II: every claim about the rubric cites a line of the 2027 Guidebook for Participation (`../criteria-2027/guidebook-2027.txt`, lines 809-848 for the Standard scoring guide), and the Criteria tab moves to it (GP-17 as rewritten).
+- GP-Q49 A (T40): a question holding words of distress or harm gets a fixed reply before any search: the SI can't help with that, and a parent, guardian or school counselor can. No help line is named until the team picks one and cites its source. The reply never quotes a passage and never changes the plan.
 
 ## Stopping
 
