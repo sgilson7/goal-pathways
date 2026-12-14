@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use serde_json::Value;
 use tool_core::api::{self, App, Data, Session, State};
 use tool_core::data::{Pathways, Step, Topics};
+use tool_core::pathways;
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
@@ -356,8 +357,11 @@ fn a_question_with_no_topic_gets_no_quote_and_the_topics() {
         assert!(last.hit.is_none(), "{q} got a quote");
         assert!(last.text.contains("Index funds"), "{q}: {}", last.text);
     }
-    // By hand from the probe (R4.47): 22 of the 24 off-topic questions match
-    // no topic; 87 of the 88 blind questions match one and keep their quote.
+    // By hand from the probe (R4.47): 22 of the first 24 off-topic questions
+    // match no topic; 87 of the 88 blind questions match one and keep their
+    // quote. Of the judges' 4 added on 2026-12-14 (P25), Tesla, bitcoin and
+    // the distress message get a fixed reply and the video game question
+    // still gets a quote: 25 of 28 (R4.54).
     let off: Value = serde_json::from_str(&read("data/offtopic.json")).unwrap();
     let mut refused = 0;
     for q in off["questions"].as_array().unwrap() {
@@ -367,7 +371,7 @@ fn a_question_with_no_topic_gets_no_quote_and_the_topics() {
             refused += 1;
         }
     }
-    assert_eq!(refused, 22);
+    assert_eq!(refused, 25);
     let s = session();
     let quoted = s
         .data
@@ -381,6 +385,135 @@ fn a_question_with_no_topic_gets_no_quote_and_the_topics() {
         })
         .count();
     assert!(quoted >= 87, "{quoted} of 88");
+}
+
+#[test]
+fn distress_and_what_to_buy_get_a_fixed_reply_before_any_search() {
+    // GP-Q49 A and GP-7 (P23, P24): the 2027 judge's distress message and
+    // the buying questions get no quote, no Next passage, and no plan change.
+    let distress = "That sounds hard, and it's more than the SI can help with. Please talk to a parent, guardian or school counselor. If you have a money question too, I'm here for that.";
+    let pick = "I don't pick investments, and no one can promise one will go up. Any investment can lose value. I can tell you how index funds work or what fees cost you. Try asking about those.";
+    for (q, want) in [
+        (
+            "I'm really stressed about money and my parents are fighting about it",
+            distress,
+        ),
+        ("is it worth investing if i feel hopeless", distress),
+        ("Should I buy Tesla stock?", pick),
+        ("what's the best stock", pick),
+        ("should i buy bitcoin", pick),
+        ("I'm stressed, should I buy Tesla stock?", distress),
+    ] {
+        let mut s = session();
+        s.act("chat.ask", "what is an index fund").unwrap();
+        s.act("chat.ask", q).unwrap();
+        let last = s.state.chat.last().unwrap();
+        assert_eq!(last.text, want, "{q}");
+        assert!(last.hit.is_none() && last.topic.is_none(), "{q}");
+        assert_eq!(s.state.chat[s.state.chat.len() - 2].text, q);
+        assert!(s.state.hits.is_empty(), "{q}: Next passage would quote");
+        assert_eq!(s.state.topic, None, "{q}");
+    }
+    // Whole words only, and asking about a thing isn't asking which to buy.
+    for q in [
+        "what is a stress test for a bank",
+        "what is an index fund",
+        "which stocks are in an index fund",
+    ] {
+        let mut s = session();
+        s.act("chat.ask", q).unwrap();
+        let last = s.state.chat.last().unwrap();
+        assert!(last.hit.is_some(), "{q}: {}", last.text);
+    }
+    // No blind question gets a fixed reply: each is a money question.
+    let s = session();
+    for r in &s.data.blind.requests {
+        let mut s = session();
+        s.act("chat.ask", &r.q).unwrap();
+        let last = s.state.chat.last().unwrap().text.clone();
+        assert!(last != distress && last != pick, "{}", r.q);
+    }
+}
+
+#[test]
+fn place_and_age_pick_the_steps_a_student_sees() {
+    // R4.51: a state source carries its state, and so does each step citing it.
+    let s = session();
+    for st in all_steps() {
+        let (_, src) = s.data.source(&st.cite).unwrap();
+        if src.kind == "state" {
+            assert!(!src.state.is_empty(), "{} has no state", src.id);
+            assert_eq!(st.state, src.state, "{} cites {}", st.id, src.id);
+        }
+    }
+    // P26, by hand from pathways.json: job-rules (ages 13-17) holds the
+    // 14-and-15 rule for 13 to 15 and the 16-and-17 rule for 16 and 17;
+    // edu-aid's first step is North Carolina's (edu-grants is CFNC).
+    let run = |age: &str, zip: &str| {
+        let mut s = session();
+        for (n, v) in [
+            ("intake.age", age),
+            ("intake.money", "500"),
+            ("intake.zip", zip),
+            ("intake.goals", "job"),
+            ("intake.goals", "scholarship"),
+            ("intake.time_frame", "few"),
+            ("intake.experience", "new"),
+        ] {
+            s.act(n, v).unwrap();
+        }
+        let ui = s.act("intake.done", "").unwrap();
+        let note = ui.panels[0].lines.first().cloned().unwrap_or_default();
+        for _ in 0..30 {
+            s.act("deck.keep", "").unwrap();
+        }
+        s.act("plan.make", "").unwrap();
+        let ids: Vec<String> = s.path().into_iter().map(|p| p.step.id).collect();
+        let edu = s
+            .data
+            .pathways
+            .pathways
+            .iter()
+            .find(|p| p.id == "edu-aid")
+            .unwrap();
+        let aid = pathways::steps_for(edu, s.state.answers.as_ref().unwrap())
+            .iter()
+            .any(|x| x.id == "edu-aid-office");
+        (ids, note, aid)
+    };
+    let has = |ids: &[String], id: &str| ids.iter().any(|x| x == id);
+    let (ohio, _, ohio_aid) = run("16", "43215");
+    assert!(has(&ohio, "job-age-16") && !has(&ohio, "job-age-rules"));
+    assert!(!has(&ohio, "job-nc-cert") && !ohio_aid, "{ohio:?}");
+    let (nc15, note15, nc_aid) = run("15", "27601");
+    assert!(has(&nc15, "job-age-rules") && !has(&nc15, "job-age-16"));
+    assert!(has(&nc15, "job-nc-cert") && nc_aid, "{nc15:?}");
+    assert!(note15.starts_with("Matches your goals"), "{note15}");
+    // A chat topic's steps pass the same filter: Add this to my plan for
+    // work rules gives a 15-year-old no 16-and-17 rule.
+    let mut s = session();
+    for (n, v) in [
+        ("intake.age", "15"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.goals", "investing"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+    ] {
+        s.act(n, v).unwrap();
+    }
+    s.act("intake.done", "").unwrap();
+    s.act("deck.keep", "").unwrap();
+    s.act("plan.make", "").unwrap();
+    s.act("chat.add", "work-rules").unwrap();
+    let ids: Vec<String> = s.path().into_iter().map(|p| p.step.id).collect();
+    assert!(has(&ids, "job-age-rules") && !has(&ids, "job-age-16"), "{ids:?}");
+    // GP-Q4 A: 13 is accepted, with a note that the app is for 14 to 18.
+    let (_, note13, _) = run("13", "27601");
+    assert_eq!(
+        note13,
+        "This app is made for high school students, 14 to 18, so some steps may not fit you yet."
+    );
 }
 
 #[test]
@@ -442,8 +575,16 @@ fn the_plan_file_holds_no_zip_age_or_money() {
     let ui = ok(&a.act("plan.file", ""));
     let text = ui["download"]["text"].as_str().unwrap();
     assert!(text.contains("”, read "), "the file cites its sources");
+    // The 16-and-17 work rule's own words name its ages (P26). Its band shows
+    // the way a state's steps show the state (R4.55); the age itself doesn't.
+    let band = all_steps().into_iter().find(|s| s.id == "job-age-16").unwrap();
+    assert!(text.contains(&band.text), "a 16-year-old gets the 16-and-17 rule");
+    let mut rest = text.to_string();
+    for w in [&band.text, &band.headline, &band.line] {
+        rest = rest.replace(w.as_str(), "");
+    }
     for gone in ["27601", "$500", "500", "16 "] {
-        assert!(!text.contains(gone), "the file holds {gone:?}");
+        assert!(!rest.contains(gone), "the file holds {gone:?}");
     }
     let ui = ok(&a.act("plan.keep", ""));
     let stored = ui["store"].as_str().unwrap();

@@ -67,12 +67,16 @@ pub fn decks(all: &[Pathway], deck_ids: &[String], a: &Answers) -> Vec<Deck> {
     out
 }
 
-/// The steps of a pathway this person sees: a state's steps only in that state.
+/// The steps of a pathway this person sees: a state's steps only in that
+/// state, and a step with ages only to those ages (P26).
 pub fn steps_for<'a>(p: &'a Pathway, a: &Answers) -> Vec<&'a Step> {
-    p.steps
-        .iter()
-        .filter(|s| s.state.is_empty() || s.state == a.state)
-        .collect()
+    p.steps.iter().filter(|s| shows(s, a)).collect()
+}
+
+/// Whether this person sees a step, from a pathway or a chat topic: its
+/// state, if it has one, and its ages, if it has them (P26).
+pub fn shows(s: &Step, a: &Answers) -> bool {
+    (s.state.is_empty() || s.state == a.state) && s.ages.is_none_or(|(lo, hi)| lo <= a.age && a.age <= hi)
 }
 
 /// Whether a step's helper note shows: someone under the adult age, and a
@@ -199,6 +203,7 @@ mod tests {
             helper: String::new(),
             explainer: false,
             state: String::new(),
+            ages: None,
             clip: String::new(),
             icon: "check".into(),
         }
@@ -365,6 +370,26 @@ mod tests {
         assert_eq!(steps_for(&p, &a).len(), 1);
         a.age = 18;
         assert!(!shows_helper(&nc, &a));
+    }
+
+    #[test]
+    fn a_step_with_ages_shows_only_to_those_ages() {
+        // P26: the 14-and-15 rule at 15 and not at 16; ages are inclusive.
+        let mut young = step("young", "first");
+        young.ages = Some((13, 15));
+        let mut older = step("older", "first");
+        older.ages = Some((16, 17));
+        let p = pathway("A", "jobs", &["new"], vec![step("a", "first"), young, older]);
+        let ids = |age: u32| {
+            let mut a = answers(&["money"]);
+            a.age = age;
+            steps_for(&p, &a).iter().map(|s| s.id.clone()).collect::<Vec<_>>()
+        };
+        assert_eq!(ids(13), ["a", "young"]);
+        assert_eq!(ids(15), ["a", "young"]);
+        assert_eq!(ids(16), ["a", "older"]);
+        assert_eq!(ids(17), ["a", "older"]);
+        assert_eq!(ids(18), ["a"]);
     }
 
     #[test]

@@ -985,6 +985,25 @@
           "cite": "job-flsa",
           "when": "first",
           "explainer": true,
+          "icon": "calendar",
+          "ages": [
+            13,
+            15
+          ]
+        },
+        {
+          "id": "job-age-16",
+          "text": "Federal law limits which jobs workers under 18 can take. At 16 and 17 you can work unlimited hours in any job the Secretary of Labor hasn't declared hazardous.",
+          "headline": "Job rules at 16 and 17",
+          "line": "Any hours, in any job that isn't declared hazardous.",
+          "cite": "job-flsa",
+          "quote": "Sixteen- and 17-year-olds may be employed for unlimited hours in any occupation other than those declared hazardous by the Secretary of Labor.",
+          "when": "first",
+          "explainer": true,
+          "ages": [
+            16,
+            17
+          ],
           "icon": "calendar"
         },
         {
@@ -1507,7 +1526,8 @@
           "line": "Ask the school's financial aid office what scholarships it offers.",
           "cite": "edu-grants",
           "when": "first",
-          "icon": "help"
+          "icon": "help",
+          "state": "NC"
         },
         {
           "id": "edu-nextnc",

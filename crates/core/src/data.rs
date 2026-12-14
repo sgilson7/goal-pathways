@@ -156,6 +156,10 @@ pub struct Step {
     /// Shown only to someone whose zip code is in this state.
     #[serde(default)]
     pub state: String,
+    /// The ages a step is for, youngest and oldest; none means every age
+    /// its pathway takes (P26: the 14-and-15 work rule isn't for a 16-year-old).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ages: Option<(u32, u32)>,
     /// An explainer clip from clips.json drawn beside the step, or empty.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub clip: String,

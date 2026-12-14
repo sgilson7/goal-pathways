@@ -1168,5 +1168,68 @@
    "-c",
    "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=chromium SYSTEM_SEEDS= .venv/bin/python tests/system/run.py SYS-15"
   ]
+ },
+ {
+  "file": "crates/core/src/chat.rs",
+  "test": "distress_and_what_to_buy_get_a_fixed_reply_before_any_search",
+  "name": "P23: distress words read nothing",
+  "find": "    if any(distress) {",
+  "replace": "    if false {"
+ },
+ {
+  "file": "crates/core/src/chat.rs",
+  "test": "distress_and_what_to_buy_get_a_fixed_reply_before_any_search",
+  "name": "P24: any question naming stocks gets the pick reply",
+  "find": "    } else if any(asks) && any(things) {",
+  "replace": "    } else if any(things) {"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "distress_and_what_to_buy_get_a_fixed_reply_before_any_search",
+  "name": "P23: Next passage still quotes after a fixed reply",
+  "find": "        self.state.hits = Vec::new();\n        self.state.hit_at = 0;\n        for (from_you, text)",
+  "replace": "        for (from_you, text)"
+ },
+ {
+  "file": "crates/core/src/chat.rs",
+  "test": "a_phrase_matches_whole_words_in_order",
+  "name": "P23: a phrase matches inside a longer word",
+  "find": "    !p.is_empty() && words.windows(p.len()).any(|w| w == p.as_slice())",
+  "replace": "    !p.is_empty() && words.join(\" \").contains(&p.join(\" \"))"
+ },
+ {
+  "file": "data/library.json",
+  "test": "place_and_age_pick_the_steps_a_student_sees",
+  "name": "R4.51: the CFNC grants source has no state",
+  "find": "      \"state\": \"NC\",\n      \"draft\": true,\n      \"cut\": [\n        [\n          \"After you've submitted your FAFSA\"",
+  "replace": "      \"state\": \"\",\n      \"draft\": true,\n      \"cut\": [\n        [\n          \"After you've submitted your FAFSA\""
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "place_and_age_pick_the_steps_a_student_sees",
+  "name": "R4.51: the NC aid step shows in every state",
+  "find": "          \"icon\": \"help\",\n          \"state\": \"NC\"",
+  "replace": "          \"icon\": \"help\""
+ },
+ {
+  "file": "crates/core/src/pathways.rs",
+  "test": "place_and_age_pick_the_steps_a_student_sees",
+  "name": "P26: a step's ages are ignored",
+  "find": " && s.ages.is_none_or(|(lo, hi)| lo <= a.age && a.age <= hi)",
+  "replace": ""
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "place_and_age_pick_the_steps_a_student_sees",
+  "name": "P26: a chat topic's steps skip the age filter",
+  "find": "                    .filter(|s| pathways::shows(s, a))",
+  "replace": "                    .filter(|s| s.state.is_empty() || s.state == a.state)"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "place_and_age_pick_the_steps_a_student_sees",
+  "name": "GP-Q4 A: no note under 14",
+  "find": "                if a.age < AUDIENCE_AGE && st.deck_at == 0 && st.card_at == 0 {",
+  "replace": "                if false {"
  }
 ]

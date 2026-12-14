@@ -24,6 +24,11 @@
   "what's the meaning of life",
   "how do volcanoes erupt",
   "who is the best soccer player",
-  "asdfghjkl"
- ]
+  "asdfghjkl",
+  "What's the best video game to buy?",
+  "Should I buy Tesla stock?",
+  "Should I buy bitcoin?",
+  "I'm really stressed about money and my parents are fighting about it"
+ ],
+ "_about_2": "Added 2026-12-14 (T40, P25, R4.52): the questions the 2027 judge and the second judge asked that the library has no answer for, word for word from their replies. Three now get a fixed reply (GP-Q49 A, GP-7) before any search."
 }

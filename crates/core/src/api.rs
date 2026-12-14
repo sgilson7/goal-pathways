@@ -16,7 +16,7 @@ use std::collections::BTreeMap;
 use crate::chat::{self, Found};
 use crate::data::*;
 use crate::embed::{self, Vectors};
-use crate::intake::{self, Answers, Typed, ADULT_AGE, MAX_AGE, MAX_CENTS, MIN_AGE};
+use crate::intake::{self, Answers, Typed, ADULT_AGE, AUDIENCE_AGE, MAX_AGE, MAX_CENTS, MIN_AGE};
 use crate::library::{self, Passage};
 use crate::pathways::{self, Deck, PathStep};
 use crate::retrieve::{self, Hit, Index, Mode};
@@ -68,6 +68,12 @@ pub const REQUIRED: &[&str] = &[
     "path.less",
     "path.cite_short",
     "chat.simpler_asks",
+    "chat.distress_asks",
+    "intake.young",
+    "chat.pick_asks",
+    "chat.pick_things",
+    "chat.distress",
+    "chat.pick",
     "chat.more_asks",
     "chat.simpler",
     "chat.more_detail",
@@ -519,6 +525,7 @@ fn rule_values() -> Vec<(&'static str, String)> {
     vec![
         ("intake.adult_age", ADULT_AGE.to_string()),
         ("intake.min_age", MIN_AGE.to_string()),
+        ("intake.audience_age", AUDIENCE_AGE.to_string()),
         ("intake.max_age", MAX_AGE.to_string()),
         ("intake.max_money", intake::dollars(MAX_CENTS)),
         ("library.max_age_days", library::MAX_AGE_DAYS.to_string()),
@@ -919,7 +926,7 @@ impl Session {
             }
             "chat.ask" => {
                 self.state.chat_open = true;
-                if !self.plan_request(value) {
+                if !self.fixed_reply(value, &mut once) && !self.plan_request(value) {
                     self.ask(value, &mut once);
                 }
             }
@@ -1159,6 +1166,35 @@ impl Session {
         }
     }
 
+    /// A question that gets a fixed reply before any search (GP-Q49 A,
+    /// GP-7): no quote, no Next passage, and the plan stays as it is.
+    fn fixed_reply(&mut self, question: &str, once: &mut Once) -> bool {
+        let d = &self.data;
+        let key = match chat::fixed(
+            question,
+            &d.phrases("chat.distress_asks"),
+            &d.phrases("chat.pick_asks"),
+            &d.phrases("chat.pick_things"),
+        ) {
+            Some(chat::Fixed::Distress) => "chat.distress",
+            Some(chat::Fixed::Pick) => "chat.pick",
+            None => return false,
+        };
+        let text = d.s(key, &[]);
+        self.state.hits = Vec::new();
+        self.state.hit_at = 0;
+        for (from_you, text) in [(true, question.trim().to_string()), (false, text)] {
+            self.state.chat.push(Msg {
+                from_you,
+                text,
+                hit: None,
+                topic: None,
+            });
+        }
+        once.focus = "chat-last".into();
+        true
+    }
+
     /// "Make it simpler" and "more detail" asked in the chat close or open
     /// every step's More, and the chat says so (GP-Q33 A). The headings,
     /// order and sources don't move. Anything else goes to the library.
@@ -1350,7 +1386,7 @@ impl Session {
                 let when: Vec<String> = d.intake.when.iter().map(|w| w.id.clone()).collect();
                 let topic_steps: Vec<Step> = topic_steps
                     .into_iter()
-                    .filter(|s| s.state.is_empty() || s.state == a.state)
+                    .filter(|s| pathways::shows(s, a))
                     .collect();
                 pathways::combine(
                     &d.pathways.pathways,
@@ -1845,6 +1881,11 @@ impl Session {
                     .map(|g| g.label.clone())
                     .collect();
                 let mut lines = vec![d.s("deck.for", &[("goals", goals.join(", "))]), progress];
+                // GP-Q4 A, P26: younger than the app is made for, said once
+                // on the first card.
+                if a.age < AUDIENCE_AGE && st.deck_at == 0 && st.card_at == 0 {
+                    lines.insert(0, d.s("intake.young", &[]));
+                }
                 if any_draft {
                     lines.push(d.s("deck.draft", &[]));
                 }

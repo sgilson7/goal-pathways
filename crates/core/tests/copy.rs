@@ -49,6 +49,10 @@ const NOT_OUR_WORDS: &[(&str, &str)] = &[
         "the blind request set, in its writer's words, never shown and never edited (GP-12)",
     ),
     (
+        "data/offtopic.json",
+        "questions the chat must not answer, some in the judges' own words, never shown and never edited (R4.47, P25)",
+    ),
+    (
         "data/goal_set.json",
         "the written goals the goal box is scored on, typed the way a student might, never shown and never edited (P21)",
     ),

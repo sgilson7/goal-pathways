@@ -8,6 +8,9 @@ use crate::data::{IntakeData, Zip3};
 
 /// The youngest age the app is for (R1.10) and the oldest it accepts.
 pub const MIN_AGE: u32 = 13;
+/// The youngest age the app is made for (GP-Q4 A: high school, 14 to 18).
+/// Younger is accepted with a note (P26).
+pub const AUDIENCE_AGE: u32 = 14;
 pub const MAX_AGE: u32 = 120;
 /// Under this age a step that needs an adult names its helper (GP-6).
 pub const ADULT_AGE: u32 = 18;

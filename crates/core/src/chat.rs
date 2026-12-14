@@ -30,6 +30,39 @@ pub enum Found {
     Nothing,
 }
 
+/// A reply that comes before any search (GP-Q49 A, GP-7): it quotes
+/// nothing and never changes the plan.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Fixed {
+    /// Words of distress or harm: a parent, guardian or school counselor
+    /// can help, and the SI can't (GP-Q49 A).
+    Distress,
+    /// A question asking which investment to buy: the SI doesn't pick one
+    /// (GP-7 as GP-Q20 B rewrote it).
+    Pick,
+}
+
+/// Whether a phrase's words come one after another in the question's
+/// words. Whole words only, so "stress test" doesn't hold "stressed".
+pub fn has_phrase(words: &[String], phrase: &str) -> bool {
+    let p = crate::embed::tokens(phrase);
+    !p.is_empty() && words.windows(p.len()).any(|w| w == p.as_slice())
+}
+
+/// Reads a question for a fixed reply. Distress comes first: a stressed
+/// student asking about stocks gets the people who can help.
+pub fn fixed(question: &str, distress: &[String], asks: &[String], things: &[String]) -> Option<Fixed> {
+    let words = crate::embed::tokens(question);
+    let any = |list: &[String]| list.iter().any(|p| has_phrase(&words, p));
+    if any(distress) {
+        Some(Fixed::Distress)
+    } else if any(asks) && any(things) {
+        Some(Fixed::Pick)
+    } else {
+        None
+    }
+}
+
 /// The library places of the sources a topic's steps cite.
 pub fn topic_sources(topic: &Topic, sources: &[Source]) -> Vec<usize> {
     let mut out = Vec::new();
@@ -112,5 +145,15 @@ mod tests {
         assert_eq!(pick(&lines, 0), "a");
         assert_eq!(pick(&lines, 4), "b");
         assert_eq!(pick(&[], 3), "");
+    }
+
+    #[test]
+    fn a_phrase_matches_whole_words_in_order() {
+        let w = crate::embed::tokens("I'm really stressed, my parents are fighting");
+        assert!(has_phrase(&w, "stressed"));
+        assert!(has_phrase(&w, "parents are fighting"));
+        assert!(!has_phrase(&w, "stress"));
+        assert!(!has_phrase(&w, "fighting parents"));
+        assert!(!has_phrase(&w, ""));
     }
 }

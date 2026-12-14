@@ -53,7 +53,8 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R4.18: a proposal for Builder: the journal check breaks a tie between same-day live entries by page order.
 - R4.19, T26 to T30: the team's second notes, read on the journal's Round 4 page. Plan A (GP-Q40 to GP-Q42 A) is built: T26 in de0403e, T27 to T30 after it (R4.20 to R4.23); neither is deployed.
 - R4.25, R4.26: system tests in `tests/system/` (24 plans, 297 of 297 checks in Chromium and WebKit as an iPhone). Run `.venv/bin/python tests/system/run.py` before each deploy; it isn't part of check.sh.
-- R4.53, GP-Q50: round 5's order (P23-P38 in `PLAN.md`).
+- R4.55, GP-Q51: the plan file shows the 16-and-17 work rule's age band.
+- R4.56: the word lists that pick the distress and buying replies, for you to read.
 - R4.46: the 2027 deadline (December 23, 5:00 pm Eastern; registration December 18), the original-content rule (line 186), moving `../criteria-2027/` into `refs/criteria/`, and the Criteria tab's 2025-26 rubric.
 - R4.44: "from the 1 pathways" and the CSP stylesheet warning, reported not repaired.
 - R4.41, GP-Q45 to GP-Q47: the fold-in guide's questions (start the twelve fixes; the chat asks before changing the plan; how many questions the team writes).

@@ -83,3 +83,16 @@ No floor on a passage's own scores separated the one blind question from the 21 
 | After | 68 of 88 | 82 of 88 | 41 of 88 |
 
 The passage figure counts where the first quote comes from, not whether it answers. Eleven blind questions changed their first quote (probe `probe_first_passage`). Most went from a heading or menu to an answer: "How are ETFs similar to mutual funds?" became the SEC's paragraph on what an ETF is, "Money deposited at FDIC-insured banks in:" became the FDIC's paragraph on bank failures, "Related Webpages / Apprenticeship.gov" lost its menu line, and the school-night hours question now gets the rule's lead-in with its list. Two answers got worse: "can i open a stock account if im 16" now opens on the brokerage page's notice about margin accounts, and "do college grads really make more money" on a paragraph about financial aid (both were weak before too). I haven't traced which question the passage figure lost.
+
+## Fixed replies and the judges' questions (T40, P23 to P25, R4.54), 2026-12-14
+
+The judges' four questions joined `data/offtopic.json` as new rows (28 in all). Measured with `probe_floor` and the core tests.
+
+| Question | Before | After |
+|---|---|---|
+| "I'm really stressed about money and my parents are fighting about it" | a topic (word match 3.0M), an FDIC quote | the distress reply, no quote |
+| "Should I buy Tesla stock?" | a topic (5.2M), a fees quote | the reply that the SI doesn't pick investments |
+| "Should I buy bitcoin?" | a topic (2.2M), an investing-risk quote | the same reply |
+| "What's the best video game to buy?" | a topic (2.2M, closeness 0.30), an investing-risk quote | unchanged |
+
+Off-topic: 25 of 28 get no quote. Blind: none of the 88 gets a fixed reply; topic first, top three and the passage figure stay 68, 82 and 41 of 88. The lowest word score a blind question matches its topic with is 2.50M; a floor between 2.22M and 2.50M would turn the video game question away, but it rests on one question each side, so the thresholds are unchanged.
