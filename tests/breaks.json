@@ -1121,5 +1121,26 @@
   "find": "    Found::Nothing\n}",
   "replace": "    let hits = retrieve::passages(question, index, words, v, Mode::Both, &[]);\n    if hits.is_empty() { Found::Nothing } else { Found::Topic { topic: 0, words: 0, cosine: 0, hits } }\n}",
   "test": "a_question_with_no_topic_gets_no_quote_and_the_topics"
+ },
+ {
+  "file": "crates/core/src/library.rs",
+  "test": "menus_and_headings_are_not_passages_and_a_lead_in_takes_its_list",
+  "name": "R4.48: menu lines don't cut a passage",
+  "find": "    t.split_whitespace().count() <= CHROME_WORDS && !ends_sentence(t)\n",
+  "replace": "    t.split_whitespace().count() <= CHROME_WORDS && !ends_sentence(t) && false\n"
+ },
+ {
+  "file": "crates/core/src/library.rs",
+  "test": "menus_and_headings_are_not_passages_and_a_lead_in_takes_its_list",
+  "name": "R4.48: a lone heading is a passage again",
+  "find": "                if !prose(b) || heading(b) {",
+  "replace": "                if !prose(b) {"
+ },
+ {
+  "file": "crates/core/src/library.rs",
+  "test": "menus_and_headings_are_not_passages_and_a_lead_in_takes_its_list",
+  "name": "R4.48: a lead-in loses its list",
+  "find": "                if b.ends_with(':') && j + 1 == bs.len() {",
+  "replace": "                if false && b.ends_with(':') && j + 1 == bs.len() {"
  }
 ]

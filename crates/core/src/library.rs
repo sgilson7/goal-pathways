@@ -11,6 +11,12 @@ pub const MAX_AGE_DAYS: i64 = 365;
 pub const FIRST_PAPER_YEAR: u32 = 2016;
 /// A passage has at least this many words.
 pub const MIN_PASSAGE_WORDS: usize = 6;
+/// A line of at most this many words that doesn't end like a sentence is a
+/// page's menu item, link label or table cell: it ends a passage (R4.48).
+pub const CHROME_WORDS: usize = 4;
+/// One line of fewer words than this, with no sentence inside it and no
+/// period at its end, is a heading, not an answer (R4.48).
+pub const HEADING_WORDS: usize = 10;
 /// The source kinds the library holds.
 /// A company page is that company's own careers advice (R4.28).
 pub const KINDS: &[&str] = &["federal", "state", "research", "company"];
@@ -150,26 +156,99 @@ fn prose(p: &str) -> bool {
         && (t.ends_with('.') || t.ends_with('?') || t.ends_with(':') || t.contains(". "))
 }
 
-/// Every passage of every saved copy, in library order then text order.
+fn ends_sentence(t: &str) -> bool {
+    t.ends_with('.') || t.ends_with('?') || t.ends_with('!') || t.ends_with(':')
+}
+
+/// A menu item, link label or table cell (R4.48).
+fn chrome(line: &str) -> bool {
+    let t = line.trim();
+    t.split_whitespace().count() <= CHROME_WORDS && !ends_sentence(t)
+}
+
+/// A lone heading: one short line with no sentence inside it, not ending
+/// with a period ("How are ETFs similar to mutual funds?"). A short line
+/// that ends with one is a definition, and one ending with a colon is a
+/// lead-in that takes its list: both stay (R4.48).
+fn heading(t: &str) -> bool {
+    !t.contains('\n')
+        && t.split_whitespace().count() < HEADING_WORDS
+        && !t.contains(". ")
+        && !t.ends_with('.')
+        && !t.ends_with(':')
+}
+
+/// Trims a byte span of `text` to its first and last non-blank byte.
+fn trim(text: &str, start: usize, end: usize) -> Option<(usize, usize)> {
+    let s = &text[start..end];
+    let lead = s.len() - s.trim_start().len();
+    let trail = s.len() - s.trim_end().len();
+    (lead < s.len()).then(|| (start + lead, end - trail))
+}
+
+/// The paragraphs of a saved copy, as trimmed byte spans.
+fn paragraphs(text: &str) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
+    let mut at = 0;
+    for para in text.split("\n\n") {
+        if let Some(span) = trim(text, at, at + para.len()) {
+            out.push(span);
+        }
+        at += para.len() + 2;
+    }
+    out
+}
+
+/// A paragraph's runs of lines between its menu items and table cells.
+fn blocks(text: &str, (start, end): (usize, usize)) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
+    let mut run: Option<usize> = None;
+    let mut at = start;
+    for line in text[start..end].split('\n') {
+        let line_end = at + line.len();
+        if chrome(line) {
+            if let Some(r) = run.take() {
+                out.extend(trim(text, r, at));
+            }
+        } else if run.is_none() {
+            run = Some(at);
+        }
+        at = line_end + 1;
+    }
+    if let Some(r) = run {
+        out.extend(trim(text, r, end));
+    }
+    out
+}
+
+/// Every passage of every saved copy, in library order then text order. A
+/// passage is a run of a paragraph's lines that reads as prose, cut at menu
+/// items and table cells; a lone heading isn't one; and one that ends a
+/// paragraph on a colon takes the next paragraph, the list it introduces
+/// (R4.48).
 pub fn passages(sources: &[Source], texts: &SourceTexts) -> Vec<Passage> {
     let mut out = Vec::new();
     for (k, s) in sources.iter().enumerate() {
         let Some(text) = texts.texts.get(&s.id) else {
             continue;
         };
-        let mut at = 0;
-        for para in text.split("\n\n") {
-            let start = at;
-            let end = at + para.len();
-            at = end + 2;
-            // Leave the paragraph's own blank edges out.
-            let lead = para.len() - para.trim_start().len();
-            let trail = para.len() - para.trim_end().len();
-            if prose(para) {
+        let paras = paragraphs(text);
+        for (i, &para) in paras.iter().enumerate() {
+            let bs = blocks(text, para);
+            for (j, &(start, mut end)) in bs.iter().enumerate() {
+                let b = &text[start..end];
+                if !prose(b) || heading(b) {
+                    continue;
+                }
+                if b.ends_with(':') && j + 1 == bs.len() {
+                    if let Some(&(_, next_end)) = paras.get(i + 1) {
+                        end = next_end;
+                    }
+                }
                 out.push(Passage {
                     source: k,
-                    start: start + lead,
-                    end: end - trail,
+                    start,
+                    end,
                 });
             }
         }
@@ -328,5 +407,29 @@ mod tests {
             }]
         );
         assert_eq!(&t.texts["a"][12..46], "Save early. It helps you later on.");
+    }
+
+    #[test]
+    fn menus_and_headings_are_not_passages_and_a_lead_in_takes_its_list() {
+        // R4.48. Offsets by hand: the menu is bytes 0-63, the heading 65-102,
+        // the definition 104-159, the lead-in 161-206 and its list 208-251.
+        let text = "Law\nThe Fair Labor Standards Act\nRegulations\n29 C.F.R. Part 531\n\n\
+                    How are ETFs similar to mutual funds?\n\n\
+                    Interest paid on principal and on accumulated interest.\n\n\
+                    Examples of transaction fees you pay include:\n\n\
+                    Sales loads and commissions on every trade.";
+        let mut m = BTreeMap::new();
+        m.insert("a".to_string(), text.to_string());
+        let t = SourceTexts {
+            about: String::new(),
+            texts: m,
+        };
+        let srcs = vec![source("a", "money", "2026-12-11")];
+        let spans: Vec<(usize, usize)> = passages(&srcs, &t).iter().map(|p| (p.start, p.end)).collect();
+        assert_eq!(spans, vec![(104, 159), (161, 251), (208, 251)]);
+        assert_eq!(
+            &text[161..251],
+            "Examples of transaction fees you pay include:\n\nSales loads and commissions on every trade."
+        );
     }
 }

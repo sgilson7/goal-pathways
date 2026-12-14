@@ -881,8 +881,25 @@ fn each_suggested_question_finds_its_topic() {
 fn the_viewer_names_the_passage_it_highlights() {
     let mut a = app();
     mockup_user(&mut a);
-    ok(&a.act("chat.ask", "what is an index fund"));
-    let ui = ok(&a.act("source.open", "inv-index#1"));
+    let ui = ok(&a.act("chat.ask", "what is an index fund"));
+    // Open what the reply's own View source names, not a passage number.
+    let reply = panel_named(&ui, "chat")["items"]
+        .as_array()
+        .unwrap()
+        .last()
+        .unwrap()
+        .clone();
+    let view = reply["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|x| x["name"] == "source.open")
+        .unwrap()["value"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    assert!(view.starts_with("inv-index#"), "{view}");
+    let ui = ok(&a.act("source.open", &view));
     let v = &panel_named(&ui, "viewer")["viewer"];
     assert_eq!(v["label"], "What the side chat quoted");
     assert!(v["mark"]
@@ -1989,5 +2006,32 @@ fn probe_floor() {
             let (w, c) = top.map(|h| (h.words, h.cosine)).unwrap_or((0, 0));
             eprintln!("PROBE\t{name}\t{kind}\t{w}\t{c}\t{q}");
         }
+    }
+}
+
+/// A probe, not a pass mark: each blind question's first quoted passage
+/// (R4.48). Run with `cargo test --test app probe_first_passage -- --nocapture`.
+#[test]
+fn probe_first_passage() {
+    let s = session();
+    let d = &s.data;
+    for r in &d.blind.requests {
+        let mut a = session();
+        a.act("chat.ask", &r.q).unwrap();
+        let m = a.state.chat.last().unwrap();
+        let text = m
+            .hit
+            .as_ref()
+            .map(|h| {
+                let p = &d.passages[h.passage];
+                let src = &d.library.sources[p.source];
+                format!("{}: {}", src.id, &d.texts.texts[&src.id][p.start..p.end])
+            })
+            .unwrap_or_default();
+        eprintln!(
+            "FIRST\t{}\t{}",
+            r.q,
+            text.replace('\n', " / ").chars().take(150).collect::<String>()
+        );
     }
 }

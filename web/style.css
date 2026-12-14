@@ -166,7 +166,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .cite { color: var(--teal); font-size: 0.8rem; }
 .note { color: var(--muted); font-size: 0.85rem; font-style: italic; }
 .caution { font-size: 0.9rem; }
-blockquote { margin: 0.5rem 0; padding: 0.3rem 0 0.3rem 0.9rem; border-left: 3px solid var(--teal); }
+blockquote { margin: 0.5rem 0; padding: 0.3rem 0 0.3rem 0.9rem; border-left: 3px solid var(--teal); white-space: pre-line; }
 .chat .item.you { text-align: right; border: 0; }
 .chat .item-heading { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
 .chat .item-text { font-weight: 400; }

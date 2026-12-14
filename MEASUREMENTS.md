@@ -72,3 +72,14 @@ Measured with `cargo test --test app probe_floor -- --nocapture` on the 88 blind
 | Off-topic (24) | 2 ("what time is it in tokyo", "how do I train my dog to sit") | 21 (word match 0 to 8.4M, closeness 0 to 0.70) | 1 |
 
 No floor on a passage's own scores separated the one blind question from the 21 off-topic ones, so the chat now quotes only when a topic matches and otherwise says it can't find an answer and lists its topics. After the change: 22 of 24 off-topic questions get no quote, and 87 of 88 blind questions still do. The two off-topic questions that match a topic still get a quote; with two examples, tightening the topic thresholds would be fitting to them.
+
+## Cleaner passages (T38 fix 3, R4.48), 2026-12-14
+
+`crates/core/src/library.rs` `passages` now cuts a paragraph at its menu lines (at most 4 words, not ending like a sentence), drops a lone heading (one line under 10 words, with no sentence inside it and no period or colon at its end), and joins a lead-in that ends its paragraph on a colon to the next paragraph, the list it introduces.
+
+| Both searches together | Topic first | Top three | Passage from the topic's sources first |
+|---|---|---|---|
+| Before (11be4e6) | 68 of 88 | 82 of 88 | 42 of 88 |
+| After | 68 of 88 | 82 of 88 | 41 of 88 |
+
+The passage figure counts where the first quote comes from, not whether it answers. Eleven blind questions changed their first quote (probe `probe_first_passage`). Most went from a heading or menu to an answer: "How are ETFs similar to mutual funds?" became the SEC's paragraph on what an ETF is, "Money deposited at FDIC-insured banks in:" became the FDIC's paragraph on bank failures, "Related Webpages / Apprenticeship.gov" lost its menu line, and the school-night hours question now gets the rule's lead-in with its list. Two answers got worse: "can i open a stock account if im 16" now opens on the brokerage page's notice about margin accounts, and "do college grads really make more money" on a paragraph about financial aid (both were weak before too). I haven't traced which question the passage figure lost.
