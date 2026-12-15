@@ -5,6 +5,7 @@ __pycache__/
 /mutants.out*/
 /notes/runs/
 /notes/check-times.md
+/notes/tokens.md
 /notes/index/
 /.venv-manim/
 .DS_Store
