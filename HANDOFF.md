@@ -61,6 +61,7 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R4.34, GP-Q44: three of Astra's new lines were refused by the glossary test and still show my text; send them back, swap a word, or keep mine?
 - R4.29, GP-Q43: may the app quote Microsoft's careers post on resumes (not openly licensed, 2018)?
 - R4.24: read plan A's 12 new sources and five pathways (drafts), the CFNC licence, the Next NC page's school year, and the seventh question's 17 pick labels.
+- R4.71: "Get out of debt" is dealt only when a Manage money student picks debt (GP-Q57).
 - R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file. R4.69 found seven such rows on 2026-12-15.
 - R4.3: the 49 steps' headlines and lines and the 48 line icons are mine; read them against the sources (every one is in `review/astra/goal-pathways-text-kit.md`, with its source's quote above it).
 - R3.28: the home-screen icon I drew (`web/icons/icon-512.png`): three steps rising to a flag on a card. Say if it should change.
@@ -78,4 +79,4 @@ The last lines of `./scripts/check.sh` and `./scripts/count-tests.sh`, with the 
 
 ## The next action
 
-Sam deploys round 5: `! git -C ~/Documents/GoalPathways/goal-pathways push`, then `! cd ~/Documents/GoalPathways/goal-pathways && ./scripts/publish.sh`.
+Round 5 is live from 8ce3b4d (2026-12-15). Sam answers GP-Q57 and the team's open items (R4.46, R4.64, P37, P38) before registration closes on Dec 18.
