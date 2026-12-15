@@ -1,6 +1,10 @@
 {
   "_about": "The library (P3, GP-4, GP-5). Every source the app quotes: where it is, who published it, when it was read and under what licence, the quote that shows what it says, and who it fits. `checked` is the day the whole library was last checked; a source read more than 365 days before it fails a core test (GP-Q15). `draft` stays true until Sam or the team reads the entry (GP-Q17). `cut` and `drop` say which part of the page is the saved copy (tools/library/cut.py). `kind` company (R4.28): a company's own careers advice, not openly licensed, quoted only until Sam says.",
   "checked": "2026-12-15",
+  "ahead": [
+    "debt-minimum",
+    "debt-collectors"
+  ],
   "sources": [
     {
       "id": "inv-compound",
@@ -1371,6 +1375,74 @@
         [
           "§§ Tells you it can stop calls",
           "Consumer Financial Protection Bureau"
+        ]
+      ]
+    },
+    {
+      "id": "debt-minimum",
+      "kind": "federal",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_building_block_activities_understanding-minimum-payments_guide.pdf",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Understanding minimum payments (teacher guide)",
+      "year": 2022,
+      "read": "2026-12-15",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "It can take years, even decades, to pay off high balances.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "When a monthly credit card statement",
+          "TIP"
+        ]
+      ]
+    },
+    {
+      "id": "debt-collectors",
+      "kind": "federal",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-laws-limit-what-debt-collectors-can-say-or-do-en-329/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "What laws limit what debt collectors can say or do?",
+      "year": 2024,
+      "read": "2026-12-15",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "They are generally prohibited from contacting you before 8 a.m. or after 9 p.m.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "The Fair Debt Collection Practices Act (FDCPA) is a federal",
+          "Learn how to get a debt collector"
+        ],
+        [
+          "Most states have laws about debt collection",
+          "Learn more about debt collection."
         ]
       ]
     }

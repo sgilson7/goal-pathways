@@ -746,7 +746,7 @@
       "id": "debt",
       "deck": "money",
       "title": "Debt",
-      "text": "debt owe owing pay off get out of debt credit card card debt interest balance minimum payment counselor debt management settlement relief scam",
+      "text": "debt owe owing pay off get out of debt credit card card debt interest balance minimum payment minimum payments pay the minimum only the minimum counselor debt management settlement relief scam collector collection agency harass calls",
       "clip": "topic-debt",
       "steps": [
         {
@@ -759,6 +759,16 @@
           "when": "first",
           "explainer": true,
           "icon": "percent"
+        },
+        {
+          "id": "debt-minimum-pay",
+          "text": "Paying only the minimum on a credit card can take years, even decades, on a high balance, because interest is added each month. Pay more than the minimum when you can, and the full amount whenever possible.",
+          "headline": "Pay more than the minimum",
+          "line": "Paying only the minimum can take years, even decades, on a high balance.",
+          "quote": "It can take years, even decades, to pay off high balances. This is because each month, interest is added to what you owe.",
+          "cite": "debt-minimum",
+          "when": "first",
+          "icon": "calendar"
         },
         {
           "id": "debt-plan",
@@ -788,6 +798,16 @@
           "line": "Think twice if it charges first or tells you to stop paying.",
           "quote": "Think twice about any debt settlement company that: §§ Charges you a fee before it reduces your debt",
           "cite": "debt-free",
+          "when": "later",
+          "icon": "warning"
+        },
+        {
+          "id": "debt-collector-rules",
+          "text": "Debt collectors generally can't contact you before 8 a.m. or after 9 p.m., or harass you by phone, text or email. They can't post about a debt on social media. If you have a problem with a debt collector, you can submit a complaint with the CFPB.",
+          "headline": "Know what debt collectors can't do",
+          "line": "Generally no calls before 8 a.m. or after 9 p.m., and no harassment.",
+          "quote": "They are generally prohibited from contacting you before 8 a.m. or after 9 p.m.",
+          "cite": "debt-collectors",
           "when": "later",
           "icon": "warning"
         }

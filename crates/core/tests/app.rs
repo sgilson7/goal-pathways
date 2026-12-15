@@ -531,8 +531,9 @@ fn no_two_steps_share_a_headline() {
 #[test]
 fn a_student_who_manages_money_gets_a_way_out_of_debt() {
     // P41, GP-Q53 A (T42): the debt pathway sits in the managing money deck,
-    // its steps by hand from the plan (interest, debt first, a management
-    // plan, settlement, scams), and the chat finds its topic.
+    // its steps by hand from the plan (interest, debt first, the minimum, a
+    // management plan, settlement, scams, collectors; GP-Q55 B), and the chat
+    // finds its topic.
     let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
     let k = p.pathways.iter().position(|x| x.id == "mon-debt").unwrap();
     let debt = &p.pathways[k];
@@ -543,10 +544,22 @@ fn a_student_who_manages_money_gets_a_way_out_of_debt() {
         [
             "debt-card-interest",
             "inv-debt-first",
+            "debt-minimum-pay",
             "debt-plan",
             "debt-settlement",
-            "debt-red-flags"
+            "debt-red-flags",
+            "debt-collector-rules"
         ]
+    );
+    // GP-Q55 B: the minimum payments and debt collectors steps cite the two
+    // CFPB sources let run ahead of the decks' balance.
+    let cites: Vec<&str> = debt.steps.iter().map(|s| s.cite.as_str()).collect();
+    assert_eq!(cites[2], "debt-minimum");
+    assert_eq!(cites[6], "debt-collectors");
+    let lib: Value = serde_json::from_str(&read("data/library.json")).unwrap();
+    assert_eq!(
+        lib["ahead"],
+        serde_json::json!(["debt-minimum", "debt-collectors"])
     );
     // A 16-year-old who picks managing money, and "Getting out of debt" on
     // the seventh question, is dealt it first in that deck (the deck shows
@@ -594,6 +607,26 @@ fn a_student_who_manages_money_gets_a_way_out_of_debt() {
         .collect();
     assert_eq!(add.len(), 1);
     assert_eq!(add[0]["value"], "debt");
+    for q in [
+        "what happens if i only pay the minimum on my credit card",
+        "can a debt collector call me late at night",
+    ] {
+        let ui = ok(&a.act("chat.ask", q));
+        let reply = panel_named(&ui, "chat")["items"]
+            .as_array()
+            .unwrap()
+            .last()
+            .unwrap()
+            .clone();
+        let add: Vec<String> = reply["actions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|x| x["name"] == "chat.add")
+            .map(|x| x["value"].as_str().unwrap().to_string())
+            .collect();
+        assert_eq!(add, ["debt"], "{q}");
+    }
     // GP-Q41 A: the saved copy names no counseling firm or business bureau.
     let texts: Value = serde_json::from_str(&read("data/sources.json")).unwrap();
     let saved = texts["texts"]["debt-free"].as_str().unwrap();

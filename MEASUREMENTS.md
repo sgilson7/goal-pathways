@@ -108,3 +108,7 @@ A 23rd topic, `debt`, joined the chat, and "card" and "debt" moved from the cred
 
 The one question that changed is "can my boss pay me less cause im a teen": its first topic went from pay (right) to work rules. It isn't a debt question; adding a topic moved the fused ranking. The same 67 holds with or without the word move, so the words were moved for the debt questions, not for the score, and the blind set wasn't touched (GP-12). Debt questions checked by hand: "how do I get out of credit card debt", "I owe money on my credit card", "how do I pay off my debt", "how do I get out of debt" and "what is debt settlement" find debt; "is paying the minimum ok" finds pay (the minimum wage), because the minimum payments source isn't in the library (R4.63).
 
+## Two more debt sources (T46, GP-Q55 B, R4.66), 2026-12-15
+
+Blind set, both together: topic top-1 67/88 (unchanged), top-3 82/88 (unchanged), passage from the topic's sources 41 to 40. Words alone: top-3 77 to 78. With the minimum payments guide's one-line "big idea" in the saved copy, three questions' first passage came from it ("can my boss pay me less cause im a teen", "do i get overtime pay", "how do people pay for school without being broke forever"); that line is now cut out. Its explaining paragraph still comes first for the last two, which had come from `job-young` and `edu-cfpb-path`. Not tuned: the paragraph is about paying, and the questions say pay.
+

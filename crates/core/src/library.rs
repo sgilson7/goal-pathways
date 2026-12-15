@@ -11,6 +11,9 @@ pub const MAX_AGE_DAYS: i64 = 365;
 pub const FIRST_PAPER_YEAR: u32 = 2016;
 /// A passage has at least this many words.
 pub const MIN_PASSAGE_WORDS: usize = 6;
+/// How many sources may sit outside the decks' balance (GP-Q55 B: the debt
+/// pathway's minimum payments and debt collectors sources).
+pub const MAX_AHEAD: usize = 2;
 /// A line of at most this many words that doesn't end like a sentence is a
 /// page's menu item, link label or table cell: it ends a passage (R4.48).
 pub const CHROME_WORDS: usize = 4;
@@ -134,10 +137,27 @@ pub fn problems(lib: &Library, texts: &SourceTexts, goals: &[String], decks: &[S
             _ => {}
         }
     }
-    // The decks split evenly (R2.9, GP-Q21's note): within one of each other.
+    // The decks split evenly (R2.9, GP-Q21's note): within one of each other,
+    // leaving out at most MAX_AHEAD sources the person let run ahead (GP-Q55 B).
+    if lib.ahead.len() > MAX_AHEAD {
+        out.push(format!(
+            "{} sources are let run ahead; at most {MAX_AHEAD} may be.",
+            lib.ahead.len()
+        ));
+    }
+    for id in &lib.ahead {
+        if !lib.sources.iter().any(|s| &s.id == id) {
+            out.push(format!("{id} is let run ahead but isn't a source."));
+        }
+    }
     let counts: Vec<usize> = decks
         .iter()
-        .map(|d| lib.sources.iter().filter(|s| &s.deck == d).count())
+        .map(|d| {
+            lib.sources
+                .iter()
+                .filter(|s| &s.deck == d && !lib.ahead.contains(&s.id))
+                .count()
+        })
         .collect();
     if let (Some(lo), Some(hi)) = (counts.iter().min(), counts.iter().max()) {
         if hi - lo > 1 {
@@ -301,6 +321,7 @@ mod tests {
         Library {
             about: String::new(),
             checked: "2026-12-11".into(),
+            ahead: Vec::new(),
             sources,
         }
     }
@@ -387,6 +408,39 @@ mod tests {
         assert_eq!(
             p,
             vec!["The decks hold [2, 0] sources; they must be within one of each other.".to_string()]
+        );
+    }
+
+    #[test]
+    fn at_most_two_sources_may_run_ahead_of_the_balance() {
+        // GP-Q55 B: two money sources past the balance pass when let run
+        // ahead; a third, or a name that isn't a source, fails.
+        let mut l = lib(vec![
+            source("a", "money", "2026-12-11"),
+            source("b", "money", "2026-12-11"),
+            source("c", "money", "2026-12-11"),
+        ]);
+        let decks = vec!["money".to_string(), "jobs".to_string()];
+        let t = texts(&["a", "b", "c"]);
+        l.ahead = vec!["b".into(), "c".into()];
+        assert_eq!(problems(&l, &t, &goals(), &decks), Vec::<String>::new());
+        l.ahead = vec!["b".into()];
+        assert_eq!(
+            problems(&l, &t, &goals(), &decks),
+            vec!["The decks hold [2, 0] sources; they must be within one of each other.".to_string()]
+        );
+        l.ahead = vec!["a".into(), "b".into(), "c".into()];
+        assert_eq!(
+            problems(&l, &t, &goals(), &decks),
+            vec!["3 sources are let run ahead; at most 2 may be.".to_string()]
+        );
+        l.ahead = vec!["b".into(), "z".into()];
+        assert_eq!(
+            problems(&l, &t, &goals(), &decks),
+            vec![
+                "z is let run ahead but isn't a source.".to_string(),
+                "The decks hold [2, 0] sources; they must be within one of each other.".to_string()
+            ]
         );
     }
 

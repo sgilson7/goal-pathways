@@ -1381,5 +1381,40 @@
   "name": "P41: the debt pathway sits in the wrong deck",
   "find": "\"id\": \"mon-debt\",\n      \"deck\": \"money\",",
   "replace": "\"id\": \"mon-debt\",\n      \"deck\": \"jobs\","
+ },
+ {
+  "file": "crates/core/src/library.rs",
+  "test": "at_most_two_sources_may_run_ahead_of_the_balance",
+  "name": "GP-Q55: sources let run ahead still count in the balance",
+  "find": ".filter(|s| &s.deck == d && !lib.ahead.contains(&s.id))",
+  "replace": ".filter(|s| &s.deck == d)"
+ },
+ {
+  "file": "crates/core/src/library.rs",
+  "test": "at_most_two_sources_may_run_ahead_of_the_balance",
+  "name": "GP-Q55: any number of sources may run ahead",
+  "find": "if lib.ahead.len() > MAX_AHEAD {",
+  "replace": "if lib.ahead.len() > MAX_AHEAD + 1 {"
+ },
+ {
+  "file": "crates/core/src/library.rs",
+  "test": "at_most_two_sources_may_run_ahead_of_the_balance",
+  "name": "GP-Q55: a name that isn't a source may run ahead",
+  "find": "if !lib.sources.iter().any(|s| &s.id == id) {",
+  "replace": "if false && !lib.sources.iter().any(|s| &s.id == id) {"
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "a_student_who_manages_money_gets_a_way_out_of_debt",
+  "name": "GP-Q55: the debt collectors step cites the wrong source",
+  "find": "\"cite\": \"debt-collectors\",",
+  "replace": "\"cite\": \"debt-free\","
+ },
+ {
+  "file": "data/topics.json",
+  "test": "a_student_who_manages_money_gets_a_way_out_of_debt",
+  "name": "GP-Q55: the chat sends only-the-minimum questions elsewhere",
+  "find": "minimum payment minimum payments pay the minimum only the minimum",
+  "replace": "minimum payment"
  }
 ]

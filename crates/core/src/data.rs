@@ -116,6 +116,10 @@ pub struct Library {
     #[serde(rename = "_about", default)]
     pub about: String,
     pub checked: String,
+    /// Sources left out of the decks' balance (GP-Q55 B: the two extra debt
+    /// sources), at most `library::MAX_AHEAD`.
+    #[serde(default)]
+    pub ahead: Vec<String>,
     pub sources: Vec<Source>,
 }
 
