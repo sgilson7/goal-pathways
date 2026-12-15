@@ -533,6 +533,22 @@
       },
       "file_dark": "media/explain-search/dark/step-01.mp4",
       "still_dark": "media/explain-search/dark/step-01.png"
+    },
+    {
+      "id": "card-mon-debt",
+      "words": "Next card. Get out of debt.",
+      "file": "media/card-mon-debt/light/step-01.mp4",
+      "still": "media/card-mon-debt/light/step-01.png",
+      "file_dark": "media/card-mon-debt/dark/step-01.mp4",
+      "still_dark": "media/card-mon-debt/dark/step-01.png"
+    },
+    {
+      "id": "topic-debt",
+      "words": "Your plan starts with Debt.",
+      "file": "media/topic-debt/light/step-01.mp4",
+      "still": "media/topic-debt/light/step-01.png",
+      "file_dark": "media/topic-debt/dark/step-01.mp4",
+      "still_dark": "media/topic-debt/dark/step-01.png"
     }
   ]
 }

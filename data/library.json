@@ -1,6 +1,6 @@
 {
   "_about": "The library (P3, GP-4, GP-5). Every source the app quotes: where it is, who published it, when it was read and under what licence, the quote that shows what it says, and who it fits. `checked` is the day the whole library was last checked; a source read more than 365 days before it fails a core test (GP-Q15). `draft` stays true until Sam or the team reads the entry (GP-Q17). `cut` and `drop` say which part of the page is the saved copy (tools/library/cut.py). `kind` company (R4.28): a company's own careers advice, not openly licensed, quoted only until Sam says.",
-  "checked": "2026-12-13",
+  "checked": "2026-12-15",
   "sources": [
     {
       "id": "inv-compound",
@@ -1323,6 +1323,54 @@
         [
           "NORTH CAROLINA: THE HIGHER EDUCATION STATE",
           null
+        ]
+      ]
+    },
+    {
+      "id": "debt-free",
+      "kind": "federal",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_planning_become_debt_free_handout.pdf",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Planning to become debt-free? (handout)",
+      "year": 2019,
+      "read": "2026-12-15",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "A credit counselor can help you come up with a debt management plan for all your debts.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "A debt management plan",
+          "1 of 2"
+        ],
+        [
+          "Dealing with debt settlement",
+          "Submit a complaint"
+        ],
+        [
+          "Think twice about any debt settlement company",
+          ""
+        ],
+        [
+          "§§ Promises to make your debt go away",
+          "By fax"
+        ],
+        [
+          "§§ Tells you it can stop calls",
+          "Consumer Financial Protection Bureau"
         ]
       ]
     }

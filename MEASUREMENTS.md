@@ -96,3 +96,15 @@ The judges' four questions joined `data/offtopic.json` as new rows (28 in all). 
 | "What's the best video game to buy?" | a topic (2.2M, closeness 0.30), an investing-risk quote | unchanged |
 
 Off-topic: 25 of 28 get no quote. Blind: none of the 88 gets a fixed reply; topic first, top three and the passage figure stay 68, 82 and 41 of 88. The lowest word score a blind question matches its topic with is 2.50M; a floor between 2.22M and 2.50M would turn the video game question away, but it rests on one question each side, so the thresholds are unchanged.
+
+## The debt topic (T42, P41, R4.63), 2026-12-15
+
+A 23rd topic, `debt`, joined the chat, and "card" and "debt" moved from the credit topic's words to it. Measured with `probe_blind_scores` and a probe of every blind question's first topic before and after (removed after use).
+
+| | Topic first | Top three | Passage from the topic's sources |
+|---|---|---|---|
+| Before (P40, da93122) | 68 / 88 | 82 / 88 | 41 / 88 |
+| With the debt topic | 67 / 88 | 82 / 88 | 41 / 88 |
+
+The one question that changed is "can my boss pay me less cause im a teen": its first topic went from pay (right) to work rules. It isn't a debt question; adding a topic moved the fused ranking. The same 67 holds with or without the word move, so the words were moved for the debt questions, not for the score, and the blind set wasn't touched (GP-12). Debt questions checked by hand: "how do I get out of credit card debt", "I owe money on my credit card", "how do I pay off my debt", "how do I get out of debt" and "what is debt settlement" find debt; "is paying the minimum ok" finds pay (the minimum wage), because the minimum payments source isn't in the library (R4.63).
+

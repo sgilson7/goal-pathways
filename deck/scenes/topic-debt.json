@@ -1,0 +1,20 @@
+{
+ "id": "topic-debt",
+ "title": "Your plan starts with Debt.",
+ "summary": "Your plan starts with Debt.",
+ "source": "data/clips.json clip topic-debt, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/topic.py",
+ "params": {
+  "topic": "Debt",
+  "deck": "Managing money"
+ },
+ "steps": [
+  {
+   "t": "Your plan starts with Debt.",
+   "move_ms": 2000,
+   "hold_ms": 1810
+  }
+ ]
+}

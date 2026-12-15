@@ -529,6 +529,84 @@ fn no_two_steps_share_a_headline() {
 }
 
 #[test]
+fn a_student_who_manages_money_gets_a_way_out_of_debt() {
+    // P41, GP-Q53 A (T42): the debt pathway sits in the managing money deck,
+    // its steps by hand from the plan (interest, debt first, a management
+    // plan, settlement, scams), and the chat finds its topic.
+    let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
+    let k = p.pathways.iter().position(|x| x.id == "mon-debt").unwrap();
+    let debt = &p.pathways[k];
+    assert_eq!(debt.deck, "money");
+    let ids: Vec<&str> = debt.steps.iter().map(|s| s.id.as_str()).collect();
+    assert_eq!(
+        ids,
+        [
+            "debt-card-interest",
+            "inv-debt-first",
+            "debt-plan",
+            "debt-settlement",
+            "debt-red-flags"
+        ]
+    );
+    // A 16-year-old who picks managing money, and "Getting out of debt" on
+    // the seventh question, is dealt it first in that deck (the deck shows
+    // four of its six cards, T27).
+    let mut a = app();
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "100"),
+        ("intake.zip", "43215"),
+        ("intake.goals", "money"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+    ] {
+        ok(&a.act(n, v));
+    }
+    ok(&a.act("intake.done", ""));
+    let mut s = session();
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "100"),
+        ("intake.zip", "43215"),
+        ("intake.goals", "money"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+        ("intake.pref", "money-debt"),
+    ] {
+        s.act(n, v).unwrap();
+    }
+    s.act("intake.done", "").unwrap();
+    let money = s.state.decks.iter().find(|d| d.id == "money").unwrap();
+    assert_eq!(money.pathways[0], k, "the debt card isn't dealt first");
+    // The chat finds the topic and offers it, and leaves the plan alone.
+    let ui = ok(&a.act("chat.ask", "how do I get out of credit card debt"));
+    let reply = panel_named(&ui, "chat")["items"]
+        .as_array()
+        .unwrap()
+        .last()
+        .unwrap()
+        .clone();
+    let add: Vec<&Value> = reply["actions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|x| x["name"] == "chat.add")
+        .collect();
+    assert_eq!(add.len(), 1);
+    assert_eq!(add[0]["value"], "debt");
+    // GP-Q41 A: the saved copy names no counseling firm or business bureau.
+    let texts: Value = serde_json::from_str(&read("data/sources.json")).unwrap();
+    let saved = texts["texts"]["debt-free"].as_str().unwrap();
+    for name in [
+        "National Foundation",
+        "Financial Counseling Association",
+        "Better Business",
+    ] {
+        assert!(!saved.contains(name), "the saved copy names {name}");
+    }
+}
+
+#[test]
 fn the_compound_chart_labels_what_you_end_with() {
     // P27, R4.40: by hand, $1,000 at 4% for 20 years. With interest on
     // interest, 1,000 x 1.04^20 = $2,191.12; on the start alone, 1,000 +
@@ -918,9 +996,9 @@ fn every_clip_the_core_names_has_been_rendered() {
     // a render (its manifest is beside them).
     let clips: Value = serde_json::from_str(&read("data/clips.json")).unwrap();
     let ids = clips_the_core_names();
-    // 24 cards (5 from round 4), 22 topics, 4 decks, 5 explainers, kept,
-    // skipped, the path, the source.
-    assert_eq!(ids.len(), 24 + 22 + 4 + 5 + 4);
+    // 25 cards (5 from round 4, mon-debt from P41), 23 topics (debt from
+    // P41), 4 decks, 5 explainers, kept, skipped, the path, the source.
+    assert_eq!(ids.len(), 25 + 23 + 4 + 5 + 4);
     for id in &ids {
         let c = clips["clips"]
             .as_array()

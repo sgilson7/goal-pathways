@@ -1,0 +1,20 @@
+{
+ "id": "card-mon-debt",
+ "title": "Next card. Get out of debt.",
+ "summary": "Next card. Get out of debt.",
+ "source": "data/clips.json clip card-mon-debt, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Get out of debt",
+  "deck": "Managing money"
+ },
+ "steps": [
+  {
+   "t": "Next card. Get out of debt.",
+   "move_ms": 1400,
+   "hold_ms": 1810
+  }
+ ]
+}

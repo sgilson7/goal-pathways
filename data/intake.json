@@ -163,6 +163,10 @@
         {
           "id": "money-save",
           "label": "An emergency fund"
+        },
+        {
+          "id": "money-debt",
+          "label": "Getting out of debt"
         }
       ]
     },

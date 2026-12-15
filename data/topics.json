@@ -462,7 +462,7 @@
       "id": "credit",
       "deck": "money",
       "title": "Credit reports and scores",
-      "text": "credit score report card borrow debt loan",
+      "text": "credit score report borrow loan",
       "steps": [
         {
           "id": "mon-credit-what",
@@ -741,6 +741,57 @@
         }
       ],
       "clip": "topic-business"
+    },
+    {
+      "id": "debt",
+      "deck": "money",
+      "title": "Debt",
+      "text": "debt owe owing pay off get out of debt credit card card debt interest balance minimum payment counselor debt management settlement relief scam",
+      "clip": "topic-debt",
+      "steps": [
+        {
+          "id": "debt-card-interest",
+          "text": "Most credit cards charge high interest, as much as 18% or more, if you don't pay off your balance in full each month.",
+          "headline": "Credit card interest adds up",
+          "line": "Many cards charge 18% or more on a balance you don't pay in full.",
+          "quote": "Most credit cards charge high interest rates – as much as 18% or more – if you don’t pay off your balance in full each month.",
+          "cite": "mon-students",
+          "when": "first",
+          "explainer": true,
+          "icon": "percent"
+        },
+        {
+          "id": "debt-plan",
+          "text": "A credit counselor can help you make a debt management plan for all your debts. You may make one payment a month to the counseling organization. Counselors usually don't cut what you owe, but they may lower your payments by spreading them out, or get your interest rate lowered.",
+          "headline": "Ask about a debt management plan",
+          "line": "One monthly payment, maybe a lower rate, but you still owe it all.",
+          "quote": "A credit counselor can help you come up with a debt management plan for all your debts. You may make one payment to the credit counseling organization each month or pay period, to use toward payments to your creditors. Credit counselors usually don’t try to reduce what you owe. But they may lower your payments by having you make payments over a longer period, or they may get your creditors to lower your interest rate.",
+          "cite": "debt-free",
+          "when": "soon",
+          "helper": "Under {intake.adult_age}? Ask a parent or guardian to help with this.",
+          "icon": "calendar"
+        },
+        {
+          "id": "debt-settlement",
+          "text": "Debt settlement companies often claim they can cut what you owe, and they often charge upfront fees, which may be illegal. Not paying your debts while they try to settle them can lower your credit score and add late fees and interest, so you owe more.",
+          "headline": "Be careful with debt settlement",
+          "line": "Settling can cost more: fees, late charges and a lower credit score.",
+          "quote": "The companies often claim they can make a deal with your creditors to reduce the amount you owe. They often charge upfront fees, which may be illegal.",
+          "cite": "debt-free",
+          "when": "soon",
+          "icon": "scale"
+        },
+        {
+          "id": "debt-red-flags",
+          "text": "Think twice about any debt settlement company that charges a fee before it reduces your debt, promises to make your debt go away, or tells you to stop paying your debts or to stop talking to the companies you owe.",
+          "headline": "Spot a debt settlement scam",
+          "line": "Think twice if it charges first or tells you to stop paying.",
+          "quote": "Think twice about any debt settlement company that: §§ Charges you a fee before it reduces your debt",
+          "cite": "debt-free",
+          "when": "later",
+          "icon": "warning"
+        }
+      ]
     }
   ]
 }

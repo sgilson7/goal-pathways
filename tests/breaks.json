@@ -1353,5 +1353,33 @@
   "name": "P40: the last step still says Done, next step",
   "find": "            let label = if at == last {\n                \"path.done_last\"",
   "replace": "            let label = if at == usize::MAX {\n                \"path.done_last\""
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "a_student_who_manages_money_gets_a_way_out_of_debt",
+  "name": "P41: the debt card has no pick, so it isn't dealt",
+  "find": "\"prefs\": [\n        \"money-debt\"\n      ]",
+  "replace": "\"prefs\": []"
+ },
+ {
+  "file": "data/topics.json",
+  "test": "a_student_who_manages_money_gets_a_way_out_of_debt",
+  "name": "P41: the chat has no debt topic to offer",
+  "find": "\"id\": \"debt\",",
+  "replace": "\"id\": \"debts\","
+ },
+ {
+  "file": "data/sources.json",
+  "test": "a_student_who_manages_money_gets_a_way_out_of_debt",
+  "name": "P41: the saved copy names a counseling firm",
+  "find": "A debt management plan helps you",
+  "replace": "The National Foundation for Credit Counseling can help. A debt management plan helps you"
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "a_student_who_manages_money_gets_a_way_out_of_debt",
+  "name": "P41: the debt pathway sits in the wrong deck",
+  "find": "\"id\": \"mon-debt\",\n      \"deck\": \"money\",",
+  "replace": "\"id\": \"mon-debt\",\n      \"deck\": \"jobs\","
  }
 ]
