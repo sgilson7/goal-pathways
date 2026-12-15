@@ -1,6 +1,6 @@
 {
   "_about": "Every reader-visible string the core shows (CLAUDE.md rule 12, TONE.md, GLOSSARY.md). {placeholders} are filled by the core. A list is several lines for one place, picked by a count (chat.rs `pick`). Written by the agent; Sam reads them (SECOND-ORDER.md, foot).",
-  "app.title": "Goal Pathways",
+  "app.title": "Team FinancialForce",
   "app.tagline": "Swipe through pathways to your goals, each step from a public source.",
   "app.data_error": "Can't read the app data. {problem}",
   "nav.intake": "Your answers",

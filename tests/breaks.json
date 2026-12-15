@@ -1238,5 +1238,19 @@
   "name": "P27: the chart calls an ending balance interest",
   "find": "\"end_both\": \"Interest on interest too: you end with {amount}\"",
   "replace": "\"end_both\": \"Interest on interest too: {amount}\""
+ },
+ {
+  "file": "data/strings.json",
+  "test": "the_app_is_named_team_financialforce",
+  "name": "P39: the header keeps the old name",
+  "find": "\"app.title\": \"Team FinancialForce\",",
+  "replace": "\"app.title\": \"Goal Pathways\","
+ },
+ {
+  "file": "web/index.html",
+  "test": "the_app_is_named_team_financialforce",
+  "name": "P39: the tab keeps the old name before the core runs",
+  "find": "<title>Team FinancialForce</title>",
+  "replace": "<title>Goal Pathways</title>"
  }
 ]

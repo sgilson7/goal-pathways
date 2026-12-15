@@ -87,6 +87,8 @@ Agreed 2026-12-11 (journal entry `2026-12-11-agreed`; rules GP-1 to GP-19 and th
 - 2027 rules, agreed 2026-12-14 (journal entry `2026-12-14-agreed-2027`):
 - GP-Q48 A (T40): the team enters the 2027 Standard Track. This replaces GP-Q1 B's Track II: every claim about the rubric cites a line of the 2027 Guidebook for Participation (`../criteria-2027/guidebook-2027.txt`, lines 809-848 for the Standard scoring guide), and the Criteria tab moves to it (GP-17 as rewritten).
 - GP-Q49 A (T40): a question holding words of distress or harm gets a fixed reply before any search: the SI can't help with that, and a parent, guardian or school counselor can. No help line is named until the team picks one and cites its source. The reply never quotes a passage and never changes the plan.
+- The team's final revisions, agreed 2026-12-15 (journal entry `2026-12-15-agreed-team-final`):
+- GP-Q54 A with Sam's note (T44, T45): the app's name on the page is "Team FinancialForce", in the header at the top left and in the browser tab, so it reads as the team's name, not a product's (R4.59). This replaces "Goal Pathways" on the page (GP-Q11 A); the repository, the address and the journal keep goal-pathways. GP-Q52 A: the plan opens one step at a time, with "See all steps" for the list. GP-Q53 A: dealing with debt is a pathway in the managing money deck, with a chat topic.
 
 ## Stopping
 

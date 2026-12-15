@@ -436,6 +436,16 @@ fn distress_and_what_to_buy_get_a_fixed_reply_before_any_search() {
 }
 
 #[test]
+fn the_app_is_named_team_financialforce() {
+    // P39, GP-Q54 A with Sam's note (T45): the header at the top left and the
+    // tab say the team's name, and the page's own <title>, shown before the
+    // core runs, says the same.
+    let ui = ok(&app().ui());
+    assert_eq!(ui["title"], "Team FinancialForce");
+    assert!(read("web/index.html").contains("<title>Team FinancialForce</title>"));
+}
+
+#[test]
 fn the_compound_chart_labels_what_you_end_with() {
     // P27, R4.40: by hand, $1,000 at 4% for 20 years. With interest on
     // interest, 1,000 x 1.04^20 = $2,191.12; on the start alone, 1,000 +
