@@ -1252,5 +1252,40 @@
   "name": "P39: the tab keeps the old name before the core runs",
   "find": "<title>Team FinancialForce</title>",
   "replace": "<title>Goal Pathways</title>"
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "the_steps_the_judges_marked_partly_say_what_their_sources_say",
+  "name": "P28: Next NC drops the Student Aid Index condition",
+  "find": "with a Student Aid Index of 7,500 or less, ",
+  "replace": ""
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "the_steps_the_judges_marked_partly_say_what_their_sources_say",
+  "name": "P28: the 14-and-15 rule drops its weekly limit",
+  "find": " and 18 hours in a school week",
+  "replace": ""
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "the_steps_the_judges_marked_partly_say_what_their_sources_say",
+  "name": "P28: the Roth step's helper says custodial again",
+  "find": "\"helper\": \"Under {intake.adult_age}? Ask a parent or guardian to help before you put money in.\"",
+  "replace": "\"helper\": \"Under {intake.adult_age}, a parent or guardian opens your IRA with you as a custodial account.\""
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "the_steps_the_judges_marked_partly_say_what_their_sources_say",
+  "name": "P28: the 63 percent step drops only",
+  "find": "using only cash or its equivalent. That's",
+  "replace": "using cash or its equivalent. That's"
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "no_two_steps_share_a_headline",
+  "name": "R4.39: two steps headed Any investment can lose value",
+  "find": "\"headline\": \"You could lose what you invest\"",
+  "replace": "\"headline\": \"Any investment can lose value\""
  }
 ]

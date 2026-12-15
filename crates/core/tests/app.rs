@@ -446,6 +446,89 @@ fn the_app_is_named_team_financialforce() {
 }
 
 #[test]
+fn the_steps_the_judges_marked_partly_say_what_their_sources_say() {
+    // P28: each condition a judge found missing is now in the step, each
+    // line no source supports is gone, and each step a judge or Astra found
+    // quoted too narrowly carries its own quote (checked against the saved
+    // copy by `a_steps_view_source_marks_the_line_it_cites`). The words come
+    // from the judges' replies (2027 judge rows 2-7, second judge 1, 2, 5,
+    // 9, 10) and Astra's table, not from the steps.
+    let steps = all_steps();
+    let step = |id: &str| steps.iter().find(|s| s.id == id).unwrap().clone();
+    let has = |id: &str, words: &[&str]| {
+        let s = step(id);
+        let all = format!("{} {} {}", s.text, s.line, s.headline);
+        for w in words {
+            assert!(all.contains(w), "{id} lacks {w:?}");
+        }
+    };
+    has("edu-nextnc", &["2024-2025", "7,500", "6 credit hours", "$80,000"]);
+    has(
+        "mon-50-30-20",
+        &["take-home pay", "50 percent", "30 percent", "20 percent"],
+    );
+    has("mon-budget-what", &["take-home pay"]);
+    has("mon-emergency-why", &["only cash"]);
+    // The full text, not only the line, keeps "exclusively" (second judge, 2).
+    assert!(step("mon-emergency-why").text.contains("only cash"));
+    assert!(step("mon-emergency-why").line.contains("only cash"));
+    has(
+        "job-age-rules",
+        &[
+            "3 hours on a school day",
+            "18 hours in a school week",
+            "7 a.m.",
+            "7 p.m.",
+            "9 p.m.",
+        ],
+    );
+    has("job-nc-cert", &["changing soon"]);
+    has("edu-moment", &["linked"]);
+    let gone = |id: &str, words: &str| {
+        let s = step(id);
+        let all = format!("{} {} {} {}", s.text, s.line, s.headline, s.helper);
+        assert!(!all.contains(words), "{id} still says {words:?}");
+    };
+    gone("edu-moment", "stick");
+    gone("inv-compound", "time to add up");
+    gone("inv-compound", "lose value");
+    gone("edu-tax", "Keep your award letters");
+    gone("inv-roth-limit", "custodial");
+    gone("inv-account", "custodial");
+    gone("inv-lose", "including index funds and ETFs");
+    for id in [
+        "edu-nextnc",
+        "inv-account",
+        "mon-50-30-20",
+        "mon-budget-what",
+        "edu-moment",
+        "job-age-rules",
+        "job-nc-cert",
+        "inv-lose",
+        "inv-what-index",
+        "inv-what-etf",
+        "inv-fees-check",
+    ] {
+        assert!(!step(id).quote.is_empty(), "{id} has no quote of its own");
+    }
+    // A step under 18 can't take alone still says who helps (GP-6).
+    assert!(step("inv-roth-limit").helper.contains("parent or guardian"));
+    assert!(step("inv-account").helper.contains("parent or guardian"));
+}
+
+#[test]
+fn no_two_steps_share_a_headline() {
+    // R4.39: inv-lose and inv-lose-principal were both "Any investment can
+    // lose value", and both can sit in one plan.
+    let mut seen: std::collections::HashMap<String, String> = Default::default();
+    for s in all_steps() {
+        if let Some(other) = seen.insert(s.headline.clone(), s.id.clone()) {
+            assert_eq!(other, s.id, "{} and {} share {:?}", other, s.id, s.headline);
+        }
+    }
+}
+
+#[test]
 fn the_compound_chart_labels_what_you_end_with() {
     // P27, R4.40: by hand, $1,000 at 4% for 20 years. With interest on
     // interest, 1,000 x 1.04^20 = $2,191.12; on the start alone, 1,000 +
