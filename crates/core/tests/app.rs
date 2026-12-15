@@ -650,6 +650,8 @@ fn a_steps_view_source_marks_the_line_it_cites() {
     let mut a = app();
     mockup_user(&mut a);
     a.act("deck.keep", "");
+    // The plan as a list sits behind "See all steps" (GP-Q52 A).
+    a.act("plan.all", "");
     let ui = ok(&a.act("screen.show", "path"));
     let (first, view) = ui["panels"][0]["items"]
         .as_array()
@@ -987,6 +989,8 @@ fn an_explainer_plays_beside_its_step_on_the_path_and_not_on_the_card() {
         .iter()
         .all(|i| i.get("clip").is_none()));
     ok(&a.act("deck.keep", ""));
+    // The plan as a list sits behind "See all steps" (GP-Q52 A).
+    a.act("plan.all", "");
     let ui = ok(&a.act("screen.show", "path"));
     let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
     // inv-what-index is under Start here, which opens with its full text
@@ -1102,6 +1106,8 @@ fn the_paths_steps_are_numbered_once_across_their_groups() {
     for _ in 0..3 {
         ok(&a.act("deck.keep", ""));
     }
+    // The plan as a list sits behind "See all steps" (GP-Q52 A).
+    a.act("plan.all", "");
     let ui = ok(&a.act("screen.show", "path"));
     let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
     let numbers: Vec<String> = items
@@ -1384,6 +1390,8 @@ fn a_card_shows_headlines_and_the_plan_opens_full_text_on_more() {
         assert!(it.get("text").is_none() && it.get("more").is_none(), "{it}");
     }
     ok(&a.act("deck.keep", ""));
+    // The plan as a list sits behind "See all steps" (GP-Q52 A).
+    a.act("plan.all", "");
     let ui = ok(&a.act("screen.show", "path"));
     let steps: Vec<Value> = panel_named(&ui, "path")["items"]
         .as_array()
@@ -1609,6 +1617,8 @@ fn a_pathways_steps_sit_under_its_title_inside_each_when_group() {
     for _ in 0..40 {
         a.act("deck.keep", "");
     }
+    // The plan as a list sits behind "See all steps" (GP-Q52 A).
+    a.act("plan.all", "");
     let ui = ok(&a.act("screen.show", "path"));
     let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
     let under = |id: &str| -> String {
@@ -1969,6 +1979,8 @@ fn start_here_opens_and_says_what_it_holds() {
     mockup_user(&mut a);
     a.act("deck.keep", "");
     a.act("deck.keep", "");
+    // The plan as a list sits behind "See all steps" (GP-Q52 A).
+    a.act("plan.all", "");
     let ui = ok(&a.act("screen.show", "path"));
     let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
     let first_at = items.iter().position(|i| i["id"] == "when-first").unwrap();
@@ -2026,6 +2038,132 @@ fn start_here_opens_and_says_what_it_holds() {
 }
 
 #[test]
+fn the_plan_goes_one_step_at_a_time() {
+    // P40, GP-Q52 A (T43): the plan opens on one step, and Back, Next and
+    // "Done, next step" walk it in the list's own order (its numbering is
+    // tested on its own in the_paths_steps_are_numbered_once_across_their_groups).
+    let s = strings();
+    let st = |k: &str| s[k].as_str().unwrap().to_string();
+    let mut a = app();
+    mockup_user(&mut a);
+    for _ in 0..3 {
+        a.act("deck.keep", "");
+    }
+    // As it opens: one step, the first, with the keys and their foot line.
+    let ui = ok(&a.act("plan.make", ""));
+    let now = |ui: &Value| -> (String, Vec<(String, bool, String)>, String) {
+        let p = panel_named(ui, "path");
+        let items = p["items"].as_array().unwrap();
+        let steps: Vec<&Value> = items.iter().filter(|i| i["kind"] == "step").collect();
+        assert_eq!(steps.len(), 1, "one step shows");
+        let id = steps[0]["actions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|x| x["name"] == "plan.done")
+            .unwrap()["value"]
+            .as_str()
+            .unwrap()
+            .to_string();
+        let nav = items.iter().find(|i| i["kind"] == "nav").unwrap()["actions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|x| {
+                (
+                    x["name"].as_str().unwrap().to_string(),
+                    x["enabled"].as_bool().unwrap(),
+                    x["label"].as_str().unwrap().to_string(),
+                )
+            })
+            .collect();
+        let line = p["lines"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|l| l.as_str().unwrap().to_string())
+            .find(|l| l.starts_with("Step "))
+            .unwrap();
+        (id, nav, line)
+    };
+    let keys: Vec<(String, String)> = ui["keys"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|k| {
+            (
+                k["key"].as_str().unwrap().to_string(),
+                k["name"].as_str().unwrap().to_string(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        keys,
+        vec![
+            ("ArrowRight".to_string(), "plan.next".to_string()),
+            ("ArrowLeft".to_string(), "plan.back".to_string()),
+            ("d".to_string(), "plan.done_next".to_string()),
+        ]
+    );
+    assert_eq!(panel_named(&ui, "path")["foot"], st("path.keys"));
+    // The list's order, to walk against.
+    a.act("plan.all", "");
+    let list = ok(&a.act("screen.show", "path"));
+    let ids: Vec<String> = panel_named(&list, "path")["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|i| i["kind"] == "step")
+        .map(|i| i["id"].as_str().unwrap().to_string())
+        .collect();
+    let n = ids.len();
+    assert!(n >= 3);
+    assert!(ok(&a.act("screen.same", ""))["keys"]
+        .as_array()
+        .is_none_or(|k| k.is_empty()));
+    let ui = ok(&a.act("plan.one", ""));
+    let of = |k: usize| format!("Step {k} of {n}");
+    let (id, nav, line) = now(&ui);
+    assert_eq!((id.as_str(), line), (ids[0].as_str(), of(1)));
+    assert_eq!(
+        nav,
+        vec![
+            ("plan.back".to_string(), false, st("path.back")),
+            ("plan.done_next".to_string(), true, st("path.done_next")),
+            ("plan.next".to_string(), true, st("path.next")),
+        ]
+    );
+    // Back at the first step stays; Next and Back move one.
+    assert_eq!(now(&ok(&a.act("plan.back", ""))).0, ids[0]);
+    assert_eq!(now(&ok(&a.act("plan.next", ""))).0, ids[1]);
+    assert_eq!(now(&ok(&a.act("plan.back", ""))).0, ids[0]);
+    // "Done, next step" ticks the step it shows and moves on.
+    let (id, _, line) = now(&ok(&a.act("plan.done_next", "")));
+    assert_eq!((id.as_str(), line), (ids[1].as_str(), of(2)));
+    // At the last step, Next is off and the button says Done.
+    let mut ui = Value::Null;
+    for _ in 0..n {
+        ui = ok(&a.act("plan.next", ""));
+    }
+    let (id, nav, line) = now(&ui);
+    assert_eq!((id.as_str(), line), (ids[n - 1].as_str(), of(n)));
+    assert!(!nav[2].1, "Next is off at the last step");
+    assert_eq!(nav[1].2, st("path.done_last"));
+    let (id, _, _) = now(&ok(&a.act("plan.done_next", "")));
+    assert_eq!(id, ids[n - 1], "Done at the end stays on the last step");
+    // The list shows what was ticked, and only that.
+    let list = ok(&a.act("plan.all", ""));
+    let done: Vec<String> = panel_named(&list, "path")["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|i| i["kind"] == "step" && i["done"] == true)
+        .map(|i| i["id"].as_str().unwrap().to_string())
+        .collect();
+    assert_eq!(done, vec![ids[0].clone(), ids[n - 1].clone()]);
+}
+
+#[test]
 fn the_chart_counts_each_groups_steps_and_what_is_done() {
     // T29, GP-Q40 A: every number on the chart comes from the core.
     let s = strings();
@@ -2034,6 +2172,8 @@ fn the_chart_counts_each_groups_steps_and_what_is_done() {
     for _ in 0..3 {
         a.act("deck.keep", "");
     }
+    // The plan as a list sits behind "See all steps" (GP-Q52 A).
+    a.act("plan.all", "");
     let ui = ok(&a.act("screen.show", "path"));
     let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
     assert_eq!(items[0]["kind"], "chart", "the chart comes first");
@@ -2185,6 +2325,8 @@ fn start_heres_line_counts_pathways_past_three() {
         }
     }
     a.act("deck.done", "");
+    // The plan as a list sits behind "See all steps" (GP-Q52 A).
+    a.act("plan.all", "");
     let ui = ok(&a.act("plan.make", ""));
     let items = panel_named(&ui, "path")["items"].as_array().unwrap().clone();
     let at = items.iter().position(|i| i["id"] == "when-first").unwrap();

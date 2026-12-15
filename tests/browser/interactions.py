@@ -221,6 +221,29 @@ def run(page, check, engine):
     page.click("nav button >> nth=2")
     page.wait_for_selector("body[data-screen='path']")
     check(page.locator("#path .item.step").count() > 0, "your path lists steps")
+    # One step at a time (P40, GP-Q52 A): the plan opens on one step; Next,
+    # Back and "Done, next step" are buttons and keys, and the chart keeps up.
+    def step_line():
+        return [t for t in page.locator("#path p.line").all_inner_texts() if t.startswith("Step ")][:1]
+    first_line = step_line()
+    total = first_line[0].split(" of ")[1] if first_line else "?"
+    check(page.locator("#path .item.step").count() == 1 and first_line == [f"Step 1 of {total}"]
+          and page.locator("#step-nav button").count() == 3,
+          "the plan opens on one step, with Back, Done and Next")
+    page.click("#step-nav button[data-action='plan.next']")
+    check(step_line() == [f"Step 2 of {total}"], "Next shows the next step")
+    page.keyboard.press("ArrowLeft")
+    check(step_line() == [f"Step 1 of {total}"], "the left arrow goes back, like Back")
+    bar_before = page.locator("#chart .bar-text").first.inner_text()
+    page.keyboard.press("d")
+    check(step_line() == [f"Step 2 of {total}"] and page.locator("#chart .bar-text").first.inner_text() != bar_before,
+          "D marks the step done and moves on, and the chart keeps up")
+    page.click("#step-nav button[data-action='plan.back']")
+    check(page.locator("#step-now button[data-action='plan.done']").get_attribute("aria-pressed") == "true",
+          "the step just done shows its tick")
+    page.click("#step-now button[data-action='plan.done']")  # untick it, so the list's checks start clean
+    page.click("button[data-action='plan.all']")
+    check(page.locator("#path .item.step").count() > 1, "See all steps shows the whole plan")
     check(page.get_by_text(STRINGS["path.lose"]).count() >= 1, "the path says any investment can lose value")
     # A step shows its picture, headline and line; More opens the full text
     # (P18, GP-Q33 A), and Done is a round tick that says whether it's pressed.

@@ -66,6 +66,14 @@ pub const REQUIRED: &[&str] = &[
     "path.chart",
     "path.chart_done",
     "path.less",
+    "path.step_of",
+    "path.back",
+    "path.next",
+    "path.done_next",
+    "path.done_last",
+    "path.see_all",
+    "path.one_at_a_time",
+    "path.keys",
     "path.cite_short",
     "chat.simpler_asks",
     "chat.distress_asks",
@@ -773,6 +781,12 @@ pub struct State {
     pub declined: Vec<String>,
     /// What the last match found, said under the box.
     pub goal_note: String,
+    /// The plan shows every step at once; false shows one at a time, as it
+    /// opens (GP-Q52 A, T43).
+    pub plan_all: bool,
+    /// Which step the plan shows one at a time: its place in the plan's
+    /// order. Never saved; what's done already is (GP-Q6 B).
+    pub plan_at: usize,
 }
 
 /// The blind set's scores (GP-12, GP-Q14): top-1 and top-3 for the topic,
@@ -911,6 +925,7 @@ impl Session {
                 }
                 self.state.confirm = false;
                 self.state.screen = "path".into();
+                self.state.plan_at = 0;
                 once.clip = self.data.clip("path-built");
                 once.focus = "path".into();
             }
@@ -945,6 +960,8 @@ impl Session {
                     return Err(format!("No topic \"{value}\"."));
                 };
                 self.state.topic = Some(t);
+                // The topic's steps come first, so one at a time starts there.
+                self.state.plan_at = 0;
                 // On a phone the sheet covers the plan: put it away so the
                 // change the button made is in view.
                 if self.state.screen == "path" {
@@ -971,6 +988,35 @@ impl Session {
                 once.forget = true;
                 self.state.stored = false;
                 self.state.message = self.data.s("path.forgotten", &[]);
+            }
+            // One step at a time (GP-Q52 A, T43): Back and Next move through
+            // the plan in its order; "Done, next step" ticks the step it
+            // shows and moves on. Each has a key as well as a button.
+            "plan.next" | "plan.back" | "plan.done_next" => {
+                let order = self.plan_order();
+                let Some(last) = order.len().checked_sub(1) else {
+                    return Err("The plan has no steps.".into());
+                };
+                let at = self.state.plan_at.min(last);
+                if name == "plan.done_next" {
+                    let id = &order[at].step.id;
+                    if !self.state.done.contains(id) {
+                        self.state.done.push(id.clone());
+                    }
+                    if self.state.stored {
+                        once.store = save::store(&self.save());
+                    }
+                }
+                self.state.plan_at = match name {
+                    "plan.back" => at.saturating_sub(1),
+                    _ => (at + 1).min(last),
+                };
+                once.focus = "step-now".into();
+            }
+            "plan.all" => self.state.plan_all = true,
+            "plan.one" => {
+                self.state.plan_all = false;
+                once.focus = "step-now".into();
             }
             "plan.done" => {
                 let d = &mut self.state.done;
@@ -1374,6 +1420,18 @@ impl Session {
     }
 
     /// Your path: from the kept pathways, or the save it was restored from.
+    /// The plan's steps in the order the plan shows them: by when they
+    /// come, then as `path` gives them. One at a time walks this order.
+    pub fn plan_order(&self) -> Vec<PathStep> {
+        let path = self.path();
+        self.data
+            .intake
+            .when
+            .iter()
+            .flat_map(|w| path.iter().filter(move |p| p.step.when == w.id).cloned())
+            .collect()
+    }
+
     pub fn path(&self) -> Vec<PathStep> {
         let d = &self.data;
         let topic_steps: Vec<Step> = self
@@ -1556,7 +1614,21 @@ impl Session {
                 }
                 self.deck_panels()
             }
-            "path" => self.path_panels(),
+            "path" => {
+                if !st.plan_all && !self.path().is_empty() {
+                    let key = |key: &str, name: &str| Key {
+                        key: key.into(),
+                        name: name.into(),
+                        value: String::new(),
+                    };
+                    keys = vec![
+                        key("ArrowRight", "plan.next"),
+                        key("ArrowLeft", "plan.back"),
+                        key("d", "plan.done_next"),
+                    ];
+                }
+                self.path_panels()
+            }
             "sources" => self.sources_panels(),
             "source" => self.source_panels(),
             "about" => self.about_panels(),
@@ -2014,7 +2086,59 @@ impl Session {
             items.push(chart);
         }
         let mut number = 0;
+        let order = if st.plan_all {
+            Vec::new()
+        } else {
+            self.plan_order()
+        };
+        if let Some(last) = order.len().checked_sub(1) {
+            // One step at a time (GP-Q52 A, T43): where it comes from, the
+            // step open, then Back, "Done, next step" and Next.
+            let at = st.plan_at.min(last);
+            let p = &order[at];
+            lines.push(d.s(
+                "path.step_of",
+                &[("n", (at + 1).to_string()), ("total", order.len().to_string())],
+            ));
+            if let Some(w) = d.intake.when.iter().find(|w| w.id == p.step.when) {
+                items.push(Item {
+                    id: format!("when-{}", w.id),
+                    kind: "group".into(),
+                    heading: w.label.clone(),
+                    icon: d.icon(&w.icon),
+                    ..Item::default()
+                });
+            }
+            items.push(Item {
+                id: "from-now".into(),
+                kind: "pathway".into(),
+                heading: self.pathway_title(p),
+                ..Item::default()
+            });
+            let open = self.is_open(&p.step.id, std::slice::from_ref(&p.step.id));
+            let mut step = self.step_item(&p.step, st.done.contains(&p.step.id), at + 1, false, open);
+            step.id = "step-now".into();
+            items.push(step);
+            let mut back = action("plan.back", "", &d.s("path.back", &[]));
+            back.enabled = at > 0;
+            let label = if at == last {
+                "path.done_last"
+            } else {
+                "path.done_next"
+            };
+            let mut next = action("plan.next", "", &d.s("path.next", &[]));
+            next.enabled = at < last;
+            items.push(Item {
+                id: "step-nav".into(),
+                kind: "nav".into(),
+                actions: vec![back, action("plan.done_next", "", &d.s(label, &[])), next],
+                ..Item::default()
+            });
+        }
         for (k, w) in d.intake.when.iter().enumerate() {
+            if !order.is_empty() {
+                break;
+            }
             let group: Vec<&PathStep> = path.iter().filter(|p| p.step.when == w.id).collect();
             if group.is_empty() {
                 continue;
@@ -2051,6 +2175,11 @@ impl Session {
                 items.push(self.step_item(&p.step, st.done.contains(&p.step.id), number, false, open));
             }
         }
+        if !order.is_empty() {
+            actions.push(action("plan.all", "", &d.s("path.see_all", &[])));
+        } else if !path.is_empty() {
+            actions.push(action("plan.one", "", &d.s("path.one_at_a_time", &[])));
+        }
         actions.extend([
             action("plan.print", "", &d.s("path.print", &[])),
             action("plan.file", "", &d.s("path.file", &[])),
@@ -2068,6 +2197,11 @@ impl Session {
             lines,
             items,
             actions,
+            foot: if order.is_empty() {
+                String::new()
+            } else {
+                d.s("path.keys", &[])
+            },
             ..Panel::default()
         });
         // Named examples: the same for every user, beside their source and

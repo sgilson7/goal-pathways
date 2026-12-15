@@ -91,6 +91,8 @@ PROBE = """() => {
       uncited: steps.filter(st => !(st.querySelector('.cite') || {}).textContent).map(st => st.id),
       groups,
       bars: [...document.querySelectorAll('#chart .bar-text')].map(b => b.textContent),
+      // One step at a time (P40): the plan's line says how many steps there are.
+      one: [...document.querySelectorAll('#path p.line')].map(l => l.textContent).find(t => /^Step \\d+ of \\d+$/.test(t)) || null,
     };
   }
   return {
@@ -252,7 +254,13 @@ class User:
             p = r["plan"]
             if p["uncited"]:
                 bad.append(f"I8 steps with no source line {p['uncited'][:3]}")
-            if p["bars"]:
+            if p["bars"] and p["one"]:
+                # One step shows, so the chart's counts add up to the plan's
+                # "Step n of N" rather than to the groups on screen (P40).
+                total = sum(int(b.split(" of ")[1].split()[0]) for b in p["bars"])
+                if str(total) != p["one"].split(" of ")[1]:
+                    bad.append(f"I8 chart {p['bars']} for {p['one']}")
+            elif p["bars"]:
                 want = [s("path.chart_done", done=d, count=n) for n, d in p["groups"]]
                 if p["bars"] != want:
                     bad.append(f"I8 chart {p['bars']} for groups {want}")

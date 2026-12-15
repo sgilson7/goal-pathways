@@ -1311,5 +1311,47 @@
    "-c",
    "./scripts/build.sh >/dev/null && .venv/bin/python tests/browser/check.py"
   ]
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_plan_goes_one_step_at_a_time",
+  "name": "P40: Next doesn't move",
+  "find": "                    _ => (at + 1).min(last),",
+  "replace": "                    _ => at,"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_plan_goes_one_step_at_a_time",
+  "name": "P40: Back is on at the first step",
+  "find": "            back.enabled = at > 0;",
+  "replace": "            back.enabled = true;"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_plan_goes_one_step_at_a_time",
+  "name": "P40: Done, next step doesn't tick",
+  "find": "                if name == \"plan.done_next\" {",
+  "replace": "                if name == \"plan.never\" {"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_plan_goes_one_step_at_a_time",
+  "name": "P40: the plan opens as a list",
+  "find": "        let order = if st.plan_all {\n            Vec::new()\n        } else {\n            self.plan_order()\n        };",
+  "replace": "        let order: Vec<PathStep> = Vec::new();"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_plan_goes_one_step_at_a_time",
+  "name": "P40: no key for Next",
+  "find": "                        key(\"ArrowRight\", \"plan.next\"),\n",
+  "replace": ""
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_plan_goes_one_step_at_a_time",
+  "name": "P40: the last step still says Done, next step",
+  "find": "            let label = if at == last {\n                \"path.done_last\"",
+  "replace": "            let label = if at == usize::MAX {\n                \"path.done_last\""
  }
 ]

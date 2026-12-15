@@ -81,7 +81,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .tile { flex-direction: column; gap: 0.5rem; padding: 1rem 0.5rem 0.85rem; border-width: 2px; border-radius: 14px; font-size: 1rem; text-align: center; line-height: 1.25; }
 .tile .icon { width: 2rem; height: 2rem; color: var(--teal); }
 .tile[aria-pressed="true"] { box-shadow: 0 0 0 3px rgba(23, 107, 104, 0.18); }
-[data-action="intake.done"], [data-action="plan.print"], .ask button, .primary { background: var(--teal); color: var(--on-teal); border-color: var(--teal); }
+[data-action="intake.done"], [data-action="plan.print"], [data-action="plan.done_next"], .ask button, .primary { background: var(--teal); color: var(--on-teal); border-color: var(--teal); }
 [data-action="intake.done"] { width: 100%; max-width: 22rem; font-size: 1.1rem; min-height: 3.25rem; }
 .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .actions { margin-top: 0.9rem; }
@@ -230,3 +230,8 @@ mark { display: block; background: var(--mark); color: inherit; padding: 0.3rem 
   .panel { border: 0; padding: 0; background: #ffffff; box-shadow: none; }
   .layout { display: block; }
 }
+/* One step at a time (P40): Back, "Done, next step" and Next sit in one row
+   under the step, the middle one filled; on a list view Print stays filled. */
+#step-nav .row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+#step-nav button { flex: 1 1 auto; min-height: var(--touch); }
+#path:has(#step-nav) [data-action="plan.print"] { background: none; color: inherit; border-color: var(--line); }
