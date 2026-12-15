@@ -1287,5 +1287,29 @@
   "name": "R4.39: two steps headed Any investment can lose value",
   "find": "\"headline\": \"You could lose what you invest\"",
   "replace": "\"headline\": \"Any investment can lose value\""
+ },
+ {
+  "name": "P29: the full text sits under the source again",
+  "file": "web/app.js",
+  "find": "  if (it.more) body.append(make(\"p\", it.more, \"more-text\"));\n  if (it.cite) body.append(make(\"p\", it.cite, \"cite\"));",
+  "replace": "  if (it.cite) body.append(make(\"p\", it.cite, \"cite\"));\n  if (it.more) body.append(make(\"p\", it.more, \"more-text\"));",
+  "test": "browser: a step's full text comes before its source, not shaded like a quote",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "P29: the full text is shaded like a quote again",
+  "file": "web/style.css",
+  "find": ".more-text { margin: 0.5rem 0 0.2rem; line-height: 1.55; }",
+  "replace": ".more-text { margin: 0.5rem 0 0.2rem; padding: 0.7rem 0.8rem; background: var(--soft); border-radius: 10px; line-height: 1.55; }",
+  "test": "browser: a step's full text comes before its source, not shaded like a quote",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && .venv/bin/python tests/browser/check.py"
+  ]
  }
 ]

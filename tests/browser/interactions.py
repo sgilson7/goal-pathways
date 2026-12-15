@@ -235,6 +235,13 @@ def run(page, check, engine):
     later.locator("button[data-action='step.more']").click()
     check(later.locator(".more-text").count() == 1 and later.locator("button[data-action='source.open']").count() == 1,
           "More opens the step's full text and its source")
+    # P29: the full text is the app's words, so it sits above the source it
+    # rests on, with no shaded box that reads as a quotation from it.
+    order = later.evaluate("""el => { const m = el.querySelector('.more-text'), c = el.querySelector('.cite');
+        return !!(m && c && (m.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING)); }""")
+    shade = later.locator(".more-text").evaluate("el => getComputedStyle(el).backgroundColor")
+    check(order and shade in ("rgba(0, 0, 0, 0)", "transparent"),
+          "a step's full text comes before its source, not shaded like a quote")
     # The plan at a glance (T29): a bar for each group, its width from the core.
     bars = page.locator("#chart .bar-row")
     check(bars.count() == page.locator("#path .item.group").count(), "the chart has a bar for each group")

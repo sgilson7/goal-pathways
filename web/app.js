@@ -155,9 +155,11 @@ function item(it) {
   if (it.quote) body.append(make("blockquote", it.quote));
   if (it.caution) body.append(make("p", it.caution, "caution"));
   if (it.helper) body.append(make("p", it.helper, "helper"));
+  // A step's full text is the app's own words, so it comes before the
+  // source it rests on and isn't styled like a quotation (P29).
+  if (it.more) body.append(make("p", it.more, "more-text"));
   if (it.cite) body.append(make("p", it.cite, "cite"));
   if (it.note) body.append(make("p", it.note, "note"));
-  if (it.more) body.append(make("p", it.more, "more-text"));
   if (it.bars && it.bars.length) {
     // The plan at a glance (T29): the core gives each bar's length and fill
     // in whole percent, and the words beside it.
