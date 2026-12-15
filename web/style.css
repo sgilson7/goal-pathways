@@ -89,6 +89,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
    card; Done swiping runs full width beneath them. */
 .card .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: 0.7rem; position: sticky; bottom: 0; background: var(--paper);
                  padding: 0.7rem 0 calc(0.4rem + env(safe-area-inset-bottom)); margin-top: 0.4rem; border-top: 1px solid var(--line); }
+/* Large text (P32): the page marks the card when its pinned bar would cover
+   it (app.js largeText); the bar then scrolls with the card. */
+#card[data-large] .actions { position: static; }
+#card[data-large] .item.step .pic { width: 1.6rem; height: 1.6rem; }
 .keep, .skip { min-height: 3.6rem; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 12px; }
 .keep { background: var(--keep); border-color: var(--keep); color: var(--on-teal); }
 .skip { border-width: 2px; }
@@ -202,11 +206,17 @@ mark { display: block; background: var(--mark); color: inherit; padding: 0.3rem 
   #tagline { font-size: 0.82rem; margin-bottom: 0.2rem; }
   .layout { padding-top: 0.7rem; }
   .panel { padding: 1rem; }
+  /* The tab row scrolls sideways when it doesn't fit; its right edge fades
+     so a reader can see there's more (P32). */
+  nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); padding-right: 2.5rem; }
   #side { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; max-height: var(--sheet-bar); overflow: hidden;
           background: var(--paper); border-top: 1px solid var(--line); border-radius: 20px 20px 0 0;
           box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.14); padding-bottom: env(safe-area-inset-bottom);
           transition: max-height 0.25s ease; }
-  #side[data-open="true"] { max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; }
+  #side[data-open="true"] { max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain;
+    /* A reply scrolled into view starts below the sticky Close bar (P31). */
+    scroll-padding-top: calc(var(--sheet-bar) + 1rem); }
   #side .panel.chat { border: 0; border-radius: 0; margin: 0; padding: 0.5rem 1rem 1rem; background: none; box-shadow: none; }
   #side[data-open="false"] .panel.chat > :not(.sheet-toggle) { display: none; }
   .sheet-toggle { display: flex; width: 100%; margin: 0 0 0.6rem; background: var(--card); }

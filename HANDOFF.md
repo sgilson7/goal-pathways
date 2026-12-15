@@ -52,17 +52,16 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R4.17: two closed steps that still don't stand alone (the Roth IRA yearly limit, overdraft).
 - R4.18: a proposal for Builder: the journal check breaks a tie between same-day live entries by page order.
 - R4.19, T26 to T30: the team's second notes, read on the journal's Round 4 page. Plan A (GP-Q40 to GP-Q42 A) is built: T26 in de0403e, T27 to T30 after it (R4.20 to R4.23); neither is deployed.
-- R4.25, R4.26: system tests in `tests/system/` (24 plans, 297 of 297 checks in Chromium and WebKit as an iPhone). Run `.venv/bin/python tests/system/run.py` before each deploy; it isn't part of check.sh.
+- R4.25, R4.26: system tests in `tests/system/` (24 plans, 313 checks in Chromium and WebKit as an iPhone). Run `.venv/bin/python tests/system/run.py` before each deploy; it isn't part of check.sh.
 - R4.64: read the debt pathway's words, its pick and its topic's match words (T42), and the two steps GP-Q55 B added (R4.66).
 - R4.56: the word lists that pick the distress and buying replies, for you to read.
-- R4.46: the 2027 deadline (December 23, 5:00 pm Eastern; registration December 18), the original-content rule (line 186), moving `../criteria-2027/` into `refs/criteria/`, and the Criteria tab's 2025-26 rubric.
-- R4.44: "from the 1 pathways" and the CSP stylesheet warning, reported not repaired.
+- R4.46: the 2027 deadline (December 23, 5:00 pm Eastern; registration December 18), the original-content rule (line 186), and moving `../criteria-2027/` into `refs/criteria/`. The Criteria tab now scores the 2027 Standard Track (P34, R4.67).
 - R4.41, GP-Q45 to GP-Q47: the fold-in guide's questions (start the twelve fixes; the chat asks before changing the plan; how many questions the team writes).
 - R4.36: send Astra `review/astra/goal-pathways-judge-kit.md` (judge the live site under Tracks II, I, III(a), III(b)); save her reply as `review/astra/goal-pathways-judge-reply.md`.
 - R4.34, GP-Q44: three of Astra's new lines were refused by the glossary test and still show my text; send them back, swap a word, or keep mine?
 - R4.29, GP-Q43: may the app quote Microsoft's careers post on resumes (not openly licensed, 2018)?
 - R4.24: read plan A's 12 new sources and five pathways (drafts), the CFNC licence, the Next NC page's school year, and the seventh question's 17 pick labels.
-- R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file.
+- R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file. R4.69 found seven such rows on 2026-12-15.
 - R4.3: the 49 steps' headlines and lines and the 48 line icons are mine; read them against the sources (every one is in `review/astra/goal-pathways-text-kit.md`, with its source's quote above it).
 - R3.28: the home-screen icon I drew (`web/icons/icon-512.png`): three steps rising to a flag on a card. Say if it should change.
 - R3.29: a proposal for Builder: the boundary scan's `web_files` reads every file under `web/` as text and stops on an image; this project skips `.png` and checks each is a real PNG.
@@ -75,6 +74,8 @@ By system, from `SECOND-ORDER.md`, with the rule each one produced.
 
 The last lines of `./scripts/check.sh` and `./scripts/count-tests.sh`, with the date and commit.
 
+2026-12-15, round 5 through phase 3 (the commit after 9a95b32): `./scripts/check.sh` ends "BROWSER CHECK PASSED in chromium, firefox, webkit, webkit-iphone, webkit-ipad" and "BUILDER CHECK PASSED". `./scripts/count-tests.sh`: 151 passed, 0 failed, 0 ignored. System tests: 305 of 313 in Chromium and WebKit as an iPhone; the 8 that failed were three plans counting the plan as a list (R4.70), and after the fix those plans pass 48 of 48. `python3 tools/tokens.py`: | 2026-12-15 13:10 | c914684d | 2356 | 152k (call 47) | 366k | 191k | 17 | 445.5M | 15% |
+
 ## The next action
 
-One action.
+Sam deploys round 5: `! git -C ~/Documents/GoalPathways/goal-pathways push`, then `! cd ~/Documents/GoalPathways/goal-pathways && ./scripts/publish.sh`.

@@ -1,85 +1,122 @@
 {
-  "_about": "The Criteria tab (P14, build step 7), after Cyber Academy's crosswalk. Each row quotes the Track II scoring guide (../refs/criteria/TRACK-II.md, lines 534-577 of the challenge's PDF), then evidence as `file: words found in that file`, then what's still missing. tools/review/crosswalk.py checks that each rubric line is the guide's words and each piece of evidence is in its file.",
-  "track": "Track II",
+  "_about": "The Criteria tab (P34, GP-Q48 A): the 2027 Standard Track scoring guide. Each row quotes the guidebook's description, `lines` names where it sits in the 2027 guidebook's text (copied in tests/fixtures/guidebook-2027-scoring.txt), `evidence` says in words what the app shows, and `gap` what the PDF or video must add. A core test checks the words, the points and the total.",
+  "track": "2027 Standard Track",
   "criteria": [
     {
-      "id": "problem",
-      "name": "Problem Identification and Impact",
+      "id": "objective",
+      "name": "Objective Definition and Relevance",
       "points": 10,
-      "rubric": "The team clearly articulates a local/community problem and explains how the solution can improve outcomes.",
-      "evidence": [
-        "data/strings.json: Swipe through pathways toward your goals. Every step cites a public source.",
-        "data/library.json: Youth under the age of 18 who work in North Carolina must have a Youth Employment Certificate."
+      "lines": [
+        815,
+        819
       ],
-      "gap": "Your team's description of the local problem, in your own words"
+      "rubric": "The team clearly identifies a real school need or community challenge, explains why it's important, and demonstrates insight into the needs and context of the community.",
+      "evidence": [
+        "The first screen says: \"Swipe through pathways toward your goals. Every step cites a public source.\"",
+        "A student in North Carolina gets that state's steps, such as the Youth Employment Certificate for workers under 18."
+      ],
+      "gap": "the need at your school or in your community, and why it matters there, in the team's own words"
     },
     {
-      "id": "relevance",
-      "name": "Relevance to the President and his Administration",
-      "points": 10,
-      "rubric": "The team's project is relevant to the priorities, values, or vision of the President and his Administration.",
-      "evidence": [],
-      "gap": "Your team's explanation of how the project fits the priorities"
-    },
-    {
-      "id": "technical",
-      "name": "Technical Implementation",
+      "id": "solution",
+      "name": "SI Solution",
       "points": 20,
-      "rubric": "The team demonstrates technical understanding and functionality of the AI solution and includes models, tools, or platforms used.",
-      "evidence": [
-        "crates/core/src/retrieve.rs: Two rankings, both in whole numbers",
-        "tools/embed/build.py: so the core never sees a float"
+      "lines": [
+        820,
+        824
       ],
-      "gap": ""
+      "rubric": "The team thoroughly explains how SI technologies could be applied to address the need or challenge, and includes a detailed description of the proposed SI methods and tools and how the methods and tools would function in practice.",
+      "evidence": [
+        "A few questions deal decks of pathway cards to keep or skip, and the plan puts the kept steps in order, one step at a time.",
+        "The side chat finds the topic of a question by shared words and word meanings, on this device, and answers in a source's own words."
+      ],
+      "gap": "a description of how the side chat matches words and word meanings, and why it quotes sources instead of writing its own answers"
+    },
+    {
+      "id": "research",
+      "name": "Research and Accuracy",
+      "points": 15,
+      "lines": [
+        825,
+        827
+      ],
+      "rubric": "The proposal is backed by age-relevant research into both the need for the school or community and the proposed SI technologies.",
+      "evidence": [
+        "Every step cites a public source, and the Sources tab lists each one with the date it was read.",
+        "Pathways and steps show only to the ages they're written for, and North Carolina steps only to North Carolina students."
+      ],
+      "gap": "research on the need at your school or in your community, and on the side chat's methods, cited in the PDF"
+    },
+    {
+      "id": "safety",
+      "name": "Safety",
+      "points": 10,
+      "lines": [
+        828,
+        830
+      ],
+      "rubric": "The team includes measures to address users' physical and emotional safety as well as data security.",
+      "evidence": [
+        "The first question screen says: \"Your answers stay on this device.\" There are no accounts and no analytics.",
+        "A question about stress or hurting yourself gets a fixed reply: \"Please talk to a parent, guardian or school counselor.\"",
+        "A question about which investment to buy gets: \"I don't pick investments, and no one can promise one will go up.\""
+      ],
+      "gap": "how the team checked these replies, and who a student should go to for help, in the team's own words"
     },
     {
       "id": "process",
-      "name": "Process and Development",
+      "name": "Process and Learning",
       "points": 15,
-      "rubric": "The team describes the creation and testing of the solution, including iteration cycles, setbacks, and improvements.",
-      "evidence": [
-        "SECOND-ORDER.md: A failed approach becomes"
+      "lines": [
+        831,
+        835
       ],
-      "gap": "the team's own notes from trying the app (GP-Q13 B), and the journal's entries chosen for the narrative"
+      "rubric": "The team clearly outlines the development process of the proposal, including planning steps, team member roles, learning accomplished, and challenges overcome.",
+      "evidence": [
+        "About says who designed the app and who built it, and names the AI tools used to build it."
+      ],
+      "gap": "the team's planning steps, who did what, what you learned and what was hard, in your own words"
     },
     {
       "id": "validation",
-      "name": "Use of AI and Validation",
-      "points": 15,
-      "rubric": "The team clearly explains how AI is integrated into the solution and includes testing, accuracy evaluation, or user feedback if applicable.",
-      "evidence": [
-        "crates/core/src/api.rs: Scores the blind set for each retrieval",
-        "scripts/library_check.py: each entry's quote is in its saved copy, word for word;"
+      "name": "Use and Validation of SI Concepts",
+      "points": 10,
+      "lines": [
+        836,
+        840
       ],
-      "gap": "Feedback from your team's own testing"
+      "rubric": "The team's use of SI concepts is sound, well-reasoned, and clearly justified. The SI methods/tools mentioned are relevant and realistic.",
+      "evidence": [
+        "About gives the side chat's scores on practice questions it wasn't tuned on: how often the right topic comes first, and in the top three.",
+        "Every side chat answer is a source's own words, with the source named and dated."
+      ],
+      "gap": "the team's own testing: the questions you asked, what came back, and what you changed"
     },
     {
       "id": "originality",
       "name": "Originality and Creativity",
       "points": 10,
-      "rubric": "The solution shows novel thinking, a unique application of AI, and a creative adaptation to the community context.",
-      "evidence": [
-        "data/strings.json: Swipe right or press the right arrow to keep. Swipe left or press the left arrow to skip."
+      "lines": [
+        841,
+        843
       ],
-      "gap": "Your team's explanation of what's new"
+      "rubric": "The team presents an innovative, thoughtful, and unique approach to solving the challenge.",
+      "evidence": [
+        "Pathways are cards to keep or skip, each with a short clip, and the plan is built from the cards a student keeps."
+      ],
+      "gap": "what's new about this approach, in the team's own words"
     },
     {
-      "id": "narrative",
-      "name": "Supporting Narrative (at least 500 words)",
+      "id": "video",
+      "name": "Video Quality",
       "points": 10,
-      "rubric": "The team explains the purpose, development journey, AI technologies used, community impact, and future enhancements.",
+      "lines": [
+        844,
+        846
+      ],
+      "rubric": "Video is clear, engaging, and demonstrates the feasibility and potential of the proposal.",
       "evidence": [],
-      "gap": "Your team's project narrative"
-    },
-    {
-      "id": "media",
-      "name": "Presentation/Media Quality",
-      "points": 10,
-      "rubric": "Supplementary media (e.g., demo video, app walkthrough, poster) is clear, engaging, and enhances understanding of the solution.",
-      "evidence": [
-        "data/clips.json: The card arrives"
-      ],
-      "gap": "A demo video or walkthrough your team makes"
+      "gap": "the team's video, showing the app working"
     }
   ]
 }

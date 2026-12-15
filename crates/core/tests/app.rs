@@ -20,7 +20,7 @@ fn read(name: &str) -> String {
 
 const FILES: &[&str] = &[
     "strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about",
-    "blind", "clips", "criteria", "look", "goal_set",
+    "blind", "clips", "criteria", "look", "goal_set", "offtopic",
 ];
 
 fn bundle() -> String {
@@ -845,13 +845,27 @@ fn a_kept_save_comes_back_as_the_same_path() {
 
 #[test]
 fn the_named_examples_are_the_same_for_any_answers() {
-    // GP-7: examples never come from a user's answers.
-    let mut a = app();
-    mockup_user(&mut a);
-    a.act("deck.keep", "");
-    let ex_a = ok(&a.act("screen.show", "path"))["panels"][1].clone();
-    let mut b = app();
-    for (n, v) in [
+    // GP-7: examples never come from a user's answers. None are listed until
+    // GP-Q27, and then no panel shows (P31); with one listed, both users see
+    // the same panel, with the line that any investment can lose value.
+    let path_of = |bundle: &str, answers: &[(&str, &str)]| -> Value {
+        let mut a = App::start(bundle, &read("GLOSSARY.md"));
+        for (n, v) in answers {
+            ok(&a.act(n, v));
+        }
+        a.act("deck.keep", "");
+        ok(&a.act("screen.show", "path"))
+    };
+    let young = [
+        ("intake.age", "16"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.goals", "investing"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+        ("intake.done", ""),
+    ];
+    let older = [
         ("intake.age", "40"),
         ("intake.money", "90,000"),
         ("intake.zip", "10001"),
@@ -859,18 +873,61 @@ fn the_named_examples_are_the_same_for_any_answers() {
         ("intake.time_frame", "long"),
         ("intake.experience", "lots"),
         ("intake.done", ""),
-    ] {
-        ok(&b.act(n, v));
-    }
-    b.act("deck.keep", "");
-    let ex_b = ok(&b.act("screen.show", "path"))["panels"][1].clone();
-    assert_eq!(ex_a["id"], "examples");
+    ];
+    let examples = |ui: &Value| -> Option<Value> {
+        ui["panels"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|p| p["id"] == "examples")
+            .cloned()
+    };
+    let plain = path_of(&bundle(), &young);
+    assert_eq!(examples(&plain), None, "an empty list shows a panel");
+    let s = strings();
+    assert!(
+        panel_named(&plain, "path")["lines"]
+            .to_string()
+            .contains(s["path.lose"].as_str().unwrap()),
+        "with no examples, the plan still says any investment can lose value"
+    );
+    let mut b: Value = serde_json::from_str(&bundle()).unwrap();
+    let mut p: Value = serde_json::from_str(b["pathways"].as_str().unwrap()).unwrap();
+    p["examples"] = serde_json::json!([{"name": "Fund A", "what": "A test fund.", "cite": "inv-index"}]);
+    b["pathways"] = Value::String(p.to_string());
+    let b = b.to_string();
+    let ex_a = examples(&path_of(&b, &young)).expect("one example listed shows the panel");
+    let ex_b = examples(&path_of(&b, &older)).unwrap();
     assert_eq!(ex_a, ex_b);
     let lose: Value = serde_json::from_str(&read("data/strings.json")).unwrap();
     assert!(
         ex_a.to_string().contains(lose["path.lose"].as_str().unwrap()),
         "the examples lack the line that any investment can lose value"
     );
+}
+
+#[test]
+fn the_plan_and_the_questions_count_what_they_show() {
+    // P31 (R4.44): one kept pathway is "the pathway", and the questions'
+    // heading counts the questions on screen: six, and seven once a goal
+    // brings the picks.
+    let s = strings();
+    let mut a = app();
+    let ui = ok(&a.act("screen.show", "intake"));
+    assert_eq!(panel_named(&ui, "intake")["heading"], "6 quick questions");
+    let ui = ok(&a.act("intake.goals", "money"));
+    assert_eq!(panel_named(&ui, "intake")["heading"], "7 quick questions");
+    let mut a = app();
+    mockup_user(&mut a);
+    a.act("deck.keep", "");
+    let ui = ok(&a.act("plan.make", ""));
+    let lines = panel_named(&ui, "path")["lines"].to_string();
+    assert!(lines.contains(s["path.intro_one"].as_str().unwrap()), "{lines}");
+    a.act("screen.show", "deck");
+    a.act("deck.keep", "");
+    let ui = ok(&a.act("plan.make", ""));
+    let lines = panel_named(&ui, "path")["lines"].to_string();
+    assert!(lines.contains("from the 2 pathways you kept"), "{lines}");
 }
 
 #[test]
@@ -2584,4 +2641,251 @@ fn probe_first_passage() {
             text.replace('\n', " / ").chars().take(150).collect::<String>()
         );
     }
+}
+
+/// A reader-visible string's first internal note: a notebook row (R1.9), a
+/// question id (GP-Q13), the person's first name, or a file name.
+fn internal_note(s: &str) -> Option<String> {
+    for w in s.split(|c: char| c.is_whitespace() || "()[]{},;:\"“”‘’'".contains(c)) {
+        let w = w.trim_end_matches('.');
+        let b = w.as_bytes();
+        let row = b.len() >= 4
+            && b[0] == b'R'
+            && b[1].is_ascii_digit()
+            && b[2] == b'.'
+            && b[3].is_ascii_digit()
+            && b[3..].iter().all(|c| c.is_ascii_digit());
+        let file = !w.contains("://")
+            && [".json", ".md", ".rs", ".py", ".txt", ".js"]
+                .iter()
+                .any(|e| w.len() > e.len() && w.ends_with(e));
+        if row || w.starts_with("GP-Q") || w == "Sam" || file {
+            return Some(w.to_string());
+        }
+    }
+    None
+}
+
+/// Every string a reader sees in a panel: links, ids and action values are
+/// not read.
+fn reader_strings(v: &Value, key: &str, out: &mut Vec<String>) {
+    match v {
+        Value::String(s)
+            if ![
+                "id", "name", "value", "kind", "icon", "clip", "url", "href", "key", "src",
+            ]
+            .contains(&key) =>
+        {
+            out.push(s.clone())
+        }
+        Value::Array(a) => a.iter().for_each(|x| reader_strings(x, key, out)),
+        Value::Object(o) => o.iter().for_each(|(k, x)| reader_strings(x, k, out)),
+        _ => {}
+    }
+}
+
+#[test]
+fn no_internal_note_reaches_the_page() {
+    // P30 (fix 8, R4.50): no notebook row, question id, first name or file
+    // name in any panel of any screen.
+    assert_eq!(internal_note("Sam confirms (R2.4)."), Some("Sam".into()));
+    assert_eq!(internal_note("see R1.9"), Some("R1.9".into()));
+    assert_eq!(
+        internal_note("data/strings.json: Swipe"),
+        Some("data/strings.json".into())
+    );
+    assert_eq!(internal_note("Read 2026-12-11. License Not stated."), None);
+    let mut a = app();
+    let mut screens: Vec<(String, Value)> = vec![("intake".into(), ok(&a.act("screen.show", "intake")))];
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.goals", "investing"),
+        ("intake.goals", "job"),
+        ("intake.goals", "money"),
+        ("intake.goals", "business"),
+        ("intake.goals", "scholarship"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+    ] {
+        ok(&a.act(n, v));
+    }
+    screens.push(("deck".into(), ok(&a.act("intake.done", ""))));
+    for i in 0..40 {
+        let ui: Value = serde_json::from_str(&a.act("deck.keep", "")).unwrap();
+        if ui.get("error").is_some() {
+            break;
+        }
+        screens.push((format!("deck {i}"), ui["ok"].clone()));
+    }
+    screens.push(("plan".into(), ok(&a.act("plan.make", ""))));
+    screens.push(("plan list".into(), ok(&a.act("plan.all", ""))));
+    screens.push(("chat".into(), ok(&a.act("chat.ask", "how do I open a roth ira"))));
+    for s in ["sources", "about", "criteria"] {
+        screens.push((s.into(), ok(&a.act("screen.show", s))));
+    }
+    let lib: Value = serde_json::from_str(&read("data/library.json")).unwrap();
+    for s in lib["sources"].as_array().unwrap() {
+        let id = s["id"].as_str().unwrap();
+        screens.push((format!("source {id}"), ok(&a.act("source.open", id))));
+    }
+    // GP-Q3 A credits the builder by name on About (GP-Q37 keeps it): the one
+    // line a name may stand in.
+    let about: Value = serde_json::from_str(&read("data/about.json")).unwrap();
+    let credit = about
+        .to_string()
+        .split('"')
+        .find(|x| x.contains(" built it with Builder and Claude"))
+        .unwrap()
+        .to_string();
+    let mut found = Vec::new();
+    for (name, ui) in &screens {
+        let mut strings = Vec::new();
+        reader_strings(&ui["panels"], "", &mut strings);
+        assert!(!strings.is_empty(), "{name} has no words");
+        for s in strings.into_iter().filter(|s| *s != credit) {
+            if let Some(w) = internal_note(&s) {
+                found.push(format!("{name}: {w} in {s:?}"));
+            }
+        }
+    }
+    found.sort();
+    found.dedup();
+    assert!(
+        found.is_empty(),
+        "{} internal notes, the first: {:#?}",
+        found.len(),
+        &found[..found.len().min(8)]
+    );
+}
+
+/// Lower case words of a text, with curly quotes made straight and split at
+/// hyphens too: the PDF breaks "well-reasoned" across lines with a criterion's
+/// name between the halves.
+fn rubric_words(t: &str) -> Vec<String> {
+    t.replace('’', "'")
+        .split(|c: char| c.is_whitespace() || c == '-')
+        .map(|w| {
+            w.trim_matches(|c: char| !c.is_alphanumeric() && c != '\'' && c != '/')
+                .to_lowercase()
+        })
+        .filter(|w| !w.is_empty())
+        .collect()
+}
+
+#[test]
+fn the_criteria_are_the_2027_standard_tracks_word_for_word() {
+    // P34, GP-Q48 A: eight rows, each the guidebook's description in its own
+    // words and order within the lines it cites, each worth the points
+    // printed on those lines, 100 in all (lines 813-847, by hand: 10 + 20 +
+    // 15 + 10 + 15 + 10 + 10 + 10).
+    let text = read("tests/fixtures/guidebook-2027-scoring.txt");
+    let line = |n: u32| -> String {
+        text.lines()
+            .find_map(|l| {
+                l.strip_prefix(&format!("{n}| "))
+                    .or(if l == format!("{n}|") { Some("") } else { None })
+            })
+            .unwrap_or_else(|| panic!("line {n} isn't in the fixture"))
+            .to_string()
+    };
+    // The fixture is the guidebook's own text, where the guidebook is on disk.
+    let guide = root().join("../criteria-2027/guidebook-2027.txt");
+    if let Ok(g) = std::fs::read_to_string(&guide) {
+        let g: Vec<&str> = g.split('\n').collect();
+        for n in 805..=848u32 {
+            assert_eq!(line(n), g[n as usize - 1], "line {n}");
+        }
+    }
+    let c: Value = serde_json::from_str(&read("data/criteria.json")).unwrap();
+    assert_eq!(c["track"], "2027 Standard Track");
+    let rows = c["criteria"].as_array().unwrap();
+    let points: Vec<u64> = rows.iter().map(|r| r["points"].as_u64().unwrap()).collect();
+    assert_eq!(points, [10, 20, 15, 10, 15, 10, 10, 10]);
+    assert_eq!(points.iter().sum::<u64>(), 100);
+    assert!(rows.iter().any(|r| r["name"] == "Safety"));
+    for r in rows {
+        let name = r["name"].as_str().unwrap();
+        let (a, b) = (
+            r["lines"][0].as_u64().unwrap() as u32,
+            r["lines"][1].as_u64().unwrap() as u32,
+        );
+        assert!(
+            (813..=847).contains(&a) && a <= b && b <= 847,
+            "{name}: lines {a}-{b}"
+        );
+        let span: Vec<String> = (a..=b).map(line).collect();
+        let have = rubric_words(&span.join("\n"));
+        // The name is the guidebook's too, its words in order (the tie-break
+        // marks 1 and 2 stuck to "Solution2" and "Creativity1" aside).
+        let named: Vec<String> = have
+            .iter()
+            .map(|w| w.trim_end_matches(|c: char| c.is_ascii_digit()).to_string())
+            .collect();
+        let mut at = 0;
+        for w in rubric_words(name) {
+            let k = named[at..]
+                .iter()
+                .position(|h| *h == w)
+                .unwrap_or_else(|| panic!("{name}: the name's {w:?} isn't in lines {a}-{b} in order"));
+            at += k + 1;
+        }
+        let mut at = 0;
+        for w in rubric_words(r["rubric"].as_str().unwrap()) {
+            let k = have[at..]
+                .iter()
+                .position(|h| *h == w)
+                .unwrap_or_else(|| panic!("{name}: {w:?} isn't in lines {a}-{b} in order"));
+            at += k + 1;
+        }
+        let printed = span
+            .iter()
+            .filter_map(|l| l.split_whitespace().last().and_then(|w| w.parse::<u64>().ok()))
+            .collect::<Vec<_>>();
+        assert_eq!(
+            printed,
+            [r["points"].as_u64().unwrap()],
+            "{name}: the points on its lines"
+        );
+        assert!(
+            !r["gap"].as_str().unwrap().is_empty(),
+            "{name}: says what the PDF or video adds"
+        );
+    }
+}
+
+#[test]
+fn about_tells_the_whole_measurement() {
+    // P33 (fix 11): About gives topic first, top three and the passage figure
+    // for each retrieval, what each means, the floor's counts and the two
+    // fixed replies; its numbers are the core's and MEASUREMENTS.md's.
+    let s = session();
+    let sc = api::blind_scores(&s.data);
+    // By hand: 88 blind questions, 28 off-topic ones (24 + the judges' 4).
+    assert_eq!((sc.count, sc.off), (88, 28));
+    let mut a = app();
+    let ui = ok(&a.act("screen.show", "about"));
+    let lines = panel_named(&ui, "about-scores")["lines"].clone();
+    let text = lines.to_string();
+    let st = strings();
+    for k in ["about.scores_means", "about.fixed"] {
+        assert!(text.contains(st[k].as_str().unwrap()), "About lacks {k}");
+    }
+    assert!(
+        text.contains(&format!(
+            "Of {} questions the library has no answer for, {} got no quote. Of the {} questions written blind, {} got one.",
+            sc.off, sc.declined, sc.count, sc.quoted
+        )),
+        "{text}"
+    );
+    let both = sc.rows.last().unwrap();
+    let line = format!(
+        "About shows (P33): both together {} first, {} in the top three, a passage from the topic's sources {} of {}; {} of {} off-topic questions get no quote; {} of {} blind questions get one.",
+        both.1, both.2, both.3, sc.count, sc.declined, sc.off, sc.quoted, sc.count
+    );
+    assert!(
+        read("MEASUREMENTS.md").contains(&line),
+        "MEASUREMENTS.md lacks: {line}"
+    );
 }

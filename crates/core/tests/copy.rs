@@ -29,6 +29,11 @@ const ALLOWED: &[(&str, &str, &str)] = &[
         "internet",
         "the page about the SI says it doesn't search the internet (GP-16)",
     ),
+    (
+        "data/criteria.json.criteria[0]",
+        "objective",
+        "the 2027 guidebook's name for its first criterion, Objective Definition and Relevance (lines 816-818, P34)",
+    ),
 ];
 
 /// (file name, reason): data files whose strings are not this app's words.

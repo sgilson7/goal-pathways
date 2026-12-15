@@ -44,8 +44,8 @@
  {
   "name": "a state's steps show only in that state",
   "file": "crates/core/src/pathways.rs",
-  "find": ".filter(|s| s.state.is_empty() || s.state == a.state)",
-  "replace": ".filter(|_| true)",
+  "find": "(s.state.is_empty() || s.state == a.state) && s.ages",
+  "replace": "true && s.ages",
   "test": "a_states_steps_show_only_in_that_state_and_helpers_only_under_eighteen"
  },
  {
@@ -79,8 +79,8 @@
  {
   "name": "the path says any investment can lose value",
   "file": "crates/core/src/api.rs",
-  "find": "let mut lines = vec![d.s(\"path.lose\", &[])];",
-  "replace": "let mut lines: Vec<String> = vec![];",
+  "find": "let lines = vec![d.s(\"path.lose\", &[])];",
+  "replace": "let lines: Vec<String> = vec![];",
   "test": "the_named_examples_are_the_same_for_any_answers"
  },
  {
@@ -114,8 +114,8 @@
  {
   "name": "the path's numbers run on across groups",
   "file": "crates/core/src/api.rs",
-  "find": "        for w in &d.intake.when {\n            let group",
-  "replace": "        for w in &d.intake.when {\n            number = 0;\n            let group",
+  "find": "        for (k, w) in d.intake.when.iter().enumerate() {\n",
+  "replace": "        for (k, w) in d.intake.when.iter().enumerate() {\n            number = 0;\n",
   "test": "the_paths_steps_are_numbered_once_across_their_groups"
  },
  {
@@ -463,14 +463,14 @@
  {
   "name": "asking for more detail opens every step",
   "file": "crates/core/src/api.rs",
-  "find": "        let reply = if asks(\"chat.more_asks\") {\n            self.state.more = self.path().iter().map(|p| p.step.id.clone()).collect();",
-  "replace": "        let reply = if asks(\"chat.more_asks\") {\n            self.state.more.clear();",
+  "find": "            self.open_all(true);\n            \"chat.more_detail\"",
+  "replace": "            self.open_all(false);\n            \"chat.more_detail\"",
   "test": "the_chat_closes_and_opens_every_more_without_moving_a_step"
  },
  {
   "name": "asking for it simpler closes every step",
   "file": "crates/core/src/api.rs",
-  "find": "            self.state.more.clear();\n            \"chat.simpler\"",
+  "find": "            self.open_all(false);\n            \"chat.simpler\"",
   "replace": "            \"chat.simpler\"",
   "test": "the_chat_closes_and_opens_every_more_without_moving_a_step"
  },
@@ -925,8 +925,8 @@
  {
   "name": "R4.28: Treasury's resume steps say they're for federal jobs",
   "file": "data/pathways.json",
-  "find": "Treasury's tips for federal jobs: plain words, fitted to each job.",
-  "replace": "Plain words, fitted to each job.",
+  "find": "Treasury's tips for federal jobs recommend plain words and a resume for each job.",
+  "replace": "Plain words and a resume for each job.",
   "test": "a_company_page_is_counted_and_marked_on_its_own"
  },
  {
@@ -1066,8 +1066,8 @@
  {
   "file": "crates/core/src/api.rs",
   "name": "R4.42: the button doesn't change the plan",
-  "find": "                self.state.topic = Some(t);\n            }",
-  "replace": "                let _ = t;\n            }",
+  "find": "                self.state.topic = Some(t);\n                // The topic's steps come first",
+  "replace": "                let _ = t;\n                // The topic's steps come first",
   "test": "a_question_leaves_the_plan_alone_until_add_this_to_my_plan"
  },
  {
@@ -1416,5 +1416,139 @@
   "name": "GP-Q55: the chat sends only-the-minimum questions elsewhere",
   "find": "minimum payment minimum payments pay the minimum only the minimum",
   "replace": "minimum payment"
+ },
+ {
+  "file": "data/library.json",
+  "test": "no_internal_note_reaches_the_page",
+  "name": "P30: a licence line names Sam and a notebook row again",
+  "find": "\"licence\": \"CC BY 3.0 IGO, as the World Bank's Open Knowledge Repository lists it\",",
+  "replace": "\"licence\": \"CC BY 3.0 IGO, as the World Bank's Open Knowledge Repository lists it; Sam confirms (R2.4)\","
+ },
+ {
+  "file": "data/criteria.json",
+  "test": "no_internal_note_reaches_the_page",
+  "name": "P30: Criteria's evidence names a file again",
+  "find": "\"About says who designed the app",
+  "replace": "\"data/about.json: About says who designed the app"
+ },
+ {
+  "file": "data/criteria.json",
+  "test": "the_criteria_are_the_2027_standard_tracks_word_for_word",
+  "name": "P34: a rubric isn't the guidebook's words",
+  "find": "The team thoroughly explains how SI technologies",
+  "replace": "The team fully explains how SI technologies"
+ },
+ {
+  "file": "data/criteria.json",
+  "test": "the_criteria_are_the_2027_standard_tracks_word_for_word",
+  "name": "P34: a row's points aren't the guidebook's",
+  "find": "\"points\": 20,",
+  "replace": "\"points\": 15,"
+ },
+ {
+  "file": "data/criteria.json",
+  "test": "the_criteria_are_the_2027_standard_tracks_word_for_word",
+  "name": "P34: a row cites the wrong lines",
+  "find": "\"lines\": [\n        841,",
+  "replace": "\"lines\": [\n        836,"
+ },
+ {
+  "file": "data/criteria.json",
+  "test": "the_criteria_are_the_2027_standard_tracks_word_for_word",
+  "name": "P34: the Safety row is gone",
+  "find": "\"name\": \"Safety\",",
+  "replace": "\"name\": \"Staying safe\","
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_plan_and_the_questions_count_what_they_show",
+  "name": "P31: one kept pathway reads 1 pathways again",
+  "find": "lines.push(if st.kept.len() == 1 {",
+  "replace": "lines.push(if st.kept.len() == 0 {"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_plan_and_the_questions_count_what_they_show",
+  "name": "P31: the picks count as more than one question",
+  "find": ".filter(|f| !f.id.starts_with(\"pref-\"))",
+  "replace": ".filter(|f| !f.id.is_empty())"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_named_examples_are_the_same_for_any_answers",
+  "name": "P31: an empty Example funds panel shows again",
+  "find": "if investing && !d.pathways.examples.is_empty() {",
+  "replace": "if investing {"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "the_named_examples_are_the_same_for_any_answers",
+  "name": "P31: with no funds listed the plan drops the lose line",
+  "find": "                p.lines.push(d.s(\"path.lose\", &[]));\n",
+  "replace": ""
+ },
+ {
+  "file": "web/style.css",
+  "test": "browser: the newest reply starts below the Close bar",
+  "name": "P31: a phone reply starts under the Close bar again",
+  "find": "    scroll-padding-top: calc(var(--sheet-bar) + 1rem); }",
+  "replace": "    }",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=webkit-iphone BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "file": "web/app.js",
+  "test": "system: SYS-21 every headline on the card shows, none under a bar",
+  "name": "P32: at 200% the Skip and Keep bar stays pinned over the card",
+  "find": "card.toggleAttribute(\"data-large\", !!bar && bar.offsetHeight > innerHeight - bar.offsetHeight);",
+  "replace": "card.toggleAttribute(\"data-large\", false);",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=webkit-iphone SYSTEM_SEEDS=1 .venv/bin/python tests/system/run.py SYS-21"
+  ]
+ },
+ {
+  "file": "web/style.css",
+  "test": "system: SYS-21 the tab row runs past the screen and fades at its edge",
+  "name": "P32: the tab row gives no sign that it scrolls",
+  "find": "  nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);\n        mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); padding-right: 2.5rem; }\n",
+  "replace": "",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && SYSTEM_ENGINES=webkit-iphone SYSTEM_SEEDS=1 .venv/bin/python tests/system/run.py SYS-21"
+  ]
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "about_tells_the_whole_measurement",
+  "name": "P33: About counts the off-topic questions it quotes as turned away",
+  "find": "declined: d.offtopic.questions.iter().filter(|q| !quotes(d, q)).count(),",
+  "replace": "declined: d.offtopic.questions.iter().filter(|q| quotes(d, q)).count(),"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "about_tells_the_whole_measurement",
+  "name": "P33: About says every blind question gets a quote",
+  "find": "quoted: d.blind.requests.iter().filter(|r| quotes(d, &r.q)).count(),",
+  "replace": "quoted: d.blind.requests.len(),"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "about_tells_the_whole_measurement",
+  "name": "P33: About leaves out the fixed replies",
+  "find": "                    d.s(\"about.fixed\", &[]),\n",
+  "replace": ""
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "about_tells_the_whole_measurement",
+  "name": "P33: a fixed reply counts as a quote",
+  "find": "    .is_none()\n        && matches!(",
+  "replace": "    .is_some()\n        || matches!("
  }
 ]

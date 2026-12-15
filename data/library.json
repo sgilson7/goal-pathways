@@ -358,7 +358,8 @@
       "title": "Does Financial Education Impact Financial Literacy and Financial Behavior, and If So, When?",
       "year": 2017,
       "read": "2026-12-11",
-      "licence": "CC BY 3.0 IGO, as the World Bank's Open Knowledge Repository lists it; Sam confirms (R2.4)",
+      "licence": "CC BY 3.0 IGO, as the World Bank's Open Knowledge Repository lists it",
+      "licence_note": "Sam confirms (R2.4)",
       "quote": "A meta-analysis of 126 impact evaluation studies finds that financial education significantly impacts financial behavior and, to an even larger extent, financial literacy.",
       "goals": [
         "money",
@@ -399,7 +400,8 @@
       "title": "How to Pay for College",
       "year": 2026,
       "read": "2026-12-11",
-      "licence": "Not stated; a North Carolina program's page, saved for quoting only until Sam says (R1.9)",
+      "licence": "Not stated; a North Carolina program's page",
+      "licence_note": "Saved for quoting only until Sam says (R1.9)",
       "quote": "Always start with the FAFSA because it’s necessary to determine your eligibility for federal and state financial aid.",
       "goals": [
         "scholarship"
@@ -431,7 +433,8 @@
       "title": "NC 529 FAQs",
       "year": 2026,
       "read": "2026-12-11",
-      "licence": "Not stated; a North Carolina program's page, saved for quoting only until Sam says (R1.9)",
+      "licence": "Not stated; a North Carolina program's page",
+      "licence_note": "Saved for quoting only until Sam says (R1.9)",
       "quote": "Have questions about how an NC 529 works?",
       "goals": [
         "scholarship",
@@ -656,7 +659,8 @@
       "title": "Economic Well-Being of U.S. Households in 2024",
       "year": 2025,
       "read": "2026-12-11",
-      "licence": "Public information under the Federal Reserve Board's policy for its pages; Sam confirms (R2.4)",
+      "licence": "Public information under the Federal Reserve Board's policy for its pages",
+      "licence_note": "Sam confirms (R2.4)",
       "quote": "Sixty-three percent of adults said they would cover a hypothetical $400 emergency expense exclusively using cash or its equivalent, unchanged from 2022 and 2023 but down from a high of 68 percent in 2021.",
       "goals": [
         "money",
@@ -893,7 +897,8 @@
       "title": "Youth Employment Certificate",
       "year": 2026,
       "read": "2026-12-11",
-      "licence": "Public record of a North Carolina agency (G.S. 132-1); Sam confirms (R1.9)",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1)",
+      "licence_note": "Sam confirms (R1.9)",
       "quote": "Youth under the age of 18 who work in North Carolina must have a Youth Employment Certificate.",
       "goals": [
         "job"
@@ -1047,7 +1052,8 @@
       "title": "NCWorks Career Centers",
       "year": 2026,
       "read": "2026-12-13",
-      "licence": "Public record of a North Carolina agency (G.S. 132-1); Sam confirms (R1.9)",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1)",
+      "licence_note": "Sam confirms (R1.9)",
       "quote": "Résumé and cover letter preparation",
       "goals": [
         "job"
@@ -1079,7 +1085,8 @@
       "title": "Limited experience? Shape your resume and profile to highlight why you’re right for the job",
       "year": 2018,
       "read": "2026-12-13",
-      "licence": "Not openly licensed; Microsoft's page under its Terms of Use, saved for quoting only until Sam says (R1.9)",
+      "licence": "Not openly licensed; Microsoft's page under its Terms of Use",
+      "licence_note": "Saved for quoting only until Sam says (R1.9)",
       "quote": "Aside from jobs, consider other experiences you can include, such as organizations you’ve joined, sports you’ve played, boards you’ve sat on, or volunteer activities.",
       "goals": [
         "job"
@@ -1242,7 +1249,8 @@
       "title": "Grants and Scholarships",
       "year": 2026,
       "read": "2026-12-13",
-      "licence": "Not stated; a North Carolina program's page, saved for quoting only until Sam says (R1.9)",
+      "licence": "Not stated; a North Carolina program's page",
+      "licence_note": "Saved for quoting only until Sam says (R1.9)",
       "quote": "A great first place to look is your college's financial aid office.",
       "goals": [
         "scholarship"
@@ -1274,7 +1282,8 @@
       "title": "Next NC Scholarship",
       "year": 2026,
       "read": "2026-12-13",
-      "licence": "Public record of a North Carolina agency (G.S. 132-1); Sam confirms (R1.9)",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1)",
+      "licence_note": "Sam confirms (R1.9)",
       "quote": "Applying is simple. Just submit the FAFSA form.",
       "goals": [
         "scholarship"
@@ -1306,7 +1315,8 @@
       "title": "Affordability & Efficiency",
       "year": 2026,
       "read": "2026-12-13",
-      "licence": "Public record of a North Carolina agency (G.S. 132-1); Sam confirms (R1.9)",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1)",
+      "licence_note": "Sam confirms (R1.9)",
       "quote": "NC Promise lowers the price of in-state tuition to $500 per semester at four universities: Elizabeth City State University, Fayetteville State University, University of North Carolina Pembroke, and Western Carolina University.",
       "goals": [
         "scholarship"

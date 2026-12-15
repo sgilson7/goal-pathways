@@ -1,0 +1,44 @@
+805| Page 23                                                                            October 2026
+806|                               Scoring Guides
+807| The following scoring guides will be used by judges to determine the State Champions.
+808| 
+809| Student Teams: Standard Track – Teams create an in-depth proposal for how SI
+810| technologies can be applied to address a challenge impacting students, their families, or
+811| their communities.
+812| 
+813| Scoring Guide:
+814|   Criteria                              Description                                              Points
+815|                                         The team clearly identifies a real school need or
+816|    Objective Definition and community challenge, explains why it's important,
+817|                                                                                                    10
+818|    Relevance                            and demonstrates insight into the needs and
+819|                                         context of the community.
+820|                                         The team thoroughly explains how SI technologies
+821|                                         could be applied to address the need or challenge,
+822|    SI Solution2                         and includes a detailed description of the proposed        20
+823|                                         SI methods and tools and how the methods and
+824|                                         tools would function in practice.
+825|                                         The proposal is backed by age-relevant research
+826|    Research and Accuracy                into both the need for the school or community and         15
+827|                                         the proposed SI technologies.
+828|                                         The team includes measures to address users’
+829|    Safety                               physical and emotional safety as well as data              10
+830|                                         security.
+831|                                         The team clearly outlines the development process
+832|                                         of the proposal, including planning steps, team
+833|    Process and Learning                                                                            15
+834|                                         member roles, learning accomplished, and
+835|                                         challenges overcome.
+836|                                         The team’s use of SI concepts is sound, well-
+837|    Use and Validation of SI
+838|                                         reasoned, and clearly justified. The SI                    10
+839|    Concepts
+840|                                         methods/tools mentioned are relevant and realistic.
+841|    Originality and                      The team presents an innovative, thoughtful, and
+842|                                                                                                    10
+843|    Creativity1                          unique approach to solving the challenge.
+844|                                         Video is clear, engaging, and demonstrates the
+845|    Video Quality                                                                                   10
+846|                                         feasibility and potential of the proposal.
+847| 1
+848|   Score is used as the first tie break; 2Score is used as the second tie break        Total: 100 points

@@ -25,6 +25,7 @@ pub struct Bundle {
     pub criteria: String,
     pub look: String,
     pub goal_set: String,
+    pub offtopic: String,
 }
 
 // ---- intake.json ----
@@ -97,6 +98,9 @@ pub struct Source {
     pub year: u32,
     pub read: String,
     pub licence: String,
+    /// A note for the person about the licence; never drawn (P30).
+    #[serde(default)]
+    pub licence_note: String,
     pub quote: String,
     pub goals: Vec<String>,
     pub deck: String,
@@ -291,6 +295,18 @@ pub struct Blind {
     pub requests: Vec<BlindRequest>,
 }
 
+/// Questions the library has no answer for (R4.47): the side chat should
+/// quote nothing for them. About counts how many it turns away (P33).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OffTopic {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    #[serde(rename = "_about_2", default)]
+    pub about_2: String,
+    pub questions: Vec<String>,
+}
+
 // ---- goal_set.json ----
 
 /// One written goal and the goals it means ([] for none of them).
@@ -406,6 +422,8 @@ pub struct Criterion {
     pub id: String,
     pub name: String,
     pub points: u32,
+    /// Where the description sits in the 2027 guidebook's text (P34).
+    pub lines: [u32; 2],
     pub rubric: String,
     pub evidence: Vec<String>,
     pub gap: String,

@@ -146,6 +146,7 @@ pub const REQUIRED: &[&str] = &[
     "deck.next_deck",
     "path.heading",
     "path.intro",
+    "path.intro_one",
     "path.empty",
     "path.topic",
     "path.topic_clear",
@@ -160,7 +161,6 @@ pub const REQUIRED: &[&str] = &[
     "path.forgotten",
     "path.restored",
     "path.examples",
-    "path.no_examples",
     "path.lose",
     "path.done",
     "path.undone",
@@ -210,6 +210,9 @@ pub const REQUIRED: &[&str] = &[
     "about.sources",
     "about.scores_heading",
     "about.scores_row",
+    "about.scores_means",
+    "about.floor",
+    "about.fixed",
     "about.mode.words",
     "about.mode.vectors",
     "about.mode.both",
@@ -512,6 +515,7 @@ pub struct Data {
     pub embed_model: String,
     pub about: About,
     pub blind: Blind,
+    pub offtopic: OffTopic,
     pub clips: Clips,
     pub criteria: Criteria,
     pub look: Look,
@@ -572,6 +576,7 @@ impl Data {
         let vectors = embed::parse(&embed_data)?;
         let about: About = parse("about", &b.about)?;
         let blind: Blind = parse("blind", &b.blind)?;
+        let offtopic: OffTopic = parse("offtopic", &b.offtopic)?;
         let clips: Clips = parse("clips", &b.clips)?;
         let criteria: Criteria = parse("criteria", &b.criteria)?;
         let look: Look = parse("look", &b.look)?;
@@ -629,6 +634,7 @@ impl Data {
             embed_model: embed_data.model,
             about,
             blind,
+            offtopic,
             clips,
             criteria,
             look,
@@ -795,6 +801,27 @@ pub struct State {
 pub struct Scores {
     pub count: usize,
     pub rows: Vec<(String, usize, usize, usize)>,
+    /// The blind questions the side chat quotes a passage for (P33).
+    pub quoted: usize,
+    /// The off-topic questions, and how many get no quote (P33).
+    pub off: usize,
+    pub declined: usize,
+}
+
+/// Whether the side chat answers a question with a quote: no fixed reply
+/// comes first, and a topic matches (R4.47, GP-Q49 A).
+pub fn quotes(d: &Data, q: &str) -> bool {
+    chat::fixed(
+        q,
+        &d.phrases("chat.distress_asks"),
+        &d.phrases("chat.pick_asks"),
+        &d.phrases("chat.pick_things"),
+    )
+    .is_none()
+        && matches!(
+            chat::ask(q, &d.topics.topics, &d.library.sources, &d.passages, &d.index, &d.words, &d.vectors),
+            Found::Topic { ref hits, .. } if !hits.is_empty()
+        )
 }
 
 /// What `act` hands back besides the screen: one-shot things.
@@ -1785,7 +1812,19 @@ impl Session {
         vec![Panel {
             id: "intake".into(),
             kind: "form".into(),
-            heading: d.s("intake.heading", &[]),
+            // The questions on screen, counted: the picks are one question
+            // and come only once a goal is picked (P31).
+            heading: d.s(
+                "intake.heading",
+                &[(
+                    "count",
+                    fields
+                        .iter()
+                        .filter(|f| !f.id.starts_with("pref-"))
+                        .count()
+                        .to_string(),
+                )],
+            ),
             text: d.s("intake.intro", &[]),
             lines,
             fields,
@@ -2062,7 +2101,12 @@ impl Session {
         if st.restored.is_some() && st.answers.is_none() {
             lines.push(d.s("path.restored", &[]));
         } else {
-            lines.push(d.s("path.intro", &[("kept", st.kept.len().to_string())]));
+            // One pathway reads "the pathway", not "1 pathways" (P31, R4.44).
+            lines.push(if st.kept.len() == 1 {
+                d.s("path.intro_one", &[])
+            } else {
+                d.s("path.intro", &[("kept", st.kept.len().to_string())])
+            });
         }
         let mut actions = Vec::new();
         if let Some(t) = st.topic {
@@ -2205,9 +2249,16 @@ impl Session {
             ..Panel::default()
         });
         // Named examples: the same for every user, beside their source and
-        // the line that any investment can lose value (GP-7).
+        // the line that any investment can lose value (GP-7). None are listed
+        // until GP-Q27, and an empty list shows no panel (P31): the line
+        // stays, on the plan.
         let investing = path.iter().any(|p| p.step.id.starts_with("inv-"));
-        if investing {
+        if investing && d.pathways.examples.is_empty() {
+            if let Some(p) = panels.iter_mut().find(|p| p.id == "path") {
+                p.lines.push(d.s("path.lose", &[]));
+            }
+        }
+        if investing && !d.pathways.examples.is_empty() {
             let items: Vec<Item> = d
                 .pathways
                 .examples
@@ -2221,10 +2272,7 @@ impl Session {
                     ..Item::default()
                 })
                 .collect();
-            let mut lines = vec![d.s("path.lose", &[])];
-            if items.is_empty() {
-                lines.insert(0, d.s("path.no_examples", &[]));
-            }
+            let lines = vec![d.s("path.lose", &[])];
             panels.push(Panel {
                 id: "examples".into(),
                 kind: "list".into(),
@@ -2534,6 +2582,19 @@ impl Session {
                         ],
                     )
                 })
+                .chain([
+                    d.s("about.scores_means", &[]),
+                    d.s(
+                        "about.floor",
+                        &[
+                            ("off", scores.off.to_string()),
+                            ("declined", scores.declined.to_string()),
+                            ("count", scores.count.to_string()),
+                            ("quoted", scores.quoted.to_string()),
+                        ],
+                    ),
+                    d.s("about.fixed", &[]),
+                ])
                 .collect(),
             ..Panel::default()
         });
@@ -2647,5 +2708,8 @@ pub fn blind_scores(d: &Data) -> Scores {
     Scores {
         count: d.blind.requests.len(),
         rows,
+        quoted: d.blind.requests.iter().filter(|r| quotes(d, &r.q)).count(),
+        off: d.offtopic.questions.len(),
+        declined: d.offtopic.questions.iter().filter(|q| !quotes(d, q)).count(),
     }
 }

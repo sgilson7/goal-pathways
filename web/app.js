@@ -391,6 +391,15 @@ function panel(p) {
   return box;
 }
 
+// Large text (P32): when the Skip and Keep bar, pinned under the card, would
+// take more of the screen than it leaves for the card, it scrolls with the
+// card instead, and the step icons shrink. Measured, so it follows any text size.
+function largeText(card) {
+  const bar = card.querySelector(".actions");
+  card.toggleAttribute("data-large", !!bar && bar.offsetHeight > innerHeight - bar.offsetHeight);
+}
+addEventListener("resize", () => { const c = el("card"); if (c) largeText(c); });
+
 function draw(result) {
   if (result.error) {
     el("message").textContent = result.error;
@@ -415,6 +424,7 @@ function draw(result) {
   document.body.dataset.screen = ui.screen;
   const card = el("card");
   if (card && ui.swipe) swipeable(card, ui.swipe);
+  if (card) largeText(card);
   showClip(ui.clip);
   if (ui.download) store.saveFile(ui.download.name, ui.download.text, ui.download.kind);
   if (ui.store) store.write(ui.store);
@@ -466,7 +476,7 @@ document.addEventListener("keydown", (e) => {
 
 async function main() {
   await init();
-  const names = ["strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about", "blind", "clips", "criteria", "look", "goal_set"];
+  const names = ["strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about", "blind", "clips", "criteria", "look", "goal_set", "offtopic"];
   const texts = await Promise.all([
     fetch("data/strings.json"),
     fetch("data/intake.json"),
@@ -483,6 +493,7 @@ async function main() {
     fetch("data/criteria.json"),
     fetch("data/look.json"),
     fetch("data/goal_set.json"),
+    fetch("data/offtopic.json"),
   ].map((p) => p.then((r) => r.text())));
   const bundle = {};
   names.forEach((n, k) => (bundle[n] = texts[k]));

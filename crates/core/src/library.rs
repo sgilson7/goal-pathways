@@ -291,6 +291,7 @@ mod tests {
             year: 2024,
             read: read.into(),
             licence: "Public domain".into(),
+            licence_note: String::new(),
             quote: "Save early.".into(),
             goals: vec!["money".into()],
             deck: deck.into(),

@@ -11,7 +11,7 @@
 # Steps: fmt, clippy, core, build, wasm, art, clips, notebook, context, journal, browser, all.
 # After Peter's quick check in Ape Race, Honey Hole and Crabble.
 
-ignore = [".gitignore", "notes/**", ".claude/**", "LICENSE*", "README.md", "LICENSES.md", "MEASUREMENTS.md", "DECISIONS.md"]
+ignore = [".gitignore", "notes/**", ".claude/**", "LICENSE*", "README.md", "LICENSES.md", "DECISIONS.md"]
 
 [[rule]]
 name = "the core and the shim"
@@ -25,7 +25,8 @@ name = "the page and its data"
 # embeddings) and the saves kit's sample saves are read by the core's tests
 # tools/manifest.py writes the manifest at build time; tools/icon.py draws web/icons
 files = ["web/**", "data/**", "sources/**", "tools/library/**", "tools/embed/**", "tests/saves/**", "scripts/library_check.py",
-         "tools/manifest.py", "tools/icon.py"]
+         "tools/manifest.py", "tools/icon.py", "tests/fixtures/**", "MEASUREMENTS.md"]
+# the Criteria test reads tests/fixtures; the About test reads MEASUREMENTS.md (P33, P34)
 # clips.py --check reads clips.json, pathways.json, topics.json and intake.json;
 # the Astra kit (art step) reads data/ and sources/
 steps = ["core", "clips", "art", "build", "wasm", "browser"]

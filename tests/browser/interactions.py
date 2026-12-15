@@ -217,6 +217,13 @@ def run(page, check, engine):
     quote = page.locator("#chat blockquote").first.inner_text()
     sources = json.loads((ROOT / "data" / "sources.json").read_text())["texts"]
     check(any(quote in t for t in sources.values()), "the chat's quote is in a saved source, word for word")
+    if phone:
+        # P31: on a phone the newest reply starts below the sticky Close bar,
+        # not under it.
+        page.wait_for_timeout(900)
+        gap = page.evaluate("""() => document.getElementById('chat-last').getBoundingClientRect().top
+            - document.getElementById('sheet-toggle').getBoundingClientRect().bottom""")
+        check(gap >= 0, f"the newest reply starts below the Close bar ({gap:.0f} px)")
 
     page.click("nav button >> nth=2")
     page.wait_for_selector("body[data-screen='path']")

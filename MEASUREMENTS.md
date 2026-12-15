@@ -112,3 +112,21 @@ The one question that changed is "can my boss pay me less cause im a teen": its 
 
 Blind set, both together: topic top-1 67/88 (unchanged), top-3 82/88 (unchanged), passage from the topic's sources 41 to 40. Words alone: top-3 77 to 78. With the minimum payments guide's one-line "big idea" in the saved copy, three questions' first passage came from it ("can my boss pay me less cause im a teen", "do i get overtime pay", "how do people pay for school without being broke forever"); that line is now cut out. Its explaining paragraph still comes first for the last two, which had come from `job-young` and `edu-cfpb-path`. Not tuned: the paragraph is about paying, and the questions say pay.
 
+
+## What About shows (T38 fix 11, P33, R4.67), 2026-12-15
+
+About now gives each retrieval's three figures, a line on what each one means, the floor's counts and the two fixed replies. The core counts the floor from `data/offtopic.json`, which the page now loads with the rest of the data. A question counts as quoted when no fixed reply comes first and a topic matches. The test `about_tells_the_whole_measurement` checks this line against the core's numbers, so it changes when they do:
+
+About shows (P33): both together 67 first, 82 in the top three, a passage from the topic's sources 40 of 88; 25 of 28 off-topic questions get no quote; 87 of 88 blind questions get one.
+
+## Loading again (T38 fix 12, P35, R4.67), 2026-12-15
+
+Measured by `tests/browser/measure_load.py` as before (Chromium with Playwright's iPhone 15 screen, empty cache, Chrome DevTools' Fast 3G and Fast 4G presets, median of three runs), on the round 5 build with the debt pathway. Served plain: 8,440,057 bytes in 145 requests. With text gzipped, as GitHub Pages serves it: 5,241,862 bytes. `data/embed.json` is 3,811,251 bytes, 1,683,757 gzipped; the WebAssembly module is 873,955 bytes.
+
+| | Fast 3G | Fast 4G |
+| --- | --- | --- |
+| P13 (2026-12-11), text gzipped: first paint / ready | 14.4 s / 32.0 s | 3.0 s / 7.0 s |
+| P35, plain: first paint / ready | 32.8 s / 52.6 s | 5.9 s / 10.6 s |
+| P35, text gzipped: first paint / ready | 15.0 s / 34.6 s | 3.5 s / 8.0 s |
+
+- Since P13 the page fetches 16 more requests (the new clips and data) and about 0.5 MB more gzipped; first paint on Fast 3G is 0.6 s slower and ready 2.6 s slower. First paint still waits for `data/embed.json` (R3.25).

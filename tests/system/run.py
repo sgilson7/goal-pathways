@@ -396,6 +396,11 @@ class User:
             self.press("plan.make")
         return self.screen() == "path"
 
+    def see_all(self):
+        """The plan opens one step at a time (P40, GP-Q52 A); this shows the list."""
+        if self.has("plan.all"):
+            self.press("plan.all")
+
 
 # -- the plans -------------------------------------------------------------
 
@@ -466,6 +471,7 @@ def sys03(u):
         u.deal()
         u.swipe_all()
         u.make_plan()
+        u.see_all()
         n = u.page.locator("#path .helper").count()
         u.check((n > 0) == want_helpers, f"SYS-03 age {age}: helper notes {n}")
 
@@ -517,6 +523,7 @@ def sys07(u):
     u.deal()
     u.swipe_all()
     u.check(u.make_plan(), "SYS-07 the plan is made")
+    u.see_all()
     # R4.27: with every card kept, only Start here's first three open, and
     # its line counts the pathways instead of naming them all.
     opened = u.page.locator("#path .item.step:has(.more-text)").count()
@@ -735,6 +742,7 @@ def sys16(u):
         u.deal()
         u.swipe_all()
         u.make_plan()
+        u.see_all()
         n = u.page.locator("#path .helper").count()
         u.check((n > 0) == want, f"SYS-16 age {age}: helper notes on the plan {n}")
         with u.page.expect_download() as d:
@@ -908,6 +916,22 @@ def sys21(u):
     if not zoomed:
         u.check(k and sk and abs(k["y"] - sk["y"]) < k["height"] / 2 and k["x"] > sk["x"],
                 f"SYS-21 at normal text Skip and Keep sit side by side, Keep on the right {k} {sk}")
+    # P32: the card's words show. Once the arrival clip is gone, each step's
+    # headline on the card, scrolled to the middle of the screen, is the
+    # element there, not the pinned Skip and Keep bar or the clip.
+    u.page.wait_for_function("() => { const c = document.getElementById('clip'); return !c || c.hidden; }", timeout=15000)
+    hidden = u.page.evaluate("""() => [...document.querySelectorAll('#card .item-heading')].map(h => {
+        h.scrollIntoView({block: 'center'});
+        // the middle of its first line: between two lines is its parent
+        const r = h.getClientRects()[0];
+        const at = document.elementFromPoint(r.left + Math.min(r.width / 2, 20), r.top + r.height / 2);
+        return h.contains(at) ? null : h.textContent.trim() + ' under ' + (at ? (at.className || at.tagName) : 'nothing');
+    }).filter(Boolean)""")
+    u.check(not hidden, f"SYS-21 every headline on the card shows, none under a bar {hidden[:3]}")
+    if zoomed:
+        nav = u.page.evaluate("""() => { const n = document.querySelector('nav'); const m = getComputedStyle(n);
+            return [n.scrollWidth > n.clientWidth, (m.maskImage || m.webkitMaskImage || 'none') !== 'none']; }""")
+        u.check(nav[0] and nav[1], f"SYS-21 the tab row runs past the screen and fades at its edge {nav}")
     for action in ["deck.keep", "deck.skip"]:
         box = u.page.locator(f"button[data-action='{action}']").bounding_box()
         vw = u.page.evaluate("() => window.innerWidth")
