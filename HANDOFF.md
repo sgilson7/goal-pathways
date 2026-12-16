@@ -86,6 +86,8 @@ The last lines of `./scripts/check.sh` and `./scripts/count-tests.sh`, with the 
 
 2026-12-16, round 6 phase 2 (P44, P43, P42's four pathways, P46): `./scripts/check.sh` ends "BROWSER CHECK PASSED in chromium, firefox, webkit, webkit-iphone, webkit-ipad" and "BUILDER CHECK PASSED". `./scripts/count-tests.sh`: 158 passed, 0 failed, 0 ignored. System tests: 314 of 314 in Chromium and WebKit as an iPhone. Break rows: 207, the 14 new ones caught, and the seven that had drifted re-pointed and caught (R4.83).
 
+2026-12-16, Astra's pictures (T55, 825579d): `./scripts/check.sh` ends "BROWSER CHECK PASSED in chromium, firefox, webkit, webkit-iphone, webkit-ipad" and "BUILDER CHECK PASSED". `./scripts/count-tests.sh`: 161 passed, 0 failed, 0 ignored. System tests: 314 of 314 in Chromium and WebKit as an iPhone. Break rows: 219, the eight new ones caught.
+
 ## The next action
 
 Round 6 phase 2 is live from 3fe0ebd, with the scroll fix (R4.86) and the reworded optional questions (R4.87). Astra's pictures (T55) are on the page locally, not deployed: Sam looks at R4.94 and answers GP-Q64 to GP-Q66, then pushes and publishes if they're right. Sam reads the person rows from this round: R4.73, R4.78, R4.79, R4.84, R4.89, R4.94.
