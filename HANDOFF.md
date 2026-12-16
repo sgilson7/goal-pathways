@@ -90,4 +90,4 @@ The last lines of `./scripts/check.sh` and `./scripts/count-tests.sh`, with the 
 
 ## The next action
 
-Round 6 phase 2 is live from 3fe0ebd, with the scroll fix (R4.86) and the reworded optional questions (R4.87). Astra's pictures (T55) are on the page locally, not deployed: Sam looks at R4.94 and answers GP-Q64 to GP-Q66, then pushes and publishes if they're right. Sam reads the person rows from this round: R4.73, R4.78, R4.79, R4.84, R4.89, R4.94.
+Round 6 phase 2 is live from 3fe0ebd, with the scroll fix (R4.86) and the reworded optional questions (R4.87). Astra's pictures (T55) are live from fe5952a; the live check passes in five engines and all 388 files match. Sam answers GP-Q64 to GP-Q66 and closes R4.94. Sam reads the person rows from this round: R4.73, R4.78, R4.79, R4.84, R4.89, R4.94.
