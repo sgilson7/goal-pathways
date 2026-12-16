@@ -1,0 +1,20 @@
+{
+ "id": "card-edu-kinds",
+ "title": "Next card. Choose what comes after high school.",
+ "summary": "Next card. Choose what comes after high school.",
+ "source": "data/clips.json clip card-edu-kinds, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Choose what comes after high school",
+  "deck": "Education"
+ },
+ "steps": [
+  {
+   "t": "Next card. Choose what comes after high school.",
+   "move_ms": 1400,
+   "hold_ms": 2410
+  }
+ ]
+}

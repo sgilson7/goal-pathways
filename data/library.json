@@ -1,6 +1,6 @@
 {
   "_about": "The library (P3, GP-4, GP-5). Every source the app quotes: where it is, who published it, when it was read and under what licence, the quote that shows what it says, and who it fits. `checked` is the day the whole library was last checked; a source read more than 365 days before it fails a core test (GP-Q15). `draft` stays true until Sam or the team reads the entry (GP-Q17). `cut` and `drop` say which part of the page is the saved copy (tools/library/cut.py). `kind` company (R4.28): a company's own careers advice, not openly licensed, quoted only until Sam says.",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "ahead": [
     "debt-minimum",
     "debt-collectors"
@@ -1453,6 +1453,175 @@
         [
           "Most states have laws about debt collection",
           "Learn more about debt collection."
+        ]
+      ]
+    },
+    {
+      "id": "inv-define-goals",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/define-your-goals",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Define Your Goals",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "To end up where you want to be, you need a financial plan.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Knowing how to secure",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-goals",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/invest-your-goals",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Invest For Your Goals",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "A concrete investment plan can help keep you on track – and increase your chances of achieving your goals.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "From retirement planning",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "job-interests",
+      "kind": "federal",
+      "url": "https://www.mynextmove.org/find/interests",
+      "publisher": "U.S. Department of Labor, Employment and Training Administration (My Next Move, from the National Center for O*NET Development)",
+      "title": "Careers sorted by Interests",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "CC BY 4.0, U.S. Department of Labor, Employment and Training Administration; the saved copy is cut to the interests and their lists of careers",
+      "quote": "Your interests can help you find careers you might like to explore.",
+      "goals": [
+        "job",
+        "scholarship",
+        "business"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Your interests can help",
+          "Was this page helpful?"
+        ]
+      ],
+      "drop": [
+        "Bright Outlook",
+        "Icon legend",
+        "New job opportunities likely",
+        "Click the sun",
+        "back to top"
+      ]
+    },
+    {
+      "id": "edu-scorecard",
+      "kind": "federal",
+      "url": "https://collegescorecard.ed.gov/",
+      "publisher": "U.S. Department of Education (College Scorecard)",
+      "title": "College Scorecard",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Search and compare the Fields of Study (majors and programs) offered at colleges and universities.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Search and compare colleges",
+          "Start Your FAFSA"
+        ]
+      ]
+    },
+    {
+      "id": "mon-auto",
+      "kind": "federal",
+      "url": "https://www.consumerfinance.gov/consumer-tools/auto-loans/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Auto loans",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Negotiating can save you hundreds or even thousands of dollars over the life of your loan.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        15,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Auto loans",
+          "Page last modified"
         ]
       ]
     }

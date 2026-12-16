@@ -60,6 +60,23 @@ pub struct IntakeData {
     /// first in their deck.
     #[serde(default)]
     pub prefs: Vec<PrefGroup>,
+    /// Three optional questions (P44, GP-Q61 A): grade, what you like to
+    /// do, and the plan after high school. A pick puts the pathways that
+    /// name it in `more` nearer the front of their deck.
+    #[serde(default)]
+    pub more: Vec<MoreGroup>,
+}
+
+/// One optional question: its id, its words, whether it takes several
+/// picks, and its picks.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MoreGroup {
+    pub id: String,
+    pub label: String,
+    #[serde(default)]
+    pub multi: bool,
+    pub choices: Vec<Choice>,
 }
 
 /// One goal's follow-up: its question and its picks.
@@ -173,6 +190,18 @@ pub struct Step {
     pub clip: String,
     /// The line icon from look.json drawn beside the step (GP-Q34 A).
     pub icon: String,
+    /// Shown only for these picks of one optional question, or to someone
+    /// who skipped that question (P43: the job fields you said you like).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub only: Option<Only>,
+}
+
+/// The optional question a step follows and the picks it's for.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Only {
+    pub question: String,
+    pub picks: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
@@ -204,6 +233,10 @@ pub struct Pathway {
     /// comes first in its deck.
     #[serde(default)]
     pub prefs: Vec<String>,
+    /// The optional questions' picks this pathway answers (P44): each one
+    /// picked moves it nearer the front of its deck.
+    #[serde(default)]
+    pub more: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]

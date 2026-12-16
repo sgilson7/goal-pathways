@@ -1,0 +1,20 @@
+{
+ "id": "card-job-fields",
+ "title": "Next card. Find jobs that fit what you like.",
+ "summary": "Next card. Find jobs that fit what you like.",
+ "source": "data/clips.json clip card-job-fields, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Find jobs that fit what you like",
+  "deck": "Job opportunities"
+ },
+ "steps": [
+  {
+   "t": "Next card. Find jobs that fit what you like.",
+   "move_ms": 1400,
+   "hold_ms": 2320
+  }
+ ]
+}

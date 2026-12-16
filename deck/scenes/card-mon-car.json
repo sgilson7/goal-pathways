@@ -1,0 +1,20 @@
+{
+ "id": "card-mon-car",
+ "title": "Next card. Plan for a car.",
+ "summary": "Next card. Plan for a car.",
+ "source": "data/clips.json clip card-mon-car, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Plan for a car",
+  "deck": "Managing money"
+ },
+ "steps": [
+  {
+   "t": "Next card. Plan for a car.",
+   "move_ms": 1400,
+   "hold_ms": 1780
+  }
+ ]
+}

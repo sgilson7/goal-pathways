@@ -62,6 +62,8 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R4.29, GP-Q43: may the app quote Microsoft's careers post on resumes (not openly licensed, 2018)?
 - R4.24: read plan A's 12 new sources and five pathways (drafts), the CFNC licence, the Next NC page's school year, and the seventh question's 17 pick labels.
 - R4.73: ask the team who tested the fourth prototype; testing beyond the team needs IRB approval first.
+- R4.78: "Start at a community college" quotes a CFPB sentence with the source's typo ("start att community college"); keep the quote, or cite the step without one?
+- R4.79: read which cards each optional answer brings forward, and the 24 example jobs picked from My Next Move (four for each interest).
 - R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file. R4.69 found seven such rows on 2026-12-15.
 - R4.3: the 49 steps' headlines and lines and the 48 line icons are mine; read them against the sources (every one is in `review/astra/goal-pathways-text-kit.md`, with its source's quote above it).
 - R3.28: the home-screen icon I drew (`web/icons/icon-512.png`): three steps rising to a flag on a card. Say if it should change.
@@ -81,4 +83,4 @@ The last lines of `./scripts/check.sh` and `./scripts/count-tests.sh`, with the 
 
 ## The next action
 
-Sam deploys round 6 phase 1 (P45, P42's cap, P47): `! git -C ~/Documents/GoalPathways/goal-pathways push`, then `! cd ~/Documents/GoalPathways/goal-pathways && ./scripts/publish.sh`. Then phase 2 (P42's new pathways, P46, P44, P43) by December 21 (GP-Q58 A).
+Round 6 phase 1 is live from 496db36 (2026-12-16). Phase 2: P44, P43 and P42's new pathways are built; P46 (the look) is next, then check.sh, the system tests and Sam's deploy, by December 21 (GP-Q58 A).

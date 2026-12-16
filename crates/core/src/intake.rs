@@ -29,6 +29,10 @@ pub struct Typed {
     /// The seventh question's picks, at most one per goal (T27).
     #[serde(default)]
     pub prefs: Vec<String>,
+    /// The optional questions' picks (P44): one each for grade and plans,
+    /// any number for what you like to do.
+    #[serde(default)]
+    pub more: Vec<String>,
 }
 
 /// The answers once read. No zip code: only the state it gave.
@@ -43,6 +47,13 @@ pub struct Answers {
     /// The seventh question's picks for the goals chosen (T27).
     #[serde(default)]
     pub prefs: Vec<String>,
+    /// The optional questions' picks (P44).
+    #[serde(default)]
+    pub more: Vec<String>,
+    /// The optional questions answered, by id: a step that follows one
+    /// shows in full to someone who skipped it.
+    #[serde(default)]
+    pub answered: Vec<String>,
 }
 
 /// Why an answer can't be read: a key into strings.json and the values the
@@ -208,6 +219,19 @@ pub fn read(
                 .flat_map(|g| g.choices.iter())
                 .filter(|c| typed.prefs.contains(&c.id))
                 .map(|c| c.id.clone())
+                .collect(),
+            more: data
+                .more
+                .iter()
+                .flat_map(|g| g.choices.iter())
+                .filter(|c| typed.more.contains(&c.id))
+                .map(|c| c.id.clone())
+                .collect(),
+            answered: data
+                .more
+                .iter()
+                .filter(|g| g.choices.iter().any(|c| typed.more.contains(&c.id)))
+                .map(|g| g.id.clone())
                 .collect(),
         }),
         _ => Err(problems),

@@ -53,11 +53,21 @@ pub fn decks(all: &[Pathway], deck_ids: &[String], a: &Answers) -> Vec<Deck> {
         let mut fitting: Vec<usize> = (0..all.len())
             .filter(|&k| all[k].deck == id && fits(&all[k], a))
             .collect();
-        // A pathway the seventh question picked comes first (T27), then the
-        // best experience match, then the data's order. Every one that fits
-        // is dealt (GP-Q59 A), so a pick changes the order, not the cards.
-        let picked = |k: usize| all[k].prefs.iter().any(|p| a.prefs.contains(p));
-        fitting.sort_by_key(|&k| (!picked(k), !all[k].experience.contains(&a.experience), k));
+        // The pathway naming the most of your picks comes first: the
+        // seventh question's (T27) and the optional questions' (P44). Then
+        // the best experience match, then the data's order. Every one that
+        // fits is dealt (GP-Q59 A), so a pick changes the order, not the cards.
+        let picked = |k: usize| {
+            all[k].prefs.iter().filter(|p| a.prefs.contains(p)).count()
+                + all[k].more.iter().filter(|p| a.more.contains(p)).count()
+        };
+        fitting.sort_by_key(|&k| {
+            (
+                std::cmp::Reverse(picked(k)),
+                !all[k].experience.contains(&a.experience),
+                k,
+            )
+        });
         let chosen: Vec<usize> = fitting;
         if !chosen.is_empty() {
             out.push(Deck { id, pathways: chosen });
@@ -75,7 +85,11 @@ pub fn steps_for<'a>(p: &'a Pathway, a: &Answers) -> Vec<&'a Step> {
 /// Whether this person sees a step, from a pathway or a chat topic: its
 /// state, if it has one, and its ages, if it has them (P26).
 pub fn shows(s: &Step, a: &Answers) -> bool {
-    (s.state.is_empty() || s.state == a.state) && s.ages.is_none_or(|(lo, hi)| lo <= a.age && a.age <= hi)
+    (s.state.is_empty() || s.state == a.state)
+        && s.ages.is_none_or(|(lo, hi)| lo <= a.age && a.age <= hi)
+        && s.only
+            .as_ref()
+            .is_none_or(|o| !a.answered.contains(&o.question) || o.picks.iter().any(|p| a.more.contains(p)))
 }
 
 /// Whether a step's helper note shows: someone under the adult age, and a
@@ -205,6 +219,7 @@ mod tests {
             ages: None,
             clip: String::new(),
             icon: "check".into(),
+            only: None,
         }
     }
 
@@ -225,6 +240,7 @@ mod tests {
             clip: String::new(),
             icon: "check".into(),
             prefs: Vec::new(),
+            more: Vec::new(),
         }
     }
 
@@ -237,6 +253,8 @@ mod tests {
             time_frame: "year".into(),
             experience: "new".into(),
             prefs: Vec::new(),
+            more: Vec::new(),
+            answered: Vec::new(),
         }
     }
 

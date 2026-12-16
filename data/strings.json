@@ -43,6 +43,8 @@
   "intake.changed": "Changed your answers? Deal again to see cards that fit.",
   "intake.prefs.label": "What do you want help with first?",
   "intake.prefs.hint": "Pick one for each goal. You can skip this.",
+  "intake.more.label": "Want better cards? Tell us more.",
+  "intake.more.hint": "These are optional. They change which cards come first.",
   "intake.words.label": "Your goals, in your own words",
   "intake.words.hint": "Optional. Try \"save up for a car\". It stays on your device and isn't saved.",
   "intake.words.match": "Match my goals",

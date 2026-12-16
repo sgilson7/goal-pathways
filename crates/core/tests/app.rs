@@ -82,7 +82,9 @@ fn all_steps() -> Vec<Step> {
 fn the_app_starts_on_the_real_data() {
     let ui = ok(&app().ui());
     assert_eq!(ui["screen"], "intake");
-    assert_eq!(ui["panels"][0]["fields"].as_array().unwrap().len(), 6);
+    // The six questions, then the optional questions' heading and its three
+    // (P44).
+    assert_eq!(ui["panels"][0]["fields"].as_array().unwrap().len(), 6 + 1 + 3);
 }
 
 #[test]
@@ -203,8 +205,16 @@ fn the_mockups_user_gets_the_decks_worked_by_hand() {
                 // inv-risk (round 4) fits someone new to investing, so it
                 // comes before inv-roth and inv-spread, which are for some or
                 // lots of experience. Every one that fits is dealt (GP-Q59
-                // A); inv-not-yet is for within a year only.
-                vec!["inv-learn", "inv-start", "inv-risk", "inv-roth", "inv-spread"]
+                // A); inv-not-yet is for within a year only. inv-goals
+                // (round 6) fits someone new, after inv-risk in the data.
+                vec![
+                    "inv-learn",
+                    "inv-start",
+                    "inv-risk",
+                    "inv-goals",
+                    "inv-roth",
+                    "inv-spread"
+                ]
             ),
             ("education".to_string(), vec!["edu-529"]),
             ("money".to_string(), vec!["mon-emergency"]),
@@ -215,7 +225,8 @@ fn the_mockups_user_gets_the_decks_worked_by_hand() {
                     "job-pay",
                     "job-apprentice",
                     "job-first-gig",
-                    "job-resume"
+                    "job-resume",
+                    "job-fields"
                 ]
             ),
         ]
@@ -632,6 +643,7 @@ fn a_student_who_manages_money_gets_a_way_out_of_debt() {
             "mon-emergency",
             "mon-account",
             "mon-debt",
+            "mon-car",
             "mon-credit"
         ],
         "every money card that fits is dealt, debt among them"
@@ -1131,9 +1143,10 @@ fn every_clip_the_core_names_has_been_rendered() {
     // a render (its manifest is beside them).
     let clips: Value = serde_json::from_str(&read("data/clips.json")).unwrap();
     let ids = clips_the_core_names();
-    // 25 cards (5 from round 4, mon-debt from P41), 23 topics (debt from
-    // P41), 4 decks, 5 explainers, kept, skipped, the path, the source.
-    assert_eq!(ids.len(), 25 + 23 + 4 + 5 + 4);
+    // 29 cards (5 from round 4, mon-debt from P41, 4 from round 6), 23
+    // topics (debt from P41), 4 decks, 5 explainers, kept, skipped, the
+    // path, the source.
+    assert_eq!(ids.len(), 29 + 23 + 4 + 5 + 4);
     for id in &ids {
         let c = clips["clips"]
             .as_array()
@@ -1754,7 +1767,11 @@ fn the_goal_box_shows_only_when_the_held_out_lines_meet_the_bar() {
             "words",
             "goals",
             "time_frame",
-            "experience"
+            "experience",
+            "more",
+            "more-grade",
+            "more-interests",
+            "more-after"
         ]
     );
 }
@@ -2024,7 +2041,18 @@ fn the_seventh_question_asks_one_optional_pick_per_goal() {
     let ids = field_ids(&ui);
     let at = ids.iter().position(|f| f == "prefs").expect("its heading");
     // in the goals' order, after the six questions
-    assert_eq!(&ids[at..], ["prefs", "pref-investing", "pref-business"]);
+    assert_eq!(
+        &ids[at..],
+        [
+            "prefs",
+            "pref-investing",
+            "pref-business",
+            "more",
+            "more-grade",
+            "more-interests",
+            "more-after"
+        ]
+    );
     assert!(ids.iter().position(|f| f == "experience").unwrap() < at);
     let ui = ok(&a.act("intake.pref", "investing-risk"));
     assert_eq!(pressed(&ui, "pref-investing"), ["investing-risk"]);
@@ -2122,13 +2150,13 @@ fn a_pick_puts_its_pathways_first_and_changes_the_deal() {
     let jobs = |d: &[(String, Vec<String>)]| d.iter().find(|x| x.0 == "jobs").unwrap().1.clone();
     let invs = |d: &[(String, Vec<String>)]| d.iter().find(|x| x.0 == "investing").unwrap().1.clone();
     assert_eq!(
-        jobs(&none).last().map(|s| s.as_str()),
-        Some("job-resume"),
-        "without the pick the resume card is dealt last, in the data's order"
+        jobs(&none)[4],
+        "job-resume",
+        "without the pick the resume card comes fifth, in the data's order"
     );
     let resume = deal("job-resume");
     assert_eq!(jobs(&resume)[0], "job-resume", "with it, it's first");
-    assert_eq!(jobs(&resume).len(), 5, "the same five cards either way");
+    assert_eq!(jobs(&resume).len(), 6, "the same six cards either way");
     let account = deal("investing-account");
     assert_eq!(invs(&account)[0], "inv-start");
     let spread = deal("investing-risk");
@@ -3006,7 +3034,14 @@ fn a_finished_plan_asks_if_you_still_need_help() {
     assert_eq!(s.state.decks[0].id, "investing");
     assert_eq!(
         ids(&s, &s.state.decks[0]),
-        ["inv-learn", "inv-start", "inv-risk", "inv-roth", "inv-spread"]
+        [
+            "inv-learn",
+            "inv-start",
+            "inv-risk",
+            "inv-goals",
+            "inv-roth",
+            "inv-spread"
+        ]
     );
     let money = s.state.decks.iter().find(|d| d.id == "money").unwrap();
     assert_eq!(
@@ -3016,6 +3051,7 @@ fn a_finished_plan_asks_if_you_still_need_help() {
             "mon-bank",
             "mon-emergency",
             "mon-account",
+            "mon-car",
             "mon-credit"
         ],
         "the debt card is kept already, so it isn't dealt again"
@@ -3043,4 +3079,246 @@ fn a_finished_plan_asks_if_you_still_need_help() {
         "You've seen every pathway that fits your answers."
     );
     assert!(s.act("plan.again", "").is_err());
+}
+
+/// A student for the optional questions (P44): 16, $500, Raleigh, a job and
+/// a scholarship, in one to five years, new to it, with these picks.
+fn more_session(picks: &[&str]) -> Session {
+    let mut s = session();
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.goals", "job"),
+        ("intake.goals", "scholarship"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+    ] {
+        s.act(n, v).unwrap();
+    }
+    for p in picks {
+        s.act("intake.more", p).unwrap();
+    }
+    s.act("intake.done", "").unwrap();
+    s
+}
+
+fn deck_ids(s: &Session, id: &str) -> Vec<String> {
+    let p = &s.data.pathways.pathways;
+    s.state
+        .decks
+        .iter()
+        .find(|d| d.id == id)
+        .map(|d| d.pathways.iter().map(|&k| p[k].id.clone()).collect())
+        .unwrap_or_default()
+}
+
+#[test]
+fn an_optional_answer_moves_its_cards_forward() {
+    // P44 (T49, GP-Q61 A). Worked by hand from pathways.json: the jobs deck
+    // for this student holds six pathways, each a match for someone new, so
+    // with no optional answer they come in the data's order.
+    let none = more_session(&[]);
+    assert_eq!(
+        deck_ids(&none, "jobs"),
+        [
+            "job-rules",
+            "job-pay",
+            "job-apprentice",
+            "job-first-gig",
+            "job-resume",
+            "job-fields"
+        ]
+    );
+    // Helping people names only the job fields, so they come first.
+    let help = more_session(&["interest-help"]);
+    assert_eq!(
+        deck_ids(&help, "jobs"),
+        [
+            "job-fields",
+            "job-rules",
+            "job-pay",
+            "job-apprentice",
+            "job-first-gig",
+            "job-resume"
+        ]
+    );
+    // Hands-on work names the apprenticeship and the job fields, once each:
+    // a tie, so the data's order.
+    let hands = more_session(&["interest-hands"]);
+    assert_eq!(
+        deck_ids(&hands, "jobs"),
+        [
+            "job-apprentice",
+            "job-fields",
+            "job-rules",
+            "job-pay",
+            "job-first-gig",
+            "job-resume"
+        ]
+    );
+    // A trade as the plan names the apprenticeship a second time, so it
+    // leads alone.
+    let trade = more_session(&["interest-hands", "after-trade"]);
+    assert_eq!(deck_ids(&trade, "jobs")[..2], ["job-apprentice", "job-fields"]);
+    // Hands-on work and working as the plan: the job fields name both, so
+    // they lead, though they're last in the data; then the three that name
+    // one (pay, the apprenticeship, the resume) in the data's order.
+    let work = more_session(&["interest-hands", "after-work"]);
+    assert_eq!(
+        deck_ids(&work, "jobs"),
+        [
+            "job-fields",
+            "job-pay",
+            "job-apprentice",
+            "job-resume",
+            "job-rules",
+            "job-first-gig"
+        ]
+    );
+    // Twelfth grade puts the FAFSA and paying for college ahead of the
+    // kinds of school; with no answer the education deck is in the data's
+    // order (edu-529 is North Carolina's; edu-scholar is for some or lots
+    // of experience, so it's last).
+    assert_eq!(
+        deck_ids(&none, "education"),
+        [
+            "edu-fafsa",
+            "edu-cost",
+            "edu-529",
+            "edu-learn",
+            "edu-aid",
+            "edu-kinds",
+            "edu-scholar"
+        ]
+    );
+    let twelfth = more_session(&["grade-12"]);
+    assert_eq!(
+        deck_ids(&twelfth, "education"),
+        [
+            "edu-fafsa",
+            "edu-aid",
+            "edu-scholar",
+            "edu-cost",
+            "edu-529",
+            "edu-learn",
+            "edu-kinds"
+        ]
+    );
+    // The answers change the order, never the cards.
+    for s in [&help, &hands, &trade, &twelfth] {
+        for d in ["jobs", "education"] {
+            let mut a = deck_ids(s, d);
+            let mut b = deck_ids(&none, d);
+            a.sort();
+            b.sort();
+            assert_eq!(a, b);
+        }
+    }
+}
+
+#[test]
+fn a_one_pick_question_keeps_one_and_what_you_like_keeps_many() {
+    let mut s = session();
+    s.act("intake.more", "grade-9").unwrap();
+    s.act("intake.more", "grade-12").unwrap();
+    assert_eq!(
+        s.state.typed.more,
+        ["grade-12"],
+        "a second grade replaces the first"
+    );
+    s.act("intake.more", "grade-12").unwrap();
+    assert!(s.state.typed.more.is_empty(), "picking it again clears it");
+    s.act("intake.more", "interest-hands").unwrap();
+    s.act("intake.more", "interest-help").unwrap();
+    assert_eq!(s.state.typed.more, ["interest-hands", "interest-help"]);
+    s.act("intake.more", "interest-hands").unwrap();
+    assert_eq!(s.state.typed.more, ["interest-help"]);
+    assert!(s.act("intake.more", "grade-13").is_err());
+}
+
+#[test]
+fn the_job_fields_follow_the_interests_picked() {
+    // P43 (T47, GP-Q60 A): the job fields shown are the ones you said you
+    // like; skip the question and you see all six, with the Interest
+    // Profiler to help you choose.
+    let steps = |s: &Session| -> Vec<String> {
+        let p = s
+            .data
+            .pathways
+            .pathways
+            .iter()
+            .find(|p| p.id == "job-fields")
+            .unwrap();
+        pathways::steps_for(p, s.state.answers.as_ref().unwrap())
+            .into_iter()
+            .map(|st| st.id.clone())
+            .collect()
+    };
+    assert_eq!(
+        steps(&more_session(&[])),
+        [
+            "job-interests-why",
+            "job-interests-profiler",
+            "job-fields-hands",
+            "job-fields-ideas",
+            "job-fields-create",
+            "job-fields-help",
+            "job-fields-lead",
+            "job-fields-detail"
+        ]
+    );
+    assert_eq!(
+        steps(&more_session(&["interest-help", "interest-create"])),
+        ["job-interests-why", "job-fields-create", "job-fields-help"]
+    );
+    // Another question answered doesn't hide the fields.
+    assert_eq!(steps(&more_session(&["grade-10"])).len(), 8);
+}
+
+#[test]
+fn each_optional_pick_names_a_pathway_and_each_only_a_real_question() {
+    let intake: Value = serde_json::from_str(&read("data/intake.json")).unwrap();
+    let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
+    let groups = intake["more"].as_array().unwrap();
+    let choices = |g: &Value| -> Vec<String> {
+        g["choices"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|c| c["id"].as_str().unwrap().to_string())
+            .collect()
+    };
+    let all: Vec<String> = groups.iter().flat_map(choices).collect();
+    for c in &all {
+        // "Not in high school" changes nothing on purpose.
+        if c == "grade-none" {
+            continue;
+        }
+        assert!(
+            p.pathways.iter().any(|x| x.more.contains(c)),
+            "{c} names no pathway"
+        );
+    }
+    for x in &p.pathways {
+        for m in &x.more {
+            assert!(all.contains(m), "{}: no optional pick {m}", x.id);
+        }
+        for st in &x.steps {
+            if let Some(o) = &st.only {
+                let g = groups
+                    .iter()
+                    .find(|g| g["id"] == o.question.as_str())
+                    .unwrap_or_else(|| panic!("{}: no optional question {}", st.id, o.question));
+                for pk in &o.picks {
+                    assert!(
+                        choices(g).contains(pk),
+                        "{}: {pk} isn't a pick of {}",
+                        st.id,
+                        o.question
+                    );
+                }
+            }
+        }
+    }
 }

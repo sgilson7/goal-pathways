@@ -25,6 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 STRINGS = json.loads((ROOT / "data" / "strings.json").read_text())
 LOOK = json.loads((ROOT / "data" / "look.json").read_text())
 PATHWAYS = json.loads((ROOT / "data" / "pathways.json").read_text())["pathways"]
+INTAKE = json.loads((ROOT / "data" / "intake.json").read_text())
 FIRST = "Get to know investing"
 SECOND = "Your first investing account"
 
@@ -99,7 +100,8 @@ def run(page, check, engine):
 
     check(page.inner_text("#title") == STRINGS["app.title"], "the title from data/strings.json is drawn")
     check(page.get_attribute("body", "data-screen") == "intake", "the intake screen is shown first")
-    check(page.locator(".field").count() == 6, "six questions are asked")
+    # Six questions, then the optional questions under their heading (P44).
+    check(page.locator(".field").count() == 6 + 1 + len(INTAKE["more"]), "six questions are asked, then the optional ones")
 
     # Typing keeps the caret: the form is drawn again on every keystroke.
     page.click("#input-age")

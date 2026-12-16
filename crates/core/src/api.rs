@@ -134,6 +134,8 @@ pub const REQUIRED: &[&str] = &[
     "intake.changed",
     "intake.prefs.label",
     "intake.prefs.hint",
+    "intake.more.label",
+    "intake.more.hint",
     "intake.words.label",
     "intake.words.hint",
     "intake.words.match",
@@ -947,6 +949,27 @@ impl Session {
                     .retain(|p| !group.choices.iter().any(|c| &c.id == p));
                 if !had {
                     self.state.typed.prefs.push(value.to_string());
+                }
+            }
+            "intake.more" => {
+                // The optional questions (P44): a pick toggles; in a question
+                // that takes one pick, it replaces the one before.
+                let group = self
+                    .data
+                    .intake
+                    .more
+                    .iter()
+                    .find(|g| g.choices.iter().any(|c| c.id == value))
+                    .ok_or_else(|| format!("There is no choice \"{value}\"."))?;
+                let more = &mut self.state.typed.more;
+                let had = more.iter().any(|p| p == value);
+                if had {
+                    more.retain(|p| p != value);
+                } else {
+                    if !group.multi {
+                        more.retain(|p| !group.choices.iter().any(|c| &c.id == p));
+                    }
+                    more.push(value.to_string());
                 }
             }
             "intake.time_frame" => {
@@ -1889,6 +1912,31 @@ impl Session {
             f.action = "intake.pref".into();
             fields.push(f);
         }
+        // The optional questions (P44, GP-Q61 A), under their own heading.
+        if !d.intake.more.is_empty() {
+            fields.push(Field {
+                id: "more".into(),
+                kind: "heading".into(),
+                label: d.s("intake.more.label", &[]),
+                hint: d.s("intake.more.hint", &[]),
+                value: String::new(),
+                error: String::new(),
+                action: String::new(),
+                inputmode: String::new(),
+                options: vec![],
+                button: None,
+                note: String::new(),
+            });
+        }
+        for g in &d.intake.more {
+            let kind = if g.multi { "multi" } else { "choice" };
+            let mut f = choice(&format!("more-{}", g.id), kind, &g.choices, &|id| {
+                t.more.iter().any(|p| p == id)
+            });
+            f.label = g.label.clone();
+            f.action = "intake.more".into();
+            fields.push(f);
+        }
         let mut lines = Vec::new();
         if self.answers_changed() {
             lines.push(d.s("intake.changed", &[]));
@@ -1904,14 +1952,15 @@ impl Session {
             id: "intake".into(),
             kind: "form".into(),
             // The questions on screen, counted: the picks are one question
-            // and come only once a goal is picked (P31).
+            // and come only once a goal is picked (P31). The optional
+            // questions aren't counted (P44).
             heading: d.s(
                 "intake.heading",
                 &[(
                     "count",
                     fields
                         .iter()
-                        .filter(|f| !f.id.starts_with("pref-"))
+                        .filter(|f| !f.id.starts_with("pref-") && !f.id.starts_with("more"))
                         .count()
                         .to_string(),
                 )],

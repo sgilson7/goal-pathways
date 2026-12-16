@@ -1,5 +1,5 @@
 {
-  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path. A goal's `words` are what people type for it, which the goal box matches (P21, GP-Q28 A); they're never shown. `prefs` is the seventh question (T27, GP-Q40 A): for each goal, one optional pick that puts the pathways naming it first in their deck.",
+  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path. A goal's `words` are what people type for it, which the goal box matches (P21, GP-Q28 A); they're never shown. `prefs` is the seventh question (T27, GP-Q40 A): for each goal, one optional pick that puts the pathways naming it first in their deck. `more` holds three optional questions (P44, GP-Q61 A): grade, what you like to do (My Next Move's six kinds of interest, in plain words) and the plan after high school. A pick puts the pathways naming it in their `more` nearer the front of their deck, and the job fields follow the interests picked.",
   "goals": [
     {
       "id": "investing",
@@ -203,6 +203,97 @@
         {
           "id": "scholarship-other",
           "label": "Another school"
+        }
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "grade",
+      "label": "What grade are you in?",
+      "choices": [
+        {
+          "id": "grade-9",
+          "label": "9th grade"
+        },
+        {
+          "id": "grade-10",
+          "label": "10th grade"
+        },
+        {
+          "id": "grade-11",
+          "label": "11th grade"
+        },
+        {
+          "id": "grade-12",
+          "label": "12th grade"
+        },
+        {
+          "id": "grade-none",
+          "label": "Not in high school"
+        }
+      ]
+    },
+    {
+      "id": "interests",
+      "label": "What do you like to do? Pick any.",
+      "multi": true,
+      "choices": [
+        {
+          "id": "interest-hands",
+          "label": "Hands-on work",
+          "icon": "wrench"
+        },
+        {
+          "id": "interest-ideas",
+          "label": "Figuring things out",
+          "icon": "search"
+        },
+        {
+          "id": "interest-create",
+          "label": "Creating and designing",
+          "icon": "pen"
+        },
+        {
+          "id": "interest-help",
+          "label": "Helping people",
+          "icon": "people"
+        },
+        {
+          "id": "interest-lead",
+          "label": "Leading and business",
+          "icon": "shop"
+        },
+        {
+          "id": "interest-detail",
+          "label": "Data and detail",
+          "icon": "list"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "label": "What's your plan after high school?",
+      "choices": [
+        {
+          "id": "after-college",
+          "label": "College",
+          "icon": "cap"
+        },
+        {
+          "id": "after-trade",
+          "label": "A trade or apprenticeship",
+          "icon": "wrench"
+        },
+        {
+          "id": "after-work",
+          "label": "Working",
+          "icon": "job"
+        },
+        {
+          "id": "after-unsure",
+          "label": "Not sure yet",
+          "icon": "help"
         }
       ]
     }

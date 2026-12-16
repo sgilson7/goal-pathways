@@ -1649,5 +1649,61 @@
    "-c",
    "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
   ]
+ },
+ {
+  "file": "crates/core/src/pathways.rs",
+  "test": "an_optional_answer_moves_its_cards_forward",
+  "name": "P44: the optional answers don't count in the deck's order",
+  "find": "                + all[k].more.iter().filter(|p| a.more.contains(p)).count()\n",
+  "replace": ""
+ },
+ {
+  "file": "crates/core/src/pathways.rs",
+  "test": "an_optional_answer_moves_its_cards_forward",
+  "name": "P44: a pathway naming two picks ranks with one naming one",
+  "find": "                std::cmp::Reverse(picked(k)),",
+  "replace": "                std::cmp::Reverse(picked(k).min(1)),"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_one_pick_question_keeps_one_and_what_you_like_keeps_many",
+  "name": "P44: a second grade doesn't replace the first",
+  "find": "                    if !group.multi {",
+  "replace": "                    if false && !group.multi {"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_one_pick_question_keeps_one_and_what_you_like_keeps_many",
+  "name": "P44: what you like takes one pick only",
+  "find": "                    if !group.multi {",
+  "replace": "                    if true {"
+ },
+ {
+  "file": "crates/core/src/intake.rs",
+  "test": "an_optional_answer_moves_its_cards_forward",
+  "name": "P44: the optional answers are dropped when the answers are read",
+  "find": "            more: data\n                .more\n                .iter()\n                .flat_map(|g| g.choices.iter())\n                .filter(|c| typed.more.contains(&c.id))",
+  "replace": "            more: data\n                .more\n                .iter()\n                .flat_map(|g| g.choices.iter())\n                .filter(|c| typed.more.contains(&c.id) && c.id.is_empty())"
+ },
+ {
+  "file": "crates/core/src/pathways.rs",
+  "test": "the_job_fields_follow_the_interests_picked",
+  "name": "P43: every job field shows whatever you picked",
+  "find": "            !a.answered.contains(&o.question) || o.picks.iter().any(|p| a.more.contains(p))",
+  "replace": "            o.question.is_empty() || !o.question.is_empty()"
+ },
+ {
+  "file": "crates/core/src/pathways.rs",
+  "test": "the_job_fields_follow_the_interests_picked",
+  "name": "P43: skip what you like and no job field shows",
+  "find": "            !a.answered.contains(&o.question) || o.picks.iter().any(|p| a.more.contains(p))",
+  "replace": "            o.picks.iter().any(|p| a.more.contains(p))"
+ },
+ {
+  "file": "data/pathways.json",
+  "test": "each_optional_pick_names_a_pathway_and_each_only_a_real_question",
+  "name": "P43: a job field follows a pick that isn't one",
+  "find": "              \"interest-hands\"\n            ]\n          }",
+  "replace": "              \"interest-hand\"\n            ]\n          }"
  }
 ]

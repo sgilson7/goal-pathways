@@ -1,0 +1,20 @@
+{
+ "id": "card-inv-goals",
+ "title": "Next card. Set a goal before you invest.",
+ "summary": "Next card. Set a goal before you invest.",
+ "source": "data/clips.json clip card-inv-goals, written by tools/manim/clips.py",
+ "width": 640,
+ "height": 360,
+ "code": "animations/card.py",
+ "params": {
+  "title": "Set a goal before you invest",
+  "deck": "Investing"
+ },
+ "steps": [
+  {
+   "t": "Next card. Set a goal before you invest.",
+   "move_ms": 1400,
+   "hold_ms": 2200
+  }
+ ]
+}

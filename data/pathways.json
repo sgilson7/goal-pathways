@@ -1,5 +1,5 @@
 {
-  "_about": "The pathways (P5, E4). Each step cites a library id (GP-4) and says when it comes; `helper` names who has to help someone under the adult age (GP-6); `state` shows a step or pathway only in that state (GP-Q10 B). A step shared by two pathways has the same id and the same words in both, and comes once in your path. Every step is a draft until Sam or the team reads it (GP-Q17). `examples` holds the named ETF examples once Sam chooses them (R2.7, GP-Q27); until then it's empty and the app shows the kind.",
+  "_about": "The pathways (P5, E4). Each step cites a library id (GP-4) and says when it comes; `helper` names who has to help someone under the adult age (GP-6); `state` shows a step or pathway only in that state (GP-Q10 B). A step shared by two pathways has the same id and the same words in both, and comes once in your path. Every step is a draft until Sam or the team reads it (GP-Q17). `examples` holds the named ETF examples once Sam chooses them (R2.7, GP-Q27); until then it's empty and the app shows the kind. `more` lists the optional questions' picks a pathway answers (P44); a step's `only` shows it for some picks of one optional question, or to someone who skipped it (P43).",
   "examples": [],
   "pathways": [
     {
@@ -461,7 +461,11 @@
         }
       ],
       "clip": "card-edu-fafsa",
-      "icon": "form"
+      "icon": "form",
+      "more": [
+        "grade-12",
+        "after-college"
+      ]
     },
     {
       "id": "edu-scholar",
@@ -528,6 +532,11 @@
       "icon": "search",
       "prefs": [
         "scholarship-other"
+      ],
+      "more": [
+        "grade-11",
+        "grade-12",
+        "after-college"
       ]
     },
     {
@@ -1116,7 +1125,10 @@
         }
       ],
       "clip": "card-job-pay",
-      "icon": "coin"
+      "icon": "coin",
+      "more": [
+        "after-work"
+      ]
     },
     {
       "id": "job-apprentice",
@@ -1177,6 +1189,10 @@
       "icon": "wrench",
       "prefs": [
         "job-trade"
+      ],
+      "more": [
+        "after-trade",
+        "interest-hands"
       ]
     },
     {
@@ -1243,6 +1259,9 @@
       "icon": "shop",
       "prefs": [
         "business-plan"
+      ],
+      "more": [
+        "interest-lead"
       ]
     },
     {
@@ -1448,6 +1467,9 @@
       "icon": "pen",
       "prefs": [
         "job-resume"
+      ],
+      "more": [
+        "after-work"
       ]
     },
     {
@@ -1578,6 +1600,10 @@
         "scholarship-unc",
         "scholarship-cc",
         "scholarship-other"
+      ],
+      "more": [
+        "grade-12",
+        "after-college"
       ]
     },
     {
@@ -1645,6 +1671,9 @@
       "icon": "flag",
       "prefs": [
         "business-buyers"
+      ],
+      "more": [
+        "interest-lead"
       ]
     },
     {
@@ -1747,6 +1776,415 @@
           "icon": "warning"
         }
       ]
+    },
+    {
+      "id": "job-fields",
+      "deck": "jobs",
+      "title": "Find jobs that fit what you like",
+      "blurb": "See jobs sorted by what you like to do, from hands-on work to helping people.",
+      "goals": [
+        "job",
+        "scholarship",
+        "business"
+      ],
+      "ages": [
+        13,
+        120
+      ],
+      "time_frames": [
+        "year",
+        "few",
+        "long"
+      ],
+      "experience": [
+        "new",
+        "some"
+      ],
+      "steps": [
+        {
+          "id": "job-interests-why",
+          "text": "Your interests can point you to jobs you might like. The more a job fits them, the more likely it is to feel satisfying and rewarding. My Next Move sorts jobs by six kinds of interest.",
+          "headline": "Start with what you like",
+          "line": "A job that fits your interests is more likely to feel rewarding.",
+          "quote": "Your interests can help you find careers you might like to explore. The more a career meets your interests, the more likely it will be satisfying and rewarding to you.",
+          "cite": "job-interests",
+          "when": "first",
+          "explainer": true,
+          "icon": "bulb"
+        },
+        {
+          "id": "job-interests-profiler",
+          "text": "If you're not sure what you like to do, My Next Move's Interest Profiler can help you discover your interests and the kinds of jobs to explore.",
+          "headline": "Not sure what you like?",
+          "line": "My Next Move's Interest Profiler can help you find out.",
+          "quote": "Discover your interests to help you decide what kinds of careers you might want to explore.",
+          "cite": "job-interests",
+          "when": "first",
+          "explainer": true,
+          "icon": "help",
+          "only": {
+            "question": "interests",
+            "picks": []
+          }
+        },
+        {
+          "id": "job-fields-hands",
+          "text": "People who like hands-on work like using tools and machines, working with plants and animals, and working outside. My Next Move lists jobs for them, including carpenters, electricians, automotive service technicians and mechanics, and animal caretakers.",
+          "headline": "Jobs for hands-on work",
+          "line": "Carpenters, electricians, auto mechanics and animal caretakers are a few.",
+          "quote": "People with Realistic interests like work activities that include practical, hands-on problems and answers. They like working with plants and animals, and real-world materials, like wood, tools, and machinery. They enjoy outside work.",
+          "cite": "job-interests",
+          "when": "soon",
+          "explainer": true,
+          "icon": "wrench",
+          "only": {
+            "question": "interests",
+            "picks": [
+              "interest-hands"
+            ]
+          }
+        },
+        {
+          "id": "job-fields-ideas",
+          "text": "People who like figuring things out like searching for facts and solving problems. My Next Move lists jobs for them, including data scientists, forensic science technicians, biologists and computer systems analysts.",
+          "headline": "Jobs for figuring things out",
+          "line": "Data scientists, biologists and forensic science technicians are a few.",
+          "quote": "People with Investigative interests like work that has to do with ideas and thinking rather than physical activity or leading people. They like to search for facts and figure out problems.",
+          "cite": "job-interests",
+          "when": "soon",
+          "explainer": true,
+          "icon": "search",
+          "only": {
+            "question": "interests",
+            "picks": [
+              "interest-ideas"
+            ]
+          }
+        },
+        {
+          "id": "job-fields-create",
+          "text": "People who like creating and designing like art, music, acting and design, and work that doesn't follow a set of rules. My Next Move lists jobs for them, including graphic designers, video game designers, photographers, and musicians and singers.",
+          "headline": "Jobs for creating and designing",
+          "line": "Graphic designers, video game designers and photographers are a few.",
+          "quote": "People with Artistic interests like work that deals with the artistic side of things, such as acting, music, art, and design. They like creativity in their work and work that can be done without following a set of rules.",
+          "cite": "job-interests",
+          "when": "soon",
+          "explainer": true,
+          "icon": "pen",
+          "only": {
+            "question": "interests",
+            "picks": [
+              "interest-create"
+            ]
+          }
+        },
+        {
+          "id": "job-fields-help",
+          "text": "People who like helping people like teaching, giving advice and being of service. My Next Move lists jobs for them, including elementary school teachers, emergency medical technicians, dental hygienists, and coaches and scouts.",
+          "headline": "Jobs for helping people",
+          "line": "Teachers, emergency medical technicians and dental hygienists are a few.",
+          "quote": "People with Social interests like working with others to help them learn and grow. They like working with people more than working with objects, machines, or information. They like teaching, giving advice, and helping and being of service to people.",
+          "cite": "job-interests",
+          "when": "soon",
+          "explainer": true,
+          "icon": "people",
+          "only": {
+            "question": "interests",
+            "picks": [
+              "interest-help"
+            ]
+          }
+        },
+        {
+          "id": "job-fields-lead",
+          "text": "People who like leading and business like starting projects, persuading and leading people, and making decisions. My Next Move lists jobs for them, including chefs and head cooks, construction managers, food service managers and real estate sales agents.",
+          "headline": "Jobs for leading and business",
+          "line": "Chefs and head cooks, construction managers and real estate sales agents are a few.",
+          "quote": "People with Enterprising interests like work that has to do with starting up and carrying out business projects. These people like taking action rather than thinking about things. They like persuading and leading people, making decisions, and taking risks for profit.",
+          "cite": "job-interests",
+          "when": "soon",
+          "explainer": true,
+          "icon": "shop",
+          "only": {
+            "question": "interests",
+            "picks": [
+              "interest-lead"
+            ]
+          }
+        },
+        {
+          "id": "job-fields-detail",
+          "text": "People who like data and detail like clear rules, set routines and working with information. My Next Move lists jobs for them, including accountants and auditors, dental assistants, computer user support specialists and customer service representatives.",
+          "headline": "Jobs for data and detail",
+          "line": "Accountants, dental assistants and computer support specialists are a few.",
+          "quote": "People with Conventional interests like work that follows set procedures and routines. They prefer working with information and paying attention to detail rather than working with ideas. They like working with clear rules and following a strong leader.",
+          "cite": "job-interests",
+          "when": "soon",
+          "explainer": true,
+          "icon": "list",
+          "only": {
+            "question": "interests",
+            "picks": [
+              "interest-detail"
+            ]
+          }
+        }
+      ],
+      "icon": "search",
+      "prefs": [],
+      "more": [
+        "interest-hands",
+        "interest-ideas",
+        "interest-create",
+        "interest-help",
+        "interest-lead",
+        "interest-detail",
+        "after-work",
+        "after-unsure",
+        "grade-9",
+        "grade-10"
+      ],
+      "clip": "card-job-fields"
+    },
+    {
+      "id": "edu-kinds",
+      "deck": "education",
+      "title": "Choose what comes after high school",
+      "blurb": "Weigh community college and an apprenticeship, then look up and compare real schools.",
+      "goals": [
+        "scholarship"
+      ],
+      "ages": [
+        13,
+        120
+      ],
+      "time_frames": [
+        "year",
+        "few",
+        "long"
+      ],
+      "experience": [
+        "new",
+        "some"
+      ],
+      "steps": [
+        {
+          "id": "edu-cc-start",
+          "text": "If you want a bachelor's degree, you can start at a community college and apply to transfer to another school later.",
+          "headline": "Start at a community college",
+          "line": "Start there, then apply to transfer toward a bachelor's degree.",
+          "quote": "For example, if you are pursuing a bachelor's degree, you can always start att community college this year and apply to transfer to another school next year.",
+          "cite": "edu-cfpb-path",
+          "when": "first",
+          "explainer": true,
+          "icon": "cap"
+        },
+        {
+          "id": "edu-cc-transfer-nc",
+          "text": "North Carolina's community colleges and the UNC System have an agreement that makes it easier for someone with an associate degree to finish a bachelor's degree at a UNC System school within two years.",
+          "headline": "Transfer an associate degree in NC",
+          "line": "An agreement helps community college graduates finish a bachelor's degree in two years.",
+          "quote": "This agreement makes it easier for students who have earned an associate degree at any one of North Carolina’s 58 community colleges to complete a bachelor’s degree at a UNC System institution within two years.",
+          "cite": "edu-promise",
+          "when": "first",
+          "explainer": true,
+          "state": "NC",
+          "icon": "compare"
+        },
+        {
+          "id": "job-apprentice-what",
+          "text": "An apprenticeship lets you earn money while training on the job and taking classes for a skilled career.",
+          "headline": "What's an apprenticeship?",
+          "line": "You get paid to train on the job while you take classes.",
+          "cite": "job-apprentice",
+          "when": "first",
+          "explainer": true,
+          "icon": "wrench"
+        },
+        {
+          "id": "edu-scorecard-compare",
+          "text": "The U.S. Department of Education's College Scorecard lets you search for schools by location, cost and degree type, and compare up to 10 at once. It shows costs, student debt, graduation rates and earnings after college.",
+          "headline": "Look up real schools",
+          "line": "College Scorecard shows each school's costs, graduation rates and graduates' earnings.",
+          "quote": "View U.S. Department of Education data about costs, student debt, graduation rates, admissions test scores and acceptance rates, student body diversity, post-college earnings, and more.",
+          "cite": "edu-scorecard",
+          "when": "soon",
+          "explainer": true,
+          "icon": "search"
+        },
+        {
+          "id": "edu-scorecard-fields",
+          "text": "College Scorecard's Fields of Study search compares the majors and programs at each school, with what their graduates earn and owe.",
+          "headline": "See what each field pays",
+          "line": "Compare what graduates of each major or program earn and owe.",
+          "quote": "Search and compare the Fields of Study (majors and programs) offered at colleges and universities. Find information about the salaries and debt of graduates.",
+          "cite": "edu-scorecard",
+          "when": "soon",
+          "explainer": true,
+          "icon": "compare"
+        }
+      ],
+      "icon": "compare",
+      "prefs": [
+        "scholarship-cc"
+      ],
+      "more": [
+        "after-college",
+        "after-trade",
+        "after-unsure",
+        "grade-9",
+        "grade-10",
+        "grade-11"
+      ],
+      "clip": "card-edu-kinds"
+    },
+    {
+      "id": "mon-car",
+      "deck": "money",
+      "title": "Plan for a car",
+      "blurb": "Know what to ask and what you can negotiate before you shop for a car or an auto loan.",
+      "goals": [
+        "money"
+      ],
+      "ages": [
+        15,
+        120
+      ],
+      "time_frames": [
+        "year",
+        "few"
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "steps": [
+        {
+          "id": "mon-car-ask",
+          "text": "Before you shop for a car or an auto loan, ask yourself questions about your budget. Asking first makes you more likely to get a better interest rate and loan terms, and saves time and money.",
+          "headline": "Ask questions before you shop",
+          "line": "Asking first can get you a better rate and save you money.",
+          "quote": "By asking questions before you shop, you are more likely to get the best interest rate and loan terms for your budget, save yourself valuable time and money, and reduce stress.",
+          "cite": "mon-auto",
+          "when": "first",
+          "explainer": true,
+          "icon": "help"
+        },
+        {
+          "id": "mon-car-compare",
+          "text": "There's more than one way to get an auto loan. Compare the interest rates and terms to find the one that fits your budget.",
+          "headline": "Compare ways to get a loan",
+          "line": "Compare interest rates and terms to find the loan that fits your budget.",
+          "quote": "When financing a new vehicle, you have options.",
+          "cite": "mon-auto",
+          "when": "soon",
+          "explainer": true,
+          "icon": "compare"
+        },
+        {
+          "id": "mon-car-negotiate",
+          "text": "You can negotiate the terms of an auto loan. Negotiating can save you hundreds or even thousands of dollars over the life of the loan.",
+          "headline": "You can negotiate the loan",
+          "line": "Negotiating can save hundreds or even thousands of dollars.",
+          "quote": "Did you know that you can negotiate the terms of your auto loan? Negotiating can save you hundreds or even thousands of dollars over the life of your loan.",
+          "cite": "mon-auto",
+          "when": "soon",
+          "explainer": true,
+          "icon": "scale"
+        },
+        {
+          "id": "mon-car-paperwork",
+          "text": "Before you drive away, make sure the paperwork matches the deal you think you're getting and that everyone has signed every document.",
+          "headline": "Check the paperwork before you sign",
+          "line": "Make sure it matches the deal you think you're getting.",
+          "quote": "Before you drive away, make sure the paperwork matches the deal you think you are getting and that everyone has signed all the documents.",
+          "cite": "mon-auto",
+          "when": "later",
+          "explainer": false,
+          "icon": "form"
+        }
+      ],
+      "icon": "card",
+      "prefs": [],
+      "more": [
+        "after-work"
+      ],
+      "clip": "card-mon-car"
+    },
+    {
+      "id": "inv-goals",
+      "deck": "investing",
+      "title": "Set a goal before you invest",
+      "blurb": "List your goals, give each one a time frame, and make a plan you can stick to.",
+      "goals": [
+        "investing"
+      ],
+      "ages": [
+        13,
+        120
+      ],
+      "time_frames": [
+        "year",
+        "few",
+        "long"
+      ],
+      "experience": [
+        "new",
+        "some"
+      ],
+      "steps": [
+        {
+          "id": "inv-goals-list",
+          "text": "To end up where you want to be, you need a plan. Ask yourself what you want, and list your most important goals first.",
+          "headline": "List your goals first",
+          "line": "Put your most important goals at the top.",
+          "quote": "To end up where you want to be, you need a financial plan. Ask yourself what you want. List your most important goals first.",
+          "cite": "inv-define-goals",
+          "when": "first",
+          "explainer": true,
+          "icon": "list"
+        },
+        {
+          "id": "inv-goals-years",
+          "text": "Decide how many years you have to meet each goal. When you save or invest, you'll need an option that fits that time frame.",
+          "headline": "Give each goal a time frame",
+          "line": "How many years you have shapes which option fits.",
+          "quote": "Decide how many years you have to meet each specific goal, because when you save or invest, you’ll need to find an option that fits your time frame.",
+          "cite": "inv-define-goals",
+          "when": "first",
+          "explainer": true,
+          "icon": "calendar"
+        },
+        {
+          "id": "inv-goals-questions",
+          "text": "Before you invest, ask yourself what you want your investments to do, how much you need to invest to get there, how much you can afford to invest, and how much risk you can take. A plan can help keep you on track.",
+          "headline": "Questions to ask before you invest",
+          "line": "What do you want, how much do you need, and how much can you afford?",
+          "quote": "A concrete investment plan can help keep you on track – and increase your chances of achieving your goals.",
+          "cite": "inv-goals",
+          "when": "soon",
+          "explainer": true,
+          "icon": "help"
+        },
+        {
+          "id": "inv-goals-stick",
+          "text": "You don't have to be a genius to look after your money. You need to know a few basics, make a plan, and be ready to stick to it.",
+          "headline": "Make a plan you'll keep",
+          "line": "You don't have to be a genius, just know a few basics.",
+          "quote": "You don’t have to be a genius to do it. You just need to know a few basics, form a plan, and be ready to stick to it.",
+          "cite": "inv-define-goals",
+          "when": "later",
+          "explainer": true,
+          "icon": "check"
+        }
+      ],
+      "icon": "flag",
+      "prefs": [
+        "investing-learn"
+      ],
+      "more": [],
+      "clip": "card-inv-goals"
     }
   ]
 }
