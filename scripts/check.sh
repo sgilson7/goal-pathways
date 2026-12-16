@@ -41,9 +41,10 @@ echo "dist/ assembled"
 step "5/9 WebAssembly import audit (scripts/wasm_imports.py)"
 "$PY" scripts/wasm_imports.py dist
 
-step "6/9 art pipeline, Manim clip checks and the Astra kit's round trip, no TeX or Manim needed (tests/art_check.py, tests/manim, tools/manim/clips.py --check, tests/astra_check.py)"
+step "6/9 art pipeline, Manim clip checks and the Astra kit's round trip, no TeX or Manim needed (tests/art_check.py, tests/manim, tools/manim/clips.py --check, tests/astra_check.py, tests/art_kit_check.py)"
 if [ -f tests/art_check.py ]; then "$PY" tests/art_check.py; else echo "no art pipeline in this project"; fi
 python3 tests/astra_check.py
+python3 tests/art_kit_check.py
 python3 tools/icons/icons.py --check
 python3 -m unittest discover -s tests/manim
 python3 tools/manim/clips.py --check

@@ -64,6 +64,7 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R4.73: ask the team who tested the fourth prototype; testing beyond the team needs IRB approval first.
 - R4.78: "Start at a community college" quotes a CFPB sentence with the source's typo ("start att community college"); keep the quote, or cite the step without one?
 - R4.79: read which cards each optional answer brings forward, and the 24 example jobs picked from My Next Move (four for each interest).
+- R4.89: read the 11 places and six diagrams in `data/art-kit.json` (written out in `review/astra/art/part-*.md`) before the pictures kit goes to Astra.
 - R4.84: two older strings read oddly: the helper line "Help from The tool suggests…" on "Work out what you'd owe", and "How education relates to pay" saying its sentence twice in the plan. Say how each should read.
 - R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file. R4.69 found seven such rows on 2026-12-15.
 - R4.3: the 49 steps' headlines and lines and the 48 line icons are mine; read them against the sources (every one is in `review/astra/goal-pathways-text-kit.md`, with its source's quote above it).

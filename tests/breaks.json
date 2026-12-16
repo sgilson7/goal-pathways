@@ -1769,5 +1769,38 @@
    "-c",
    "./scripts/build.sh >/dev/null && BUILDER_ENGINES=webkit-iphone BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
   ]
+ },
+ {
+  "name": "T55: the pictures kit lets loose words through",
+  "file": "tools/astra/art.py",
+  "find": "        if (el.text or \"\").strip() or (el.tail or \"\").strip():",
+  "replace": "        if False:",
+  "test": "tests/art_kit_check.py: a drawing with loose words in a group",
+  "run": [
+   "python3",
+   "tests/art_kit_check.py"
+  ]
+ },
+ {
+  "name": "T55: the pictures kit takes any colour",
+  "file": "tools/astra/art.py",
+  "find": "                elif v not in palette | {\"none\"} and local != \"clip-path\":",
+  "replace": "                elif False:",
+  "test": "tests/art_kit_check.py: a colour off the palette",
+  "run": [
+   "python3",
+   "tests/art_kit_check.py"
+  ]
+ },
+ {
+  "name": "T55: a caption may say what the step doesn't",
+  "file": "tools/astra/art.py",
+  "find": "    extra = [w for w in found if w not in allowed]",
+  "replace": "    extra = []",
+  "test": "tests/art_kit_check.py: a word the step doesn't have",
+  "run": [
+   "python3",
+   "tests/art_kit_check.py"
+  ]
  }
 ]
