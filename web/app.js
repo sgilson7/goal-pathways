@@ -424,6 +424,10 @@ function draw(result) {
   }
   const focusId = document.activeElement && document.activeElement.id;
   const caret = document.activeElement && document.activeElement.selectionStart;
+  // Where the page was scrolled: drawing again keeps it (R4.86). WebKit
+  // doesn't focus a tapped button, and with nothing to focus again it went
+  // back to the top on every press.
+  const top = scrollY;
   ui = result.ok;
   hints = ui.hints;
   document.title = ui.title;
@@ -455,9 +459,12 @@ function draw(result) {
   // Keep typing where it was: the form is drawn again on every keystroke.
   const again = focusId && el(focusId);
   if (again && !ui.focus) {
-    again.focus();
+    again.focus({ preventScroll: true });
     if (caret !== null && caret !== undefined && again.setSelectionRange) again.setSelectionRange(caret, caret);
-  } else if (ui.focus) {
+  }
+  if (!ui.focus) {
+    if (scrollY !== top) scrollTo(scrollX, top);
+  } else {
     const target = el(ui.focus);
     if (target) {
       if (!target.hasAttribute("tabindex") && !/^(INPUT|BUTTON|A)$/.test(target.tagName)) target.tabIndex = -1;

@@ -1757,5 +1757,17 @@
    "-c",
    "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
   ]
+ },
+ {
+  "name": "R4.86: a press doesn't keep the scroll",
+  "file": "web/app.js",
+  "find": "    if (scrollY !== top) scrollTo(scrollX, top);\n",
+  "replace": "",
+  "test": "browser: a press keeps the page where it was",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=webkit-iphone BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
  }
 ]

@@ -108,6 +108,16 @@ def run(page, check, engine):
           and STRINGS["intake.progress"].replace("{answered}", "0").replace("{count}", "6") in page.inner_text("#progress"),
           "a bar counts the questions answered")
     check(page.locator(".field.asked .q-icon svg").count() == len(INTAKE["icons"]), "each question has its icon")
+    # A press keeps the page where it was (R4.86): with the optional
+    # questions scrolled into view, picking one leaves the page there. WebKit
+    # doesn't focus a tapped button, and the page used to jump to the top.
+    more_tile = page.locator("[id^=option-more-interests]").first
+    more_tile.scroll_into_view_if_needed()
+    before = page.evaluate("() => scrollY")
+    more_tile.click()
+    page.wait_for_timeout(300)
+    check(before > 0 and page.evaluate("() => scrollY") == before, f"a press keeps the page where it was {before}")
+    more_tile.click()
 
     # Typing keeps the caret: the form is drawn again on every keystroke.
     page.click("#input-age")
