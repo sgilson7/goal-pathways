@@ -151,7 +151,12 @@ def run(page, check, engine):
     fresh(page)
     answer(page)
     box = page.locator("#card").bounding_box()
-    y = box["y"] + box["height"] / 2
+    # The middle of the part of the card on screen, where a finger would go:
+    # with a deck's cover the card is taller than a phone's screen, and its
+    # own middle can be above the top edge (R4.95).
+    top = max(box["y"], 0)
+    bottom = min(box["y"] + box["height"], page.viewport_size["height"])
+    y = (top + bottom) / 2
     x = box["x"] + box["width"] / 2
     page.mouse.move(x, y)
     page.mouse.down()

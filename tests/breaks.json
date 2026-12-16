@@ -1867,5 +1867,17 @@
    "-c",
    "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
   ]
+ },
+ {
+  "name": "R4.95: a swipe on a tall card doesn't keep it",
+  "file": "web/app.js",
+  "find": "  card.addEventListener(\"pointerup\", end(true));",
+  "replace": "  card.addEventListener(\"pointerup\", end(false));",
+  "test": "browser: a swipe right does the same as the button",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=webkit-iphone BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
  }
 ]
