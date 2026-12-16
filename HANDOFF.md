@@ -86,4 +86,4 @@ The last lines of `./scripts/check.sh` and `./scripts/count-tests.sh`, with the 
 
 ## The next action
 
-Round 6 phase 2 is live from babcc11. Sam deploys the fix for the jump to the top on an iPhone (R4.86) and the reworded optional questions (R4.87): `! git -C ~/Documents/GoalPathways/goal-pathways push`, then `! cd ~/Documents/GoalPathways/goal-pathways && ./scripts/publish.sh`. Then the live check, a *live* entry and Live now. Person rows from this round: R4.73, R4.78, R4.79, R4.84.
+Round 6 phase 2 is live from 3fe0ebd, with the scroll fix (R4.86) and the reworded optional questions (R4.87). Sam reads the person rows from this round: R4.73, R4.78, R4.79, R4.84.
