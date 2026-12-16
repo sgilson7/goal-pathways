@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g stroke="#0b1f4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="80" cy="77" r="65" fill="#7fb2ff" stroke="none" opacity="0.3"/>
+<ellipse cx="80" cy="137" rx="63" ry="6" fill="#0b1f4d" stroke="none" opacity="0.1"/>
+<g transform="translate(43 83)">
+<rect x="-29" y="-8" width="58" height="56" rx="3" fill="#ffffff"/>
+<rect x="-23" y="7" width="20" height="41" rx="1" fill="#7fb2ff"/>
+<rect x="3" y="7" width="20" height="25" rx="2" fill="#7fb2ff"/>
+<path d="M7 21L15 13M12 25L19 18" fill="none" stroke="#e8f0fd"/>
+<circle cx="-8" cy="29" r="2" fill="#0b1f4d" stroke="none"/>
+<path d="M-33 -4L-26 -26H26L33 -4Z" fill="#1559c7"/>
+<path d="M-16 -25H-6L-7 -4H-20ZM16 -25H6L7 -4H20Z" fill="#ffffff" stroke="none"/>
+<path d="M-33 -4H-20Q-20 6 -26 6Q-33 6 -33 -4Z" fill="#1559c7"/>
+<path d="M-20 -4H-7Q-7 6 -13 6Q-20 6 -20 -4Z" fill="#ffffff"/>
+<path d="M-7 -4H6Q6 6 0 6Q-7 6 -7 -4Z" fill="#1559c7"/>
+<path d="M6 -4H19Q19 6 13 6Q6 6 6 -4Z" fill="#ffffff"/>
+<path d="M19 -4H32Q32 6 26 6Q19 6 19 -4Z" fill="#1559c7"/>
+<rect x="-32" y="46" width="64" height="5" rx="2" fill="#dde5f2"/>
+</g>
+<g transform="translate(116 83)">
+<rect x="-29" y="-8" width="58" height="56" rx="3" fill="#ffffff"/>
+<rect x="-23" y="7" width="20" height="41" rx="1" fill="#7fb2ff"/>
+<rect x="3" y="7" width="20" height="25" rx="2" fill="#7fb2ff"/>
+<path d="M7 21L15 13M12 25L19 18" fill="none" stroke="#e8f0fd"/>
+<circle cx="-8" cy="29" r="2" fill="#0b1f4d" stroke="none"/>
+<path d="M-33 -4Q-29 -37 0 -37Q29 -37 33 -4Z" fill="#e0603f"/>
+<path d="M-27 -4Q-24 -24 -10 -30" fill="none" stroke="#f2b705"/>
+<path d="M-33 -4H-20Q-20 6 -26 6Q-33 6 -33 -4Z" fill="#e0603f"/>
+<path d="M-20 -4H-7Q-7 6 -13 6Q-20 6 -20 -4Z" fill="#f2b705"/>
+<path d="M-7 -4H6Q6 6 0 6Q-7 6 -7 -4Z" fill="#e0603f"/>
+<path d="M6 -4H19Q19 6 13 6Q6 6 6 -4Z" fill="#f2b705"/>
+<path d="M19 -4H32Q32 6 26 6Q19 6 19 -4Z" fill="#e0603f"/>
+<rect x="-32" y="46" width="64" height="5" rx="2" fill="#dde5f2"/>
+</g>
+</g>
+</svg>

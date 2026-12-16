@@ -1,0 +1,353 @@
+/* Goal Pathways. Presentation only: what to show and in what order is the
+   core's. Look D (GP-Q29 D, journal 2026-12-11): MerryQuery's slate greys,
+   white panels with 12px corners and soft shadows, serif headings (sans since P46), and the
+   Tabarsi site's one deep teal for what's chosen or pressed. Big buttons and
+   line icons where a choice is made, as in Cyber Academy (GP-Q35 A). Teal
+   #176b68 is 6.3:1 on white; the softer text #475569 is 7.6:1. Touch targets
+   are 44px, the mobile kit's floor (data/look.json touch_px; a core test
+   keeps the two equal). Round 6 (P46, T51, GP-Q62 A): the team's mockup and
+   the logo's blue and gold replace the teal; --accent is the logo's blue,
+   6.4:1 on white, and every text pair is checked in both schemes by
+   crates/core/tests/boundary.rs (text_colours_keep_their_contrast). */
+:root {
+  --ink: #0f172a;
+  --paper: #ffffff;
+  --outside: #f4f7fd;
+  --card: #ffffff;
+  --muted: #475569;
+  --line: #dde5f2;
+  --soft: #eef3fb;
+  --accent: #1559c7;
+  --on-accent: #ffffff;
+  --tint: #e8f0fd;
+  --helper: #fff4c2;
+  --keep: #1559c7;
+  --navy: #0b1f4d;
+  --on-navy: #ffffff;
+  --gold: #f2b705;
+  --radius: 18px;
+  --mark: #fff4c2;
+  --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  --heading: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --touch: 44px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e6edf5; --paper: #0e1830; --outside: #091226; --card: #132142; --muted: #a6b3c4;
+          --line: #2a3a5c; --soft: #1a2a4d; --accent: #7fb2ff; --on-accent: #091226; --tint: #173063;
+          --helper: #4a3f12; --keep: #7fb2ff; --mark: #4a3f12; --navy: #7fb2ff; --on-navy: #091226;
+          --shadow: 0 4px 10px rgba(0, 0, 0, 0.35); }
+}
+* { box-sizing: border-box; }
+/* The mobile kit's M2: no double-tap zoom and no tap delay anywhere. */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+/* The page keeps its own scroll when it draws again (R4.86, R4.93), so the
+   browser's scroll anchoring would only nudge it. */
+html { overflow-anchor: none; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--outside); color: var(--ink);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+header { background: var(--paper); border-bottom: 1px solid var(--line); }
+header > * { max-width: 72rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+h1 { font: 700 1.6rem/1.2 var(--heading); margin: 0; padding-top: 0.8rem; }
+#tagline { margin: 0.1rem auto 0.4rem; color: var(--muted); font-size: 0.92rem; }
+nav { display: flex; gap: 0.2rem 1.1rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.layout { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 3rem; display: grid; gap: 1.25rem; }
+/* A long word or pasted string wraps instead of widening the page (SYS-14, SYS-21). */
+#panels, #side { overflow-wrap: anywhere; }
+@media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr) 24rem; } }
+.layout:has(#side[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+button, .button {
+  font: inherit; font-weight: 600; min-height: var(--touch); padding: 0.45rem 1.1rem; border-radius: 8px; gap: 0.45rem;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tab { border: 0; border-radius: 0; background: none; padding: 0.3rem 0; border-bottom: 2px solid transparent; font-weight: 500; }
+.tab[aria-current="page"] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 700; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; margin: 0 0 1rem; box-shadow: var(--shadow); }
+.panel h2 { margin: 0 0 0.6rem; font: 800 1.6rem/1.2 var(--heading); letter-spacing: -0.01em; }
+/* Easier reading (P45, T50): more room between parts, bolder headings. */
+.lead { margin: 0 0 1rem; color: var(--muted); }
+.line { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.92rem; }
+.field { margin: 0 0 1.1rem; }
+.label { display: block; font-weight: 700; margin: 0 0 0.4rem; }
+.field input, .field textarea, .ask input {
+  font: inherit; min-height: var(--touch); width: 100%; max-width: 22rem; padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink);
+}
+.hint { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; }
+.field textarea { max-width: 32rem; min-height: 4.5rem; resize: vertical; }
+.find-goals { margin-top: 0.5rem; }
+.field .note { margin: 0.4rem 0 0; padding: 0.4rem 0.7rem; border-radius: 8px; background: var(--tint); color: var(--ink); }
+.error { margin: 0.3rem 0 0; color: #b42318; font-weight: 700; }
+.options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.option { font-weight: 500; }
+.option[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+/* Goals as big tiles, an icon over a short label (GP-Q35 A). */
+.options.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.6rem; max-width: 46rem; }
+.tile { flex-direction: column; gap: 0.5rem; padding: 1rem 0.5rem 0.85rem; border-width: 2px; border-radius: 14px; font-size: 1rem; text-align: center; line-height: 1.25; }
+.tile .icon { width: 2rem; height: 2rem; color: var(--accent); }
+.tile[aria-pressed="true"] { box-shadow: 0 0 0 3px rgba(21, 89, 199, 0.18); }
+[data-action="intake.done"], [data-action="plan.print"], [data-action="plan.done_next"], .ask button, .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+[data-action="intake.done"] { width: 100%; max-width: 22rem; font-size: 1.1rem; min-height: 3.25rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.actions { margin-top: 0.9rem; }
+/* Keep and Skip: two big buttons, a mark and one word each, pinned under the
+   card; Done swiping runs full width beneath them. */
+.card .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: 0.7rem; position: sticky; bottom: 0; background: var(--paper);
+                 padding: 0.7rem 0 calc(0.4rem + env(safe-area-inset-bottom)); margin-top: 0.4rem; border-top: 1px solid var(--line); }
+/* Large text (P32): the page marks the card when its pinned bar would cover
+   it (app.js largeText); the bar then scrolls with the card. */
+#card[data-large] .actions { position: static; }
+#card[data-large] .item.step .pic { width: 1.6rem; height: 1.6rem; }
+.keep, .skip { min-height: 3.6rem; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 12px; }
+.keep { background: var(--keep); border-color: var(--keep); color: var(--on-accent); }
+.skip { border-width: 2px; }
+.done-swiping { grid-column: 1 / -1; border: 2px dashed var(--line); background: none; }
+.confirm .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: 0.7rem; }
+.confirm .actions button { min-height: 3.25rem; }
+.small { min-height: var(--touch); padding: 0.3rem 0.9rem; font-size: 0.9rem; }
+.foot { margin: 0.7rem 0 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0 0.8rem; font-size: 0.92rem; color: var(--muted); }
+.deck-tab { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.1rem 0; border-bottom: 2px solid transparent; }
+.deck-tab[aria-current="step"] { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
+.card-pic { width: 5.5rem; height: 5.5rem; border-radius: 20px; border: 2px solid var(--accent); color: var(--accent); background: var(--tint);
+            display: grid; place-items: center; margin: 0.2rem 0 0.8rem; }
+.card-pic .icon { width: 2.75rem; height: 2.75rem; }
+/* The card is the play area. pan-y, not the kit's none: a long card still
+   scrolls up and down under a finger, and a sideways drag is the swipe. */
+#card { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent; transition: transform 0.18s ease; }
+/* The side chat's sheet button shows only on a phone (below). */
+.sheet-toggle { display: none; }
+.items { list-style: none; padding: 0; margin: 0; }
+.item { position: relative; padding: 0.6rem 0; border-top: 1px solid var(--soft); }
+.item:first-child { border-top: 0; }
+.item p { margin: 0.4rem 0; }
+.pic { position: relative; flex: none; display: grid; place-items: center; color: var(--accent); border: 2px solid var(--accent); background: var(--tint); }
+.num { position: absolute; right: -0.45rem; top: -0.45rem; min-width: 1.4rem; height: 1.4rem; padding: 0 0.3rem; border-radius: 999px;
+       background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 700; font-size: 0.75rem; }
+/* On the card: each step as an icon and its headline. */
+.card .item.step { display: flex; align-items: center; gap: 0.75rem; border: 0; padding: 0.55rem 0; }
+.card .item.step .pic { width: 2.4rem; height: 2.4rem; border-radius: 10px; border-width: 1.5px; }
+.card .item.step .num { display: none; }
+/* On the plan: picture, headline, one line, source, a round Done, and More. */
+.path .items { display: grid; gap: 1rem; }
+.path .item.step { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 0 0.9rem; align-items: start;
+                   border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 1rem; }
+.path .item.step .pic { width: 4rem; height: 4rem; border-radius: 14px; }
+.path .item.step .pic .icon { width: 2rem; height: 2rem; }
+.path .item-heading { font-size: 1.15rem; font-weight: 800; line-height: 1.3; display: block; margin-bottom: 0.2rem; }
+.path .item.step .item-text { color: var(--muted); font-weight: 400; }
+.tick { grid-column: 3; grid-row: 1; width: var(--touch); padding: 0; border-radius: 50%; color: var(--muted); }
+.tick .icon { width: 1.4rem; height: 1.4rem; }
+.tick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+/* A narrow plan (a small phone, or large text): the step's words go under its
+   picture and tick, across the whole step, so nothing pushes past the screen
+   (SYS-21). */
+.path .items { container-type: inline-size; grid-template-columns: minmax(0, 1fr); }
+@container (max-width: 18rem) {
+  .bars .bar-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.2rem; }
+  .bars .bar-track { grid-column: 1 / -1; grid-row: 2; }
+}
+@container (max-width: 16rem) {
+  .path .item.step .body { grid-column: 1 / -1; grid-row: 2; margin-top: 0.5rem; }
+  .path .item.step { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+.item.done .item-heading { color: var(--muted); }
+.more { border: 0; background: none; color: var(--accent); padding: 0 0.2rem; min-height: var(--touch); flex-direction: row-reverse; }
+.more-text { margin: 0.75rem 0 0.4rem; line-height: 1.6; }
+.item.group { display: flex; align-items: flex-start; gap: 0.7rem; border: 0; padding: 0.9rem 0 0.2rem; }
+.item.group .pic { width: 2.6rem; height: 2.6rem; border-radius: 12px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.item.group .item-heading { font: 700 1.35rem/1.2 var(--heading); margin: 0.49rem 0 0; } /* centred on the 2.6rem flag; Start here's line runs under it (T28) */
+/* The pathway a run of steps came from (GP-Q39 A). */
+.item.pathway { border: 0; padding: 0.5rem 0 0; }
+/* The plan at a glance (T29): one bar per when group. */
+.item.chart { display: block; }
+.bars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; margin-top: 0.5rem; }
+.bar-row > * { min-width: 0; }
+.bar-row { display: grid; grid-template-columns: 6.5rem 1fr 6rem; gap: 0.6rem; align-items: center; }
+.bar-track { display: block; }
+.bar { display: block; height: 0.85rem; border-radius: 0.45rem; background: var(--tint); overflow: hidden; min-width: 0.85rem; }
+.bar-fill { display: block; height: 100%; background: var(--accent); }
+.bar-text { font-size: 0.85rem; color: var(--muted); }
+.item.pathway .item-heading { margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--soft); color: var(--muted); margin: 0 0 0.25rem; }
+.helper { display: inline-block; background: var(--helper); font-weight: 700; font-size: 0.85rem; padding: 0.1rem 0.5rem; border-radius: 6px; }
+.cite { color: var(--accent); font-size: 0.8rem; }
+.note { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+.caution { font-size: 0.9rem; }
+blockquote { margin: 0.5rem 0; padding: 0.3rem 0 0.3rem 0.9rem; border-left: 3px solid var(--accent); white-space: pre-line; }
+.chat .item.you { text-align: right; border: 0; }
+.chat .item-heading { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.chat .item-text { font-weight: 400; }
+.chat .item.si .item-text { font-weight: 600; }
+.chat .item.you .item-text { display: inline-block; background: var(--tint); border-radius: 14px; padding: 0.4rem 0.8rem; font-weight: 500; }
+.chat .item.si { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0.7rem 0.9rem; margin: 0.4rem 0; }
+.actions-label { margin: 0.9rem 0 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.chat .actions { margin-top: 0.4rem; }
+.chat .actions button { min-height: var(--touch); font-size: 0.88rem; padding: 0.2rem 0.8rem; }
+.ask { display: flex; gap: 0.4rem; margin-top: 0.8rem; }
+.ask input { max-width: none; flex: 1; border-radius: 999px; }
+.viewer-text { white-space: pre-wrap; max-height: 60vh; overflow: auto; padding: 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-size: 0.95rem; }
+.mark-label { display: block; margin: 0.6rem 0 0; padding: 0.4rem 0.7rem 0; background: var(--mark); border-radius: 10px 10px 0 0;
+              font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; white-space: normal; }
+mark { display: block; background: var(--mark); color: inherit; padding: 0.3rem 0.7rem 0.6rem; border-radius: 10px; margin: 0 0 0.6rem; }
+.mark-label + mark { border-radius: 0 0 10px 10px; }
+.clip { margin: 0.5rem 0 0.8rem; }
+.clip video { width: 100%; border-radius: 12px; display: block; }
+.clip.inline { cursor: pointer; max-width: 28rem; }
+.clip figcaption { color: var(--muted); font-size: 0.9rem; }
+#clip { position: fixed; left: 50%; top: 1rem; transform: translateX(-50%); max-width: 26rem; width: calc(100% - 2rem);
+        background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 0.6rem 0.8rem; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+        pointer-events: none; /* it plays over the card and its buttons; taps go through to them */ }
+#clip .clip { margin: 0; }
+#message:not(:empty) { max-width: 72rem; margin: 0 auto; padding: 0 1rem 1rem; color: #b42318; font-weight: 700; }
+[data-term] { text-decoration: underline dotted; cursor: help; }
+/* On a phone the header is shorter, and the side chat is a sheet at the foot
+   of the screen (GP-Q16 A): closed, only its button shows, above Keep and
+   Skip; open, it rises to cover most of the screen and scrolls on its own. */
+@media (max-width: 899px) {
+  :root { --sheet-bar: calc(var(--touch) + 1.25rem); }
+  h1 { font-size: 1.3rem; padding-top: 0.5rem; }
+  #tagline { font-size: 0.82rem; margin-bottom: 0.2rem; }
+  .layout { padding-top: 0.7rem; }
+  .panel { padding: 1rem; }
+  /* The tab row scrolls sideways when it doesn't fit; its right edge fades
+     so a reader can see there's more (P32). */
+  nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); padding-right: 2.5rem; }
+  #side { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; max-height: var(--sheet-bar); overflow: hidden;
+          background: var(--paper); border-top: 1px solid var(--line); border-radius: 20px 20px 0 0;
+          box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.14); padding-bottom: env(safe-area-inset-bottom);
+          transition: max-height 0.25s ease; }
+  #side[data-open="true"] { max-height: 85vh; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain;
+    /* A reply scrolled into view starts below the sticky Close bar (P31). */
+    scroll-padding-top: calc(var(--sheet-bar) + 1rem); }
+  #side .panel.chat { border: 0; border-radius: 0; margin: 0; padding: 0.5rem 1rem 1rem; background: none; box-shadow: none; }
+  #side[data-open="false"] .panel.chat > :not(.sheet-toggle) { display: none; }
+  .sheet-toggle { display: flex; width: 100%; margin: 0 0 0.6rem; background: var(--card); }
+  #side[data-open="false"] .sheet-toggle { margin: 0; }
+  /* Open, the button stays at the top of the sheet as the answers scroll. */
+  #side[data-open="true"] .sheet-toggle { position: sticky; top: 0; z-index: 1; box-shadow: 0 0 0 0.5rem var(--paper); }
+  #side[data-open="false"] .panel.chat { padding-bottom: 0.5rem; }
+  body:has(#side:not([hidden])) .layout { padding-bottom: calc(var(--sheet-bar) + 3rem); }
+  body:has(#side:not([hidden])) .card .actions { bottom: var(--sheet-bar); }
+  .path .item.step { grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: 0 0.7rem; padding: 0.9rem; }
+  .path .item.step .pic { width: 3.25rem; height: 3.25rem; }
+}
+/* The finished plan (P47, T52): "Still need help?" and confetti that falls
+   once and fades. The pieces come from data/look.json through the core. */
+.panel.finish { border: 2px solid var(--accent); background: var(--tint); }
+.panel.finish h2 { color: var(--accent); }
+.panel.finish .lead { font-size: 1.2rem; font-weight: 700; color: var(--ink); margin: 0.2rem 0 0.4rem; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.confetti i { position: absolute; left: var(--x); top: var(--y); width: 0.6rem; height: 1rem; border-radius: 2px;
+              animation: confetti-fall 2.6s ease-in var(--delay) both; }
+.confetti .c0 { background: #1559c7; }
+.confetti .c1 { background: #f2b705; }
+.confetti .c2 { background: #0b1f4d; }
+.confetti .c3 { background: #e0603f; }
+@keyframes confetti-fall {
+  0% { transform: translateY(-110vh) rotate(0deg); opacity: 1; }
+  70% { transform: translateY(0) rotate(400deg); opacity: 1; }
+  100% { transform: translateY(0) rotate(400deg); opacity: 0; }
+}
+@keyframes confetti-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .confetti i { animation-name: confetti-fade; }
+  #card { transition: none; }
+  #side { transition: none; }
+}
+/* The printed plan: the path and its sources, nothing to press. */
+@media print {
+  header nav, #side, #clip, button, .button, .ask, .foot, .tabs { display: none !important; }
+  body { background: #ffffff; color: #000000; }
+  .panel { border: 0; padding: 0; background: #ffffff; box-shadow: none; }
+  .layout { display: block; }
+}
+/* One step at a time (P40): Back, "Done, next step" and Next sit in one row
+   under the step, the middle one filled; on a list view Print stays filled. */
+#step-nav .row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+#step-nav button { flex: 1 1 auto; min-height: var(--touch); }
+#path:has(#step-nav) [data-action="plan.print"] { background: none; color: inherit; border-color: var(--line); }
+
+/* The look (P46, T51, GP-Q62 A): the team's mockup. A header with the logo's
+   mark, an icon in a tile beside each question, a bar counting the questions
+   answered, rounder cards with more room, and a large Next button. The
+   mockup's "Pathway" name and mountain mark aren't used: the app is Team
+   FinancialForce (GP-Q54 A). */
+header { background: linear-gradient(180deg, var(--tint), var(--paper)); }
+.brand { display: flex; align-items: center; gap: 0.75rem; padding-top: 0.75rem; }
+#logo { width: 3rem; height: 3rem; flex: none; border-radius: 14px; box-shadow: var(--shadow); }
+.brand h1 { padding-top: 0; font-weight: 800; letter-spacing: -0.01em; }
+.brand #tagline { margin: 0.1rem 0 0; }
+/* At 200% text the name, one long word, wraps rather than widening the page
+   (SYS-21). */
+.brand > div { min-width: 0; overflow-wrap: anywhere; }
+nav { margin-top: 0.5rem; }
+.panel { border-radius: var(--radius); }
+.panel.form h2 { font-size: 2.1rem; line-height: 1.15; }
+.panel.form h2::after { content: ""; display: block; width: 4.5rem; height: 0.3rem; margin-top: 0.45rem; border-radius: 999px; background: var(--gold); }
+.progress { grid-template-columns: minmax(0, 1fr) auto; margin: 0 0 1.25rem; }
+.progress .bar { width: 100%; height: 0.7rem; background: var(--soft); }
+.progress .bar-text { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+.field.asked { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 0.9rem; align-items: start;
+               background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+.field.asked > :not(.q-icon) { grid-column: 2; }
+.field.asked > * { min-width: 0; }
+.field.asked .options.tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); }
+.q-icon { grid-column: 1; grid-row: 1 / span 4; width: 3.25rem; height: 3.25rem; border-radius: 16px; background: var(--tint); color: var(--accent);
+          display: flex; align-items: center; justify-content: center; }
+.q-icon .icon { width: 1.75rem; height: 1.75rem; }
+.field.asked input { border-radius: 12px; max-width: none; }
+.option { border-radius: 12px; }
+.tile { border-radius: 16px; }
+#intake .actions button[data-action="intake.done"] { width: 100%; min-height: 3.6rem; border-radius: 999px; font-size: 1.25rem; font-weight: 800;
+                                                     background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+@media (max-width: 499px) {
+  .field.asked { grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: 0.7rem; padding: 0.85rem; }
+  .q-icon { width: 2.6rem; height: 2.6rem; border-radius: 12px; }
+  .q-icon .icon { width: 1.4rem; height: 1.4rem; }
+  .panel.form h2 { font-size: 1.8rem; }
+}
+
+/* When the form is narrow for its text (a phone at 200% text, SYS-21), the
+   icon sits above its question so the choices keep the whole width. */
+.panel.form { container-type: inline-size; }
+@container (max-width: 20rem) {
+  .field.asked { grid-template-columns: minmax(0, 1fr); }
+  .field.asked > :not(.q-icon) { grid-column: 1; }
+  .q-icon { grid-row: auto; margin-bottom: 0.5rem; }
+}
+/* (Last in the sheet, so it wins over the phone block above.) */
+
+/* Astra's pictures (T55). Each sits on the light tile it was drawn for, in
+   both schemes (GP-Q66 A), so one drawing serves both. They say nothing a
+   reader needs, so the words beside them carry everything. */
+.art { display: block; max-width: 100%; height: auto; background: #e8f0fd; border-radius: 14px;
+       pointer-events: none; -webkit-user-select: none; user-select: none; } /* a swipe that starts on one moves the card */
+.art.top { width: 100%; margin: 0 auto 1rem; }
+.panel.form .art.top { max-width: 15rem; }
+.panel.card .art.top { max-width: 16rem; }
+.panel.finish .art.top { max-width: 30rem; }
+.art.aside { float: right; width: 5.5rem; margin: 0 0 0.6rem 0.9rem; }
+.art.strip { width: 100%; margin: 1.2rem 0 0; }
+.item.group .pic.art-pic { width: 3.5rem; height: 3.5rem; padding: 0; border: 0; background: none; overflow: hidden; border-radius: 12px; }
+.item.group .pic.art-pic .art { width: 100%; border-radius: 12px; }
+.diagram { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; gap: 0.7rem;
+           grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.5rem), 1fr)); }
+.diagram li { display: grid; gap: 0.3rem; justify-items: center; text-align: center; }
+.diagram .art { width: 100%; max-width: 8rem; }
+.frame-caption { font-size: 0.9rem; line-height: 1.3; color: var(--ink); }
+/* On a wide form the signpost sits beside the heading, as in the mockup. */
+@container (min-width: 36rem) {
+  .panel.form .art.top { float: right; width: 40%; margin: 0 0 0.8rem 1.2rem; }
+  .panel.form .field { clear: both; }
+}
+@media print { .art, .diagram { display: none; } }

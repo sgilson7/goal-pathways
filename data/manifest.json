@@ -1,0 +1,17 @@
+{
+  "_about": "The web app manifest's settings (P13, the mobile kit's M3). scripts/build.sh runs tools/manifest.py, which writes dist/manifest.webmanifest from this file and data/strings.json (app.title, app.tagline), so the name and colours have one home. display: standalone keeps the phone's status bar, which a tool someone reads (not a game) wants. colours (look D, P20): background is the page's --outside, theme its white header (--paper) so the phone's bar runs into it; card and step draw the icon (tools/icon.py). icons: each PNG's path under web/ and its width and height in pixels; every icon is opaque, which tools/manifest.py checks. apple_touch: the icon iOS uses from the home screen.",
+  "display": "standalone",
+  "colours": {
+    "background": "#f8fafc",
+    "theme": "#ffffff",
+    "ink": "#0f172a",
+    "card": "#ffffff",
+    "step": "#176b68"
+  },
+  "icons": [
+    {"src": "icons/icon-180.png", "px": 180},
+    {"src": "icons/icon-192.png", "px": 192},
+    {"src": "icons/icon-512.png", "px": 512}
+  ],
+  "apple_touch": "icons/icon-180.png"
+}

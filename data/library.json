@@ -1,0 +1,1629 @@
+{
+  "_about": "The library (P3, GP-4, GP-5). Every source the app quotes: where it is, who published it, when it was read and under what licence, the quote that shows what it says, and who it fits. `checked` is the day the whole library was last checked; a source read more than 365 days before it fails a core test (GP-Q15). `draft` stays true until Sam or the team reads the entry (GP-Q17). `cut` and `drop` say which part of the page is the saved copy (tools/library/cut.py). `kind` company (R4.28): a company's own careers advice, not openly licensed, quoted only until Sam says.",
+  "checked": "2026-12-16",
+  "ahead": [
+    "debt-minimum",
+    "debt-collectors"
+  ],
+  "sources": [
+    {
+      "id": "inv-compound",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Compound Interest",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Interest paid on principal and on accumulated interest.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-index",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/index-fund",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Index Fund",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "These funds follow a passive investment strategy designed to achieve approximately the same return as a particular index before fees.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-etf",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Updated Investor Bulletin: Exchange-Traded Funds (ETFs)",
+      "year": 2023,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "An ETF is a type of exchange-traded investment product available for retail investors.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-fees",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "How Fees and Expenses Affect Your Investment Portfolio",
+      "year": 2025,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "These fees may seem small, but over time they can have a major impact on your investment portfolio.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-allocation",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Asset Allocation and Diversification",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Asset allocation involves dividing your investments among different assets, such as stocks, bonds, and cash.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-brokerage",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-43",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Investor Bulletin: How to Open a Brokerage Account",
+      "year": 2021,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "In a cash account, you must pay the full amount for securities purchased.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-roth",
+      "kind": "federal",
+      "url": "https://www.irs.gov/retirement-plans/roth-iras",
+      "publisher": "Internal Revenue Service",
+      "title": "Roth IRAs",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "If you satisfy the requirements, qualified distributions are tax-free.",
+      "goals": [
+        "investing",
+        "job"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true
+    },
+    {
+      "id": "edu-cfpb-college",
+      "kind": "federal",
+      "url": "https://www.consumerfinance.gov/paying-for-college/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Paying for College",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Use the Your Financial Plan to Graduation Tool to create a plan to pay for college.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Paying for College",
+          "Page last modified"
+        ]
+      ]
+    },
+    {
+      "id": "edu-cfpb-path",
+      "kind": "federal",
+      "url": "https://www.consumerfinance.gov/paying-for-college/your-financial-path-to-graduation/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Your financial path to graduation",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "You may want to use this tool with someone you trust who can help you weigh your options.",
+      "goals": [
+        "scholarship",
+        "money"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true
+    },
+    {
+      "id": "edu-irs",
+      "kind": "federal",
+      "url": "https://www.irs.gov/individuals/students",
+      "publisher": "Internal Revenue Service",
+      "title": "Students",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "If you're filing a tax return, you may need to include scholarships and grants as taxable income.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true
+    },
+    {
+      "id": "edu-nces-earnings",
+      "kind": "research",
+      "url": "https://nces.ed.gov/programs/coe/indicator/cba",
+      "publisher": "National Center for Education Statistics, Condition of Education",
+      "title": "Annual Earnings by Educational Attainment",
+      "year": 2024,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "For 25- to 34-year-olds who worked full time, year round, those who had higher educational attainment also had higher median earnings in 2022.",
+      "goals": [
+        "scholarship",
+        "job"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "For 25- to 34-year-olds who worked full time",
+          null
+        ]
+      ],
+      "drop": [
+        "Users can select",
+        "A confidence interval is a range",
+        "Data are based on sample surveys",
+        "SOURCE:",
+        "NOTE:"
+      ]
+    },
+    {
+      "id": "edu-kaiser",
+      "kind": "research",
+      "url": "https://documents1.worldbank.org/curated/en/144551502300810101/pdf/WPS8161.pdf",
+      "publisher": "World Bank, Policy Research Working Paper 8161 (Tim Kaiser and Lukas Menkhoff)",
+      "title": "Does Financial Education Impact Financial Literacy and Financial Behavior, and If So, When?",
+      "year": 2017,
+      "read": "2026-12-11",
+      "licence": "CC BY 3.0 IGO, as the World Bank's Open Knowledge Repository lists it",
+      "licence_note": "Sam confirms (R2.4)",
+      "quote": "A meta-analysis of 126 impact evaluation studies finds that financial education significantly impacts financial behavior and, to an even larger extent, financial literacy.",
+      "goals": [
+        "money",
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Abstract A meta-analysis",
+          "This paper is a product"
+        ],
+        [
+          "I. INTRODUCTION",
+          "II. META-ANALYTIC METHOD"
+        ],
+        [
+          "VII. CONCLUDING POLICY DISCUSSION",
+          "REFERENCES"
+        ]
+      ]
+    },
+    {
+      "id": "edu-cfnc",
+      "kind": "state",
+      "url": "https://www.cfnc.org/pay-for-college/",
+      "publisher": "College Foundation of North Carolina",
+      "title": "How to Pay for College",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Not stated; a North Carolina program's page",
+      "licence_note": "Saved for quoting only until Sam says (R1.9)",
+      "quote": "Always start with the FAFSA because it’s necessary to determine your eligibility for federal and state financial aid.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true,
+      "cut": [
+        [
+          "What is financial aid?",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "edu-nc529",
+      "kind": "state",
+      "url": "https://www.cfnc.org/save-for-college/nc-529-resources-and-forms/nc-529-faqs/",
+      "publisher": "College Foundation of North Carolina",
+      "title": "NC 529 FAQs",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Not stated; a North Carolina program's page",
+      "licence_note": "Saved for quoting only until Sam says (R1.9)",
+      "quote": "Have questions about how an NC 529 works?",
+      "goals": [
+        "scholarship",
+        "investing"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true,
+      "cut": [
+        [
+          "Get the FAQs about the NC 529 Plan",
+          "Ready to take the next step?"
+        ]
+      ]
+    },
+    {
+      "id": "mon-budget",
+      "kind": "federal",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_building_block_activities_analyzing-budgets_guide.pdf",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Analyzing budgets (teacher guide)",
+      "year": 2022,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Budgeting helps ensure that you’ll have enough money for the things you need and the things you want, while still building your savings for future goals.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true
+    },
+    {
+      "id": "mon-bank",
+      "kind": "federal",
+      "url": "https://www.consumerfinance.gov/consumer-tools/bank-accounts/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Bank accounts and services",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "When choosing and using your bank or credit union account, it is important to know your options.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Bank accounts and services",
+          "Page last modified"
+        ]
+      ]
+    },
+    {
+      "id": "mon-credit",
+      "kind": "federal",
+      "url": "https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Credit reports and scores",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "You should check your credit reports at least once a year to make sure there are no errors that could lower your score, keep you from qualifying for credit or receiving the best available terms on a loan.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Credit reports and scores",
+          "Page last modified"
+        ]
+      ]
+    },
+    {
+      "id": "mon-fdic",
+      "kind": "federal",
+      "url": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance",
+      "publisher": "Federal Deposit Insurance Corporation",
+      "title": "Understanding Deposit Insurance",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "One way we do this is by insuring deposits to at least $250,000 per depositor, per ownership category at each FDIC-insured bank.",
+      "goals": [
+        "money",
+        "investing"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "How FDIC Deposit Insurance Works",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "mon-students",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/investor-bulletin-top-10-investment-tips-college-students",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Investor Bulletin: Top 10 Investment Tips for College Students",
+      "year": 2022,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "No investment strategy consistently pays off as well as, or with less risk than, eliminating high interest debt.",
+      "goals": [
+        "money",
+        "investing"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "mon-cfpb-blocks",
+      "kind": "research",
+      "url": "https://pueblo.gpo.gov/CFPBPubs/pdfs/CFPBWEB177.pdf",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Building blocks to help youth achieve financial capability: A new model and recommendations",
+      "year": 2016,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "To navigate the financial marketplace effectively, adults need financial knowledge and skills, access to resources, and the capacity to apply their money skills and habits to financial decisions.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "1. Introduction To navigate",
+          "2.1"
+        ],
+        [
+          "4. Conclusion Understanding",
+          "86 Money as you grow"
+        ]
+      ]
+    },
+    {
+      "id": "mon-shed",
+      "kind": "research",
+      "url": "https://www.federalreserve.gov/publications/files/2024-report-economic-well-being-us-households-202505.pdf",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "title": "Economic Well-Being of U.S. Households in 2024",
+      "year": 2025,
+      "read": "2026-12-11",
+      "licence": "Public information under the Federal Reserve Board's policy for its pages",
+      "licence_note": "Sam confirms (R2.4)",
+      "quote": "Sixty-three percent of adults said they would cover a hypothetical $400 emergency expense exclusively using cash or its equivalent, unchanged from 2022 and 2023 but down from a high of 68 percent in 2021.",
+      "goals": [
+        "money",
+        "investing",
+        "job"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Executive Summary Results from the 2024 Survey",
+          "Overall Financial Well-Being The share"
+        ]
+      ]
+    },
+    {
+      "id": "job-flsa",
+      "kind": "federal",
+      "url": "https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture",
+      "publisher": "U.S. Department of Labor, Wage and Hour Division",
+      "title": "Fact Sheet #43: Child Labor Provisions of the FLSA for Nonagricultural Occupations",
+      "year": 2016,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Young persons 14 and 15 years of age may be employed outside school hours in a variety of non-manufacturing and non-hazardous jobs for limited periods of time and under specified conditions.",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        17
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true
+    },
+    {
+      "id": "job-young",
+      "kind": "federal",
+      "url": "https://www.dol.gov/agencies/whd/youthrules/young-workers",
+      "publisher": "U.S. Department of Labor, Wage and Hour Division",
+      "title": "YouthRules: Young Workers",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "First check whether you can work at that job while you are under the age of 18.",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        17
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true
+    },
+    {
+      "id": "job-minwage",
+      "kind": "federal",
+      "url": "https://www.dol.gov/agencies/whd/minimum-wage",
+      "publisher": "U.S. Department of Labor, Wage and Hour Division",
+      "title": "Minimum Wage",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "The federal minimum wage is $7.25 per hour effective July 24, 2009.",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true
+    },
+    {
+      "id": "job-apprentice",
+      "kind": "federal",
+      "url": "https://www.dol.gov/general/topic/training/apprenticeship",
+      "publisher": "U.S. Department of Labor",
+      "title": "Apprenticeship",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Apprenticeships combine paid on-the-job training with classroom instruction to prepare workers for highly-skilled careers.",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true
+    },
+    {
+      "id": "job-irs-summer",
+      "kind": "federal",
+      "url": "https://www.irs.gov/newsroom/tax-tips-for-students-working-summer-jobs",
+      "publisher": "Internal Revenue Service",
+      "title": "Tax tips for students working summer jobs",
+      "year": 2021,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Not all the money they earn will make it to their pocket because employers must withhold taxes from their paycheck.",
+      "goals": [
+        "job",
+        "money"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "IRS Tax Tip",
+          "More information"
+        ]
+      ]
+    },
+    {
+      "id": "job-sba",
+      "kind": "federal",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan",
+      "publisher": "U.S. Small Business Administration",
+      "title": "Plan your business",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Your business plan is the foundation of your business.",
+      "goals": [
+        "business"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true
+    },
+    {
+      "id": "job-nces-employment",
+      "kind": "research",
+      "url": "https://nces.ed.gov/programs/coe/indicator/cbc",
+      "publisher": "National Center for Education Statistics, Condition of Education",
+      "title": "Employment and Unemployment Rates by Educational Attainment",
+      "year": 2024,
+      "read": "2026-12-11",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "In 2023, some 80 percent of 25- to 34-year-olds were employed, and 4 percent of 25- to 34-year-olds in the labor force were unemployed.",
+      "goals": [
+        "job",
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "In 2023, some 80 percent of 25- to 34-year-olds were employed, and",
+          null
+        ]
+      ],
+      "drop": [
+        "Users can select",
+        "A confidence interval is a range",
+        "Data are based on sample surveys",
+        "SOURCE:",
+        "NOTE:"
+      ]
+    },
+    {
+      "id": "job-nc-youth",
+      "kind": "state",
+      "url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/youth-employment-certificate",
+      "publisher": "North Carolina Department of Labor",
+      "title": "Youth Employment Certificate",
+      "year": 2026,
+      "read": "2026-12-11",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1)",
+      "licence_note": "Sam confirms (R1.9)",
+      "quote": "Youth under the age of 18 who work in North Carolina must have a Youth Employment Certificate.",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        17
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true
+    },
+    {
+      "id": "inv-meaning",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/understand-what-it-means-invest",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Understand What It Means to Invest",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "When investing, you have a greater chance of losing your money than when you save.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-tolerance",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/gauge-your-risk-tolerance",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Gauge Your Risk Tolerance",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "On the other hand, if you are saving for a short-term goal, five years or less, you don’t want to choose risky investments, because when it’s time to sell, you may have to take a loss.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-options",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/learn-about-investment-options",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Learn About Investment Options",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Stocks, bonds, mutual funds and ETFs are the most common asset categories.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "U.S. Securities and Exchange Commission",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "job-resume",
+      "kind": "federal",
+      "url": "https://home.treasury.gov/about/careers-at-treasury/how-to-apply/resume-tips",
+      "publisher": "U.S. Department of the Treasury",
+      "title": "Tips for Building an Effective Resume",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Before you write your resume, read the job announcement closely.",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Tips for Building an Effective Resume",
+          "Find Careers at Treasury"
+        ]
+      ]
+    },
+    {
+      "id": "job-ncworks",
+      "kind": "state",
+      "url": "https://www.commerce.nc.gov/jobs-training/resources-job-seekers/ncworks-career-centers",
+      "publisher": "North Carolina Department of Commerce",
+      "title": "NCWorks Career Centers",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1)",
+      "licence_note": "Sam confirms (R1.9)",
+      "quote": "Résumé and cover letter preparation",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true,
+      "cut": [
+        [
+          "Looking for a job in North Carolina?",
+          "Related Content"
+        ]
+      ]
+    },
+    {
+      "id": "job-resume-first",
+      "kind": "company",
+      "url": "https://news.microsoft.com/life/resume-experience/",
+      "publisher": "Microsoft, Microsoft Life",
+      "title": "Limited experience? Shape your resume and profile to highlight why you’re right for the job",
+      "year": 2018,
+      "read": "2026-12-13",
+      "licence": "Not openly licensed; Microsoft's page under its Terms of Use",
+      "licence_note": "Saved for quoting only until Sam says (R1.9)",
+      "quote": "Aside from jobs, consider other experiences you can include, such as organizations you’ve joined, sports you’ve played, boards you’ve sat on, or volunteer activities.",
+      "goals": [
+        "job"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Limited experience? Shape your resume",
+          "More Stories"
+        ]
+      ],
+      "drop": [
+        "Share on "
+      ]
+    },
+    {
+      "id": "bus-marketing",
+      "kind": "federal",
+      "url": "https://www.sba.gov/business-guide/manage-your-business/marketing-sales",
+      "publisher": "U.S. Small Business Administration",
+      "title": "Marketing and sales",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Make a marketing plan to persuade consumers to buy your products or services, then decide how you’ll accept payment when it’s time to make a sale.",
+      "goals": [
+        "business"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Make a marketing plan to persuade",
+          "SI for small businesses"
+        ]
+      ]
+    },
+    {
+      "id": "mon-young",
+      "kind": "federal",
+      "url": "https://www.fdic.gov/resources/consumers/consumer-news/2023-04.html",
+      "publisher": "Federal Deposit Insurance Corporation",
+      "title": "This is a great time to open your first bank account, too",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Overdraft fees may be especially challenging to manage, as they can add up quickly.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "This is a great time to open",
+          "For more information on teens and money"
+        ]
+      ]
+    },
+    {
+      "id": "mon-cu",
+      "kind": "federal",
+      "url": "https://mycreditunion.gov/about-credit-unions/credit-union-different-than-a-bank",
+      "publisher": "National Credit Union Administration (MyCreditUnion.gov)",
+      "title": "What is a Credit Union?",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Credit unions are owned and controlled by their members.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "A credit union is a not-for-profit",
+          "What is a Credit Union? Infographic"
+        ]
+      ]
+    },
+    {
+      "id": "mon-ncua",
+      "kind": "federal",
+      "url": "https://mycreditunion.gov/share-insurance",
+      "publisher": "National Credit Union Administration (MyCreditUnion.gov)",
+      "title": "What is Share Insurance?",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "NCUSIF coverage is similar to deposit insurance coverage provided by the FDIC.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Share insurance coverage offered through",
+          "Related Content"
+        ]
+      ]
+    },
+    {
+      "id": "edu-grants",
+      "kind": "state",
+      "url": "https://www.cfnc.org/pay-for-college/grants-and-scholarships/",
+      "publisher": "College Foundation of North Carolina",
+      "title": "Grants and Scholarships",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Not stated; a North Carolina program's page",
+      "licence_note": "Saved for quoting only until Sam says (R1.9)",
+      "quote": "A great first place to look is your college's financial aid office.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true,
+      "cut": [
+        [
+          "After you've submitted your FAFSA",
+          "CFNC Scholarship Search"
+        ]
+      ]
+    },
+    {
+      "id": "edu-nextnc",
+      "kind": "state",
+      "url": "https://www.nccommunitycolleges.edu/students/paying-for-college/options-for-paying-for-college/scholarships/nc-scholarship",
+      "publisher": "North Carolina Community College System",
+      "title": "Next NC Scholarship",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1)",
+      "licence_note": "Sam confirms (R1.9)",
+      "quote": "Applying is simple. Just submit the FAFSA form.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true,
+      "cut": [
+        [
+          "Get money for college that you don",
+          "More Details"
+        ]
+      ]
+    },
+    {
+      "id": "edu-promise",
+      "kind": "state",
+      "url": "https://www.northcarolina.edu/impact/affordability-efficiency/",
+      "publisher": "The University of North Carolina System",
+      "title": "Affordability & Efficiency",
+      "year": 2026,
+      "read": "2026-12-13",
+      "licence": "Public record of a North Carolina agency (G.S. 132-1)",
+      "licence_note": "Sam confirms (R1.9)",
+      "quote": "NC Promise lowers the price of in-state tuition to $500 per semester at four universities: Elizabeth City State University, Fayetteville State University, University of North Carolina Pembroke, and Western Carolina University.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "NC",
+      "draft": true,
+      "cut": [
+        [
+          "NORTH CAROLINA: THE HIGHER EDUCATION STATE",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "debt-free",
+      "kind": "federal",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_planning_become_debt_free_handout.pdf",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Planning to become debt-free? (handout)",
+      "year": 2019,
+      "read": "2026-12-15",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "A credit counselor can help you come up with a debt management plan for all your debts.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "A debt management plan",
+          "1 of 2"
+        ],
+        [
+          "Dealing with debt settlement",
+          "Submit a complaint"
+        ],
+        [
+          "Think twice about any debt settlement company",
+          ""
+        ],
+        [
+          "§§ Promises to make your debt go away",
+          "By fax"
+        ],
+        [
+          "§§ Tells you it can stop calls",
+          "Consumer Financial Protection Bureau"
+        ]
+      ]
+    },
+    {
+      "id": "debt-minimum",
+      "kind": "federal",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_building_block_activities_understanding-minimum-payments_guide.pdf",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Understanding minimum payments (teacher guide)",
+      "year": 2022,
+      "read": "2026-12-15",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "It can take years, even decades, to pay off high balances.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "When a monthly credit card statement",
+          "TIP"
+        ]
+      ]
+    },
+    {
+      "id": "debt-collectors",
+      "kind": "federal",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-laws-limit-what-debt-collectors-can-say-or-do-en-329/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "What laws limit what debt collectors can say or do?",
+      "year": 2024,
+      "read": "2026-12-15",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "They are generally prohibited from contacting you before 8 a.m. or after 9 p.m.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "The Fair Debt Collection Practices Act (FDCPA) is a federal",
+          "Learn how to get a debt collector"
+        ],
+        [
+          "Most states have laws about debt collection",
+          "Learn more about debt collection."
+        ]
+      ]
+    },
+    {
+      "id": "inv-define-goals",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/define-your-goals",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Define Your Goals",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "To end up where you want to be, you need a financial plan.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Knowing how to secure",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "inv-goals",
+      "kind": "federal",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/invest-your-goals",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "title": "Invest For Your Goals",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "A concrete investment plan can help keep you on track – and increase your chances of achieving your goals.",
+      "goals": [
+        "investing"
+      ],
+      "deck": "investing",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "From retirement planning",
+          "Featured Content"
+        ]
+      ]
+    },
+    {
+      "id": "job-interests",
+      "kind": "federal",
+      "url": "https://www.mynextmove.org/find/interests",
+      "publisher": "U.S. Department of Labor, Employment and Training Administration (My Next Move, from the National Center for O*NET Development)",
+      "title": "Careers sorted by Interests",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "CC BY 4.0, U.S. Department of Labor, Employment and Training Administration; the saved copy is cut to the interests and their lists of careers",
+      "quote": "Your interests can help you find careers you might like to explore.",
+      "goals": [
+        "job",
+        "scholarship",
+        "business"
+      ],
+      "deck": "jobs",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Your interests can help",
+          "Was this page helpful?"
+        ]
+      ],
+      "drop": [
+        "Bright Outlook",
+        "Icon legend",
+        "New job opportunities likely",
+        "Click the sun",
+        "back to top"
+      ]
+    },
+    {
+      "id": "edu-scorecard",
+      "kind": "federal",
+      "url": "https://collegescorecard.ed.gov/",
+      "publisher": "U.S. Department of Education (College Scorecard)",
+      "title": "College Scorecard",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Search and compare the Fields of Study (majors and programs) offered at colleges and universities.",
+      "goals": [
+        "scholarship"
+      ],
+      "deck": "education",
+      "ages": [
+        13,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Search and compare colleges",
+          "Start Your FAFSA"
+        ]
+      ]
+    },
+    {
+      "id": "mon-auto",
+      "kind": "federal",
+      "url": "https://www.consumerfinance.gov/consumer-tools/auto-loans/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Auto loans",
+      "year": 2026,
+      "read": "2026-12-16",
+      "licence": "Public domain (a work of the U.S. federal government)",
+      "quote": "Negotiating can save you hundreds or even thousands of dollars over the life of your loan.",
+      "goals": [
+        "money"
+      ],
+      "deck": "money",
+      "ages": [
+        15,
+        120
+      ],
+      "experience": [
+        "new",
+        "some",
+        "lots"
+      ],
+      "state": "",
+      "draft": true,
+      "cut": [
+        [
+          "Auto loans",
+          "Page last modified"
+        ]
+      ]
+    }
+  ]
+}

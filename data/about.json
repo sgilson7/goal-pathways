@@ -1,0 +1,43 @@
+{
+  "_about": "The page about the SI (P11, GP-16), after M.A.T.H. Happens' grownups.json. Counts are {placeholders} the core fills.",
+  "sections": [
+    {
+      "heading": "How it works",
+      "text": [
+        "You answer six questions, with an optional question about what comes first. The SI uses your goals, age, time frame, experience, money and state to match prewritten pathways. It doesn't invent steps.",
+        "Each step cites one of {sources} public sources. There are {federal} federal pages, {state} North Carolina pages, {research} research reports and {company} from a company's careers advice. You can see when each was read.",
+        "The SI searches in two ways. It counts words your question shares with a passage, giving rare words more weight. It also compares embeddings, lists of whole numbers made for each word ahead of time. It ranks {passages} passages and quotes the best match word for word.",
+        "The embeddings come from {model}, using {words} words with {dims} numbers each, converted to whole numbers. Nothing is sent anywhere, and the SI doesn't write new text."
+      ],
+      "clip": "explain-search"
+    },
+    {
+      "heading": "What it can't do",
+      "text": [
+        "The SI isn't a financial advisor and doesn't know your full situation. It shares general information. Every quote comes from a source a person chose.",
+        "The SI doesn't search the internet. If it can't find an answer in the library, it says so and shows you the topics it knows.",
+        "The SI never promises a money result or tells you to buy a particular investment. Any investment can lose value."
+      ]
+    },
+    {
+      "heading": "How fund examples work",
+      "text": [
+        "The team may list a few broad index funds to show you examples. Everyone sees the same ones, regardless of their answers. Each appears with its source."
+      ]
+    },
+    {
+      "heading": "What stays here",
+      "text": [
+        "Your answers stay in this tab until you close it. The app uses your ZIP code once to find your state, then drops the ZIP code.",
+        "Keep in this browser saves the IDs of your plan's steps and sources. It doesn't save what you typed. Save as file gives you the same plan as text."
+      ]
+    },
+    {
+      "heading": "About this app",
+      "text": [
+        "A student team designed it for the Presidential SI Challenge. Sam Gilson built it with Builder and Claude, an AI model, as tools. Its pictures were drawn by Astra, an AI tool.",
+        "Sources were last checked {checked}. Any source read more than {library.max_age_days} days before then fails the app's tests."
+      ]
+    }
+  ]
+}

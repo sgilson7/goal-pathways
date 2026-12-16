@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- The privacy kit's policy (GP-13), with media-src for the Manim clips
+       (fetched whole into a blob, GP-Q24 A) and manifest-src 'self' for the
+       mobile kit (GP-Q16 A). connect-src 'self' keeps fetches on this origin;
+       'wasm-unsafe-eval' lets the page compile its own WebAssembly module. A
+       meta policy cannot stop navigation, so the boundary scan and the
+       browser check watch for it. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Team FinancialForce</title>
+  <!-- The mobile kit's M3: written by tools/manifest.py from data/manifest.json
+       and data/strings.json at build time; the icons are opaque. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=5ef898743edf">
+</head>
+<body data-ready="false">
+  <header>
+    <!-- The team's logo, its mark only, shrunk for the header (P46). It sits
+         beside the name, which says the same, so it has empty alt text. -->
+    <div class="brand">
+      <img id="logo" src="logo.png" alt="" width="48" height="48">
+      <div>
+        <h1 id="title"></h1>
+        <p id="tagline"></p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+  <div class="layout">
+    <main id="panels"></main>
+    <aside id="side" hidden></aside>
+  </div>
+  <div id="clip" role="status" hidden></div>
+  <p id="message" role="status"></p>
+  <noscript><p>This page needs JavaScript and WebAssembly.</p></noscript>
+  <script type="module" src="app.js?v=5ef898743edf"></script>
+</body>
+</html>

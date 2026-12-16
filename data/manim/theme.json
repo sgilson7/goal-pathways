@@ -1,0 +1,145 @@
+{
+  "_about": "One palette for the Manim clips (P12), in look D (GP-Q29 D, P20). The neutrals are the page's own, from web/style.css :root and its dark scheme, so a clip sits on the page like part of it: bg is --outside, panel --paper, fg --ink, muted --muted. line is one step darker than the page's --line, because a 1px diagram stroke in --line vanishes. The series keys (teal, amber, keep, helper, bad, muted) must stay apart in the explainers' charts, so they keep their own hues around the page's teal; see SECOND-ORDER R4.8. The fonts are the kit's. Text sizes are pixels in the scene's own units. Change a colour here and render again: every manifest goes stale until you do. From the Manim kit (builder/kits/manim/data/manim/theme.json).",
+  "fonts": {
+    "body": {
+      "family": "Public Sans",
+      "file": "deck/fonts/PublicSans-wght.ttf",
+      "licence": "deck/fonts/PublicSans-OFL.txt"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "file": "deck/fonts/JetBrainsMono-wght.ttf",
+      "licence": "deck/fonts/JetBrainsMono-OFL.txt"
+    }
+  },
+  "render": {
+    "scale": 1,
+    "fps": 25
+  },
+  "text": {
+    "node": {
+      "font": "body",
+      "px": 12.5,
+      "weight": "normal",
+      "colour": "fg"
+    },
+    "zone": {
+      "font": "body",
+      "px": 12,
+      "weight": "semibold",
+      "colour": "muted",
+      "upper": true
+    },
+    "lab": {
+      "font": "body",
+      "px": 13,
+      "weight": "bold",
+      "colour": "fg"
+    },
+    "small": {
+      "font": "body",
+      "px": 11,
+      "weight": "normal",
+      "colour": "muted"
+    },
+    "mono": {
+      "font": "mono",
+      "px": 11,
+      "weight": "normal",
+      "colour": "muted"
+    },
+    "note": {
+      "font": "body",
+      "px": 13,
+      "weight": "normal",
+      "colour": "fg"
+    }
+  },
+  "stroke": {
+    "zone": 1,
+    "edge": 1.5,
+    "box": 1.2,
+    "store": 2,
+    "lit": 2.4,
+    "live": 3,
+    "mark": 1.5
+  },
+  "opacity": {
+    "later": 22,
+    "live": 55
+  },
+  "light": {
+    "bg": "#f8fafc",
+    "panel": "#ffffff",
+    "fg": "#0f172a",
+    "muted": "#475569",
+    "line": "#cbd5e1",
+    "accent": "#176b68",
+    "ok": "#5f9f7a",
+    "bad": "#b42318",
+    "lit": "#fde68a",
+    "lit_line": "#d97706",
+    "req": "#176b68",
+    "res": "#5f9f7a",
+    "stream": "#b42318",
+    "msg": "#0f172a",
+    "zone_a": [
+      "#176b68",
+      8
+    ],
+    "zone_b": [
+      "#5f9f7a",
+      8
+    ],
+    "zone_c": [
+      "#f2c35b",
+      14
+    ],
+    "zone_d": [
+      "#b42318",
+      8
+    ],
+    "card": "#ffffff",
+    "amber": "#f2c35b",
+    "helper": "#e07b39",
+    "keep": "#64a6a0",
+    "teal": "#176b68"
+  },
+  "dark": {
+    "bg": "#0b1220",
+    "panel": "#111a2b",
+    "fg": "#e6edf5",
+    "muted": "#a6b3c4",
+    "line": "#3b4d66",
+    "accent": "#6cc9c1",
+    "ok": "#3e8a5c",
+    "bad": "#f0907a",
+    "lit": "#6b5414",
+    "lit_line": "#c58a12",
+    "req": "#6cc9c1",
+    "res": "#3e8a5c",
+    "stream": "#f0907a",
+    "msg": "#e6edf5",
+    "zone_a": [
+      "#6cc9c1",
+      10
+    ],
+    "zone_b": [
+      "#3e8a5c",
+      14
+    ],
+    "zone_c": [
+      "#a8802c",
+      20
+    ],
+    "zone_d": [
+      "#f0907a",
+      10
+    ],
+    "card": "#16223a",
+    "amber": "#a8802c",
+    "helper": "#c2632a",
+    "keep": "#2f7f78",
+    "teal": "#6cc9c1"
+  }
+}

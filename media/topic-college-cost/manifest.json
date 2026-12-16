@@ -1,0 +1,41 @@
+{
+ "scene": "topic-college-cost",
+ "scene_sha256": "792799cda07bec524399b9c45e9bd3b63edd908aa0dc900aa133ca7928e5c923",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
+ "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
+ "fonts": {
+  "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+  "deck/fonts/JetBrainsMono-wght.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+ },
+ "manim": "0.22.1",
+ "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "width": 640,
+ "height": 360,
+ "fps": 25,
+ "clips": {
+  "light": [
+   {
+    "clip": "light/step-01.mp4",
+    "sha256": "223d100d182388a08cb7da84ef4f33a698cc000b3c3dbbba5a6ecfe93eeeff83",
+    "bytes": 39314,
+    "frames": 50,
+    "ms": 2000,
+    "png": "light/step-01.png",
+    "png_sha256": "57047aaaf643024d280eb22f02749e9d7c05a54f3d7b51f10808192a9c61d4e1",
+    "png_bytes": 12344
+   }
+  ],
+  "dark": [
+   {
+    "clip": "dark/step-01.mp4",
+    "sha256": "ef19efaa4f94c9e30f11fbd0036b0b997c8eaa1254b24e34bbc9337074ffd208",
+    "bytes": 37457,
+    "frames": 50,
+    "ms": 2000,
+    "png": "dark/step-01.png",
+    "png_sha256": "e00c246a1d835622d9937f8691a616948f928510fb2fe8a424f20f167eac828c",
+    "png_bytes": 12337
+   }
+  ]
+ }
+}

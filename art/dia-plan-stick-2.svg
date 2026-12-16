@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g stroke="#0b1f4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="80" cy="77" r="65" fill="#7fb2ff" stroke="none" opacity="0.3"/>
+<ellipse cx="80" cy="137" rx="63" ry="6" fill="#0b1f4d" stroke="none" opacity="0.1"/>
+<g transform="translate(69 49)">
+<path d="M-34 71L-32 44Q-31 26 -10 22H10Q31 26 32 44L34 71Z" fill="#5fb37a"/>
+<path d="M-31 69L-27 39L-16 69Z" fill="#0b1f4d" stroke="none" opacity="0.2"/>
+<path d="M-13 23Q-9 34 0 34T13 23" fill="none" stroke="#ffffff" opacity="0.8"/>
+<g transform="translate(0 0)">
+<path d="M-7 2V23Q0 31 7 23V2Z" fill="#d39a6a"/>
+</g>
+<g transform="translate(0 0) rotate(7)">
+<path d="M-16 2Q-16 -17 1 -17Q18 -17 18 1L18 4C18 21 -7 24 -13 9C-21 10 -22 -2 -14 0Z" fill="#d39a6a"/>
+<path d="M-14 3C-23 -3 -20 -13 -15 -15Q-19 -22 -8 -20C2 -29 17 -21 21 -12Q21 -7 16 -6Q9 -5 4 -12Q1 -6 -9 -5L-11 3Z" fill="#2b1d14"/>
+<circle cx="-1" cy="2" r="1.7" fill="#0b1f4d" stroke="none"/>
+<circle cx="12" cy="2" r="1.7" fill="#0b1f4d" stroke="none"/>
+<path d="M3 10Q6 12 9 9" fill="none"/>
+</g>
+</g>
+<rect x="13" y="121" width="134" height="14" rx="5" fill="#f3d2b3"/>
+<path d="M20 130H140" fill="none" stroke="#b0743a" opacity="0.5"/>
+<path d="M98 95Q104 110 110 96L121 99Q121 125 98 120Z" fill="#5fb37a"/>
+<g transform="translate(71 101) rotate(-6)">
+<rect x="-29" y="-31" width="58" height="68" rx="4" fill="#1559c7"/>
+<rect x="-24" y="-26" width="48" height="58" rx="2" fill="#ffffff"/>
+<rect x="-12" y="-34" width="24" height="11" rx="4" fill="#f2b705"/>
+</g>
+<ellipse cx="42" cy="103" rx="6" ry="9" fill="#d39a6a"/>
+<g transform="translate(77 110) rotate(43)">
+<path d="M0 0L-5 -13V-76Q0 -81 5 -76V-13Z" fill="#f2b705"/>
+<path d="M-5 -13H5L0 0Z" fill="#f3d2b3"/>
+<path d="M-2 -5H2L0 0Z" fill="#0b1f4d" stroke="none"/>
+<rect x="-5" y="-82" width="10" height="11" rx="3" fill="#e0603f"/>
+<rect x="-5" y="-72" width="10" height="6" rx="1" fill="#dde5f2"/>
+</g>
+<path d="M102 98Q96 98 96 90Q94 81 102 84L111 88Q121 88 122 98Q123 111 106 112Q95 112 97 102Z" fill="#d39a6a"/>
+<path d="M102 98L109 96M98 105L106 104" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+{
+ "scene": "card-mon-debt",
+ "scene_sha256": "0cbe905ce260a94143941e1ab08c900287571102e23bdbb041d36bfa2c6a100e",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
+ "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
+ "fonts": {
+  "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+  "deck/fonts/JetBrainsMono-wght.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+ },
+ "manim": "0.22.1",
+ "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "width": 640,
+ "height": 360,
+ "fps": 25,
+ "clips": {
+  "light": [
+   {
+    "clip": "light/step-01.mp4",
+    "sha256": "05ef126ad489a667708c5fd7f5242e6b782c7244fb9a940c264ae0778a4d4f95",
+    "bytes": 32466,
+    "frames": 35,
+    "ms": 1400,
+    "png": "light/step-01.png",
+    "png_sha256": "4ba794f248e6c19274a0f9a134d591c7bcb7e958300f5eaaa9c50c60eb190718",
+    "png_bytes": 11457
+   }
+  ],
+  "dark": [
+   {
+    "clip": "dark/step-01.mp4",
+    "sha256": "9d799ae01ace1731e9d826a92fdafddbbda714415cdaa5e7e045e8f2f5ccd1ba",
+    "bytes": 30600,
+    "frames": 35,
+    "ms": 1400,
+    "png": "dark/step-01.png",
+    "png_sha256": "aff1162f8a098bc3464ad5537f99392e8966e042efa472431f66ede861959208",
+    "png_bytes": 11528
+   }
+  ]
+ }
+}

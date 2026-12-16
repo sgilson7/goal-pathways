@@ -1,0 +1,122 @@
+{
+  "_about": "The Criteria tab (P34, GP-Q48 A): the 2027 Standard Track scoring guide. Each row quotes the guidebook's description, `lines` names where it sits in the 2027 guidebook's text (copied in tests/fixtures/guidebook-2027-scoring.txt), `evidence` says in words what the app shows, and `gap` what the PDF or video must add. A core test checks the words, the points and the total.",
+  "track": "2027 Standard Track",
+  "criteria": [
+    {
+      "id": "objective",
+      "name": "Objective Definition and Relevance",
+      "points": 10,
+      "lines": [
+        815,
+        819
+      ],
+      "rubric": "The team clearly identifies a real school need or community challenge, explains why it's important, and demonstrates insight into the needs and context of the community.",
+      "evidence": [
+        "The first screen says: \"Swipe through pathways toward your goals. Every step cites a public source.\"",
+        "A student in North Carolina gets that state's steps, such as the Youth Employment Certificate for workers under 18."
+      ],
+      "gap": "the need at your school or in your community, and why it matters there, in the team's own words"
+    },
+    {
+      "id": "solution",
+      "name": "SI Solution",
+      "points": 20,
+      "lines": [
+        820,
+        824
+      ],
+      "rubric": "The team thoroughly explains how SI technologies could be applied to address the need or challenge, and includes a detailed description of the proposed SI methods and tools and how the methods and tools would function in practice.",
+      "evidence": [
+        "A few questions deal decks of pathway cards to keep or skip, and the plan puts the kept steps in order, one step at a time.",
+        "The side chat finds the topic of a question by shared words and word meanings, on this device, and answers in a source's own words."
+      ],
+      "gap": "a description of how the side chat matches words and word meanings, and why it quotes sources instead of writing its own answers"
+    },
+    {
+      "id": "research",
+      "name": "Research and Accuracy",
+      "points": 15,
+      "lines": [
+        825,
+        827
+      ],
+      "rubric": "The proposal is backed by age-relevant research into both the need for the school or community and the proposed SI technologies.",
+      "evidence": [
+        "Every step cites a public source, and the Sources tab lists each one with the date it was read.",
+        "Pathways and steps show only to the ages they're written for, and North Carolina steps only to North Carolina students."
+      ],
+      "gap": "research on the need at your school or in your community, and on the side chat's methods, cited in the PDF"
+    },
+    {
+      "id": "safety",
+      "name": "Safety",
+      "points": 10,
+      "lines": [
+        828,
+        830
+      ],
+      "rubric": "The team includes measures to address users' physical and emotional safety as well as data security.",
+      "evidence": [
+        "The first question screen says: \"Your answers stay on this device.\" There are no accounts and no analytics.",
+        "A question about stress or hurting yourself gets a fixed reply: \"Please talk to a parent, guardian or school counselor.\"",
+        "A question about which investment to buy gets: \"I don't pick investments, and no one can promise one will go up.\""
+      ],
+      "gap": "how the team checked these replies, and who a student should go to for help, in the team's own words"
+    },
+    {
+      "id": "process",
+      "name": "Process and Learning",
+      "points": 15,
+      "lines": [
+        831,
+        835
+      ],
+      "rubric": "The team clearly outlines the development process of the proposal, including planning steps, team member roles, learning accomplished, and challenges overcome.",
+      "evidence": [
+        "About says who designed the app and who built it, and names the AI tools used to build it."
+      ],
+      "gap": "the team's planning steps, who did what, what you learned and what was hard, in your own words"
+    },
+    {
+      "id": "validation",
+      "name": "Use and Validation of SI Concepts",
+      "points": 10,
+      "lines": [
+        836,
+        840
+      ],
+      "rubric": "The team's use of SI concepts is sound, well-reasoned, and clearly justified. The SI methods/tools mentioned are relevant and realistic.",
+      "evidence": [
+        "About gives the side chat's scores on practice questions it wasn't tuned on: how often the right topic comes first, and in the top three.",
+        "Every side chat answer is a source's own words, with the source named and dated."
+      ],
+      "gap": "the team's own testing: the questions you asked, what came back, and what you changed"
+    },
+    {
+      "id": "originality",
+      "name": "Originality and Creativity",
+      "points": 10,
+      "lines": [
+        841,
+        843
+      ],
+      "rubric": "The team presents an innovative, thoughtful, and unique approach to solving the challenge.",
+      "evidence": [
+        "Pathways are cards to keep or skip, each with a short clip, and the plan is built from the cards a student keeps."
+      ],
+      "gap": "what's new about this approach, in the team's own words"
+    },
+    {
+      "id": "video",
+      "name": "Video Quality",
+      "points": 10,
+      "lines": [
+        844,
+        846
+      ],
+      "rubric": "Video is clear, engaging, and demonstrates the feasibility and potential of the proposal.",
+      "evidence": [],
+      "gap": "the team's video, showing the app working"
+    }
+  ]
+}

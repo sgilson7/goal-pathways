@@ -1,0 +1,41 @@
+{
+ "scene": "topic-apprenticeship",
+ "scene_sha256": "d21f56f49611f1954e6ce4632bcdd2543c8040e27d9c86b8b5ca9e5f4667b8c8",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
+ "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
+ "fonts": {
+  "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+  "deck/fonts/JetBrainsMono-wght.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+ },
+ "manim": "0.22.1",
+ "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "width": 640,
+ "height": 360,
+ "fps": 25,
+ "clips": {
+  "light": [
+   {
+    "clip": "light/step-01.mp4",
+    "sha256": "3888c0a1f6839faa79b1f046db6076541066bbd55333ac391dfb63eab07b02d1",
+    "bytes": 39314,
+    "frames": 50,
+    "ms": 2000,
+    "png": "light/step-01.png",
+    "png_sha256": "75a146c136cc5dd6e5a8dab153be7a9179b80492e34f3dc8cec1c124707a88b1",
+    "png_bytes": 12690
+   }
+  ],
+  "dark": [
+   {
+    "clip": "dark/step-01.mp4",
+    "sha256": "80a257cd11fb29adf1690d4a14fc3583c2799568ccd38cadfa5b3df79a6dd1d4",
+    "bytes": 37187,
+    "frames": 50,
+    "ms": 2000,
+    "png": "dark/step-01.png",
+    "png_sha256": "665b290d170948663ef67d103e84ae32c8904500b3a6ca0c5c0ed52497a002b3",
+    "png_bytes": 12601
+   }
+  ]
+ }
+}
