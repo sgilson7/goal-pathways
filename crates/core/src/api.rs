@@ -509,6 +509,10 @@ pub struct Ui {
     /// Confetti to draw once: the plan was just finished (P47, T52).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub confetti: Vec<[i32; 4]>,
+    /// The card just kept or skipped leaves the screen this way, once
+    /// (T56): to the right when kept, to the left when skipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fling: Option<Fling>,
     /// Leaving the page now would lose answers, which are never stored
     /// (GP-Q6 B), so the page asks first (R4.27).
     #[serde(skip_serializing_if = "is_false")]
@@ -535,6 +539,10 @@ pub struct Look {
     /// milliseconds and its colour (0 to 3). The page only draws them.
     #[serde(default)]
     pub confetti: Vec<[i32; 4]>,
+    /// How a kept or skipped card leaves (T56): how far it travels, in
+    /// percent of the screen's width, how far it turns, in degrees, and how
+    /// long it takes, in milliseconds.
+    pub fling: Fling,
     /// Line icons by name (GP-Q34 A): path data on a 24 by 24 grid, drawn
     /// with one stroke. Written by tools/icons/icons.py.
     pub icons: BTreeMap<String, Vec<String>>,
@@ -963,6 +971,7 @@ struct Once {
     keep_refused: String,
     clip: Option<Clip>,
     confetti: bool,
+    fling: Option<Fling>,
 }
 
 pub struct Session {
@@ -1114,7 +1123,7 @@ impl Session {
                 }
             }
             "deck.next" => {
-                self.next_deck(&mut once);
+                self.next_deck();
             }
             "chat.ask" => {
                 self.state.chat_open = true;
@@ -1228,7 +1237,6 @@ impl Session {
                 self.state.card_at = 0;
                 self.state.confirm = false;
                 self.state.screen = "deck".into();
-                once.clip = self.card_clip();
                 once.focus = "card".into();
             }
             "plan.finish_close" => {
@@ -1365,7 +1373,6 @@ impl Session {
                 self.state.again = false;
                 self.state.dealt = Some(self.state.typed.clone());
                 self.state.screen = "deck".into();
-                once.clip = self.card_clip();
                 once.focus = "card".into();
             }
             Err(p) => {
@@ -1411,12 +1418,6 @@ impl Session {
             .collect()
     }
 
-    fn card_clip(&self) -> Option<Clip> {
-        let deck = self.state.decks.get(self.state.deck_at)?;
-        let p = *deck.pathways.get(self.state.card_at)?;
-        self.data.clip(&self.data.pathways.pathways[p].clip)
-    }
-
     fn swipe(&mut self, keep: bool, once: &mut Once) {
         if self.state.confirm {
             return;
@@ -1432,20 +1433,19 @@ impl Session {
         }
         self.state.swiped += 1;
         self.state.card_at += 1;
-        once.clip = self.data.clip(if keep { "kept" } else { "skipped" });
+        // The card leaves the way it was swiped (T56), in place of a clip
+        // over the screen.
+        once.fling = Some(self.data.look.fling.toward(keep));
         if self.state.card_at >= deck.pathways.len() {
-            self.next_deck(once);
+            self.next_deck();
         }
         once.focus = "card".into();
     }
 
-    fn next_deck(&mut self, once: &mut Once) {
+    fn next_deck(&mut self) {
         if self.state.deck_at + 1 < self.state.decks.len() {
             self.state.deck_at += 1;
             self.state.card_at = 0;
-            once.clip = self
-                .data
-                .clip(&format!("deck-{}", self.state.decks[self.state.deck_at].id));
         } else {
             // After the last card the question shows in place of a jump to
             // the plan (GP-Q32 A); Make my plan goes there.
@@ -1902,6 +1902,7 @@ impl Session {
             } else {
                 Vec::new()
             },
+            fling: once.fling,
             guard: st.typed != Typed::default() || st.answers.is_some(),
         }
     }

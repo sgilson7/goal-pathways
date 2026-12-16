@@ -452,6 +452,31 @@ pub struct Clips {
     pub clips: Vec<Clip>,
 }
 
+// ---- look.json's fling ----
+
+/// How a kept or skipped card leaves the screen (T56), from look.json: `x`
+/// in percent of the screen's width, `deg` in degrees, `ms` in milliseconds.
+/// The page only moves the card by these numbers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Fling {
+    pub x: i32,
+    pub deg: i32,
+    pub ms: i32,
+}
+
+impl Fling {
+    /// Kept goes right, skipped goes left: the same way as the swipe.
+    pub fn toward(self, keep: bool) -> Fling {
+        let way = if keep { 1 } else { -1 };
+        Fling {
+            x: way * self.x.abs(),
+            deg: way * self.deg.abs(),
+            ms: self.ms,
+        }
+    }
+}
+
 // ---- pictures.json ----
 
 /// A picture Astra drew (T55), as tools/astra/art.py wrote it after every

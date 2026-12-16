@@ -351,3 +351,5 @@ nav { margin-top: 0.5rem; }
   .panel.form .field { clear: both; }
 }
 @media print { .art, .diagram { display: none; } }
+/* A kept or skipped card on its way off the screen (T56). */
+.fling { position: fixed; margin: 0; z-index: 30; pointer-events: none; overflow: hidden; }

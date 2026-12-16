@@ -377,10 +377,11 @@ function swipeable(card, swipe) {
   const end = (counts) => () => {
     if (startX === null) return;
     startX = null;
-    card.style.transform = "";
-    if (!counts) return;
-    if (dx > swipe.px) send(swipe.right, "");
-    else if (dx < -swipe.px) send(swipe.left, "");
+    // A swipe that counts leaves the card where the finger let go, so it
+    // flies off from there (T56); any other goes back to the middle.
+    if (counts && dx > swipe.px) send(swipe.right, "");
+    else if (counts && dx < -swipe.px) send(swipe.left, "");
+    else card.style.transform = "";
   };
   card.addEventListener("pointerup", end(true));
   card.addEventListener("pointercancel", end(false));
@@ -488,6 +489,37 @@ function largeText(card) {
 }
 addEventListener("resize", () => { const c = el("card"); if (c) largeText(c); });
 
+// A kept or skipped card leaves the way it went (T56), in place of a clip
+// over the screen: a copy of the old card stays where it was, over the new
+// one, and slides off. The core says which way, how far, how much it turns
+// and how long. With Reduce Motion it just goes.
+function fling(f) {
+  const old = el("card");
+  if (!f || !old || reduced.matches) return;
+  // Measured where it rests; the copy keeps where the finger left it.
+  const moved = old.style.transform;
+  old.style.transform = "";
+  const r = old.getBoundingClientRect();
+  const ghost = old.cloneNode(true);
+  ghost.style.transform = moved;
+  ghost.removeAttribute("id");
+  // A picture of the card, not a second one: no ids and nothing to press.
+  ghost.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  ghost.querySelectorAll("[data-action]").forEach((n) => n.removeAttribute("data-action"));
+  ghost.classList.add("fling");
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.inert = true;
+  ghost.style.left = r.left + "px";
+  ghost.style.top = r.top + "px";
+  ghost.style.width = r.width + "px";
+  ghost.style.height = r.height + "px";
+  document.body.append(ghost);
+  void ghost.offsetWidth;
+  ghost.style.transition = "transform " + f.ms + "ms ease-in";
+  ghost.style.transform = "translateX(" + f.x + "vw) rotate(" + f.deg + "deg)";
+  setTimeout(() => ghost.remove(), f.ms);
+}
+
 function draw(result) {
   if (result.error) {
     el("message").textContent = result.error;
@@ -507,6 +539,7 @@ function draw(result) {
   el("nav").replaceChildren(...ui.nav.map((a) => button(a, "tab")));
   const main = ui.panels.filter((p) => p.kind !== "chat").map(panel);
   const side = ui.panels.filter((p) => p.kind === "chat").map(panel);
+  fling(ui.fling);
   el("panels").replaceChildren(...main);
   el("side").replaceChildren(...side);
   el("side").hidden = side.length === 0;

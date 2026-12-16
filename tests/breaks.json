@@ -1879,5 +1879,50 @@
    "-c",
    "./scripts/build.sh >/dev/null && BUILDER_ENGINES=webkit-iphone BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
   ]
+ },
+ {
+  "name": "T56: a skipped card flies right",
+  "file": "crates/core/src/data.rs",
+  "find": "        let way = if keep { 1 } else { -1 };",
+  "replace": "        let way = 1;",
+  "test": "a_kept_card_flies_right_and_a_skipped_one_left_with_no_clip"
+ },
+ {
+  "name": "T56: a kept card doesn't fly",
+  "file": "crates/core/src/api.rs",
+  "find": "        once.fling = Some(self.data.look.fling.toward(keep));",
+  "replace": "        once.fling = None;",
+  "test": "a_kept_card_flies_right_and_a_skipped_one_left_with_no_clip"
+ },
+ {
+  "name": "T56: Keep pops a clip up again",
+  "file": "crates/core/src/api.rs",
+  "find": "        once.fling = Some(self.data.look.fling.toward(keep));",
+  "replace": "        once.fling = Some(self.data.look.fling.toward(keep));\n        once.clip = self.data.clip(\"kept\");",
+  "test": "a_kept_card_flies_right_and_a_skipped_one_left_with_no_clip"
+ },
+ {
+  "name": "T56: the page doesn't move the card off",
+  "file": "web/app.js",
+  "find": "  fling(ui.fling);\n",
+  "replace": "",
+  "test": "browser: a kept card flies off to the right",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "T56: the copy that flew off stays on the page",
+  "file": "web/app.js",
+  "find": "  setTimeout(() => ghost.remove(), f.ms);",
+  "replace": "",
+  "test": "browser: the card that flew off is gone from the page",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
  }
 ]

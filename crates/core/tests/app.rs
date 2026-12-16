@@ -1087,17 +1087,24 @@ fn probe_goal_scores() {
     }
 }
 
+/// Keep, Skip and Make my plan up to the plan: the clip that plays as the
+/// plan is built (no card or swipe plays one since T56).
+fn to_the_plan(a: &mut App) -> Value {
+    mockup_user(a);
+    ok(&a.act("deck.keep", ""));
+    ok(&a.act("deck.done", ""));
+    ok(&a.act("plan.make", ""))
+}
+
 #[test]
 fn a_clip_shows_only_once_it_is_rendered() {
-    // With every clip rendered, the first card arrives with its clip, in
-    // both schemes; keeping it plays the kept clip.
+    // With every clip rendered, the built plan arrives with its clip, in
+    // both schemes.
     let mut a = app();
-    let ui = mockup_user(&mut a);
-    assert_eq!(ui["clip"]["file"], "media/card-inv-learn/light/step-01.mp4");
-    assert_eq!(ui["clip"]["file_dark"], "media/card-inv-learn/dark/step-01.mp4");
-    assert_eq!(ui["clip"]["still"], "media/card-inv-learn/light/step-01.png");
-    let ui = ok(&a.act("deck.keep", ""));
-    assert_eq!(ui["clip"]["file"], "media/kept/light/step-01.mp4");
+    let ui = to_the_plan(&mut a);
+    assert_eq!(ui["clip"]["file"], "media/path-built/light/step-01.mp4");
+    assert_eq!(ui["clip"]["file_dark"], "media/path-built/dark/step-01.mp4");
+    assert_eq!(ui["clip"]["still"], "media/path-built/light/step-01.png");
     // With the same clips unrendered (file empty), no screen offers one.
     let mut clips: Value = serde_json::from_str(&read("data/clips.json")).unwrap();
     for c in clips["clips"].as_array_mut().unwrap() {
@@ -1106,31 +1113,55 @@ fn a_clip_shows_only_once_it_is_rendered() {
     let mut b: Value = serde_json::from_str(&bundle()).unwrap();
     b["clips"] = Value::String(clips.to_string());
     let mut a = App::start(&b.to_string(), &read("GLOSSARY.md"));
+    let ui = to_the_plan(&mut a);
+    assert!(ui.get("clip").is_none());
+}
+
+/// T56 (Sam: "insted just physically make the card move off the page to the
+/// left or right accordingly"): no clip pops up over the deck, and a kept
+/// card leaves to the right, a skipped one to the left, by look.json's
+/// fling (x 120, deg 18, ms 320), worked out by hand.
+#[test]
+fn a_kept_card_flies_right_and_a_skipped_one_left_with_no_clip() {
+    let mut a = app();
     let ui = mockup_user(&mut a);
-    assert!(ui.get("clip").is_none());
+    assert!(ui.get("clip").is_none(), "a clip as the first card arrives");
+    assert!(ui.get("fling").is_none());
     let ui = ok(&a.act("deck.keep", ""));
-    assert!(ui.get("clip").is_none());
+    assert!(ui.get("clip").is_none(), "a clip after Keep");
+    assert_eq!(ui["fling"], serde_json::json!({"x": 120, "deg": 18, "ms": 320}));
+    let ui = ok(&a.act("deck.skip", ""));
+    assert!(ui.get("clip").is_none(), "a clip after Skip");
+    assert_eq!(ui["fling"], serde_json::json!({"x": -120, "deg": -18, "ms": 320}));
+    // Only a swipe flings: the next press doesn't.
+    let ui = ok(&a.act("deck.done", ""));
+    assert!(ui.get("fling").is_none());
+    // Every card to the end of every deck: no clip at a new deck either.
+    let ui = ok(&a.act("deck.back", ""));
+    assert!(ui.get("fling").is_none());
+    for _ in 0..40 {
+        let ui = ok(&a.act("deck.keep", ""));
+        assert!(ui.get("clip").is_none(), "a clip after a Keep");
+        if panel_named(&ui, "card")["kind"] == "confirm" {
+            break;
+        }
+    }
 }
 
 /// Every clip id the core can ask for: each card's, each topic's, each
 /// explainer a step or an About section names, and the fixed ones.
 fn clips_the_core_names() -> Vec<String> {
-    let p: Pathways = serde_json::from_str(&read("data/pathways.json")).unwrap();
     let t: Topics = serde_json::from_str(&read("data/topics.json")).unwrap();
     let about: Value = serde_json::from_str(&read("data/about.json")).unwrap();
-    let intake: Value = serde_json::from_str(&read("data/intake.json")).unwrap();
-    let mut ids: Vec<String> = p.pathways.iter().map(|p| p.clip.clone()).collect();
-    ids.extend(t.topics.iter().map(|t| t.clip.clone()));
+    // Since T56 no card, deck or swipe plays a clip.
+    let mut ids: Vec<String> = t.topics.iter().map(|t| t.clip.clone()).collect();
     ids.extend(all_steps().into_iter().map(|s| s.clip).filter(|c| !c.is_empty()));
     for sec in about["sections"].as_array().unwrap() {
         if let Some(c) = sec["clip"].as_str().filter(|c| !c.is_empty()) {
             ids.push(c.into());
         }
     }
-    for d in intake["decks"].as_array().unwrap() {
-        ids.push(format!("deck-{}", d["id"].as_str().unwrap()));
-    }
-    ids.extend(["kept", "skipped", "path-built", "source-open"].map(String::from));
+    ids.extend(["path-built", "source-open"].map(String::from));
     ids.sort();
     ids.dedup();
     ids
@@ -1143,10 +1174,9 @@ fn every_clip_the_core_names_has_been_rendered() {
     // a render (its manifest is beside them).
     let clips: Value = serde_json::from_str(&read("data/clips.json")).unwrap();
     let ids = clips_the_core_names();
-    // 29 cards (5 from round 4, mon-debt from P41, 4 from round 6), 23
-    // topics (debt from P41), 4 decks, 5 explainers, kept, skipped, the
-    // path, the source.
-    assert_eq!(ids.len(), 29 + 23 + 4 + 5 + 4);
+    // 23 topics (debt from P41), 5 explainers, the path and the source. No
+    // card, deck or swipe plays one since T56.
+    assert_eq!(ids.len(), 23 + 5 + 2);
     for id in &ids {
         let c = clips["clips"]
             .as_array()
@@ -1320,8 +1350,8 @@ fn the_card_holds_only_its_steps_so_keep_and_skip_sit_under_it() {
         ]
     );
     assert!(card["foot"].as_str().unwrap().contains("arrow"));
-    // its clip plays over the screen as it arrives, not inside the card
-    assert!(ui["clip"].is_object());
+    // no clip plays as it arrives, over the screen or in the card (T56)
+    assert!(ui.get("clip").is_none());
     assert!(card.get("clip").is_none());
 }
 

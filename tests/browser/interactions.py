@@ -83,6 +83,21 @@ def card_heading(page):
     return page.inner_text("#card h2")
 
 
+def watch_flings(page):
+    """Note each card that flies off (T56) as its copy is added to the page."""
+    page.evaluate("""() => { window.__flings = []; new MutationObserver((ms) => ms.forEach((m) =>
+        m.addedNodes.forEach((n) => { if (n.classList && n.classList.contains('fling')) window.__flings.push(n.style.transform); })))
+        .observe(document.body, { childList: true }); }""")
+
+
+def fling_want(page, keep):
+    """What look.json's fling says a kept or skipped card does, worked out here."""
+    if page.evaluate("() => matchMedia('(prefers-reduced-motion: reduce)').matches"):
+        return []
+    way = "" if keep else "-"
+    return [f"translateX({way}{LOOK['fling']['x']}vw) rotate({way}{LOOK['fling']['deg']}deg)"]
+
+
 def fresh(page):
     page.evaluate("() => localStorage.clear()")
     page.reload()
@@ -145,8 +160,19 @@ def run(page, check, engine):
 
     fresh(page)
     answer(page)
+    watch_flings(page)
     page.click("button[data-action='deck.keep']")
     check(card_heading(page) == SECOND, "the Keep button does the same as the arrow")
+    # T56: the kept card flies off to the right; no clip pops up over the deck.
+    flings = page.evaluate("() => window.__flings")
+    check(flings == fling_want(page, True), f"a kept card flies off to the right {flings}")
+    check(page.locator("#clip:not([hidden])").count() == 0, "no clip pops up over the deck after Keep")
+    page.wait_for_timeout(LOOK["fling"]["ms"] + 200)
+    check(page.locator(".fling").count() == 0, "the card that flew off is gone from the page")
+    page.evaluate("() => { window.__flings = []; }")
+    page.click("button[data-action='deck.skip']")
+    flings = page.evaluate("() => window.__flings")
+    check(flings == fling_want(page, False), f"a skipped card flies off to the left {flings}")
 
     fresh(page)
     answer(page)
