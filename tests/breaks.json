@@ -297,8 +297,8 @@
  {
   "name": "an explainer waits until pressed",
   "file": "web/app.js",
-  "find": "  showClip(ui.clip);\n  if (ui.download)",
-  "replace": "  document.querySelectorAll(\"#panels video\").forEach(play);\n  showClip(ui.clip);\n  if (ui.download)",
+  "find": "  showClip(ui.clip);\n  showConfetti(ui.confetti);\n  if (ui.download)",
+  "replace": "  document.querySelectorAll(\"#panels video\").forEach(play);\n  showClip(ui.clip);\n  showConfetti(ui.confetti);\n  if (ui.download)",
   "test": "browser: an explainer clip waits until it is pressed",
   "run": [
    "sh",
@@ -1303,8 +1303,8 @@
  {
   "name": "P29: the full text is shaded like a quote again",
   "file": "web/style.css",
-  "find": ".more-text { margin: 0.5rem 0 0.2rem; line-height: 1.55; }",
-  "replace": ".more-text { margin: 0.5rem 0 0.2rem; padding: 0.7rem 0.8rem; background: var(--soft); border-radius: 10px; line-height: 1.55; }",
+  "find": ".more-text { margin: 0.75rem 0 0.4rem; line-height: 1.6; }",
+  "replace": ".more-text { margin: 0.75rem 0 0.4rem; padding: 0.7rem 0.8rem; background: var(--soft); border-radius: 10px; line-height: 1.6; }",
   "test": "browser: a step's full text comes before its source, not shaded like a quote",
   "run": [
    "sh",
@@ -1330,8 +1330,8 @@
   "file": "crates/core/src/api.rs",
   "test": "the_plan_goes_one_step_at_a_time",
   "name": "P40: Done, next step doesn't tick",
-  "find": "                if name == \"plan.done_next\" {",
-  "replace": "                if name == \"plan.never\" {"
+  "find": "                let before = self.all_done();\n                if name == \"plan.done_next\" {\n                    let id",
+  "replace": "                let before = self.all_done();\n                if name == \"plan.never\" {\n                    let id"
  },
  {
   "file": "crates/core/src/api.rs",
@@ -1550,5 +1550,104 @@
   "name": "P33: a fixed reply counts as a quote",
   "find": "    .is_none()\n        && matches!(",
   "replace": "    .is_some()\n        || matches!("
+ },
+ {
+  "file": "crates/core/src/pathways.rs",
+  "test": "a_student_who_manages_money_gets_a_way_out_of_debt",
+  "name": "P42: a deck deals four again, so debt needs the pick (R4.71)",
+  "find": "        let chosen: Vec<usize> = fitting;",
+  "replace": "        let chosen: Vec<usize> = fitting.into_iter().take(4).collect();"
+ },
+ {
+  "file": "crates/core/src/pathways.rs",
+  "test": "a_pick_puts_its_pathways_first_and_changes_the_deal",
+  "name": "P42: a deck deals four again, so the resume card drops out",
+  "find": "        let chosen: Vec<usize> = fitting;",
+  "replace": "        let chosen: Vec<usize> = fitting.into_iter().take(4).collect();"
+ },
+ {
+  "file": "crates/core/src/pathways.rs",
+  "test": "a_deck_puts_the_experience_match_first_and_deals_every_one",
+  "name": "P42: a deck drops the last card that fits",
+  "find": "        let chosen: Vec<usize> = fitting;",
+  "replace": "        let chosen: Vec<usize> = fitting[..fitting.len().saturating_sub(1)].to_vec();"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_finished_plan_asks_if_you_still_need_help",
+  "name": "P47: confetti every time Done is pressed on a finished plan",
+  "find": "        if !before && self.all_done() {",
+  "replace": "        if self.all_done() {"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_finished_plan_asks_if_you_still_need_help",
+  "name": "P47: the second deal deals the kept pathways again",
+  "find": "                dk.pathways.retain(|k| !self.state.kept.contains(k));\n",
+  "replace": ""
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_finished_plan_asks_if_you_still_need_help",
+  "name": "P47: the second deal keeps to the goals ticked",
+  "find": "        every.goals = self.data.intake.goals.iter().map(|g| g.id.clone()).collect();\n",
+  "replace": ""
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_finished_plan_asks_if_you_still_need_help",
+  "name": "P47: a card on the second deal names goals you didn't tick",
+  "find": "                let why = if st.again {",
+  "replace": "                let why = if false && st.again {"
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_finished_plan_asks_if_you_still_need_help",
+  "name": "P47: Yes is offered with nothing left to deal",
+  "find": "            if more {\n                actions.push(action(\"plan.again\"",
+  "replace": "            if true {\n                actions.push(action(\"plan.again\""
+ },
+ {
+  "file": "crates/core/src/api.rs",
+  "test": "a_finished_plan_asks_if_you_still_need_help",
+  "name": "P47: No leaves the question up",
+  "find": "            \"plan.finish_close\" => {\n                self.state.finished = false;",
+  "replace": "            \"plan.finish_close\" => {\n                self.state.finished = true;"
+ },
+ {
+  "name": "P47: the page draws no confetti",
+  "file": "web/app.js",
+  "find": "  showConfetti(ui.confetti);\n",
+  "replace": "",
+  "test": "browser: the last step done throws the confetti",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "P45: step headlines aren't bold",
+  "file": "web/style.css",
+  "find": ".path .item-heading { font-size: 1.15rem; font-weight: 800;",
+  "replace": ".path .item-heading { font-size: 1.15rem; font-weight: 400;",
+  "test": "browser: the plan's headings are bold",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "P45: the plan's heading isn't bold",
+  "file": "web/style.css",
+  "find": ".panel h2 { margin: 0 0 0.6rem; font: 700 1.6rem/1.2 var(--serif); }",
+  "replace": ".panel h2 { margin: 0 0 0.6rem; font: 400 1.6rem/1.2 var(--serif); }",
+  "test": "browser: the plan's headings are bold",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
  }
 ]

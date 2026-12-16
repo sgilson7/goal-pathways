@@ -426,6 +426,7 @@ function draw(result) {
   if (card && ui.swipe) swipeable(card, ui.swipe);
   if (card) largeText(card);
   showClip(ui.clip);
+  showConfetti(ui.confetti);
   if (ui.download) store.saveFile(ui.download.name, ui.download.text, ui.download.kind);
   if (ui.store) store.write(ui.store);
   if (ui.forget) store.forget();
@@ -447,6 +448,26 @@ function draw(result) {
       target.scrollIntoView({ block: "nearest", behavior: reduced.matches ? "auto" : "smooth" });
     }
   }
+}
+
+// Confetti when a plan is finished (P47, T52): the core says where each
+// piece lands, when it starts and its colour; the page only draws them.
+// Under reduced motion they appear where they land and fade, without falling.
+function showConfetti(pieces) {
+  let layer = el("confetti");
+  if (!layer) {
+    layer = make("div", null, "confetti");
+    layer.id = "confetti";
+    layer.setAttribute("aria-hidden", "true");
+    document.body.append(layer);
+  }
+  layer.replaceChildren(...(pieces || []).map(([x, y, delay, colour]) => {
+    const bit = make("i", null, "c" + colour);
+    bit.style.setProperty("--x", x + "%");
+    bit.style.setProperty("--y", y + "%");
+    bit.style.setProperty("--delay", delay + "ms");
+    return bit;
+  }));
 }
 
 // A clip the core asks for plays once over the screen; its words show in a

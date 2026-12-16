@@ -6,9 +6,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use serde_json::Value;
-use tool_core::api::{self, App, Data, Session, State};
+use tool_core::api::{self, App, Data, Session, State, Ui};
 use tool_core::data::{Pathways, Step, Topics};
-use tool_core::pathways;
+use tool_core::pathways::{self, Deck};
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
@@ -201,15 +201,22 @@ fn the_mockups_user_gets_the_decks_worked_by_hand() {
             (
                 "investing".to_string(),
                 // inv-risk (round 4) fits someone new to investing, so it
-                // comes before inv-spread, which is for some or lots of
-                // experience, and the deck's four end at inv-roth.
-                vec!["inv-learn", "inv-start", "inv-risk", "inv-roth"]
+                // comes before inv-roth and inv-spread, which are for some or
+                // lots of experience. Every one that fits is dealt (GP-Q59
+                // A); inv-not-yet is for within a year only.
+                vec!["inv-learn", "inv-start", "inv-risk", "inv-roth", "inv-spread"]
             ),
             ("education".to_string(), vec!["edu-529"]),
             ("money".to_string(), vec!["mon-emergency"]),
             (
                 "jobs".to_string(),
-                vec!["job-rules", "job-pay", "job-apprentice", "job-first-gig"]
+                vec![
+                    "job-rules",
+                    "job-pay",
+                    "job-apprentice",
+                    "job-first-gig",
+                    "job-resume"
+                ]
             ),
         ]
     );
@@ -591,6 +598,44 @@ fn a_student_who_manages_money_gets_a_way_out_of_debt() {
     s.act("intake.done", "").unwrap();
     let money = s.state.decks.iter().find(|d| d.id == "money").unwrap();
     assert_eq!(money.pathways[0], k, "the debt card isn't dealt first");
+    // R4.71, GP-Q59 A: without the pick it's dealt too. By hand, for someone
+    // new: budget, bank, emergency, account, debt match the experience, in
+    // the data's order, then credit (some or lots).
+    let mut s = session();
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "100"),
+        ("intake.zip", "43215"),
+        ("intake.goals", "money"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+    ] {
+        s.act(n, v).unwrap();
+    }
+    s.act("intake.done", "").unwrap();
+    let pp = &s.data.pathways.pathways;
+    let money: Vec<&str> = s
+        .state
+        .decks
+        .iter()
+        .find(|d| d.id == "money")
+        .unwrap()
+        .pathways
+        .iter()
+        .map(|&j| pp[j].id.as_str())
+        .collect();
+    assert_eq!(
+        money,
+        [
+            "mon-budget",
+            "mon-bank",
+            "mon-emergency",
+            "mon-account",
+            "mon-debt",
+            "mon-credit"
+        ],
+        "every money card that fits is dealt, debt among them"
+    );
     // The chat finds the topic and offers it, and leaves the plan alone.
     let ui = ok(&a.act("chat.ask", "how do I get out of credit card debt"));
     let reply = panel_named(&ui, "chat")["items"]
@@ -2042,7 +2087,8 @@ fn the_seventh_question_asks_one_optional_pick_per_goal() {
 
 #[test]
 fn a_pick_puts_its_pathways_first_and_changes_the_deal() {
-    // T27: a deck shows four at most, so a pick changes which cards come.
+    // T27: a pick puts its pathways first. Every card that fits is dealt
+    // (GP-Q59 A), so the pick changes the order, not the cards.
     let deal = |pick: &str| -> Vec<(String, Vec<String>)> {
         let mut s = session();
         for (n, v) in [
@@ -2075,13 +2121,14 @@ fn a_pick_puts_its_pathways_first_and_changes_the_deal() {
     let none = deal("");
     let jobs = |d: &[(String, Vec<String>)]| d.iter().find(|x| x.0 == "jobs").unwrap().1.clone();
     let invs = |d: &[(String, Vec<String>)]| d.iter().find(|x| x.0 == "investing").unwrap().1.clone();
-    assert!(
-        !jobs(&none).contains(&"job-resume".to_string()),
-        "without the pick the resume card isn't dealt"
+    assert_eq!(
+        jobs(&none).last().map(|s| s.as_str()),
+        Some("job-resume"),
+        "without the pick the resume card is dealt last, in the data's order"
     );
     let resume = deal("job-resume");
     assert_eq!(jobs(&resume)[0], "job-resume", "with it, it's first");
-    assert_eq!(jobs(&resume).len(), 4);
+    assert_eq!(jobs(&resume).len(), 5, "the same five cards either way");
     let account = deal("investing-account");
     assert_eq!(invs(&account)[0], "inv-start");
     let spread = deal("investing-risk");
@@ -2888,4 +2935,112 @@ fn about_tells_the_whole_measurement() {
         read("MEASUREMENTS.md").contains(&line),
         "MEASUREMENTS.md lacks: {line}"
     );
+}
+
+#[test]
+fn a_finished_plan_asks_if_you_still_need_help() {
+    // P47, T52, GP-Q63 A. A 16-year-old in Ohio, new to it all, who picks
+    // getting out of debt keeps only that card: a plan of its seven steps.
+    let mut s = session();
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "100"),
+        ("intake.zip", "43215"),
+        ("intake.goals", "money"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+        ("intake.pref", "money-debt"),
+        ("intake.done", ""),
+        // Education comes first with its two money cards (edu-cost and
+        // edu-learn); then the money deck, debt first for the pick.
+        ("deck.skip", ""),
+        ("deck.skip", ""),
+        ("deck.keep", ""),
+        ("deck.done", ""),
+        ("plan.make", ""),
+    ] {
+        s.act(n, v).unwrap();
+    }
+    let kept: Vec<&str> = s
+        .state
+        .kept
+        .iter()
+        .map(|&k| s.data.pathways.pathways[k].id.as_str())
+        .collect();
+    assert_eq!(kept, ["mon-debt"]);
+    let ids = |s: &Session, d: &Deck| -> Vec<String> {
+        d.pathways
+            .iter()
+            .map(|&k| s.data.pathways.pathways[k].id.clone())
+            .collect()
+    };
+    let has = |ui: &Ui, id: &str| ui.panels.iter().any(|p| p.id == id);
+    // Six steps marked done: no confetti, no question.
+    for _ in 0..6 {
+        let ui = s.act("plan.done_next", "").unwrap();
+        assert!(ui.confetti.is_empty() && !has(&ui, "finish"));
+    }
+    // The seventh finishes it: confetti once, and the question comes first.
+    let ui = s.act("plan.done_next", "").unwrap();
+    assert!(!ui.confetti.is_empty(), "no confetti on the last step");
+    assert_eq!(ui.panels[0].id, "finish");
+    assert_eq!(ui.panels[0].heading, "You finished your plan.");
+    assert_eq!(ui.panels[0].text, "Still need help?");
+    let names: Vec<&str> = ui.panels[0].actions.iter().map(|a| a.name.as_str()).collect();
+    assert_eq!(names, ["plan.again", "plan.finish_close"]);
+    // Pressing Done again on a finished plan throws no more confetti.
+    assert!(s.act("plan.done_next", "").unwrap().confetti.is_empty());
+    // No puts the question away; the plan stays finished.
+    let ui = s.act("plan.finish_close", "").unwrap();
+    assert!(!has(&ui, "finish"));
+    // Unmark a step and mark it again: finished again, confetti again.
+    let last = s.state.done.last().unwrap().clone();
+    s.act("plan.done", &last).unwrap();
+    let ui = s.act("plan.done", &last).unwrap();
+    assert!(!ui.confetti.is_empty() && has(&ui, "finish"));
+    // Yes deals every pathway that fits for any goal, less the one kept.
+    // By hand: investing comes first when it's a goal, and every goal is;
+    // inv-not-yet is for within a year; matches for someone new come first.
+    let ui = s.act("plan.again", "").unwrap();
+    assert_eq!(ui.screen, "deck");
+    assert_eq!(s.state.decks[0].id, "investing");
+    assert_eq!(
+        ids(&s, &s.state.decks[0]),
+        ["inv-learn", "inv-start", "inv-risk", "inv-roth", "inv-spread"]
+    );
+    let money = s.state.decks.iter().find(|d| d.id == "money").unwrap();
+    assert_eq!(
+        ids(&s, money),
+        [
+            "mon-budget",
+            "mon-bank",
+            "mon-emergency",
+            "mon-account",
+            "mon-credit"
+        ],
+        "the debt card is kept already, so it isn't dealt again"
+    );
+    // The card says why it's here instead of naming goals you didn't tick.
+    assert_eq!(ui.panels[0].lines[0], "A pathway you haven't kept yet");
+    // What's kept joins the plan, and what was done stays done.
+    s.act("deck.keep", "").unwrap();
+    s.act("deck.done", "").unwrap();
+    let ui = s.act("plan.make", "").unwrap();
+    assert_eq!(s.state.kept.len(), 2);
+    assert_eq!(s.state.done.len(), 7);
+    assert!(!has(&ui, "finish"));
+    let path = ui.panels.iter().find(|p| p.id == "path").unwrap();
+    assert!(path.lines[0].contains("2 pathways"), "{}", path.lines[0]);
+    // With every pathway that fits kept, Yes isn't offered.
+    s.state.kept = (0..s.data.pathways.pathways.len()).collect();
+    s.state.finished = true;
+    s.state.screen = "path".into();
+    let ui = s.act("screen.show", "path").unwrap();
+    let names: Vec<&str> = ui.panels[0].actions.iter().map(|a| a.name.as_str()).collect();
+    assert_eq!(names, ["plan.finish_close"]);
+    assert_eq!(
+        ui.panels[0].lines[0],
+        "You've seen every pathway that fits your answers."
+    );
+    assert!(s.act("plan.again", "").is_err());
 }

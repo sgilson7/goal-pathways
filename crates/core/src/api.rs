@@ -74,6 +74,13 @@ pub const REQUIRED: &[&str] = &[
     "path.see_all",
     "path.one_at_a_time",
     "path.keys",
+    "path.finished",
+    "path.still_help",
+    "path.again_text",
+    "path.again_yes",
+    "path.again_no",
+    "path.again_none",
+    "deck.again",
     "path.cite_short",
     "chat.simpler_asks",
     "chat.distress_asks",
@@ -475,6 +482,9 @@ pub struct Ui {
     /// A clip to play once, over the screen.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub clip: Option<Clip>,
+    /// Confetti to draw once: the plan was just finished (P47, T52).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub confetti: Vec<[i32; 4]>,
     /// Leaving the page now would lose answers, which are never stored
     /// (GP-Q6 B), so the page asks first (R4.27).
     #[serde(skip_serializing_if = "is_false")]
@@ -496,6 +506,11 @@ pub struct Look {
     pub start_open: usize,
     /// How many pathways Start here's line names before it counts them (R4.27).
     pub start_names: usize,
+    /// The confetti when a plan is finished (P47, T52): each piece's left
+    /// edge and resting height in percent of the screen, its delay in
+    /// milliseconds and its colour (0 to 3). The page only draws them.
+    #[serde(default)]
+    pub confetti: Vec<[i32; 4]>,
     /// Line icons by name (GP-Q34 A): path data on a 24 by 24 grid, drawn
     /// with one stroke. Written by tools/icons/icons.py.
     pub icons: BTreeMap<String, Vec<String>>,
@@ -542,7 +557,6 @@ fn rule_values() -> Vec<(&'static str, String)> {
         ("intake.max_money", intake::dollars(MAX_CENTS)),
         ("library.max_age_days", library::MAX_AGE_DAYS.to_string()),
         ("library.first_paper_year", library::FIRST_PAPER_YEAR.to_string()),
-        ("deck.max", pathways::MAX_PER_DECK.to_string()),
     ]
 }
 
@@ -793,6 +807,12 @@ pub struct State {
     /// Which step the plan shows one at a time: its place in the plan's
     /// order. Never saved; what's done already is (GP-Q6 B).
     pub plan_at: usize,
+    /// The last step was just marked done: the plan shows "Still need
+    /// help?" until Yes or No (P47, T52, GP-Q63 A).
+    pub finished: bool,
+    /// The decks are the second deal, of pathways not kept yet from every
+    /// goal (GP-Q63 A), so a card says that instead of naming your goals.
+    pub again: bool,
 }
 
 /// The blind set's scores (GP-12, GP-Q14): top-1 and top-3 for the topic,
@@ -834,6 +854,7 @@ struct Once {
     forget: bool,
     keep_refused: String,
     clip: Option<Clip>,
+    confetti: bool,
 }
 
 pub struct Session {
@@ -1025,6 +1046,7 @@ impl Session {
                     return Err("The plan has no steps.".into());
                 };
                 let at = self.state.plan_at.min(last);
+                let before = self.all_done();
                 if name == "plan.done_next" {
                     let id = &order[at].step.id;
                     if !self.state.done.contains(id) {
@@ -1039,6 +1061,9 @@ impl Session {
                     _ => (at + 1).min(last),
                 };
                 once.focus = "step-now".into();
+                if name == "plan.done_next" {
+                    self.finish_if_done(before, &mut once);
+                }
             }
             "plan.all" => self.state.plan_all = true,
             "plan.one" => {
@@ -1046,6 +1071,7 @@ impl Session {
                 once.focus = "step-now".into();
             }
             "plan.done" => {
+                let before = self.all_done();
                 let d = &mut self.state.done;
                 match d.iter().position(|x| x == value) {
                     Some(k) => {
@@ -1056,6 +1082,29 @@ impl Session {
                 if self.state.stored {
                     once.store = save::store(&self.save());
                 }
+                self.finish_if_done(before, &mut once);
+            }
+            // "Still need help?" (P47, T52, GP-Q63 A): Yes deals the
+            // pathways not kept yet, from every goal; what's kept there
+            // joins this plan. No puts the question away.
+            "plan.again" => {
+                let decks = self.again_decks();
+                if decks.is_empty() {
+                    return Err("Every pathway that fits is kept already.".into());
+                }
+                self.state.decks = decks;
+                self.state.again = true;
+                self.state.finished = false;
+                self.state.deck_at = 0;
+                self.state.card_at = 0;
+                self.state.confirm = false;
+                self.state.screen = "deck".into();
+                once.clip = self.card_clip();
+                once.focus = "card".into();
+            }
+            "plan.finish_close" => {
+                self.state.finished = false;
+                once.focus = "path".into();
             }
             "plan.start_over" => {
                 self.state = State {
@@ -1183,6 +1232,8 @@ impl Session {
                 self.state.swiped = 0;
                 self.state.confirm = false;
                 self.state.more.clear();
+                self.state.finished = false;
+                self.state.again = false;
                 self.state.dealt = Some(self.state.typed.clone());
                 self.state.screen = "deck".into();
                 once.clip = self.card_clip();
@@ -1194,6 +1245,41 @@ impl Session {
                 self.state.message = self.data.s("intake.fix", &[]);
             }
         }
+    }
+
+    /// Whether every step of the plan is marked done.
+    fn all_done(&self) -> bool {
+        let order = self.plan_order();
+        !order.is_empty() && order.iter().all(|p| self.state.done.contains(&p.step.id))
+    }
+
+    /// The plan was just finished: confetti once, and "Still need help?"
+    /// (P47, T52). Marking an already finished plan again does neither.
+    fn finish_if_done(&mut self, before: bool, once: &mut Once) {
+        if !before && self.all_done() {
+            self.state.finished = true;
+            once.confetti = true;
+            once.focus = "finish".into();
+        }
+    }
+
+    /// The second deal (GP-Q63 A): every pathway that fits the answers for
+    /// any goal, less those kept already, in the usual deck order.
+    pub fn again_decks(&self) -> Vec<Deck> {
+        let Some(a) = &self.state.answers else {
+            return Vec::new();
+        };
+        let mut every = a.clone();
+        every.goals = self.data.intake.goals.iter().map(|g| g.id.clone()).collect();
+        let ids: Vec<String> = self.data.intake.decks.iter().map(|d| d.id.clone()).collect();
+        pathways::decks(&self.data.pathways.pathways, &ids, &every)
+            .into_iter()
+            .map(|mut dk| {
+                dk.pathways.retain(|k| !self.state.kept.contains(k));
+                dk
+            })
+            .filter(|dk| !dk.pathways.is_empty())
+            .collect()
     }
 
     fn card_clip(&self) -> Option<Clip> {
@@ -1682,6 +1768,11 @@ impl Session {
             forget: once.forget,
             keep_refused: once.keep_refused,
             clip: once.clip,
+            confetti: if once.confetti {
+                d.look.confetti.clone()
+            } else {
+                Vec::new()
+            },
             guard: st.typed != Typed::default() || st.answers.is_some(),
         }
     }
@@ -1991,7 +2082,12 @@ impl Session {
                     .filter(|g| a.goals.contains(&g.id) && p.goals.contains(&g.id))
                     .map(|g| g.label.clone())
                     .collect();
-                let mut lines = vec![d.s("deck.for", &[("goals", goals.join(", "))]), progress];
+                let why = if st.again {
+                    d.s("deck.again", &[])
+                } else {
+                    d.s("deck.for", &[("goals", goals.join(", "))])
+                };
+                let mut lines = vec![why, progress];
                 // GP-Q4 A, P26: younger than the app is made for, said once
                 // on the first card.
                 if a.age < AUDIENCE_AGE && st.deck_at == 0 && st.card_at == 0 {
@@ -2097,6 +2193,28 @@ impl Session {
         let st = &self.state;
         let path = self.path();
         let mut panels = Vec::new();
+        // P47, T52: the plan just finished asks "Still need help?".
+        if st.finished {
+            let more = !self.again_decks().is_empty();
+            let mut actions = Vec::new();
+            if more {
+                actions.push(action("plan.again", "", &d.s("path.again_yes", &[])));
+            }
+            actions.push(action("plan.finish_close", "", &d.s("path.again_no", &[])));
+            panels.push(Panel {
+                id: "finish".into(),
+                kind: "finish".into(),
+                heading: d.s("path.finished", &[]),
+                text: d.s("path.still_help", &[]),
+                lines: vec![if more {
+                    d.s("path.again_text", &[])
+                } else {
+                    d.s("path.again_none", &[])
+                }],
+                actions,
+                ..Panel::default()
+            });
+        }
         let mut lines = Vec::new();
         if st.restored.is_some() && st.answers.is_none() {
             lines.push(d.s("path.restored", &[]));

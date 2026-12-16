@@ -1,15 +1,14 @@
 //! The pathway engine (P5, E4) and the combining rule (P6, E7).
 //!
 //! From the answers to the decks: each deck holds the pathways that fit, best
-//! experience match first, then the data's order, at most `MAX_PER_DECK`.
+//! experience match first, then the data's order. Every pathway that fits
+//! is dealt (T48, GP-Q59 A; four per deck until round 6).
 //! From the pathways kept to your path: each step once, in order of when it
 //! comes, then deck, then the pathway's place, then the step's place.
 
 use crate::data::{Pathway, Pathways, Step};
 use crate::intake::{Answers, ADULT_AGE};
 
-/// The most pathways a deck shows (P5).
-pub const MAX_PER_DECK: usize = 4;
 /// The deck shown first when investing is a goal, and last otherwise
 /// (GP-Q21 A).
 pub const INVESTING: &str = "investing";
@@ -55,11 +54,11 @@ pub fn decks(all: &[Pathway], deck_ids: &[String], a: &Answers) -> Vec<Deck> {
             .filter(|&k| all[k].deck == id && fits(&all[k], a))
             .collect();
         // A pathway the seventh question picked comes first (T27), then the
-        // best experience match, then the data's order. The deck shows at
-        // most MAX_PER_DECK, so a pick changes which cards are dealt.
+        // best experience match, then the data's order. Every one that fits
+        // is dealt (GP-Q59 A), so a pick changes the order, not the cards.
         let picked = |k: usize| all[k].prefs.iter().any(|p| a.prefs.contains(p));
         fitting.sort_by_key(|&k| (!picked(k), !all[k].experience.contains(&a.experience), k));
-        let chosen: Vec<usize> = fitting.into_iter().take(MAX_PER_DECK).collect();
+        let chosen: Vec<usize> = fitting;
         if !chosen.is_empty() {
             out.push(Deck { id, pathways: chosen });
         }
@@ -259,8 +258,9 @@ mod tests {
     }
 
     #[test]
-    fn a_deck_puts_the_experience_match_first_and_keeps_at_most_four() {
+    fn a_deck_puts_the_experience_match_first_and_deals_every_one() {
         // Six money pathways; m3 and m5 are for "new", the rest for "lots".
+        // All six are dealt (GP-Q59 A): the matches, then the data's order.
         let all: Vec<Pathway> = (0..6)
             .map(|k| {
                 let exp = if k == 3 || k == 5 { "new" } else { "lots" };
@@ -272,7 +272,7 @@ mod tests {
             d,
             vec![Deck {
                 id: "money".into(),
-                pathways: vec![3, 5, 0, 1]
+                pathways: vec![3, 5, 0, 1, 2, 4]
             }]
         );
     }

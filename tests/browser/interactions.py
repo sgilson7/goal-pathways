@@ -251,6 +251,10 @@ def run(page, check, engine):
     page.click("#step-now button[data-action='plan.done']")  # untick it, so the list's checks start clean
     page.click("button[data-action='plan.all']")
     check(page.locator("#path .item.step").count() > 1, "See all steps shows the whole plan")
+    # P45 (T50): the plan's heading and each step's headline are bold.
+    weights = page.evaluate("""() => ['#path h2', '#path .item.step .item-heading']
+        .map(q => Number(getComputedStyle(document.querySelector(q)).fontWeight))""")
+    check(all(w >= 700 for w in weights), f"the plan's headings are bold {weights}")
     check(page.get_by_text(STRINGS["path.lose"]).count() >= 1, "the path says any investment can lose value")
     # A step shows its picture, headline and line; More opens the full text
     # (P18, GP-Q33 A), and Done is a round tick that says whether it's pressed.
@@ -363,6 +367,24 @@ def run(page, check, engine):
     check(icons and not bad, f"every icon the manifest names loads as a PNG {bad}")
     touch_icon = page.get_attribute("link[rel=apple-touch-icon]", "href")
     check(page.request.get(base + "/" + touch_icon).ok, "the home-screen icon iOS uses loads")
+
+    # P47 (T52): marking the last step done throws the confetti once and
+    # asks "Still need help?"; Yes deals a deck of pathways not kept yet.
+    fresh(page)
+    answer(page)
+    page.click("button[data-action='deck.keep']")
+    page.click("button[data-action='deck.done']")
+    page.click("button[data-action='plan.make']")
+    page.wait_for_selector("body[data-screen='path']")
+    total = int(step_line()[0].split(" of ")[1])
+    for _ in range(total):
+        page.keyboard.press("d")
+    check(page.locator("#finish").is_visible() and page.locator("#confetti i").count() == len(LOOK["confetti"]),
+          "the last step done throws the confetti and asks if you still need help")
+    page.click("#finish button[data-action='plan.again']")
+    check(page.get_attribute("body", "data-screen") == "deck" and page.get_by_text(STRINGS["deck.again"]).count() == 1
+          and page.locator("#confetti i").count() == 0,
+          "Yes deals a deck of the pathways not kept yet, and the confetti is gone")
 
     # T26 (R4.19): new goals on the Your answers tab, and the Swipe tab waits
     # for a new deal instead of going on with the old deck.
