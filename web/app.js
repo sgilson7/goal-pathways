@@ -140,6 +140,41 @@ function field(f) {
   return box;
 }
 
+// A picture Astra drew (T55). The core says which and where; it carries no
+// words a reader needs, so it has none (alt=""). Its shape comes from the
+// core, so the page doesn't move as it loads, and each picture keeps one
+// element from draw to draw: drawn again, a new one would start with no size
+// and the page would move under the reader (R4.86).
+const drawn = new Map();
+function art(pic, cls) {
+  const key = pic.file + " " + cls;
+  const kept = drawn.get(key);
+  if (kept && kept.src) return kept;
+  const img = make("img", null, "art " + cls);
+  const url = pictures.get(pic.file);
+  if (url) img.src = url;
+  else img.dataset.src = pic.file;
+  img.alt = "";
+  img.width = pic.w;
+  img.height = pic.h;
+  img.style.aspectRatio = pic.w + " / " + pic.h;
+  img.draggable = false;
+  drawn.set(key, img);
+  return img;
+}
+
+// A step's diagram (T55): its panels in reading order, each with a caption
+// taken from the step's own words.
+function diagram(g) {
+  const list = make("ol", null, "diagram");
+  g.panels.forEach((f) => {
+    const li = make("li");
+    li.append(art({ file: f.file, w: g.w, h: g.h }, "frame"), make("span", f.caption, "frame-caption"));
+    list.append(li);
+  });
+  return list;
+}
+
 // What each of a step's buttons looks like; what they do is the core's.
 const stepButton = { "plan.done": "tick", "step.more": "more", "source.open": "small" };
 
@@ -164,14 +199,19 @@ function item(it) {
   const li = make("li", null, "item " + it.kind);
   li.id = it.id;
   if (it.done) li.classList.add("done");
-  if (it.icon && it.icon.length) {
+  if (it.picture) {
+    // A plan group's picture (T55) takes the place of its line icon.
+    const pic = make("span", null, "pic art-pic");
+    pic.append(art(it.picture, "badge"));
+    li.append(pic);
+  } else if (it.icon && it.icon.length) {
     // A step's picture (GP-Q34 A), its number in the corner.
     const pic = make("span", null, "pic");
     pic.append(icon(it.icon));
     if (it.number && it.kind === "step") pic.append(make("span", it.number, "num"));
     li.append(pic);
   } else if (it.number) li.append(make("span", it.number, "num"));
-  const body = it.icon && it.icon.length ? make("div", null, "body") : li;
+  const body = it.picture || (it.icon && it.icon.length) ? make("div", null, "body") : li;
   if (body !== li) li.append(body);
   if (it.badge) body.append(make("span", it.badge, "badge"));
   if (it.heading) body.append(make(it.kind === "group" ? "h3" : it.kind === "pathway" ? "h4" : "strong", it.heading, "item-heading"));
@@ -182,6 +222,7 @@ function item(it) {
   // A step's full text is the app's own words, so it comes before the
   // source it rests on and isn't styled like a quotation (P29).
   if (it.more) body.append(make("p", it.more, "more-text"));
+  if (it.diagram) body.append(diagram(it.diagram));
   if (it.cite) body.append(make("p", it.cite, "cite"));
   if (it.note) body.append(make("p", it.note, "note"));
   if (it.bars && it.bars.length) {
@@ -275,6 +316,33 @@ async function preload(clipsText) {
   );
 }
 
+// Astra's pictures (T55) load the same way: every one at start-up, in the
+// order pictures.json lists them, so no request says which card or step
+// someone is on (R3.16). A picture drawn before its file arrives is filled
+// in when it does; its size is already set, so nothing moves.
+const pictures = new Map();
+async function preloadPictures(text) {
+  const d = JSON.parse(text);
+  const paths = d.pictures.map((p) => p.file);
+  d.diagrams.forEach((g) => g.panels.forEach((f) => paths.push(f.file)));
+  await Promise.all(
+    paths.map((p) =>
+      fetch(p)
+        .then((r) => r.text())
+        .then((svg) => {
+          const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+          pictures.set(p, url);
+          document.querySelectorAll("img[data-src]").forEach((img) => {
+            if (img.dataset.src !== p) return;
+            img.src = url;
+            delete img.dataset.src;
+          });
+        })
+        .catch(() => null),
+    ),
+  );
+}
+
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 function play(video) {
   if (reduced.matches) return;
@@ -330,6 +398,7 @@ function panel(p) {
     t.setAttribute("aria-controls", p.id);
     box.append(t);
   }
+  if (p.picture) box.append(art(p.picture, "top"));
   if (p.tabs && p.tabs.length) {
     // Where the user is among the decks: shown, not pressed.
     const tabs = make("div", null, "tabs");
@@ -346,6 +415,7 @@ function panel(p) {
     pic.append(icon(p.icon));
     box.append(pic);
   }
+  if (p.aside) box.append(art(p.aside, "aside"));
   if (p.heading) box.append(make("h2", p.heading));
   if (p.text) box.append(make("p", p.text, "lead"));
   if (p.progress) {
@@ -405,6 +475,7 @@ function panel(p) {
   }
   if (p.kind !== "chat") actionRow();
   if (p.foot) box.append(make("p", p.foot, "foot"));
+  if (p.foot_picture) box.append(art(p.foot_picture, "strip"));
   return box;
 }
 
@@ -521,7 +592,7 @@ document.addEventListener("keydown", (e) => {
 
 async function main() {
   await init();
-  const names = ["strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about", "blind", "clips", "criteria", "look", "goal_set", "offtopic"];
+  const names = ["strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about", "blind", "clips", "criteria", "look", "goal_set", "offtopic", "pictures"];
   const texts = await Promise.all([
     fetch("data/strings.json"),
     fetch("data/intake.json"),
@@ -539,6 +610,7 @@ async function main() {
     fetch("data/look.json"),
     fetch("data/goal_set.json"),
     fetch("data/offtopic.json"),
+    fetch("data/pictures.json"),
   ].map((p) => p.then((r) => r.text())));
   const bundle = {};
   names.forEach((n, k) => (bundle[n] = texts[k]));
@@ -553,7 +625,7 @@ async function main() {
   // so the fetches still name no card or topic (R3.16). A clip asked for
   // before it has loaded is skipped, as under reduced motion. Ready waits for
   // all of them, so the privacy check's "no request after ready" still holds.
-  await preload(bundle.clips);
+  await Promise.all([preloadPictures(bundle.pictures), preload(bundle.clips)]);
   document.body.dataset.ready = "true";
 }
 

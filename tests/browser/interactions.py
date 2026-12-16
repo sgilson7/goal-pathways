@@ -108,6 +108,12 @@ def run(page, check, engine):
           and STRINGS["intake.progress"].replace("{answered}", "0").replace("{count}", "6") in page.inner_text("#progress"),
           "a bar counts the questions answered")
     check(page.locator(".field.asked .q-icon svg").count() == len(INTAKE["icons"]), "each question has its icon")
+    # Astra's signpost (T55) shows beside the questions, from the copy the page
+    # fetched at start-up, and says nothing to a screen reader (alt="").
+    sign = page.locator("#intake img.art.top")
+    check(sign.count() == 1 and sign.evaluate(
+        "i => i.complete && i.naturalWidth > 0 && i.alt === '' && i.src.startsWith('blob:')"),
+        "the signpost picture shows, loaded at start-up, with no words")
     # A press keeps the page where it was (R4.86): with the optional
     # questions scrolled into view, picking one leaves the page there. WebKit
     # doesn't focus a tapped button, and the page used to jump to the top.
@@ -269,6 +275,10 @@ def run(page, check, engine):
     page.click("#step-now button[data-action='plan.done']")  # untick it, so the list's checks start clean
     page.click("button[data-action='plan.all']")
     check(page.locator("#path .item.step").count() > 1, "See all steps shows the whole plan")
+    # T55: Start here's picture shows; a step with a diagram opens it under
+    # its full text, every panel loaded and captioned from data/pictures.json.
+    check(page.locator("#when-first img.art").evaluate("i => i.complete && i.naturalWidth > 0"),
+          "Start here shows its picture")
     # P45 (T50): the plan's heading and each step's headline are bold.
     weights = page.evaluate("""() => ['#path h2', '#path .item.step .item-heading']
         .map(q => Number(getComputedStyle(document.querySelector(q)).fontWeight))""")
@@ -354,6 +364,12 @@ def run(page, check, engine):
     here = page.url.split("index.html")[0]
     fetched = {u.split("?")[0][len(here):] for u in requests if "/media/" in u and u.startswith(here)}
     check(fetched == every, f"every clip loads at start, the same for anyone ({len(fetched)} of {len(every)} files)")
+    # Astra's pictures too (T55): every one at start, so none says which card
+    # or step is on screen.
+    pics = json.loads((ROOT / "data" / "pictures.json").read_text())
+    every = {p["file"] for p in pics["pictures"]} | {f["file"] for g in pics["diagrams"] for f in g["panels"]}
+    fetched = {u.split("?")[0][len(here):] for u in requests if "/art/" in u and u.startswith(here)}
+    check(fetched == every, f"every picture loads at start, the same for anyone ({len(fetched)} of {len(every)} files)")
     requests.clear()
     page.click("button[data-action='plan.forget']")
     check(page.evaluate("() => Object.keys(localStorage).length") == 0, "Forget leaves nothing stored")
@@ -403,6 +419,32 @@ def run(page, check, engine):
     check(page.get_attribute("body", "data-screen") == "deck" and page.get_by_text(STRINGS["deck.again"]).count() == 1
           and page.locator("#confetti i").count() == 0,
           "Yes deals a deck of the pathways not kept yet, and the confetti is gone")
+
+    # T55: a step's diagram opens with its More, every panel loaded and
+    # captioned from data/pictures.json. A scholarship plan, every card kept,
+    # holds the 529 step.
+    fresh(page)
+    page.fill("#input-age", "16")
+    page.fill("#input-money", "500")
+    page.fill("#input-zip", "27601")
+    page.click("#option-goals-scholarship")
+    page.click("#option-time_frame-few")
+    page.click("#option-experience-new")
+    page.click("button[data-action='intake.done']")
+    page.wait_for_selector("body[data-screen='deck']")
+    while page.locator("button[data-action='deck.keep']").count():
+        page.click("button[data-action='deck.keep']")
+    page.click("button[data-action='plan.make']")
+    page.wait_for_selector("body[data-screen='path']")
+    page.click("button[data-action='plan.all']")
+    g = next(g for g in pics["diagrams"] if g["step"] == "edu-529-what")
+    step = page.locator("#edu-529-what")
+    if step.count() and step.locator(".more-text").count() == 0:
+        step.locator("button[data-action='step.more']").click()
+    loaded = step.locator(".diagram img").evaluate_all(
+        "imgs => imgs.length > 0 && imgs.every(i => i.complete && i.naturalWidth > 0 && i.alt === '')") if step.count() else False
+    check(loaded and step.locator(".frame-caption").all_inner_texts() == [f["caption"] for f in g["panels"]],
+          "the 529 step opens its diagram, each panel loaded and captioned")
 
     # T26 (R4.19): new goals on the Your answers tab, and the Swipe tab waits
     # for a new deal instead of going on with the old deck.

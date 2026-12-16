@@ -26,6 +26,7 @@ pub struct Bundle {
     pub look: String,
     pub goal_set: String,
     pub offtopic: String,
+    pub pictures: String,
 }
 
 // ---- intake.json ----
@@ -449,6 +450,49 @@ pub struct Clips {
     #[serde(rename = "_about", default)]
     pub about: String,
     pub clips: Vec<Clip>,
+}
+
+// ---- pictures.json ----
+
+/// A picture Astra drew (T55), as tools/astra/art.py wrote it after every
+/// check passed: its file under web/ and its size in CSS pixels. It says
+/// nothing a reader needs, so the page gives it no words (alt="").
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Picture {
+    pub id: String,
+    pub file: String,
+    pub w: i32,
+    pub h: i32,
+}
+
+/// One panel of a step's diagram and its caption, taken from the step's
+/// own words (tools/astra/art.py refuses any other).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Frame {
+    pub file: String,
+    pub caption: String,
+}
+
+/// A step's small diagram: its panels in reading order.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Diagram {
+    pub id: String,
+    pub step: String,
+    pub w: i32,
+    pub h: i32,
+    pub panels: Vec<Frame>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Pictures {
+    #[serde(rename = "_about", default)]
+    pub about: String,
+    pub pictures: Vec<Picture>,
+    pub diagrams: Vec<Diagram>,
 }
 
 // ---- criteria.json ----

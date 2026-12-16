@@ -347,6 +347,12 @@ pub struct Item {
     /// A chart's bars (T29), every number counted by the core.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub bars: Vec<Bar>,
+    /// A picture beside a plan group's heading (T55).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub picture: Option<Picture>,
+    /// The step's diagram, when its More is open (T55).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub diagram: Option<Diagram>,
 }
 
 /// One bar of the plan's chart (T29): a when group, how long its bar is and
@@ -424,6 +430,15 @@ pub struct Panel {
     pub toggle: Option<Action>,
     #[serde(skip_serializing_if = "is_false")]
     pub open: bool,
+    /// A picture at the top of the panel (T55): a scene or a deck's cover.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub picture: Option<Picture>,
+    /// A small picture beside the heading (T55).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub aside: Option<Picture>,
+    /// A strip along the panel's foot, under its buttons (T55).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub foot_picture: Option<Picture>,
 }
 
 /// A term and its definition, for the page's hover hints.
@@ -543,12 +558,66 @@ pub struct Data {
     pub clips: Clips,
     pub criteria: Criteria,
     pub look: Look,
+    pub pictures: Pictures,
     /// The goal box's scores on the written goals (P21); the box shows only
     /// when they meet the set's bar.
     pub goal_scores: goals::GoalScores,
     pub hints: Vec<Hint>,
     pub passages: Vec<Passage>,
     pub index: Index,
+}
+
+// Where each picture goes (T55). The page draws what `ui` names and places
+// nothing itself. A deck's cover is "deck-" and the deck's id.
+const WELCOME: &str = "welcome-signpost";
+const QUESTIONS_FOOT: &str = "questions-foot";
+const DECK_EMPTY: &str = "deck-empty";
+const STILL_HELP: &str = "plan-help";
+const FINISHED: &str = "plan-finish";
+/// A plan group's picture, by its when id: "Start here" and "Up next".
+const WHEN_PICTURES: &[(&str, &str)] = &[("first", "plan-start"), ("soon", "plan-next")];
+
+fn deck_cover(deck: &str) -> String {
+    format!("deck-{deck}")
+}
+
+/// What's wrong with pictures.json: a picture no place names, a place's
+/// group that doesn't exist, or a diagram for a step that doesn't (T55).
+fn picture_problems(p: &Pictures, intake: &IntakeData, steps: &[&str]) -> Vec<String> {
+    let mut placed: Vec<String> = [WELCOME, QUESTIONS_FOOT, DECK_EMPTY, STILL_HELP, FINISHED]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+    placed.extend(intake.decks.iter().map(|d| deck_cover(&d.id)));
+    placed.extend(WHEN_PICTURES.iter().map(|(_, pic)| pic.to_string()));
+    let mut out = Vec::new();
+    for (when, _) in WHEN_PICTURES {
+        if !intake.when.iter().any(|w| w.id == *when) {
+            out.push(format!(
+                "A plan picture is placed by group \"{when}\", which intake.json doesn't have."
+            ));
+        }
+    }
+    for pic in &p.pictures {
+        if !placed.contains(&pic.id) {
+            out.push(format!("Picture \"{}\" has no place on the page.", pic.id));
+        }
+    }
+    for (k, dg) in p.diagrams.iter().enumerate() {
+        if !steps.contains(&dg.step.as_str()) {
+            out.push(format!(
+                "Diagram \"{}\" is for step \"{}\", which doesn't exist.",
+                dg.id, dg.step
+            ));
+        }
+        if p.diagrams[..k].iter().any(|e| e.step == dg.step) {
+            out.push(format!("Step \"{}\" has two diagrams.", dg.step));
+        }
+        if dg.panels.is_empty() {
+            out.push(format!("Diagram \"{}\" has no panels.", dg.id));
+        }
+    }
+    out
 }
 
 fn parse<T: for<'de> Deserialize<'de>>(name: &str, text: &str) -> Result<T, String> {
@@ -604,6 +673,7 @@ impl Data {
         let criteria: Criteria = parse("criteria", &b.criteria)?;
         let look: Look = parse("look", &b.look)?;
         let goal_set: GoalSet = parse("goal_set", &b.goal_set)?;
+        let pictures: Pictures = parse("pictures", &b.pictures)?;
         let goals: Vec<String> = intake.goals.iter().map(|g| g.id.clone()).collect();
         let decks: Vec<String> = intake.decks.iter().map(|d| d.id.clone()).collect();
         if let Some(p) = library::problems(&library, &texts, &goals, &decks).first() {
@@ -637,6 +707,16 @@ impl Data {
                 definition: fill(&e.definition, &values),
             })
             .collect();
+        let step_ids: Vec<&str> = pathways
+            .pathways
+            .iter()
+            .flat_map(|p| p.steps.iter())
+            .chain(topics.topics.iter().flat_map(|t| t.steps.iter()))
+            .map(|s| s.id.as_str())
+            .collect();
+        if let Some(p) = picture_problems(&pictures, &intake, &step_ids).first() {
+            return Err(p.clone());
+        }
         let passages = library::passages(&library.sources, &texts);
         let passage_texts: Vec<&str> = passages
             .iter()
@@ -661,6 +741,7 @@ impl Data {
             clips,
             criteria,
             look,
+            pictures,
             goal_scores,
             hints,
             passages,
@@ -672,6 +753,24 @@ impl Data {
     /// (load refuses a step, pathway or choice naming an unknown one).
     pub fn icon(&self, name: &str) -> Vec<String> {
         self.look.icons.get(name).cloned().unwrap_or_default()
+    }
+
+    /// A picture by id, or none when it isn't drawn yet (T55).
+    fn picture(&self, id: &str) -> Option<Picture> {
+        self.pictures.pictures.iter().find(|p| p.id == id).cloned()
+    }
+
+    /// A step's diagram, or none.
+    fn diagram(&self, step: &str) -> Option<Diagram> {
+        self.pictures.diagrams.iter().find(|g| g.step == step).cloned()
+    }
+
+    /// A plan group's picture, by its when id.
+    fn when_picture(&self, when: &str) -> Option<Picture> {
+        WHEN_PICTURES
+            .iter()
+            .find(|(w, _)| *w == when)
+            .and_then(|(_, pic)| self.picture(pic))
     }
 
     /// The phrases a string holds, every line of it (the chat's asks).
@@ -2017,6 +2116,8 @@ impl Session {
             fields,
             progress: Some(progress),
             actions: vec![action("intake.done", "", &d.s("intake.done", &[]))],
+            picture: d.picture(WELCOME),
+            foot_picture: d.picture(QUESTIONS_FOOT),
             ..Panel::default()
         }]
     }
@@ -2079,6 +2180,7 @@ impl Session {
                 &d.s("path.view", &[]),
             ));
             it.clip = d.clip(&s.clip);
+            it.diagram = d.diagram(&s.id);
         }
         it
     }
@@ -2106,6 +2208,7 @@ impl Session {
                 text: d.s("deck.kept_count", &[("kept", kept)]),
                 actions: vec![make],
                 foot: none,
+                aside: d.picture(DECK_EMPTY),
                 ..Panel::default()
             }];
         };
@@ -2117,6 +2220,7 @@ impl Session {
                 text: d.s("deck.confirm_text", &[("kept", kept)]),
                 actions: vec![action("deck.back", "", &d.s("deck.keep_swiping", &[])), make],
                 foot: none,
+                aside: d.picture(DECK_EMPTY),
                 ..Panel::default()
             }];
         }
@@ -2203,6 +2307,12 @@ impl Session {
             // (`card_clip`); drawn in the card too, it was a picture of the
             // card inside the card (R3.23)
             foot: d.s("deck.keys", &[]),
+            // A deck's cover sits above its first card only (T55).
+            picture: if st.card_at == 0 {
+                d.picture(&deck_cover(&deck.id))
+            } else {
+                None
+            },
             ..Panel::default()
         }]
     }
@@ -2309,6 +2419,8 @@ impl Session {
                     d.s("path.again_none", &[])
                 }],
                 actions,
+                picture: d.picture(FINISHED),
+                aside: d.picture(STILL_HELP),
                 ..Panel::default()
             });
         }
@@ -2365,6 +2477,7 @@ impl Session {
                     kind: "group".into(),
                     heading: w.label.clone(),
                     icon: d.icon(&w.icon),
+                    picture: d.when_picture(&w.id),
                     ..Item::default()
                 });
             }
@@ -2413,6 +2526,7 @@ impl Session {
                     String::new()
                 },
                 icon: d.icon(&w.icon),
+                picture: d.when_picture(&w.id),
                 ..Item::default()
             });
             // Inside a when group, a pathway's steps sit together under its

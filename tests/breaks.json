@@ -1802,5 +1802,70 @@
    "python3",
    "tests/art_kit_check.py"
   ]
+ },
+ {
+  "name": "T55: the signpost has no place",
+  "file": "crates/core/src/api.rs",
+  "find": "            picture: d.picture(WELCOME),",
+  "replace": "            picture: None,",
+  "test": "each_picture_sits_where_the_kit_drew_it_for"
+ },
+ {
+  "name": "T55: a deck's cover is over every card",
+  "file": "crates/core/src/api.rs",
+  "find": "            picture: if st.card_at == 0 {",
+  "replace": "            picture: if true {",
+  "test": "each_picture_sits_where_the_kit_drew_it_for"
+ },
+ {
+  "name": "T55: Up next's picture goes to Later on",
+  "file": "crates/core/src/api.rs",
+  "find": "(\"soon\", \"plan-next\")",
+  "replace": "(\"later\", \"plan-next\")",
+  "test": "each_picture_sits_where_the_kit_drew_it_for"
+ },
+ {
+  "name": "T55: an open step loses its diagram",
+  "file": "crates/core/src/api.rs",
+  "find": "            it.diagram = d.diagram(&s.id);",
+  "replace": "            it.diagram = None;",
+  "test": "a_steps_diagram_opens_with_its_more"
+ },
+ {
+  "name": "T55: a picture with no place loads",
+  "file": "crates/core/src/api.rs",
+  "find": "        if !placed.contains(&pic.id) {",
+  "replace": "        if false {",
+  "test": "pictures_with_no_place_or_no_step_are_refused"
+ },
+ {
+  "name": "T55: a diagram for a missing step loads",
+  "file": "crates/core/src/api.rs",
+  "find": "        if !steps.contains(&dg.step.as_str()) {",
+  "replace": "        if false {",
+  "test": "pictures_with_no_place_or_no_step_are_refused"
+ },
+ {
+  "name": "T55: a served drawing edited by hand isn't checked",
+  "file": "web/art/plan-start.svg",
+  "find": "<svg xmlns=\"http://www.w3.org/2000/svg\"",
+  "replace": "<svg onload=\"x()\" xmlns=\"http://www.w3.org/2000/svg\"",
+  "test": "tests/art_kit_check.py: the drawings in web/art/ pass",
+  "run": [
+   "python3",
+   "tests/art_kit_check.py"
+  ]
+ },
+ {
+  "name": "T55: a picture is fetched when it's shown",
+  "file": "web/app.js",
+  "find": "  if (url) img.src = url;\n  else img.dataset.src = pic.file;\n",
+  "replace": "  img.src = pic.file;\n",
+  "test": "browser: no request while answering and swiping; the signpost loaded at start-up",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
  }
 ]

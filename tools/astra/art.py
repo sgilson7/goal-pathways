@@ -185,8 +185,12 @@ def read_reply(text):
     return drawings, captions
 
 
+ABOUT = ("Written by tools/astra/art.py in from Astra's checked replies (T55); don't edit by hand. "
+         "The core says where each picture goes; w and h are its size in CSS pixels, from data/art-kit.json.")
+
+
 def put_in():
-    problems, pictures, files = [], {}, {}
+    problems, pictures, diagrams, files = [], [], [], {}
     for part in SPEC["parts"]:
         reply = BACK / part["file"]
         if not reply.exists():
@@ -209,7 +213,8 @@ def put_in():
                     problems += [f"{part['file']} [{pid} caption]: {p}" for p in check_caption(cap, st)]
                     files[f"art/{s['id']}-{i}.svg"] = drawings[pid]
                     panels.append({"file": f"art/{s['id']}-{i}.svg", "caption": cap})
-                pictures[s["id"]] = {"step": s["step"], "panels": panels}
+                w, h = SPEC["sizes"][s["size"]][:2]
+                diagrams.append({"id": s["id"], "step": s["step"], "w": w, "h": h, "panels": panels})
             else:
                 expected.add(s["id"])
                 if s["id"] not in drawings:
@@ -217,7 +222,8 @@ def put_in():
                     continue
                 problems += [f"{part['file']} [{s['id']}]: {p}" for p in check_svg(drawings[s["id"]], s["size"])]
                 files[f"art/{s['id']}.svg"] = drawings[s["id"]]
-                pictures[s["id"]] = {"file": f"art/{s['id']}.svg", "size": s["size"]}
+                w, h = SPEC["sizes"][s["size"]][:2]
+                pictures.append({"id": s["id"], "file": f"art/{s['id']}.svg", "w": w, "h": h})
         for extra in sorted(set(drawings) - expected):
             problems.append(f"{part['file']} [{extra}]: no slot has this id")
     if problems:
@@ -227,7 +233,8 @@ def put_in():
     for name, text in files.items():
         (ROOT / "web" / name).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / "web" / name).write_text(text + "\n")
-    (ROOT / "data/pictures.json").write_text(json.dumps(pictures, indent=2, ensure_ascii=False) + "\n")
+    out = {"_about": ABOUT, "pictures": pictures, "diagrams": diagrams}
+    (ROOT / "data/pictures.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {len(files)} drawings to web/art/ and data/pictures.json")
     return 0
 

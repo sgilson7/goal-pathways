@@ -35,7 +35,7 @@
     {
       "heading": "About this app",
       "text": [
-        "A student team designed it for the Presidential SI Challenge. Sam Gilson built it with Builder and Claude, an AI model, as tools.",
+        "A student team designed it for the Presidential SI Challenge. Sam Gilson built it with Builder and Claude, an AI model, as tools. Its pictures were drawn by Astra, an AI tool.",
         "Sources were last checked {checked}. Any source read more than {library.max_age_days} days before then fails the app's tests."
       ]
     }

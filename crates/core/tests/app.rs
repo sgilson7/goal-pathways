@@ -6,8 +6,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use serde_json::Value;
-use tool_core::api::{self, App, Data, Session, State, Ui};
-use tool_core::data::{Pathways, Step, Topics};
+use tool_core::api::{self, App, Data, Item, Session, State, Ui};
+use tool_core::data::{Pathways, Picture, Step, Topics};
 use tool_core::pathways::{self, Deck};
 
 fn root() -> PathBuf {
@@ -20,7 +20,7 @@ fn read(name: &str) -> String {
 
 const FILES: &[&str] = &[
     "strings", "intake", "zip3", "library", "sources", "pathways", "topics", "words", "embed", "about",
-    "blind", "clips", "criteria", "look", "goal_set", "offtopic",
+    "blind", "clips", "criteria", "look", "goal_set", "offtopic", "pictures",
 ];
 
 fn bundle() -> String {
@@ -3016,6 +3016,15 @@ fn a_finished_plan_asks_if_you_still_need_help() {
     assert_eq!(ui.panels[0].text, "Still need help?");
     let names: Vec<&str> = ui.panels[0].actions.iter().map(|a| a.name.as_str()).collect();
     assert_eq!(names, ["plan.again", "plan.finish_close"]);
+    // T55: the finish scene over the box, the two friends beside the question.
+    assert_eq!(
+        ui.panels[0].picture.as_ref().map(|p| p.id.as_str()),
+        Some("plan-finish")
+    );
+    assert_eq!(
+        ui.panels[0].aside.as_ref().map(|p| p.id.as_str()),
+        Some("plan-help")
+    );
     // Pressing Done again on a finished plan throws no more confetti.
     assert!(s.act("plan.done_next", "").unwrap().confetti.is_empty());
     // No puts the question away; the plan stays finished.
@@ -3366,4 +3375,178 @@ fn the_questions_count_what_is_answered_and_carry_icons() {
         assert!(has_icon(id), "{id} has no icon");
     }
     assert!(!has_icon("more-grade"));
+}
+
+/// The id of a picture, or "" for none.
+fn pic(p: &Option<Picture>) -> &str {
+    p.as_ref().map(|p| p.id.as_str()).unwrap_or("")
+}
+
+/// T55: each of Astra's pictures in the place the kit drew it for
+/// (data/art-kit.json's "where"), worked out by hand from that list.
+#[test]
+fn each_picture_sits_where_the_kit_drew_it_for() {
+    let mut s = session();
+    let ui = s.act("intake.age", "16").unwrap();
+    assert_eq!(pic(&ui.panels[0].picture), "welcome-signpost");
+    assert_eq!(pic(&ui.panels[0].foot_picture), "questions-foot");
+    // The Ohio debt user of the finish test: education's two cards, then the
+    // money deck.
+    for (n, v) in [
+        ("intake.money", "100"),
+        ("intake.zip", "43215"),
+        ("intake.goals", "money"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+        ("intake.pref", "money-debt"),
+    ] {
+        s.act(n, v).unwrap();
+    }
+    let card = |ui: &Ui| ui.panels.iter().find(|p| p.id == "card").unwrap().clone();
+    // A deck's cover is over its first card only.
+    let ui = s.act("intake.done", "").unwrap();
+    assert_eq!(pic(&card(&ui).picture), "deck-education");
+    let ui = s.act("deck.skip", "").unwrap();
+    assert_eq!(pic(&card(&ui).picture), "");
+    let ui = s.act("deck.skip", "").unwrap();
+    assert_eq!(pic(&card(&ui).picture), "deck-money");
+    assert!(card(&ui).items.iter().all(|i| i.diagram.is_none()));
+    s.act("deck.keep", "").unwrap();
+    // Ready to make your plan? has the deck set aside beside it.
+    let ui = s.act("deck.done", "").unwrap();
+    assert_eq!(pic(&card(&ui).aside), "deck-empty");
+    assert_eq!(pic(&card(&ui).picture), "");
+    s.act("plan.make", "").unwrap();
+    let ui = s.act("plan.all", "").unwrap();
+    let path = ui.panels.iter().find(|p| p.id == "path").unwrap();
+    let mut seen = 0;
+    for g in path.items.iter().filter(|i| i.kind == "group") {
+        let want = match g.heading.as_str() {
+            "Start here" => "plan-start",
+            "Up next" => "plan-next",
+            _ => "",
+        };
+        assert_eq!(pic(&g.picture), want, "the group {}", g.heading);
+        seen += 1;
+    }
+    assert!(seen >= 2, "only {seen} groups in the plan");
+    // Only groups have one.
+    assert!(path
+        .items
+        .iter()
+        .filter(|i| i.kind != "group")
+        .all(|i| i.picture.is_none()));
+}
+
+/// T55: a step's diagram shows with its full text, when More is open, and
+/// its captions are the ones Astra wrote from the step's words.
+#[test]
+fn a_steps_diagram_opens_with_its_more() {
+    let mut s = session();
+    for (n, v) in [
+        ("intake.age", "16"),
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.goals", "scholarship"),
+        ("intake.goals", "investing"),
+        ("intake.time_frame", "few"),
+        ("intake.experience", "new"),
+        ("intake.done", ""),
+    ] {
+        s.act(n, v).unwrap();
+    }
+    for _ in 0..80 {
+        if s.state.decks.get(s.state.deck_at).is_none() {
+            break;
+        }
+        let ui = s.act("deck.keep", "").unwrap();
+        let c = ui.panels.iter().find(|p| p.id == "card").unwrap();
+        assert!(c.items.iter().all(|i| i.diagram.is_none()), "a diagram on a card");
+    }
+    s.act("plan.make", "").unwrap();
+    let step = |ui: &Ui, id: &str| -> Item {
+        ui.panels
+            .iter()
+            .flat_map(|p| p.items.iter())
+            .find(|i| i.id == id)
+            .unwrap_or_else(|| panic!("no step {id}"))
+            .clone()
+    };
+    let ui = s.act("plan.all", "").unwrap();
+    assert!(
+        step(&ui, "edu-529-what").diagram.is_none(),
+        "a diagram on a closed step"
+    );
+    let ui = s.act("step.more", "edu-529-what").unwrap();
+    let g = step(&ui, "edu-529-what")
+        .diagram
+        .expect("no diagram on the open 529 step");
+    let frames: Vec<(&str, &str)> = g
+        .panels
+        .iter()
+        .map(|f| (f.file.as_str(), f.caption.as_str()))
+        .collect();
+    assert_eq!(
+        frames,
+        [
+            ("art/dia-529-1.svg", "An account for school savings"),
+            ("art/dia-529-2.svg", "Used for qualified education costs"),
+        ]
+    );
+    assert_eq!((g.w, g.h), (160, 160));
+    // A step with no diagram has none open.
+    let other = ui
+        .panels
+        .iter()
+        .flat_map(|p| p.items.iter())
+        .find(|i| i.kind == "step" && i.more.is_empty())
+        .unwrap()
+        .id
+        .clone();
+    let ui = s.act("step.more", &other).unwrap();
+    let open = step(&ui, &other);
+    assert!(!open.more.is_empty());
+    let has_one = [
+        "job-apprentice-what",
+        "edu-cc-transfer-nc",
+        "job-nc-cert",
+        "bus-edge",
+        "inv-goals-stick",
+        "edu-529-what",
+    ];
+    assert_eq!(
+        open.diagram.is_some(),
+        has_one.contains(&other.as_str()),
+        "{other}"
+    );
+}
+
+/// T55: pictures.json is refused when a picture has no place, a diagram's
+/// step doesn't exist, or a step has two diagrams.
+#[test]
+fn pictures_with_no_place_or_no_step_are_refused() {
+    let with = |change: &dyn Fn(&mut Value)| -> Option<String> {
+        let mut b: Value = serde_json::from_str(&bundle()).unwrap();
+        let mut p: Value = serde_json::from_str(b["pictures"].as_str().unwrap()).unwrap();
+        change(&mut p);
+        b["pictures"] = Value::String(p.to_string());
+        Data::load(&b.to_string(), &read("GLOSSARY.md")).err()
+    };
+    assert_eq!(with(&|_| {}), None);
+    let stray = with(&|p| {
+        p["pictures"][0]["id"] = "stray-picture".into();
+    });
+    assert_eq!(
+        stray.as_deref(),
+        Some("Picture \"stray-picture\" has no place on the page.")
+    );
+    let no_step = with(&|p| {
+        p["diagrams"][0]["step"] = "no-such-step".into();
+    });
+    assert!(no_step.unwrap().contains("which doesn't exist"));
+    let twice = with(&|p| {
+        let first = p["diagrams"][0].clone();
+        p["diagrams"].as_array_mut().unwrap().push(first);
+    });
+    assert!(twice.unwrap().contains("has two diagrams"));
 }
