@@ -44,8 +44,8 @@
  {
   "name": "a state's steps show only in that state",
   "file": "crates/core/src/pathways.rs",
-  "find": "(s.state.is_empty() || s.state == a.state) && s.ages",
-  "replace": "true && s.ages",
+  "find": "    (s.state.is_empty() || s.state == a.state)\n        && s.ages",
+  "replace": "    true\n        && s.ages",
   "test": "a_states_steps_show_only_in_that_state_and_helpers_only_under_eighteen"
  },
  {
@@ -697,8 +697,8 @@
  {
   "name": "T27: a second pick in a goal replaces the first",
   "file": "crates/core/src/api.rs",
-  "find": ".retain(|p| !group.choices.iter().any(|c| &c.id == p));",
-  "replace": ".retain(|_| true);",
+  "find": "                    .prefs\n                    .retain(|p| !group.choices.iter().any(|c| &c.id == p));",
+  "replace": "                    .prefs\n                    .retain(|_| true);",
   "test": "the_seventh_question_asks_one_optional_pick_per_goal"
  },
  {
@@ -718,8 +718,8 @@
  {
   "name": "T27: a pick puts its pathways first in the deck",
   "file": "crates/core/src/pathways.rs",
-  "find": "fitting.sort_by_key(|&k| (!picked(k), ",
-  "replace": "fitting.sort_by_key(|&k| (!picked(k) && false, ",
+  "find": "            all[k].prefs.iter().filter(|p| a.prefs.contains(p)).count()\n",
+  "replace": "            0\n",
   "test": "a_pick_puts_its_pathways_first_and_changes_the_deal"
  },
  {
@@ -760,7 +760,7 @@
  {
   "name": "T29 page: a bar's length comes from the core",
   "file": "web/app.js",
-  "find": "      bar.style.width = b.width + \"%\";\n",
+  "find": "  bar.style.width = b.width + \"%\";\n",
   "replace": "",
   "run": [
    "sh",
@@ -1470,8 +1470,8 @@
   "file": "crates/core/src/api.rs",
   "test": "the_plan_and_the_questions_count_what_they_show",
   "name": "P31: the picks count as more than one question",
-  "find": ".filter(|f| !f.id.starts_with(\"pref-\"))",
-  "replace": ".filter(|f| !f.id.is_empty())"
+  "find": ".filter(|f| !f.id.starts_with(\"pref-\") && !f.id.starts_with(\"more\"))",
+  "replace": ".filter(|f| !f.id.starts_with(\"more\"))"
  },
  {
   "file": "crates/core/src/api.rs",
@@ -1641,8 +1641,8 @@
  {
   "name": "P45: the plan's heading isn't bold",
   "file": "web/style.css",
-  "find": ".panel h2 { margin: 0 0 0.6rem; font: 700 1.6rem/1.2 var(--serif); }",
-  "replace": ".panel h2 { margin: 0 0 0.6rem; font: 400 1.6rem/1.2 var(--serif); }",
+  "find": ".panel h2 { margin: 0 0 0.6rem; font: 800 1.6rem/1.2 var(--heading); letter-spacing: -0.01em; }",
+  "replace": ".panel h2 { margin: 0 0 0.6rem; font: 400 1.6rem/1.2 var(--heading); letter-spacing: -0.01em; }",
   "test": "browser: the plan's headings are bold",
   "run": [
    "sh",
@@ -1689,15 +1689,15 @@
   "file": "crates/core/src/pathways.rs",
   "test": "the_job_fields_follow_the_interests_picked",
   "name": "P43: every job field shows whatever you picked",
-  "find": "            !a.answered.contains(&o.question) || o.picks.iter().any(|p| a.more.contains(p))",
-  "replace": "            o.question.is_empty() || !o.question.is_empty()"
+  "find": "            .is_none_or(|o| !a.answered.contains(&o.question) || o.picks.iter().any(|p| a.more.contains(p)))",
+  "replace": "            .is_none_or(|o| o.question.is_empty() || !o.question.is_empty())"
  },
  {
   "file": "crates/core/src/pathways.rs",
   "test": "the_job_fields_follow_the_interests_picked",
   "name": "P43: skip what you like and no job field shows",
-  "find": "            !a.answered.contains(&o.question) || o.picks.iter().any(|p| a.more.contains(p))",
-  "replace": "            o.picks.iter().any(|p| a.more.contains(p))"
+  "find": "            .is_none_or(|o| !a.answered.contains(&o.question) || o.picks.iter().any(|p| a.more.contains(p)))",
+  "replace": "            .is_none_or(|o| o.picks.iter().any(|p| a.more.contains(p)))"
  },
  {
   "file": "data/pathways.json",
@@ -1705,5 +1705,57 @@
   "name": "P43: a job field follows a pick that isn't one",
   "find": "              \"interest-hands\"\n            ]\n          }",
   "replace": "              \"interest-hand\"\n            ]\n          }"
+ },
+ {
+  "name": "P46: the accent becomes the logo's gold, 1.8:1 on white",
+  "file": "web/style.css",
+  "find": "  --accent: #1559c7;",
+  "replace": "  --accent: #f2b705;",
+  "test": "text_colours_keep_their_contrast"
+ },
+ {
+  "name": "P46: white text on the dark scheme's light blue",
+  "file": "web/style.css",
+  "find": "--on-accent: #091226;",
+  "replace": "--on-accent: #ffffff;",
+  "test": "text_colours_keep_their_contrast"
+ },
+ {
+  "name": "P46: the progress bar counts the optional picks",
+  "file": "crates/core/src/api.rs",
+  "find": "                    && !f.id.starts_with(\"more-\")\n",
+  "replace": "",
+  "test": "the_questions_count_what_is_answered_and_carry_icons"
+ },
+ {
+  "name": "P46: the questions get no icon",
+  "file": "crates/core/src/api.rs",
+  "find": "                f.icon = d.icon(name);",
+  "replace": "                let _ = name;",
+  "test": "the_questions_count_what_is_answered_and_carry_icons"
+ },
+ {
+  "name": "P46: the page draws no progress bar",
+  "file": "web/app.js",
+  "find": "  if (p.progress) {",
+  "replace": "  if (p.progress && !p.progress) {",
+  "test": "browser: a bar counts the questions answered",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
+ },
+ {
+  "name": "P46: the page draws no question icon",
+  "file": "web/app.js",
+  "find": "  if (f.icon && f.icon.length) {\n    // The question",
+  "replace": "  if (!f.icon) {\n    // The question",
+  "test": "browser: each question has its icon",
+  "run": [
+   "sh",
+   "-c",
+   "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
+  ]
  }
 ]

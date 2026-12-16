@@ -136,6 +136,7 @@ pub const REQUIRED: &[&str] = &[
     "intake.prefs.hint",
     "intake.more.label",
     "intake.more.hint",
+    "intake.progress",
     "intake.words.label",
     "intake.words.hint",
     "intake.words.match",
@@ -300,6 +301,9 @@ pub struct Field {
     /// A line under the field saying what that button found.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub note: String,
+    /// A line icon beside the question (P46), or none.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub icon: Vec<String>,
 }
 
 /// One item in a panel: a step, a chat message, a source, a criterion.
@@ -404,6 +408,9 @@ pub struct Panel {
     /// A line under the actions.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub foot: String,
+    /// How far through the questions you are (P46), counted by the core.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub progress: Option<Bar>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub input: Option<Input>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1823,6 +1830,7 @@ impl Session {
             options: vec![],
             button: None,
             note: String::new(),
+            icon: vec![],
         };
         let choice = |id: &str, kind: &str, choices: &[Choice], on: &dyn Fn(&str) -> bool| Field {
             id: id.into(),
@@ -1844,6 +1852,7 @@ impl Session {
                 .collect(),
             button: None,
             note: String::new(),
+            icon: vec![],
         };
         let mut fields = vec![
             text("age", &t.age, "numeric"),
@@ -1867,6 +1876,7 @@ impl Session {
                 options: vec![],
                 button: Some(find),
                 note: self.state.goal_note.clone(),
+                icon: vec![],
             });
         }
         fields.extend([
@@ -1902,6 +1912,7 @@ impl Session {
                 options: vec![],
                 button: None,
                 note: String::new(),
+                icon: vec![],
             });
         }
         for g in groups {
@@ -1926,6 +1937,7 @@ impl Session {
                 options: vec![],
                 button: None,
                 note: String::new(),
+                icon: vec![],
             });
         }
         for g in &d.intake.more {
@@ -1937,6 +1949,41 @@ impl Session {
             f.action = "intake.more".into();
             fields.push(f);
         }
+        // The question icons (P46), and how many of the questions are
+        // answered: a field is a question when it isn't a heading, the goal
+        // box, or one of the optional picks.
+        for f in fields.iter_mut() {
+            if let Some(name) = d.intake.icons.get(&f.id) {
+                f.icon = d.icon(name);
+            }
+        }
+        let asked: Vec<&Field> = fields
+            .iter()
+            .filter(|f| {
+                f.kind != "heading"
+                    && f.kind != "words"
+                    && !f.id.starts_with("pref-")
+                    && !f.id.starts_with("more-")
+            })
+            .collect();
+        let answered = asked
+            .iter()
+            .filter(|f| !f.value.trim().is_empty() || f.options.iter().any(|o| o.on))
+            .count();
+        let progress = Bar {
+            label: String::new(),
+            text: d.s(
+                "intake.progress",
+                &[
+                    ("answered", answered.to_string()),
+                    ("count", asked.len().to_string()),
+                ],
+            ),
+            width: 100,
+            filled: (answered * 100 + asked.len() / 2)
+                .checked_div(asked.len())
+                .unwrap_or(0) as u32,
+        };
         let mut lines = Vec::new();
         if self.answers_changed() {
             lines.push(d.s("intake.changed", &[]));
@@ -1968,6 +2015,7 @@ impl Session {
             text: d.s("intake.intro", &[]),
             lines,
             fields,
+            progress: Some(progress),
             actions: vec![action("intake.done", "", &d.s("intake.done", &[]))],
             ..Panel::default()
         }]

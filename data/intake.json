@@ -1,5 +1,5 @@
 {
-  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path. A goal's `words` are what people type for it, which the goal box matches (P21, GP-Q28 A); they're never shown. `prefs` is the seventh question (T27, GP-Q40 A): for each goal, one optional pick that puts the pathways naming it first in their deck. `more` holds three optional questions (P44, GP-Q61 A): grade, what you like to do (My Next Move's six kinds of interest, in plain words) and the plan after high school. A pick puts the pathways naming it in their `more` nearer the front of their deck, and the job fields follow the interests picked.",
+  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path. A goal's `words` are what people type for it, which the goal box matches (P21, GP-Q28 A); they're never shown. `prefs` is the seventh question (T27, GP-Q40 A): for each goal, one optional pick that puts the pathways naming it first in their deck. `more` holds three optional questions (P44, GP-Q61 A): grade, what you like to do (My Next Move's six kinds of interest, in plain words) and the plan after high school. A pick puts the pathways naming it in their `more` nearer the front of their deck, and the job fields follow the interests picked. `icons` names the line icon beside each of the six questions (P46).",
   "goals": [
     {
       "id": "investing",
@@ -277,25 +277,29 @@
       "choices": [
         {
           "id": "after-college",
-          "label": "College",
-          "icon": "cap"
+          "label": "College"
         },
         {
           "id": "after-trade",
-          "label": "A trade or apprenticeship",
-          "icon": "wrench"
+          "label": "A trade or apprenticeship"
         },
         {
           "id": "after-work",
-          "label": "Working",
-          "icon": "job"
+          "label": "Working"
         },
         {
           "id": "after-unsure",
-          "label": "Not sure yet",
-          "icon": "help"
+          "label": "Not sure yet"
         }
       ]
     }
-  ]
+  ],
+  "icons": {
+    "age": "person",
+    "money": "cash",
+    "zip": "pin",
+    "goals": "target",
+    "time_frame": "clock",
+    "experience": "gauge"
+  }
 }

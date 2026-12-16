@@ -20,8 +20,15 @@
 </head>
 <body data-ready="false">
   <header>
-    <h1 id="title"></h1>
-    <p id="tagline"></p>
+    <!-- The team's logo, its mark only, shrunk for the header (P46). It sits
+         beside the name, which says the same, so it has empty alt text. -->
+    <div class="brand">
+      <img id="logo" src="logo.png" alt="" width="48" height="48">
+      <div>
+        <h1 id="title"></h1>
+        <p id="tagline"></p>
+      </div>
+    </div>
     <nav id="nav"></nav>
   </header>
   <div class="layout">

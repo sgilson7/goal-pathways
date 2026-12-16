@@ -3322,3 +3322,48 @@ fn each_optional_pick_names_a_pathway_and_each_only_a_real_question() {
         }
     }
 }
+
+#[test]
+fn the_questions_count_what_is_answered_and_carry_icons() {
+    // P46 (T51): the mockup's bar over the questions. Six questions; the
+    // optional ones and the seventh don't count. Worked by hand: 2 of 6 is
+    // 33 percent, rounded.
+    let mut a = app();
+    let progress = |ui: &Value| ui["panels"][0]["progress"].clone();
+    let ui = ok(&a.ui());
+    assert_eq!(progress(&ui)["text"], "0 of 6 answered");
+    assert_eq!(progress(&ui)["filled"], 0);
+    ok(&a.act("intake.age", "16"));
+    let ui = ok(&a.act("intake.goals", "job"));
+    assert_eq!(progress(&ui)["text"], "2 of 6 answered");
+    assert_eq!(progress(&ui)["filled"], 33);
+    ok(&a.act("intake.pref", "job-resume"));
+    let ui = ok(&a.act("intake.more", "grade-10"));
+    assert_eq!(
+        progress(&ui)["text"],
+        "2 of 6 answered",
+        "optional picks aren't counted"
+    );
+    for (n, v) in [
+        ("intake.money", "500"),
+        ("intake.zip", "27601"),
+        ("intake.time_frame", "few"),
+    ] {
+        ok(&a.act(n, v));
+    }
+    let ui = ok(&a.act("intake.experience", "new"));
+    assert_eq!(progress(&ui)["text"], "6 of 6 answered");
+    assert_eq!(progress(&ui)["filled"], 100);
+    // Each of the six has its icon; the optional ones don't.
+    let fields = ui["panels"][0]["fields"].as_array().unwrap();
+    let has_icon = |id: &str| {
+        fields
+            .iter()
+            .find(|f| f["id"] == id)
+            .is_some_and(|f| f["icon"].as_array().is_some_and(|i| !i.is_empty()))
+    };
+    for id in ["age", "money", "zip", "goals", "time_frame", "experience"] {
+        assert!(has_icon(id), "{id} has no icon");
+    }
+    assert!(!has_icon("more-grade"));
+}

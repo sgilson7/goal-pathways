@@ -64,6 +64,7 @@ Every `SECOND-ORDER.md` row with status *person*, by number, with what the perso
 - R4.73: ask the team who tested the fourth prototype; testing beyond the team needs IRB approval first.
 - R4.78: "Start at a community college" quotes a CFPB sentence with the source's typo ("start att community college"); keep the quote, or cite the step without one?
 - R4.79: read which cards each optional answer brings forward, and the 24 example jobs picked from My Next Move (four for each interest).
+- R4.84: two older strings read oddly: the helper line "Help from The tool suggests…" on "Work out what you'd owe", and "How education relates to pay" saying its sentence twice in the plan. Say how each should read.
 - R4.15: a proposal for Builder: check.sh fails when a break row's text no longer occurs exactly once in its file. R4.69 found seven such rows on 2026-12-15.
 - R4.3: the 49 steps' headlines and lines and the 48 line icons are mine; read them against the sources (every one is in `review/astra/goal-pathways-text-kit.md`, with its source's quote above it).
 - R3.28: the home-screen icon I drew (`web/icons/icon-512.png`): three steps rising to a flag on a card. Say if it should change.
@@ -81,6 +82,8 @@ The last lines of `./scripts/check.sh` and `./scripts/count-tests.sh`, with the 
 
 2026-12-15, round 6 phase 1 (P45, P42's cap, P47): `./scripts/check.sh` ends "BROWSER CHECK PASSED in chromium, firefox, webkit, webkit-iphone, webkit-ipad" and "BUILDER CHECK PASSED". `./scripts/count-tests.sh`: 152 passed, 0 failed, 0 ignored. System tests: 317 of 317 in Chromium and WebKit as an iPhone. Break rows: 193, the 12 new ones caught.
 
+2026-12-16, round 6 phase 2 (P44, P43, P42's four pathways, P46): `./scripts/check.sh` ends "BROWSER CHECK PASSED in chromium, firefox, webkit, webkit-iphone, webkit-ipad" and "BUILDER CHECK PASSED". `./scripts/count-tests.sh`: 158 passed, 0 failed, 0 ignored. System tests: 314 of 314 in Chromium and WebKit as an iPhone. Break rows: 207, the 14 new ones caught, and the seven that had drifted re-pointed and caught (R4.83).
+
 ## The next action
 
-Round 6 phase 1 is live from 496db36 (2026-12-16). Phase 2: P44, P43 and P42's new pathways are built; P46 (the look) is next, then check.sh, the system tests and Sam's deploy, by December 21 (GP-Q58 A).
+Sam deploys round 6 phase 2: `! git -C ~/Documents/GoalPathways/goal-pathways push`, then `! cd ~/Documents/GoalPathways/goal-pathways && ./scripts/publish.sh`. Then the live check, a *live* entry and Live now. Person rows from this round: R4.73, R4.78, R4.79, R4.84.

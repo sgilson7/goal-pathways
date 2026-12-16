@@ -45,6 +45,7 @@
   "intake.prefs.hint": "Pick one for each goal. You can skip this.",
   "intake.more.label": "Want better cards? Tell us more.",
   "intake.more.hint": "These are optional. They change which cards come first.",
+  "intake.progress": "{answered} of {count} answered",
   "intake.words.label": "Your goals, in your own words",
   "intake.words.hint": "Optional. Try \"save up for a car\". It stays on your device and isn't saved.",
   "intake.words.match": "Match my goals",

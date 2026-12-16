@@ -102,6 +102,12 @@ def run(page, check, engine):
     check(page.get_attribute("body", "data-screen") == "intake", "the intake screen is shown first")
     # Six questions, then the optional questions under their heading (P44).
     check(page.locator(".field").count() == 6 + 1 + len(INTAKE["more"]), "six questions are asked, then the optional ones")
+    # The look (P46): a bar counting the questions answered, and an icon
+    # beside each of the six.
+    check(page.locator("#progress .bar-fill").count() == 1
+          and STRINGS["intake.progress"].replace("{answered}", "0").replace("{count}", "6") in page.inner_text("#progress"),
+          "a bar counts the questions answered")
+    check(page.locator(".field.asked .q-icon svg").count() == len(INTAKE["icons"]), "each question has its icon")
 
     # Typing keeps the caret: the form is drawn again on every keystroke.
     page.click("#input-age")

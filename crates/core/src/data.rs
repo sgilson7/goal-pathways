@@ -65,6 +65,10 @@ pub struct IntakeData {
     /// name it in `more` nearer the front of their deck.
     #[serde(default)]
     pub more: Vec<MoreGroup>,
+    /// A line icon from look.json for each of the six questions, by field
+    /// id (P46: the team's mockup puts one beside each question).
+    #[serde(default)]
+    pub icons: std::collections::BTreeMap<String, String>,
 }
 
 /// One optional question: its id, its words, whether it takes several

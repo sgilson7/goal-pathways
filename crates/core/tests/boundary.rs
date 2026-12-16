@@ -633,6 +633,94 @@ fn page_images_are_images() {
     }
 }
 
+/// The `--name: #rrggbb;` colours of the first `:root { ... }` block at or
+/// after `from` in the stylesheet.
+fn css_colours(css: &str, from: usize) -> Vec<(String, String)> {
+    let start = css[from..].find(":root {").expect(":root block") + from + ":root {".len();
+    let end = css[start..].find('}').expect("end of :root") + start;
+    css[start..end]
+        .split(';')
+        .filter_map(|decl| {
+            let (name, value) = decl.split_once(':')?;
+            let name = name.trim().strip_prefix("--")?.trim().to_string();
+            let value = value.trim();
+            (value.len() == 7 && value.starts_with('#')).then(|| (name, value.to_string()))
+        })
+        .collect()
+}
+
+/// WCAG 2's relative luminance of an #rrggbb colour.
+fn luminance(hex: &str) -> f64 {
+    let ch = |k: usize| {
+        let c = u8::from_str_radix(&hex[k..k + 2], 16).expect("hex colour") as f64 / 255.0;
+        if c <= 0.03928 {
+            c / 12.92
+        } else {
+            ((c + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    0.2126 * ch(1) + 0.7152 * ch(3) + 0.0722 * ch(5)
+}
+
+fn contrast(a: &str, b: &str) -> f64 {
+    let (x, y) = (luminance(a), luminance(b));
+    (x.max(y) + 0.05) / (x.min(y) + 0.05)
+}
+
+/// P46 (T51): the logo's colours replace the teal, so every pair of colours
+/// that sets text on a background keeps WCAG AA's 4.5:1, in the light scheme
+/// and in the dark one (the dark block overrides the light).
+#[test]
+fn text_colours_keep_their_contrast() {
+    let css = fs::read_to_string(repo_root().join("web/style.css")).expect("read style.css");
+    let light = css_colours(&css, 0);
+    let dark_at = css.find("prefers-color-scheme: dark").expect("a dark scheme");
+    let mut dark = light.clone();
+    for (k, v) in css_colours(&css, dark_at) {
+        dark.retain(|(n, _)| n != &k);
+        dark.push((k, v));
+    }
+    // Text colour, background it sits on.
+    let pairs = [
+        ("ink", "paper"),
+        ("ink", "card"),
+        ("ink", "outside"),
+        ("ink", "soft"),
+        ("ink", "tint"),
+        ("ink", "helper"),
+        ("ink", "mark"),
+        ("muted", "paper"),
+        ("muted", "card"),
+        ("muted", "outside"),
+        ("muted", "soft"),
+        ("muted", "tint"),
+        ("accent", "paper"),
+        ("accent", "card"),
+        ("accent", "outside"),
+        ("accent", "tint"),
+        ("on-accent", "accent"),
+        ("keep", "paper"),
+        ("on-navy", "navy"),
+    ];
+    let mut bad = Vec::new();
+    for (scheme, colours) in [("light", &light), ("dark", &dark)] {
+        let get = |n: &str| {
+            colours
+                .iter()
+                .find(|(k, _)| k == n)
+                .map(|(_, v)| v.clone())
+                .unwrap_or_else(|| panic!("--{n} isn't set in the {scheme} scheme"))
+        };
+        for (fg, bg) in pairs {
+            let r = contrast(&get(fg), &get(bg));
+            if r < 4.5 {
+                bad.push(format!("{scheme}: --{fg} on --{bg} is {r:.2}:1"));
+            }
+        }
+    }
+    assert!(bad.is_empty(), "under 4.5:1: {bad:?}");
+}
+
 /// Scans a shader for numeric literals other than 0 and 1 (and 0.0, 1.0).
 /// A number a rule depends on reaches the shader as a uniform from the core.
 fn scan_shader(src: &str) -> Vec<Violation> {

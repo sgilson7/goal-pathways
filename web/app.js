@@ -71,6 +71,13 @@ function button(a, cls) {
 function field(f) {
   const box = make("div", null, "field");
   box.id = "field-" + f.id;
+  if (f.icon && f.icon.length) {
+    // The question's icon (P46), in a tile beside it.
+    box.classList.add("asked");
+    const tile = make("span", null, "q-icon");
+    tile.append(icon(f.icon));
+    box.append(tile);
+  }
   const label = make(f.kind === "text" || f.kind === "words" ? "label" : "p", f.label, "label");
   box.append(label);
   if (f.kind === "heading") {
@@ -136,6 +143,23 @@ function field(f) {
 // What each of a step's buttons looks like; what they do is the core's.
 const stepButton = { "plan.done": "tick", "step.more": "more", "source.open": "small" };
 
+// One bar: the core gives its length and fill in whole percent, and the
+// words beside it (T29's chart, P46's progress through the questions).
+function barRow(b) {
+  const row = make("div", null, "bar-row");
+  if (b.label) row.append(make("span", b.label, "bar-label"));
+  const track = make("span", null, "bar-track");
+  const bar = make("span", null, "bar");
+  bar.style.width = b.width + "%";
+  const fill = make("span", null, "bar-fill");
+  fill.style.width = b.filled + "%";
+  bar.append(fill);
+  track.append(bar);
+  track.setAttribute("aria-hidden", "true");
+  row.append(track, make("span", b.text, "bar-text"));
+  return row;
+}
+
 function item(it) {
   const li = make("li", null, "item " + it.kind);
   li.id = it.id;
@@ -164,20 +188,7 @@ function item(it) {
     // The plan at a glance (T29): the core gives each bar's length and fill
     // in whole percent, and the words beside it.
     const chart = make("div", null, "bars");
-    it.bars.forEach((b) => {
-      const row = make("div", null, "bar-row");
-      row.append(make("span", b.label, "bar-label"));
-      const track = make("span", null, "bar-track");
-      const bar = make("span", null, "bar");
-      bar.style.width = b.width + "%";
-      const fill = make("span", null, "bar-fill");
-      fill.style.width = b.filled + "%";
-      bar.append(fill);
-      track.append(bar);
-      track.setAttribute("aria-hidden", "true");
-      row.append(track, make("span", b.text, "bar-text"));
-      chart.append(row);
-    });
+    it.bars.forEach((b) => chart.append(barRow(b)));
     body.append(chart);
   }
   if (it.clip) body.append(clipBox(it.clip, true));
@@ -337,6 +348,12 @@ function panel(p) {
   }
   if (p.heading) box.append(make("h2", p.heading));
   if (p.text) box.append(make("p", p.text, "lead"));
+  if (p.progress) {
+    const prog = barRow(p.progress);
+    prog.classList.add("progress");
+    prog.id = "progress";
+    box.append(prog);
+  }
   (p.lines || []).forEach((l) => box.append(make("p", l, "line")));
   if (p.clip) box.append(clipBox(p.clip, true));
   if (p.fields) p.fields.forEach((f) => box.append(field(f)));
