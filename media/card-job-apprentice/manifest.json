@@ -1,0 +1,41 @@
+{
+ "scene": "card-job-apprentice",
+ "scene_sha256": "30e76708003c474b4730e0fa67bd8903ad5bb1887c57bb6cc912506d006b8313",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
+ "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
+ "fonts": {
+  "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+  "deck/fonts/JetBrainsMono-wght.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+ },
+ "manim": "0.22.1",
+ "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "width": 640,
+ "height": 360,
+ "fps": 25,
+ "clips": {
+  "light": [
+   {
+    "clip": "light/step-01.mp4",
+    "sha256": "71b637b46650f2427f47c37fdcd636c22323ed17343a7940fb8e69a8e06d3ded",
+    "bytes": 35004,
+    "frames": 35,
+    "ms": 1400,
+    "png": "light/step-01.png",
+    "png_sha256": "38d788071f063dbad0a6bc23ea73406ee8d61d8522818e3058a6cb2f8a9b845f",
+    "png_bytes": 11789
+   }
+  ],
+  "dark": [
+   {
+    "clip": "dark/step-01.mp4",
+    "sha256": "3135f840dfd784a26206a0e6ebaf5e355f2fd783d242237a803b71a7a4b2fce4",
+    "bytes": 30529,
+    "frames": 35,
+    "ms": 1400,
+    "png": "dark/step-01.png",
+    "png_sha256": "f238fcdd4e295697a094ab7bdea1e2879a142ac2f89ac2e41cc47e1c712402f1",
+    "png_bytes": 12019
+   }
+  ]
+ }
+}

@@ -1,0 +1,445 @@
+{
+  "_about": "The blind request set (GP-12, GP-Q14 A): written by one fresh subagent given only the topic names and who the users are, opening no file. Never edited to raise a score. Written 2026-12-11 by a subagent that used no tools; kept exactly as it came back.",
+  "requests": [
+    {
+      "q": "whats an index fund and why do ppl say its good",
+      "best": "index-funds",
+      "deck": "investing"
+    },
+    {
+      "q": "is it better to buy one stock or like the whole s&p 500",
+      "best": "index-funds",
+      "deck": "investing"
+    },
+    {
+      "q": "help me walk through this pathway but build it around investing and explaining how to invest",
+      "best": "index-funds",
+      "deck": "investing"
+    },
+    {
+      "q": "what does it mean when a fund tracks the market",
+      "best": "index-funds",
+      "deck": "investing"
+    },
+    {
+      "q": "what is an etf",
+      "best": "etfs",
+      "deck": "investing"
+    },
+    {
+      "q": "difference between etf and mutual fund?",
+      "best": "etfs",
+      "deck": "investing"
+    },
+    {
+      "q": "can i buy a basket of stocks that trades like a normal stock",
+      "best": "etfs",
+      "deck": "investing"
+    },
+    {
+      "q": "are exchange traded funds safe for a beginner",
+      "best": "etfs",
+      "deck": "investing"
+    },
+    {
+      "q": "how does money grow by itself when you invest it",
+      "best": "compound-interest",
+      "deck": "investing"
+    },
+    {
+      "q": "if i put in 50 a month starting now what will it be worth when im 60",
+      "best": "compound-interest",
+      "deck": "investing"
+    },
+    {
+      "q": "why do people say start investing early",
+      "best": "compound-interest",
+      "deck": "investing"
+    },
+    {
+      "q": "interest on interest explain pls",
+      "best": "compound-interest",
+      "deck": "investing"
+    },
+    {
+      "q": "do investing apps charge you for stuff",
+      "best": "fees",
+      "deck": "investing"
+    },
+    {
+      "q": "what is an expense ratio",
+      "best": "fees",
+      "deck": "investing"
+    },
+    {
+      "q": "how much do fees eat out of my returns over time",
+      "best": "fees",
+      "deck": "investing"
+    },
+    {
+      "q": "are there hidden costs when i buy stocks",
+      "best": "fees",
+      "deck": "investing"
+    },
+    {
+      "q": "how do i actually start investing",
+      "best": "brokerage",
+      "deck": "investing"
+    },
+    {
+      "q": "can i open a stock account if im 16",
+      "best": "brokerage",
+      "deck": "investing"
+    },
+    {
+      "q": "what is a brokerage and do i need my parents for it",
+      "best": "brokerage",
+      "deck": "investing"
+    },
+    {
+      "q": "which app should i use to buy stocks like robinhood or fidelity",
+      "best": "brokerage",
+      "deck": "investing"
+    },
+    {
+      "q": "what is a roth ira",
+      "best": "roth",
+      "deck": "investing"
+    },
+    {
+      "q": "can i have a retirement account with my summer job money",
+      "best": "roth",
+      "deck": "investing"
+    },
+    {
+      "q": "why would a teen save for retirement lol",
+      "best": "roth",
+      "deck": "investing"
+    },
+    {
+      "q": "roth vs regular ira whats the deal with taxes",
+      "best": "roth",
+      "deck": "investing"
+    },
+    {
+      "q": "how do i fill out the fafsa",
+      "best": "fafsa",
+      "deck": "education"
+    },
+    {
+      "q": "do i need my parents tax stuff for the free application for federal student aid",
+      "best": "fafsa",
+      "deck": "education"
+    },
+    {
+      "q": "when is the deadline to apply for federal aid",
+      "best": "fafsa",
+      "deck": "education"
+    },
+    {
+      "q": "what even is fafsa and does everyone do it",
+      "best": "fafsa",
+      "deck": "education"
+    },
+    {
+      "q": "how do i find scholarships",
+      "best": "scholarships",
+      "deck": "education"
+    },
+    {
+      "q": "free money for college where",
+      "best": "scholarships",
+      "deck": "education"
+    },
+    {
+      "q": "whats the difference between a grant and a scholarship",
+      "best": "scholarships",
+      "deck": "education"
+    },
+    {
+      "q": "can i get a scholarship if my grades are just ok",
+      "best": "scholarships",
+      "deck": "education"
+    },
+    {
+      "q": "how much does college actually cost",
+      "best": "college-cost",
+      "deck": "education"
+    },
+    {
+      "q": "how do people pay for school without being broke forever",
+      "best": "college-cost",
+      "deck": "education"
+    },
+    {
+      "q": "are student loans bad? how do they work",
+      "best": "college-cost",
+      "deck": "education"
+    },
+    {
+      "q": "is community college cheaper than a 4 year",
+      "best": "college-cost",
+      "deck": "education"
+    },
+    {
+      "q": "what is the nc 529 plan",
+      "best": "nc529",
+      "deck": "education"
+    },
+    {
+      "q": "how can my family put money away for my college in north carolina",
+      "best": "nc529",
+      "deck": "education"
+    },
+    {
+      "q": "is there a tax free account for school savings",
+      "best": "nc529",
+      "deck": "education"
+    },
+    {
+      "q": "what happens to 529 money if i dont go to college",
+      "best": "nc529",
+      "deck": "education"
+    },
+    {
+      "q": "do college grads really make more money",
+      "best": "education-pays",
+      "deck": "education"
+    },
+    {
+      "q": "is college worth it or nah",
+      "best": "education-pays",
+      "deck": "education"
+    },
+    {
+      "q": "do you earn more with a degree vs just a high school diploma",
+      "best": "education-pays",
+      "deck": "education"
+    },
+    {
+      "q": "will more school get me a better job",
+      "best": "education-pays",
+      "deck": "education"
+    },
+    {
+      "q": "how do i make a budget",
+      "best": "budget",
+      "deck": "money"
+    },
+    {
+      "q": "i get paid and its gone in a week where does it go",
+      "best": "budget",
+      "deck": "money"
+    },
+    {
+      "q": "whats the 50 30 20 thing",
+      "best": "budget",
+      "deck": "money"
+    },
+    {
+      "q": "how do i track my spending",
+      "best": "budget",
+      "deck": "money"
+    },
+    {
+      "q": "should i get a checking account or savings",
+      "best": "bank",
+      "deck": "money"
+    },
+    {
+      "q": "how do i open a bank account as a minor",
+      "best": "bank",
+      "deck": "money"
+    },
+    {
+      "q": "whats the difference between a bank and a credit union",
+      "best": "bank",
+      "deck": "money"
+    },
+    {
+      "q": "how does a debit card work",
+      "best": "bank",
+      "deck": "money"
+    },
+    {
+      "q": "what is a credit score",
+      "best": "credit",
+      "deck": "money"
+    },
+    {
+      "q": "how do i build credit before im 18",
+      "best": "credit",
+      "deck": "money"
+    },
+    {
+      "q": "does using a credit card hurt my score",
+      "best": "credit",
+      "deck": "money"
+    },
+    {
+      "q": "how do i see my credit report",
+      "best": "credit",
+      "deck": "money"
+    },
+    {
+      "q": "how much money should i keep saved for emergencies",
+      "best": "emergency",
+      "deck": "money"
+    },
+    {
+      "q": "what if my car breaks and i have no savings",
+      "best": "emergency",
+      "deck": "money"
+    },
+    {
+      "q": "rainy day fund how big",
+      "best": "emergency",
+      "deck": "money"
+    },
+    {
+      "q": "where do i keep my emergency cash",
+      "best": "emergency",
+      "deck": "money"
+    },
+    {
+      "q": "if my bank goes bankrupt do i lose my money",
+      "best": "insurance",
+      "deck": "money"
+    },
+    {
+      "q": "what is fdic",
+      "best": "insurance",
+      "deck": "money"
+    },
+    {
+      "q": "is my money safe in the bank or an app like venmo",
+      "best": "insurance",
+      "deck": "money"
+    },
+    {
+      "q": "are my savings protected by the government",
+      "best": "insurance",
+      "deck": "money"
+    },
+    {
+      "q": "how old do you have to be to get a job in nc",
+      "best": "work-rules",
+      "deck": "jobs"
+    },
+    {
+      "q": "how many hours can i work on a school night",
+      "best": "work-rules",
+      "deck": "jobs"
+    },
+    {
+      "q": "are there jobs i cant do cause im under 18",
+      "best": "work-rules",
+      "deck": "jobs"
+    },
+    {
+      "q": "can a 15 year old work at a restaurant",
+      "best": "work-rules",
+      "deck": "jobs"
+    },
+    {
+      "q": "do i need a work permit",
+      "best": "work-permit",
+      "deck": "jobs"
+    },
+    {
+      "q": "how do i get working papers in nc",
+      "best": "work-permit",
+      "deck": "jobs"
+    },
+    {
+      "q": "my boss said i need a permit to start, who gives me that",
+      "best": "work-permit",
+      "deck": "jobs"
+    },
+    {
+      "q": "youth employment certificate north carolina",
+      "best": "work-permit",
+      "deck": "jobs"
+    },
+    {
+      "q": "whats the minimum wage",
+      "best": "pay",
+      "deck": "jobs"
+    },
+    {
+      "q": "can my boss pay me less cause im a teen",
+      "best": "pay",
+      "deck": "jobs"
+    },
+    {
+      "q": "do i get overtime pay",
+      "best": "pay",
+      "deck": "jobs"
+    },
+    {
+      "q": "how much should i be getting paid per hour",
+      "best": "pay",
+      "deck": "jobs"
+    },
+    {
+      "q": "why did they take money out of my paycheck",
+      "best": "job-taxes",
+      "deck": "jobs"
+    },
+    {
+      "q": "do i have to file taxes with a part time job",
+      "best": "job-taxes",
+      "deck": "jobs"
+    },
+    {
+      "q": "what is a w-2 and a w-4",
+      "best": "job-taxes",
+      "deck": "jobs"
+    },
+    {
+      "q": "whats fica on my check",
+      "best": "job-taxes",
+      "deck": "jobs"
+    },
+    {
+      "q": "can i learn a trade instead of going to college",
+      "best": "apprenticeship",
+      "deck": "jobs"
+    },
+    {
+      "q": "what is an apprenticeship",
+      "best": "apprenticeship",
+      "deck": "jobs"
+    },
+    {
+      "q": "get paid while training to be an electrician",
+      "best": "apprenticeship",
+      "deck": "jobs"
+    },
+    {
+      "q": "how do i get into a trade program after high school",
+      "best": "apprenticeship",
+      "deck": "jobs"
+    },
+    {
+      "q": "i wanna start my own business how",
+      "best": "business",
+      "deck": "jobs"
+    },
+    {
+      "q": "can i sell stuff online like a teen",
+      "best": "business",
+      "deck": "jobs"
+    },
+    {
+      "q": "do i need a license to run a lawn mowing biz",
+      "best": "business",
+      "deck": "jobs"
+    },
+    {
+      "q": "how do i turn my side hustle into a real company",
+      "best": "business",
+      "deck": "jobs"
+    }
+  ]
+}

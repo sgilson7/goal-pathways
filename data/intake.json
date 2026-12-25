@@ -1,0 +1,305 @@
+{
+  "_about": "The intake's choices (P4, E1): the value the core keeps and the label a reader sees. The decks' order here is the order they're shown, except that investing goes first only when it's a goal (GP-Q21 A). `when` orders the steps of your path. A goal's `words` are what people type for it, which the goal box matches (P21, GP-Q28 A); they're never shown. `prefs` is the seventh question (T27, GP-Q40 A): for each goal, one optional pick that puts the pathways naming it first in their deck. `more` holds three optional questions (P44, GP-Q61 A): grade, what you like to do (My Next Move's six kinds of interest, in plain words) and the plan after high school. A pick puts the pathways naming it in their `more` nearer the front of their deck, and the job fields follow the interests picked. `icons` names the line icon beside each of the six questions (P46).",
+  "goals": [
+    {
+      "id": "investing",
+      "label": "Investing",
+      "icon": "index",
+      "words": "invest investing investment investments stocks stock market shares index fund etf roth ira grow compound interest brokerage retirement"
+    },
+    {
+      "id": "job",
+      "label": "Find a job",
+      "icon": "job",
+      "words": "job jobs work working hired hire part time summer job first job paycheck resume employer work permit wages shift"
+    },
+    {
+      "id": "money",
+      "label": "Manage money",
+      "icon": "wallet",
+      "words": "budget budgeting save saving savings spend spending bank account checking credit card credit score debt emergency fund"
+    },
+    {
+      "id": "business",
+      "label": "Start a business",
+      "icon": "shop",
+      "words": "business own business side hustle sell selling customers boss entrepreneur small business online profits"
+    },
+    {
+      "id": "scholarship",
+      "label": "Get a scholarship",
+      "icon": "cap",
+      "words": "scholarship scholarships college tuition financial aid fafsa grant grants university student loans"
+    }
+  ],
+  "time_frames": [
+    {
+      "id": "year",
+      "label": "Within a year"
+    },
+    {
+      "id": "few",
+      "label": "In one to five years"
+    },
+    {
+      "id": "long",
+      "label": "More than five years"
+    }
+  ],
+  "experience": [
+    {
+      "id": "new",
+      "label": "Just starting"
+    },
+    {
+      "id": "some",
+      "label": "Tried a bit"
+    },
+    {
+      "id": "lots",
+      "label": "Done a lot"
+    }
+  ],
+  "decks": [
+    {
+      "id": "investing",
+      "label": "Investing",
+      "icon": "index"
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "icon": "cap"
+    },
+    {
+      "id": "money",
+      "label": "Managing money",
+      "icon": "wallet"
+    },
+    {
+      "id": "jobs",
+      "label": "Job opportunities",
+      "icon": "job"
+    }
+  ],
+  "when": [
+    {
+      "id": "first",
+      "label": "Start here",
+      "icon": "flag"
+    },
+    {
+      "id": "soon",
+      "label": "Up next",
+      "icon": "next"
+    },
+    {
+      "id": "later",
+      "label": "Later on",
+      "icon": "later"
+    }
+  ],
+  "prefs": [
+    {
+      "goal": "investing",
+      "label": "Investing: what would help most?",
+      "choices": [
+        {
+          "id": "investing-learn",
+          "label": "How investing works"
+        },
+        {
+          "id": "investing-account",
+          "label": "Opening an account"
+        },
+        {
+          "id": "investing-jobmoney",
+          "label": "Investing job money"
+        },
+        {
+          "id": "investing-risk",
+          "label": "How much risk is OK"
+        }
+      ]
+    },
+    {
+      "goal": "job",
+      "label": "Find a job: what would help most?",
+      "choices": [
+        {
+          "id": "job-find",
+          "label": "Jobs at my age"
+        },
+        {
+          "id": "job-resume",
+          "label": "Writing a resume"
+        },
+        {
+          "id": "job-trade",
+          "label": "Learning a trade"
+        },
+        {
+          "id": "job-gigs",
+          "label": "Gigs on my own time"
+        }
+      ]
+    },
+    {
+      "goal": "money",
+      "label": "Manage money: what would help most?",
+      "choices": [
+        {
+          "id": "money-bank",
+          "label": "A first bank account"
+        },
+        {
+          "id": "money-budget",
+          "label": "A budget"
+        },
+        {
+          "id": "money-credit",
+          "label": "Building credit"
+        },
+        {
+          "id": "money-save",
+          "label": "An emergency fund"
+        },
+        {
+          "id": "money-debt",
+          "label": "Getting out of debt"
+        }
+      ]
+    },
+    {
+      "goal": "business",
+      "label": "Start a business: what would help most?",
+      "choices": [
+        {
+          "id": "business-buyers",
+          "label": "Finding my first buyers"
+        },
+        {
+          "id": "business-plan",
+          "label": "Planning it out"
+        },
+        {
+          "id": "business-gigs",
+          "label": "Small gigs"
+        }
+      ]
+    },
+    {
+      "goal": "scholarship",
+      "label": "Get a scholarship: where do you want to go?",
+      "choices": [
+        {
+          "id": "scholarship-unc",
+          "label": "A UNC System university"
+        },
+        {
+          "id": "scholarship-cc",
+          "label": "A community college"
+        },
+        {
+          "id": "scholarship-other",
+          "label": "Another school"
+        }
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "grade",
+      "label": "What grade are you in?",
+      "choices": [
+        {
+          "id": "grade-9",
+          "label": "9th grade"
+        },
+        {
+          "id": "grade-10",
+          "label": "10th grade"
+        },
+        {
+          "id": "grade-11",
+          "label": "11th grade"
+        },
+        {
+          "id": "grade-12",
+          "label": "12th grade"
+        },
+        {
+          "id": "grade-none",
+          "label": "Not in high school"
+        }
+      ]
+    },
+    {
+      "id": "interests",
+      "label": "What do you like to do? Pick any.",
+      "multi": true,
+      "choices": [
+        {
+          "id": "interest-hands",
+          "label": "Hands-on work",
+          "icon": "wrench"
+        },
+        {
+          "id": "interest-ideas",
+          "label": "Figuring things out",
+          "icon": "search"
+        },
+        {
+          "id": "interest-create",
+          "label": "Creating and designing",
+          "icon": "pen"
+        },
+        {
+          "id": "interest-help",
+          "label": "Helping people",
+          "icon": "people"
+        },
+        {
+          "id": "interest-lead",
+          "label": "Leading and business",
+          "icon": "shop"
+        },
+        {
+          "id": "interest-detail",
+          "label": "Data and detail",
+          "icon": "list"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "label": "What's your plan after high school?",
+      "choices": [
+        {
+          "id": "after-college",
+          "label": "College"
+        },
+        {
+          "id": "after-trade",
+          "label": "A trade or apprenticeship"
+        },
+        {
+          "id": "after-work",
+          "label": "Working"
+        },
+        {
+          "id": "after-unsure",
+          "label": "Not sure yet"
+        }
+      ]
+    }
+  ],
+  "icons": {
+    "age": "person",
+    "money": "cash",
+    "zip": "pin",
+    "goals": "target",
+    "time_frame": "clock",
+    "experience": "gauge"
+  }
+}

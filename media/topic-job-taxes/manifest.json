@@ -1,0 +1,41 @@
+{
+ "scene": "topic-job-taxes",
+ "scene_sha256": "adb969c061fb37817943aa3fcbd4e493c4b5eea2d64718aa3e605a0b5a455ed8",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
+ "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
+ "fonts": {
+  "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+  "deck/fonts/JetBrainsMono-wght.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+ },
+ "manim": "0.22.1",
+ "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "width": 640,
+ "height": 360,
+ "fps": 25,
+ "clips": {
+  "light": [
+   {
+    "clip": "light/step-01.mp4",
+    "sha256": "b05c8f90b719bf11f0a1b3d2e6e9ceeb936892dfeed36d67b3ac7680073099b5",
+    "bytes": 41250,
+    "frames": 50,
+    "ms": 2000,
+    "png": "light/step-01.png",
+    "png_sha256": "cdf3f3ab9a2fe86e88e63e3a805dff08c889b69d85f3259abcd136ff60d7c677",
+    "png_bytes": 13624
+   }
+  ],
+  "dark": [
+   {
+    "clip": "dark/step-01.mp4",
+    "sha256": "22c5b72e2de4c8ef15392c9240b98f908f7831c0f9bfd528087cde73eb96d7f0",
+    "bytes": 39156,
+    "frames": 50,
+    "ms": 2000,
+    "png": "dark/step-01.png",
+    "png_sha256": "d2b76312fe82ca9841ba8d5dd544068a50ebc9adab21b710949a38051d3e3fb4",
+    "png_bytes": 13435
+   }
+  ]
+ }
+}

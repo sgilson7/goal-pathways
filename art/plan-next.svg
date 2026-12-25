@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g stroke="#0b1f4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="80" cy="77" r="65" fill="#7fb2ff" stroke="none" opacity="0.3"/>
+<g transform="translate(28 48) scale(0.5)">
+<path d="M0 0Q1 -19 21 -19C26 -50 72 -50 78 -20Q106 -24 110 0Z" fill="#ffffff" stroke="none" opacity="0.9"/>
+<path d="M9 0Q18 -7 35 -6Q50 -21 64 -9Q91 -14 101 0Z" fill="#e8f0fd" stroke="none" opacity="0.7"/>
+</g>
+<g transform="translate(103 38) scale(0.3)">
+<path d="M0 0Q1 -19 21 -19C26 -50 72 -50 78 -20Q106 -24 110 0Z" fill="#ffffff" stroke="none" opacity="0.9"/>
+<path d="M9 0Q18 -7 35 -6Q50 -21 64 -9Q91 -14 101 0Z" fill="#e8f0fd" stroke="none" opacity="0.7"/>
+</g>
+<path d="M12 91Q25 42 87 53Q135 62 149 101Q146 136 96 145Q36 151 12 91Z" fill="#5fb37a"/>
+<path d="M37 135Q48 112 77 102C117 88 101 73 72 52L86 53C120 72 145 95 107 117Q81 131 92 145Q61 147 37 135Z" fill="#f3d2b3"/>
+<ellipse cx="87" cy="64" rx="7" ry="3" fill="#7fb2ff"/>
+<ellipse cx="87" cy="61" rx="7" ry="3" fill="#ffffff"/>
+<ellipse cx="101" cy="76" rx="10" ry="4" fill="#7fb2ff"/>
+<ellipse cx="101" cy="73" rx="10" ry="4" fill="#ffffff"/>
+<ellipse cx="112" cy="91" rx="12" ry="5" fill="#7fb2ff"/>
+<ellipse cx="112" cy="88" rx="12" ry="5" fill="#ffffff"/>
+<ellipse cx="97" cy="108" rx="15" ry="7" fill="#7fb2ff"/>
+<ellipse cx="97" cy="105" rx="15" ry="7" fill="#ffffff"/>
+<ellipse cx="64" cy="128" rx="21" ry="9" fill="#7fb2ff"/>
+<ellipse cx="64" cy="125" rx="21" ry="9" fill="#ffffff"/>
+<g transform="translate(51 86) scale(0.7)">
+<path d="M0 0Q-2 -9 -10 -13Q-2 -13 3 -6Q2 -16 10 -20Q6 -12 7 -5Q12 -11 19 -9Q12 -7 10 0Z" fill="#3d8a5c" stroke="none"/>
+</g>
+<g transform="translate(124 118) scale(0.5)">
+<path d="M0 0Q-2 -9 -10 -13Q-2 -13 3 -6Q2 -16 10 -20Q6 -12 7 -5Q12 -11 19 -9Q12 -7 10 0Z" fill="#3d8a5c" stroke="none"/>
+</g>
+<g transform="translate(39 77) scale(0.4)">
+<path d="M0 0Q-2 -9 -10 -13Q-2 -13 3 -6Q2 -16 10 -20Q6 -12 7 -5Q12 -11 19 -9Q12 -7 10 0Z" fill="#3d8a5c" stroke="none"/>
+</g>
+</g>
+</svg>

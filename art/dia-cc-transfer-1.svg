@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<g stroke="#0b1f4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="80" cy="77" r="65" fill="#7fb2ff" stroke="none" opacity="0.3"/>
+<ellipse cx="80" cy="137" rx="63" ry="6" fill="#0b1f4d" stroke="none" opacity="0.1"/>
+<g transform="translate(25 52) scale(0.5)">
+<path d="M0 0Q1 -19 21 -19C26 -50 72 -50 78 -20Q106 -24 110 0Z" fill="#ffffff" stroke="none" opacity="0.9"/>
+<path d="M9 0Q18 -7 35 -6Q50 -21 64 -9Q91 -14 101 0Z" fill="#e8f0fd" stroke="none" opacity="0.7"/>
+</g>
+<g transform="translate(90 65) scale(0.5)">
+<path d="M0 0Q1 -19 21 -19C26 -50 72 -50 78 -20Q106 -24 110 0Z" fill="#ffffff" stroke="none" opacity="0.9"/>
+<path d="M9 0Q18 -7 35 -6Q50 -21 64 -9Q91 -14 101 0Z" fill="#e8f0fd" stroke="none" opacity="0.7"/>
+</g>
+<g transform="translate(8 128) scale(0.8)">
+<path d="M0 0Q1 -26 20 -20C23 -54 55 -60 62 -24Q86 -35 89 0Z" fill="#3d8a5c" stroke="none"/>
+<path d="M5 0Q30 -21 47 -10Q64 -20 82 0Z" fill="#0b1f4d" stroke="none" opacity="0.1"/>
+</g>
+<g transform="translate(91 128) scale(0.7)">
+<path d="M0 0Q1 -26 20 -20C23 -54 55 -60 62 -24Q86 -35 89 0Z" fill="#5fb37a" stroke="none"/>
+<path d="M5 0Q30 -21 47 -10Q64 -20 82 0Z" fill="#0b1f4d" stroke="none" opacity="0.1"/>
+</g>
+<g transform="translate(80 125)">
+<rect x="-47" y="-62" width="94" height="59" rx="2" fill="#7fb2ff"/>
+<rect x="-11" y="-36" width="22" height="34" rx="2" fill="#1559c7"/>
+<path d="M0 -35V-6" fill="none"/>
+<rect x="-44" y="-54" width="10" height="49" rx="1" fill="#ffffff"/>
+<rect x="-46" y="-57" width="14" height="6" rx="2" fill="#dde5f2"/>
+<rect x="-25" y="-54" width="10" height="49" rx="1" fill="#ffffff"/>
+<rect x="-27" y="-57" width="14" height="6" rx="2" fill="#dde5f2"/>
+<rect x="15" y="-54" width="10" height="49" rx="1" fill="#ffffff"/>
+<rect x="13" y="-57" width="14" height="6" rx="2" fill="#dde5f2"/>
+<rect x="34" y="-54" width="10" height="49" rx="1" fill="#ffffff"/>
+<rect x="32" y="-57" width="14" height="6" rx="2" fill="#dde5f2"/>
+<rect x="-52" y="-65" width="104" height="10" rx="2" fill="#ffffff"/>
+<path d="M-57 -65L0 -91L57 -65Z" fill="#1559c7"/>
+<path d="M-31 -71L0 -84L31 -71" fill="none" stroke="#7fb2ff"/>
+<rect x="-51" y="-10" width="102" height="7" rx="2" fill="#ffffff"/>
+<rect x="-56" y="-3" width="112" height="7" rx="2" fill="#dde5f2"/>
+</g>
+</g>
+</svg>

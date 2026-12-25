@@ -1,0 +1,74 @@
+{
+  "_about": "The pictures and small diagrams asked of Astra (T55). tools/art/astra_art.py writes the parts in art-kit/ from this file and checks each reply against it. A slot's size is its SVG viewBox; cap is the largest file in bytes.",
+  "palette": {
+    "navy": "#0b1f4d",
+    "blue": "#1559c7",
+    "sky": "#7fb2ff",
+    "tint": "#e8f0fd",
+    "white": "#ffffff",
+    "line": "#dde5f2",
+    "gold": "#f2b705",
+    "coral": "#e0603f",
+    "grass": "#5fb37a",
+    "hill": "#3d8a5c",
+    "wood": "#b0743a",
+    "bark": "#6e4420",
+    "skin-1": "#f3d2b3",
+    "skin-2": "#d39a6a",
+    "skin-3": "#a26a43",
+    "skin-4": "#6b4228",
+    "hair": "#2b1d14"
+  },
+  "tile": "#e8f0fd",
+  "sizes": {
+    "scene": [480, 360, 40000],
+    "strip": [1200, 160, 24000],
+    "cover": [320, 200, 20000],
+    "badge": [160, 160, 12000],
+    "panel": [160, 160, 10000]
+  },
+  "parts": [
+    {
+      "file": "part-1-welcome.md",
+      "title": "The questions screen",
+      "slots": [
+        {"id": "welcome-signpost", "size": "scene", "where": "Beside the heading \"6 quick questions\" at the top of the first screen, on the right; on a phone, above the heading.", "brief": "A wooden signpost on a grassy hill, with four blank arrow-shaped signs pointing different ways, a soft sky and two or three clouds. Like the signpost in the team's mockup, but the signs are blank: the page has the words. The hill's foot runs off the bottom edge."},
+        {"id": "questions-foot", "size": "strip", "where": "Under the last question, behind the Show pathways button, the whole width of the form.", "brief": "Low rolling hills in two or three greens and sky blues fading to the tile colour at the top, with a path winding into the distance. Quiet: the button sits on top of it, so the middle third stays plain."}
+      ]
+    },
+    {
+      "file": "part-2-decks.md",
+      "title": "The four decks",
+      "slots": [
+        {"id": "deck-investing", "size": "cover", "where": "At the top of the Investing deck, above its first card.", "brief": "A young person reading on a bench under a small tree, with a jar of coins beside them. Calm and patient: learning before deciding."},
+        {"id": "deck-education", "size": "cover", "where": "At the top of the Education deck.", "brief": "A path leading from a small schoolhouse-shaped building towards a bigger building with columns, with a graduation cap resting on two or three books at the front. No crest, flag or name on any building."},
+        {"id": "deck-money", "size": "cover", "where": "At the top of the Managing money deck.", "brief": "A wallet, a few coins and a paper list with blank lines on a table, and a hand ticking the list. No numbers, no card logos."},
+        {"id": "deck-jobs", "size": "cover", "where": "At the top of the Job opportunities deck.", "brief": "Three young people at work in different kinds of jobs side by side: one with a toolbox, one with an apron behind a counter, one at a laptop."}
+      ]
+    },
+    {
+      "file": "part-3-cards-and-plan.md",
+      "title": "The cards and the plan",
+      "slots": [
+        {"id": "deck-empty", "size": "badge", "where": "When a deck has no cards left, beside \"Ready to make your plan?\".", "brief": "An empty card holder, or a few cards set neatly to one side, with a small tick."},
+        {"id": "plan-start", "size": "badge", "where": "Beside the heading \"Start here\" in the plan.", "brief": "A small flag planted at the start of a path."},
+        {"id": "plan-next", "size": "badge", "where": "Beside the heading \"Up next\" in the plan.", "brief": "Footprints or stepping stones going forward along a path."},
+        {"id": "plan-help", "size": "badge", "where": "Beside \"Still need help?\" when the plan is finished.", "brief": "Two people talking, one listening, with a speech bubble that has no words in it."},
+        {"id": "plan-finish", "size": "scene", "where": "Behind the box \"You finished your plan\", with the confetti falling over it.", "brief": "A path winding up a hill to a flag at the top, with the signpost from the first screen small at the bottom of the path."}
+      ]
+    },
+    {
+      "file": "part-4-diagrams.md",
+      "title": "Small diagrams for six steps",
+      "note": "Each diagram is a row of panels, one picture each, and the page writes a caption under each panel. A caption uses only words from the step's own text, quoted below, because every word in a step comes from its source. The pictures add nothing the text doesn't say.",
+      "slots": [
+        {"id": "dia-apprentice", "size": "panel", "step": "job-apprentice-what", "panels": 3, "brief": "Training on the job, taking classes, and earning money, as three panels that read as happening together (for example the same person in each)."},
+        {"id": "dia-cc-transfer", "size": "panel", "step": "edu-cc-transfer-nc", "panels": 3, "brief": "A community college, an associate degree, then a bachelor's degree, read left to right."},
+        {"id": "dia-nc-cert", "size": "panel", "step": "job-nc-cert", "panels": 2, "brief": "The employer starts the certificate, then you sign online."},
+        {"id": "dia-business-edge", "size": "panel", "step": "bus-edge", "panels": 3, "brief": "Find who'd buy from you, look at who else sells to them, then work out what makes yours different."},
+        {"id": "dia-plan-stick", "size": "panel", "step": "inv-goals-stick", "panels": 3, "brief": "Know a few basics, make a plan, stick to it."},
+        {"id": "dia-529", "size": "panel", "step": "edu-529-what", "panels": 2, "brief": "An account for school savings, then using it for education costs. No arrows going up and no growing piles of money: the step doesn't promise growth, and the picture mustn't either."}
+      ]
+    }
+  ]
+}

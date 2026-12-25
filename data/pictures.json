@@ -1,0 +1,185 @@
+{
+ "_about": "Written by tools/astra/art.py in from Astra's checked replies (T55); don't edit by hand. The core says where each picture goes; w and h are its size in CSS pixels, from data/art-kit.json.",
+ "pictures": [
+  {
+   "id": "welcome-signpost",
+   "file": "art/welcome-signpost.svg",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "id": "questions-foot",
+   "file": "art/questions-foot.svg",
+   "w": 1200,
+   "h": 160
+  },
+  {
+   "id": "deck-investing",
+   "file": "art/deck-investing.svg",
+   "w": 320,
+   "h": 200
+  },
+  {
+   "id": "deck-education",
+   "file": "art/deck-education.svg",
+   "w": 320,
+   "h": 200
+  },
+  {
+   "id": "deck-money",
+   "file": "art/deck-money.svg",
+   "w": 320,
+   "h": 200
+  },
+  {
+   "id": "deck-jobs",
+   "file": "art/deck-jobs.svg",
+   "w": 320,
+   "h": 200
+  },
+  {
+   "id": "deck-empty",
+   "file": "art/deck-empty.svg",
+   "w": 160,
+   "h": 160
+  },
+  {
+   "id": "plan-start",
+   "file": "art/plan-start.svg",
+   "w": 160,
+   "h": 160
+  },
+  {
+   "id": "plan-next",
+   "file": "art/plan-next.svg",
+   "w": 160,
+   "h": 160
+  },
+  {
+   "id": "plan-help",
+   "file": "art/plan-help.svg",
+   "w": 160,
+   "h": 160
+  },
+  {
+   "id": "plan-finish",
+   "file": "art/plan-finish.svg",
+   "w": 480,
+   "h": 360
+  }
+ ],
+ "diagrams": [
+  {
+   "id": "dia-apprentice",
+   "step": "job-apprentice-what",
+   "w": 160,
+   "h": 160,
+   "panels": [
+    {
+     "file": "art/dia-apprentice-1.svg",
+     "caption": "Training on the job"
+    },
+    {
+     "file": "art/dia-apprentice-2.svg",
+     "caption": "Taking classes"
+    },
+    {
+     "file": "art/dia-apprentice-3.svg",
+     "caption": "You earn money"
+    }
+   ]
+  },
+  {
+   "id": "dia-cc-transfer",
+   "step": "edu-cc-transfer-nc",
+   "w": 160,
+   "h": 160,
+   "panels": [
+    {
+     "file": "art/dia-cc-transfer-1.svg",
+     "caption": "Community college"
+    },
+    {
+     "file": "art/dia-cc-transfer-2.svg",
+     "caption": "An associate degree"
+    },
+    {
+     "file": "art/dia-cc-transfer-3.svg",
+     "caption": "A bachelor's degree"
+    }
+   ]
+  },
+  {
+   "id": "dia-nc-cert",
+   "step": "job-nc-cert",
+   "w": 160,
+   "h": 160,
+   "panels": [
+    {
+     "file": "art/dia-nc-cert-1.svg",
+     "caption": "Your employer starts the certificate"
+    },
+    {
+     "file": "art/dia-nc-cert-2.svg",
+     "caption": "Then you sign online"
+    }
+   ]
+  },
+  {
+   "id": "dia-business-edge",
+   "step": "bus-edge",
+   "w": 160,
+   "h": 160,
+   "panels": [
+    {
+     "file": "art/dia-business-edge-1.svg",
+     "caption": "Find out who'd buy from you"
+    },
+    {
+     "file": "art/dia-business-edge-2.svg",
+     "caption": "Who else sells to those customers"
+    },
+    {
+     "file": "art/dia-business-edge-3.svg",
+     "caption": "What would make your business different"
+    }
+   ]
+  },
+  {
+   "id": "dia-plan-stick",
+   "step": "inv-goals-stick",
+   "w": 160,
+   "h": 160,
+   "panels": [
+    {
+     "file": "art/dia-plan-stick-1.svg",
+     "caption": "Know a few basics"
+    },
+    {
+     "file": "art/dia-plan-stick-2.svg",
+     "caption": "Make a plan"
+    },
+    {
+     "file": "art/dia-plan-stick-3.svg",
+     "caption": "Stick to it"
+    }
+   ]
+  },
+  {
+   "id": "dia-529",
+   "step": "edu-529-what",
+   "w": 160,
+   "h": 160,
+   "panels": [
+    {
+     "file": "art/dia-529-1.svg",
+     "caption": "An account for school savings"
+    },
+    {
+     "file": "art/dia-529-2.svg",
+     "caption": "Used for qualified education costs"
+    }
+   ]
+  }
+ ]
+}

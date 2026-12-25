@@ -1,0 +1,41 @@
+{
+ "scene": "topic-education-pays",
+ "scene_sha256": "d7e68159201782a26870d895316892ce079675b67b40c03df994c5b4daaf820a",
+ "theme_sha256": "c00b50893a535a24ee755365e218de72e7b99a77e05b9ecf5cd7817b39cb8acb",
+ "renderer_sha256": "d82a10d35b3ac6e6409f6fae26e098b735cdaf366cdeb641fa23abf62faf226c",
+ "fonts": {
+  "deck/fonts/PublicSans-wght.ttf": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+  "deck/fonts/JetBrainsMono-wght.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+ },
+ "manim": "0.22.1",
+ "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+ "width": 640,
+ "height": 360,
+ "fps": 25,
+ "clips": {
+  "light": [
+   {
+    "clip": "light/step-01.mp4",
+    "sha256": "6f799bc49c67a0d7562393fe5e6f378c6f5821bb8494349f7fa2065f8d98da12",
+    "bytes": 40932,
+    "frames": 50,
+    "ms": 2000,
+    "png": "light/step-01.png",
+    "png_sha256": "9d71ea0bf97fcaf0b8bcb28ba68335511d6f02e9f236f3e74062255ab8567e5a",
+    "png_bytes": 13147
+   }
+  ],
+  "dark": [
+   {
+    "clip": "dark/step-01.mp4",
+    "sha256": "c109cca2dd332967ccbdff76ac0c44c901475d6e250f9011ec313fa385e6b0fe",
+    "bytes": 38361,
+    "frames": 50,
+    "ms": 2000,
+    "png": "dark/step-01.png",
+    "png_sha256": "c95ab6245ce91e6c8eeb03ac80cf0d236a4ec0649b1af06b12dd757182d8a8ff",
+    "png_bytes": 13023
+   }
+  ]
+ }
+}
