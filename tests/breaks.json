@@ -1201,8 +1201,8 @@
   "file": "data/library.json",
   "test": "place_and_age_pick_the_steps_a_student_sees",
   "name": "R4.51: the CFNC grants source has no state",
-  "find": "      \"state\": \"NC\",\n      \"draft\": true,\n      \"cut\": [\n        [\n          \"After you've submitted your FAFSA\"",
-  "replace": "      \"state\": \"\",\n      \"draft\": true,\n      \"cut\": [\n        [\n          \"After you've submitted your FAFSA\""
+  "find": "      \"state\": \"NC\",\n      \"draft\": false,\n      \"cut\": [\n        [\n          \"After you've submitted your FAFSA\"",
+  "replace": "      \"state\": \"\",\n      \"draft\": false,\n      \"cut\": [\n        [\n          \"After you've submitted your FAFSA\""
  },
  {
   "file": "data/pathways.json",
@@ -1924,5 +1924,12 @@
    "-c",
    "./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=2 .venv/bin/python tests/browser/check.py"
   ]
+ },
+ {
+  "file": "data/criteria.json",
+  "test": "no_criterion_says_what_is_still_needed",
+  "name": "T57: a criterion says what the PDF still needs",
+  "find": "      \"evidence\": [],\n      \"gap\": \"\"",
+  "replace": "      \"evidence\": [],\n      \"gap\": \"the team's video\""
  }
 ]

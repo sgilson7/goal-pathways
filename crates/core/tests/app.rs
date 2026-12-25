@@ -2953,10 +2953,20 @@ fn the_criteria_are_the_2027_standard_tracks_word_for_word() {
             [r["points"].as_u64().unwrap()],
             "{name}: the points on its lines"
         );
-        assert!(
-            !r["gap"].as_str().unwrap().is_empty(),
-            "{name}: says what the PDF or video adds"
-        );
+    }
+}
+
+#[test]
+fn no_criterion_says_what_is_still_needed() {
+    // T57 (R4.99): the team reviewed every line, so the Criteria tab shows
+    // each row's rubric and evidence and no "Still needed" line.
+    let mut a = app();
+    let ui = ok(&a.act("screen.show", "criteria"));
+    let items = panel_named(&ui, "criteria")["items"].as_array().unwrap().clone();
+    assert_eq!(items.len(), 8);
+    for it in &items {
+        let note = it.get("note").and_then(|n| n.as_str()).unwrap_or("");
+        assert!(note.is_empty(), "{} says {note:?}", it["id"]);
     }
 }
 

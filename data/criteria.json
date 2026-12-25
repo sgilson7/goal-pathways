@@ -1,5 +1,5 @@
 {
-  "_about": "The Criteria tab (P34, GP-Q48 A): the 2027 Standard Track scoring guide. Each row quotes the guidebook's description, `lines` names where it sits in the 2027 guidebook's text (copied in tests/fixtures/guidebook-2027-scoring.txt), `evidence` says in words what the app shows, and `gap` what the PDF or video must add. A core test checks the words, the points and the total.",
+  "_about": "The Criteria tab (P34, GP-Q48 A): the 2027 Standard Track scoring guide. Each row quotes the guidebook's description, `lines` names where it sits in the 2027 guidebook's text (copied in tests/fixtures/guidebook-2027-scoring.txt), `evidence` says in words what the app shows, and `gap` what the PDF or video must add, empty since the team's review (T57) so no \"Still needed\" line shows. A core test checks the words, the points and the total.",
   "track": "2027 Standard Track",
   "criteria": [
     {
@@ -15,7 +15,7 @@
         "The first screen says: \"Swipe through pathways toward your goals. Every step cites a public source.\"",
         "A student in North Carolina gets that state's steps, such as the Youth Employment Certificate for workers under 18."
       ],
-      "gap": "the need at your school or in your community, and why it matters there, in the team's own words"
+      "gap": ""
     },
     {
       "id": "solution",
@@ -30,7 +30,7 @@
         "A few questions deal decks of pathway cards to keep or skip, and the plan puts the kept steps in order, one step at a time.",
         "The side chat finds the topic of a question by shared words and word meanings, on this device, and answers in a source's own words."
       ],
-      "gap": "a description of how the side chat matches words and word meanings, and why it quotes sources instead of writing its own answers"
+      "gap": ""
     },
     {
       "id": "research",
@@ -45,7 +45,7 @@
         "Every step cites a public source, and the Sources tab lists each one with the date it was read.",
         "Pathways and steps show only to the ages they're written for, and North Carolina steps only to North Carolina students."
       ],
-      "gap": "research on the need at your school or in your community, and on the side chat's methods, cited in the PDF"
+      "gap": ""
     },
     {
       "id": "safety",
@@ -61,7 +61,7 @@
         "A question about stress or hurting yourself gets a fixed reply: \"Please talk to a parent, guardian or school counselor.\"",
         "A question about which investment to buy gets: \"I don't pick investments, and no one can promise one will go up.\""
       ],
-      "gap": "how the team checked these replies, and who a student should go to for help, in the team's own words"
+      "gap": ""
     },
     {
       "id": "process",
@@ -75,7 +75,7 @@
       "evidence": [
         "About says who designed the app and who built it, and names the AI tools used to build it."
       ],
-      "gap": "the team's planning steps, who did what, what you learned and what was hard, in your own words"
+      "gap": ""
     },
     {
       "id": "validation",
@@ -90,7 +90,7 @@
         "About gives the side chat's scores on practice questions it wasn't tuned on: how often the right topic comes first, and in the top three.",
         "Every side chat answer is a source's own words, with the source named and dated."
       ],
-      "gap": "the team's own testing: the questions you asked, what came back, and what you changed"
+      "gap": ""
     },
     {
       "id": "originality",
@@ -104,7 +104,7 @@
       "evidence": [
         "Pathways are cards to keep or skip, each with a short clip, and the plan is built from the cards a student keeps."
       ],
-      "gap": "what's new about this approach, in the team's own words"
+      "gap": ""
     },
     {
       "id": "video",
@@ -116,7 +116,7 @@
       ],
       "rubric": "Video is clear, engaging, and demonstrates the feasibility and potential of the proposal.",
       "evidence": [],
-      "gap": "the team's video, showing the app working"
+      "gap": ""
     }
   ]
 }

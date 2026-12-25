@@ -69,6 +69,7 @@ Agreed 2026-12-11 (journal entry `2026-12-11-agreed`; rules GP-1 to GP-19 and th
 - GP-Q15 A: a source read more than 365 days before the library's `checked` date fails a test (GP-4).
 - GP-Q16 A: phones and Chromebooks, with the mobile kit.
 - GP-Q17 A: the agent drafts library entries and steps from the pages, quoted and dated; each stays marked draft until Sam or the team reads it, and no draft is deployed.
+- Reviewed, 2026-12-25 (T57, R4.99): Sam said the student team has reviewed every line of the app, so every library entry is `draft: false`, no draft line shows, and the Criteria tab has no "Still needed" lines. A source or step added later starts as a draft until Sam or the team reads it.
 - Standing from the brief: advice is general and sourced, never a pick of a particular investment and never a promise (GP-7, rewritten by GP-Q20 B below); no one on the team is named anywhere (GP-18); no contact with the team or the challenge, and no push, publish or deploy without a PERMISSIONS line (GP-19).
 - Round 2, agreed 2026-12-11 (journal entry `2026-12-11-agreed-round2`):
 - GP-Q18 A, GP-Q19 A: research papers join the library only if public domain or openly licensed (CC BY, CC0), published 2016 or later; each licence in `LICENSES.md`, confirmed by Sam (R2.4).

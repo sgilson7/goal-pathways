@@ -30,7 +30,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -62,7 +62,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -94,7 +94,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -126,7 +126,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -158,7 +158,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -190,7 +190,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -223,7 +223,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true
+      "draft": false
     },
     {
       "id": "edu-cfpb-college",
@@ -249,7 +249,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Paying for College",
@@ -282,7 +282,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true
+      "draft": false
     },
     {
       "id": "edu-irs",
@@ -308,7 +308,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true
+      "draft": false
     },
     {
       "id": "edu-nces-earnings",
@@ -335,7 +335,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "For 25- to 34-year-olds who worked full time",
@@ -376,7 +376,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Abstract A meta-analysis",
@@ -417,7 +417,7 @@
         "lots"
       ],
       "state": "NC",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "What is financial aid?",
@@ -451,7 +451,7 @@
         "lots"
       ],
       "state": "NC",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Get the FAQs about the NC 529 Plan",
@@ -483,7 +483,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true
+      "draft": false
     },
     {
       "id": "mon-bank",
@@ -509,7 +509,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Bank accounts and services",
@@ -541,7 +541,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Credit reports and scores",
@@ -574,7 +574,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "How FDIC Deposit Insurance Works",
@@ -607,7 +607,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -639,7 +639,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "1. Introduction To navigate",
@@ -678,7 +678,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Executive Summary Results from the 2024 Survey",
@@ -710,7 +710,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true
+      "draft": false
     },
     {
       "id": "job-young",
@@ -736,7 +736,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true
+      "draft": false
     },
     {
       "id": "job-minwage",
@@ -762,7 +762,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true
+      "draft": false
     },
     {
       "id": "job-apprentice",
@@ -788,7 +788,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true
+      "draft": false
     },
     {
       "id": "job-irs-summer",
@@ -815,7 +815,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "IRS Tax Tip",
@@ -847,7 +847,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true
+      "draft": false
     },
     {
       "id": "job-nces-employment",
@@ -874,7 +874,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "In 2023, some 80 percent of 25- to 34-year-olds were employed, and",
@@ -914,7 +914,7 @@
         "lots"
       ],
       "state": "NC",
-      "draft": true
+      "draft": false
     },
     {
       "id": "inv-meaning",
@@ -940,7 +940,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -972,7 +972,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -1004,7 +1004,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "U.S. Securities and Exchange Commission",
@@ -1036,7 +1036,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Tips for Building an Effective Resume",
@@ -1069,7 +1069,7 @@
         "lots"
       ],
       "state": "NC",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Looking for a job in North Carolina?",
@@ -1102,7 +1102,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Limited experience? Shape your resume",
@@ -1137,7 +1137,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Make a marketing plan to persuade",
@@ -1169,7 +1169,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "This is a great time to open",
@@ -1201,7 +1201,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "A credit union is a not-for-profit",
@@ -1233,7 +1233,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Share insurance coverage offered through",
@@ -1266,7 +1266,7 @@
         "lots"
       ],
       "state": "NC",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "After you've submitted your FAFSA",
@@ -1299,7 +1299,7 @@
         "lots"
       ],
       "state": "NC",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Get money for college that you don",
@@ -1332,7 +1332,7 @@
         "lots"
       ],
       "state": "NC",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "NORTH CAROLINA: THE HIGHER EDUCATION STATE",
@@ -1364,7 +1364,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "A debt management plan",
@@ -1412,7 +1412,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "When a monthly credit card statement",
@@ -1444,7 +1444,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "The Fair Debt Collection Practices Act (FDCPA) is a federal",
@@ -1480,7 +1480,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Knowing how to secure",
@@ -1512,7 +1512,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "From retirement planning",
@@ -1546,7 +1546,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Your interests can help",
@@ -1585,7 +1585,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Search and compare colleges",
@@ -1617,7 +1617,7 @@
         "lots"
       ],
       "state": "",
-      "draft": true,
+      "draft": false,
       "cut": [
         [
           "Auto loans",

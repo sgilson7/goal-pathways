@@ -472,6 +472,15 @@ def run(page, check, engine):
     step = page.locator("#edu-529-what")
     if step.count() and step.locator(".more-text").count() == 0:
         step.locator("button[data-action='step.more']").click()
+    # The panels are blob URLs that finish loading after the click (R4.100):
+    # wait for them, then check, so a panel that never loads still fails.
+    if step.count():
+        try:
+            page.wait_for_function(
+                "() => { const i = [...document.querySelectorAll('#edu-529-what .diagram img')];"
+                " return i.length > 0 && i.every(x => x.complete); }", timeout=5000)
+        except Exception:
+            pass
     loaded = step.locator(".diagram img").evaluate_all(
         "imgs => imgs.length > 0 && imgs.every(i => i.complete && i.naturalWidth > 0 && i.alt === '')") if step.count() else False
     check(loaded and step.locator(".frame-caption").all_inner_texts() == [f["caption"] for f in g["panels"]],

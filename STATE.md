@@ -2,7 +2,7 @@
 
 The project's long-term memory, at most two pages. Rewrite it at each milestone (a stage boundary, a finished feature, a deploy) and before a handoff. After a compaction or in a new session, read this file and ask `tools/ask.py` for cards; do not re-read files it already summarises. `scripts/context_check.py` checks its size, its commit and the cards it cites.
 
-Commit: fe5952a (live 2026-12-16)
+Commit: cf648a3 (live is still fe5952a; 86cdf2e and T57 wait for Sam's deploy)
 
 ## Where the build is
 
@@ -10,7 +10,7 @@ Stage 7. Rounds 1-4 built; round 5 through phase 3 live from 8ce3b4d (2026-12-15
 
 ## Decisions in force
 
-- Deploy allowed (T17): GitHub Pages under sgilson7, drafts and working name included (overrides GP-Q17 A, GP-Q11 A); the journal stays unpublished.
+- Deploy allowed (T17): GitHub Pages under sgilson7 (overrides GP-Q11 A); the journal stays unpublished. T57 (2026-12-25): the team reviewed every line, so no library entry is a draft and the Criteria tab has no "Still needed" lines (R4.99).
 - Track II youth team (GP-Q1 B); the agent builds, the team designs and tests (GP-Q26 A, R2.8).
 - No generative model; replies quote passages word for word (GP-Q5, GP-Q22 A). The shim holds an `App` handle (R3.2).
 - GP-7 as rewritten by GP-Q20 B; `pathways.json` `examples` is `[]` until GP-Q27 (open, default A). Quotes from investing sources carry `chat.lose`.
@@ -22,6 +22,7 @@ Stage 7. Rounds 1-4 built; round 5 through phase 3 live from 8ce3b4d (2026-12-15
 01. T40 round 5 (`PLAN.md` P23-P38) done and live: phase 1 c7d7e73 (R4.54), P27 efc51dd (R4.57), P28 judge fixes (R4.60), P29, phase 3. Open: R4.56. A step's copies in `data/topics.json` must match (test `a_step_shared_by_two_pathways...`).
 02. T42-T46 built and live from 8ce3b4d: P39 a52485f, P28 3d41572, P29 2b81c75, P40 da93122, P41 ceb2fc2, T46 4317997 (GP-Q55 B, R4.66), phase 3 P30-P35 288a990 (R4.67-R4.70). check.sh passed and the system tests pass (R4.70). Live check passed, *live* entry and Live now written. Open: GP-Q57 (R4.71, debt dealt only when picked, default A leave it), R4.56 (word lists), R4.64 (read the debt words), R4.46 (deadline Dec 23, registration Dec 18, PDF says who did what), P37 (the team's 32 questions), P38 (the team's part), GP-Q37 (About credit, default keep).
 03. T47-T54 round 6 (`PLAN.md` "## Round 6"; journal page `round6`). Phase 1 (P45, P42 cap, P47) live from 496db36 (2026-12-16). Phase 2 by Dec 21: P44 optional questions (`data/intake.json` `more`; core `intake.more` in `api.rs`, `Answers.more/answered` in `intake.rs`, deck order by count of picks and step `only` in `pathways.rs`), P43 job fields (My Next Move, R4.76) and P42's four pathways job-fields, edu-kinds, mon-car, inv-goals (R4.77, R4.80); tests `an_optional_answer_moves_its_cards_forward` and three more at the end of `crates/core/tests/app.rs`; breaks P43/P44 caught. P46 built (`web/style.css` P46 block, `web/logo.png`, `api.rs` `progress`, field `icon`; contrast test in `crates/core/tests/boundary.rs`; R4.82). Live from 3fe0ebd. `draw()` in `web/app.js` keeps the scroll unless the core sets focus (R4.86). T55 pictures kit for Astra written (`data/art-kit.json`, `tools/astra/art.py`, `review/astra/art/`, zip in `../astra-returns/`; R4.88). Astra's 27 drawings in (`web/art/`, `data/pictures.json`, R4.90), placed by the core (`api.rs` `WELCOME`..`WHEN_PICTURES`, `picture_problems`; Panel `picture`/`aside`/`foot_picture`, Item `picture`/`diagram`), drawn by `art()`/`diagram()` and loaded at start by `preloadPictures` in `web/app.js` (R4.91, R4.93). Live from fe5952a (R4.95: the swipe check aims at the visible card). T56 built, not deployed: no clips over the deck, the card flies off (`api.rs` `swipe`, `data.rs` `Fling`, `app.js` `fling`, `look.json` `fling`; R4.96, R4.97). NEXT: drop the 35 unused deck clips (R4.96: `data/clips.json`, `deck/scenes`, `deck/media`, Manim tests' "kept" fixture); Sam's answers (GP-Q64 to GP-Q66) and R4.94. Person: R4.73, R4.78, R4.79, R4.84, R4.89, R4.94.
+04. T57 built, not deployed (R4.99, R4.100): no drafts in `data/library.json`, `data/criteria.json` gaps empty. NEXT: Sam deploys 86cdf2e and T57.
 0. Live from fe5952a (round 6 phase 2 and the pictures). Redeploy: Sam's `git push` and `./scripts/publish.sh`, then `BUILDER_ORIGIN=https://sgilson7.github.io/goal-pathways .venv/bin/python tests/browser/check.py`, a *live* entry, Live now rewritten. Astra's returns stay in `../astra-returns/`.
 1. Earlier open items: GP-Q27 (funds), GP-Q36-38, GP-Q43, GP-Q44; R3.25 (embed.json loads before first paint); P14 crosswalk port (`../refs/digests/cyber-academy.md:37`).
 
